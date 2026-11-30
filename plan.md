@@ -27,7 +27,7 @@ Updated November 30, 2026. Final deadline: **December 7, 2026**.
 
 K=5 warm-start accuracy is 74.93 +/- 1.28%; its seed42 variation follows the lower-quality source control. K=10 is the recommended candidate for the next stage based on public utility/stability, not a claim of best downstream fairness. All warm starts stop on relative loss reduction without meeting gtol; no caps were reached and no global optimality is claimed. The earlier random-start failures remain in the findings.
 
-**Execution boundary:** all three approved public studies are complete. Full-reference refits and downstream training still require the promised review. No new clipping sweep, extra dataset or final-test evaluation has run. We have not yet tested whether LFR mitigates DP-related harm.
+**Execution boundary:** all three public pilot studies are complete. The user approved the full-reference refits and 30-model downstream grid on November30. Run the public quality gates before private access/training; stop for review if they fail. No extra dataset, clipping-norm sweep or final-test evaluation is included.
 
 EO remains the completed post-processing comparison: at DP epsilon=1, sex separation 5.03 -> 0.78 pp costs 1.89 accuracy points; race separation 31.24 -> 3.49 pp costs 2.49 points. Group benefits/harms and matched SGD-versus-DP losses are in the findings.
 
@@ -39,15 +39,15 @@ EO remains the completed post-processing comparison: at DP epsilon=1, sex separa
 - [x] Reviewed the completed stability results; the user chose warm starts after clarification of the options. Avoid selecting only seed42's favorable K=5/weight10 result.
 - [x] **Approved November 30:** initialize each weight-10 fit from its converged same-K/same-seed weight-0 parameters. Six new public fits, K={5,10}, seeds={42,123,285}; reuse all six existing weight-0 controls. Keep the split, objective, bounds, tolerances and 2000/10000 limits fixed; results go to `results/lfr_reference_warm_start/`. [Approved configuration](configs/lfr_reference_warm_start.json).
 - [x] Ran/verified all six warm starts, compared against matched Az0 and random-start Az10, retained all outcomes and recorded preceding Az0 optimization work. [Warm-start configuration](configs/lfr_reference_warm_start.json).
-- [ ] Review/approve the proposed K=10 downstream grid below. Keep public source seed42 fixed across Az0/Az10, rather than selecting a transform from private outcomes; all three K=10 warm fits had similar utility. Do not expand public optimizer/weight searches automatically.
+- [x] Reviewed/approved the K=10 downstream grid below. Keep public source seed42 fixed across Az0/Az10, rather than selecting a transform from private outcomes; all three K=10 warm fits had similar utility. Do not expand public optimizer/weight searches automatically.
 
 ## December 1-3: conditional five-seed downstream comparison
 
-- [ ] Obtain review of the concrete selected downstream grid **before** full-reference LFR refits or new private training.
-- [ ] **Proposed, not approved:** K=10, public source seed42, Az={0,10}; full-reference Az0 fit then warm Az10. Reuse the fixed reference-fitted encoder and all original data assignments/true Y. Check source fit and representation quality before the private grid; stop for review if these full-reference fits collapse.
-- [ ] Preference already selected: **SGD + Poisson clipped/no-noise + DP epsilon=1**, fixed C=1, model seeds **42,123,285,2026,2027**. For the proposed two-weight K=10 grid: **30 MLP runs, including 10 new DP releases**. No downstream grid has run or been approved for execution.
+- [x] User selected **full-reference refits and 30 MLP runs** on November30; [approved configuration](configs/lfr_mlp.json).
+- [ ] K=10, public source seed42, Az={0,10}; full-reference Az0 fit then warm Az10. Reuse the fixed reference-fitted encoder and all original data assignments/true Y. Check source fit and representation quality before the private grid; stop for review if these full-reference fits fail the prespecified gates.
+- [ ] Approved: **SGD + Poisson clipped/no-noise + DP epsilon=1**, fixed C=1, model seeds **42,123,285,2026,2027**: **30 MLP runs, including 10 new DP releases**. Record each private attempt before execution; never silently repeat an interrupted attempt.
 - [ ] Preserve the original MLP architecture 87->64->32->1, 20 epochs, SGD lr=0.05/momentum=0, batch=512, threshold=0.5/final epoch; same controlled Poisson sampling/steps and RDP accounting for the relevant methods. Train on the original training split; evaluate development only. Keep calibration/test untouched.
-- [ ] Refit selected fixed LFR transforms on the full public reference only; preserve true Y and original splits. Use reconstructed 87-column features, with no private-fitted rescaling. Az0 remains the representation-only control; frozen raw-feature models remain external controls. All full-reference refits are still pending approval.
+- [ ] Refit selected fixed LFR transforms on the full public reference only; preserve true Y and original splits. Use reconstructed 87-column features, with no private-fitted rescaling. Az0 remains the representation-only control; frozen raw-feature models remain external controls.
 - [ ] Run/verify/aggregate after approval. Report paired intervention-minus-Az0 and matched DP-versus-SGD differences, mean/sample SD across five MLP seeds, group supports and all four criteria. Keep LFR-seed uncertainty distinct from MLP-seed uncertainty.
 - [ ] Check the transformed-feature norms and clipping interaction; calibrate DP accounting for the unchanged training schedule, and record every new private release. Do not claim LFR directly enforces EO.
 

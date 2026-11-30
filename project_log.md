@@ -200,6 +200,14 @@ Mean/sample SD refers to three inherited public source initializations. None of 
 
 **Next review proposal, not executed:** K=10, Az0/Az10, common public source seed42, full-reference Az0 then warm Az10, followed by SGD/Poisson-clipped/DP epsilon1 at C=1 over five MLP seeds. This would require 30 MLP fits and 10 new DP releases with updated composition accounting. Use unchanged architecture/training schedule, reconstructed 87-column inputs and true Y; evaluate development only. Stop for review if full-reference quality checks fail. The plan lists the exact proposed settings; no full-reference refit or downstream training is approved yet.
 
+### Full-reference LFR and 30 downstream MLPs approved November30
+
+The user approved both full-reference refits and the complete 30-model grid: K=10, public source seed42, Az0 and warm Az10; SGD, Poisson clipped/no-noise and DP epsilon1 at C=1; MLP seeds42/123/285/2026/2027. The original 87->64->32->1 architecture, 20 epochs, lr0.05/momentum0, batch512, threshold0.5/final epoch, fixed train/development splits and RDP schedule are retained. Configuration: `configs/lfr_mlp.json`; results: `results/lfr_mlp/`.
+
+Full-reference fitting uses all30,264 reference people. Prespecified gates require optimizer success/no caps, useful AUC/BCE, noncollapsed scores/decisions/reconstruction, and gtol for Az0. Az10 may use its existing nonsmooth loss-reduction stop. Train/development features and outcomes are loaded only after both public fits pass. MLP input is the reconstructed87-column float32 representation; true Y is unchanged and no extra scaling is fitted. Calibration/test data is not used. The frozen `controlled_training.run_one` implements all MLP updates unchanged.
+
+Each of the10 private attempts gets a persistent reservation before training, with its full-schedule conservative bound, followed by the actual accounted result. An interrupted private attempt cannot silently retrain. Private sampler/noise entropy remains fresh and is never exported. All1001 pre-existing result/cache artifacts were hashed before execution. The two feature policies may run independently with four CPU threads each on the16-logical-CPU machine. No changes to earlier studies or release costs are implied.
+
 ## 3. Metrics, units and data locations
 
 - Accuracy loss = matched SGD accuracy minus method accuracy: positive means harm. Pair within policy/group/initialization before averaging.

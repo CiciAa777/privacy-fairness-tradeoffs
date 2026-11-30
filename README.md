@@ -93,6 +93,17 @@ The completed stage ran six new weight-10 fits initialized from the converged sa
 
 Results are in `results/lfr_reference_warm_start/`; both earlier studies remain untouched. None of the six warm starts collapsed; K=10 internal-head accuracy is 75.61 +/- 0.02% and sex independence 0.12 +/- 0.11 pp across three inherited source initializations. Sex separation/sufficiency worsen versus the matched weight-0 controls. All six stop on relative loss reduction without meeting gtol, so no global optimum is claimed. Source-checkpoint hashes and preceding weight-0 fitting work are recorded. Paired summaries compare warm starts with both controls and random starts. No private MLP/full-reference refit stage exists in this runner. Review the proposed 30-model downstream grid in the plan before execution.
 
+## Approved downstream LFR-MLP comparison
+
+The user approved full-reference K=10/Az0 and warm Az10 refits, followed by SGD, clipped/no-noise and DP epsilon1 at C=1 over five MLP seeds:30 runs, including10 new private releases. Configuration: `configs/lfr_mlp.json`. Original training/architecture/splits/labels are preserved; development-only evaluation. Public source-fit gates must pass before downstream data is loaded. Earlier results remain frozen.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_lfr_mlp.py --stage prepare
+.\.venv\Scripts\python.exe scripts/run_lfr_mlp.py --stage train
+```
+
+The two feature policies may be run in independent processes using `--policy lfr_az0` / `--policy lfr_az10`; each uses four CPU threads and separate output/attempt records. Completed matching models are skipped. A private attempt with no completed summary blocks automatic retraining; recover/review its existing state and privacy cost first. Cache matrices, model checkpoints and row-level scores remain local/Git-ignored. Summary/verification commands will accompany the completed analysis.
+
 ## Overleaf workflow
 
 After downloading a ZIP, replace `reports/progress_report/ECE285_progress_report_overleaf.zip`, then:

@@ -22,3 +22,6 @@ results/lfr_reference_stability/**/.running
 results/lfr_reference_stability/**/*_predictions.csv
 results/lfr_reference_warm_start/**/.running
 results/lfr_reference_warm_start/**/*_predictions.csv
+results/lfr_mlp/cache/
+results/lfr_mlp/**/.running
+results/lfr_mlp/**/*_predictions.csv
