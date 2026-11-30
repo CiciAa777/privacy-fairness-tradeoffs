@@ -11,26 +11,35 @@ Updated November 30, 2026. Final deadline: **December 7, 2026**.
 - [x] User approved EO first: primary include_sensitive policy, C=1, five existing seeds, separate sex and five-supported-race interventions. **ACSIncome is deferred.**
 - [x] Implemented pinned Fairlearn EO with calibration-only fitting, development evaluation, original-threshold and accuracy-calibrated group-blind controls.
 - [x] Completed **60 EO fits** on 30 frozen base models plus 30 group-blind threshold fits. No neural-network retraining; no final-test access.
-- [x] Verified all 30 original model predictions, 60 calibration EO equalities, 6,960 expected group confusion matrices, 1,920 aggregate statistics and matched-seed comparisons. The full suite has **20 passing tests**; all 547 old result files are unchanged.
+- [x] Verified all 30 original model predictions, 60 calibration EO equalities, 6,960 expected group confusion matrices, 1,920 aggregate statistics and matched-seed comparisons. The EO-stage suite had **20 passing tests**; all 547 old result files were unchanged.
 - [x] Added the completed EO results and group-level trade-offs to [findings.md](findings.md).
+- [x] User approved a public-only sex-targeted LFR pilot: **K={5,10}, Az={0,10,50}**, then review before downstream training. Prespecified Ax=0.01, Ay=1, initialization42, unchanged encoding, reference 80/20 split and optimizer limits.
+- [x] Completed all six LFR reference fits, including the Az0 representation-only controls; audited true-label prediction, sex/race/intersection rates, reconstruction/collapse and optimization. **No downstream MLP was trained.**
+- [x] LFR validation: **25 tests**, 12 reconstructed split metric sets, 4,872 group statistics and independent objective checks; all **744 pre-existing source artifacts unchanged**. Recorded capped/collapsed fits rather than retrying silently.
 
-## Review point: EO results before LFR
+## Current review point: public LFR pilot
 
-**EO improves its targeted separation gap but costs accuracy.** At DP epsilon1, sex separation changes 5.03 -> 0.78 pp with accuracy 75.52% -> 73.63%; race separation 31.24 -> 3.49 pp with accuracy 75.52% -> 73.02%. For race EO, Some Other Race-alone gains 1.28 accuracy points while Black-alone loses 6.31. Race binary sufficiency worsens 4.28 -> 8.72 pp. These mixed group/criterion effects must stay visible.
+**Weight 50 collapses decisions at both K values.** Weight 10 improves sex independence, but sufficiency worsens. K=5/Az=10 is promising (74.92% internal-head holdout accuracy, 0.08 pp sex independence); K=10/Az=10 is less accurate than its matched Az=0 control. These are single-initialization **reference-only prototype-head diagnostics**, not five-seed MLP or DP results. Only K=5/Az=0 met the gradient tolerance; K=10/Az=0 hit its iteration cap.
 
-Matched SGD-versus-DP1 accuracy loss changes 1.91 -> 1.37 pp under sex EO, but 1.91 -> 2.90 pp under race EO. This is distinct from each model's own EO accuracy cost. Review both comparisons.
+**Execution boundary:** the approved pilot is complete. Further LFR fitting, full-reference refits and private downstream training require the promised review. No new clipping sweep, extra dataset or final-test evaluation has run. Do not count the pilot as evidence that LFR mitigates privacy-related harm.
 
-**Execution boundary:** EO is complete. LFR fitting/new downstream training has not been approved for execution yet; prepare its exact grid for review after discussing the EO findings. No new clipping sweep, extra dataset or final-test evaluation has run.
+EO remains the completed post-processing comparison: at DP epsilon=1, sex separation 5.03 -> 0.78 pp costs 1.89 accuracy points; race separation 31.24 -> 3.49 pp costs 2.49 points. Group benefits/harms and matched SGD-versus-DP losses are in the findings.
 
-## December 1-3: prepare and review sex-targeted LFR
+## November 30-December 1: review and public optimization stability
 
-- [ ] Review EO's accuracy costs, group harm/benefit, residual development gaps and comparison with the group-blind threshold.
-- [ ] Prepare a sex-targeted LFR design on the **public reference split only**, retaining the Employment cohort, true ESR==1 labels and original assignments. Audit all races/intersections afterward.
-- [ ] Prespecify prototype count, reconstruction/prediction/fairness weights, preprocessing scale, reference fitting/tuning split, optimization budget, convergence checks and deterministic LFR seeds before fitting.
-- [ ] Include an otherwise matched **representation-without-fairness-penalty control**. LFR changes compression and feature geometry as well as fairness; DP clipping can interact with that change.
-- [ ] Propose SGD and fixed-C DP comparisons with five matched initialization seeds, preserving original Y labels. Compare both each pipeline's intervention cost and private-versus-nonprivate loss within the same pipeline.
-- [ ] Ask for review of that concrete grid before starting LFR fitting or new MLP runs. Account for all new private training releases.
-- [ ] After approval, run/verify/aggregate the selected LFR comparisons and assess independence, separation, sufficiency and group accuracy together. Do not claim that LFR directly enforces EO.
+- [ ] Review the pilot table, weight50 collapse and optimizer stopping reasons with the user.
+- [ ] **Proposed next run, not approved:** K={5,10}, Az={0,10}, LFR initialization seeds={42,123,285}; same public 80/20 split, encoding/objective/bounds/tolerances; maxiter=2000/maxfun=10000 applied uniformly. Twelve fresh reference-only fits in a separate study path. Smaller option: K=5 only, six fits. Preserve the original six-cell pilot unchanged.
+- [ ] Decide whether to investigate weight50 separately; retain its pilot failures in reporting. Do not include a collapsed setting in the private grid automatically.
+- [ ] After approval, run the chosen public check; inspect seed stability, caps/stopping, prediction, reconstruction and all fairness criteria. Increasing iteration limits alone may not fix nonsmooth early stopping; return for review if unresolved.
+- [ ] Select K/weights and a documented rule for choosing the public transform seed from public-only diagnostics. Do not rank K by weighted objective alone (fairness loss normalization depends on K).
+
+## December 1-3: conditional five-seed downstream comparison
+
+- [ ] Obtain review of the concrete selected downstream grid **before** full-reference LFR refits or new private training.
+- [ ] Preference already selected: **SGD + Poisson clipped/no-noise + DP epsilon=1**, fixed C=1, model seeds **42,123,285,2026,2027**. With one K and all original three weights this would be 45 MLP runs/15 DP releases; restricting to two weights would be 30/10. Neither grid has run or been approved for execution.
+- [ ] Refit selected fixed LFR transforms on the full public reference only; preserve true Y and original splits. Use reconstructed 87-column features, with no private-fitted rescaling. Keep Az0 as the representation-only control and frozen raw-feature models as external controls.
+- [ ] Run/verify/aggregate after approval. Report paired intervention-minus-Az0 and matched DP-versus-SGD differences, mean/sample SD across five MLP seeds, group supports and all four criteria. Keep LFR-seed uncertainty distinct from MLP-seed uncertainty.
+- [ ] Check the transformed-feature norms and clipping interaction; calibrate DP accounting for the unchanged training schedule, and record every new private release. Do not claim LFR directly enforces EO.
 
 ## Conditional follow-ups, time permitting
 
@@ -47,4 +56,4 @@ Matched SGD-versus-DP1 accuracy loss changes 1.91 -> 1.37 pp under sex EO, but 1
 
 - [ ] Final report, presentation, citations, reproducibility commands and final commit/push by December 7.
 
-Current settings/decisions: [project_log.md](project_log.md). Approved EO configuration: [fairness_interventions.json](configs/fairness_interventions.json). Completed evidence: [EO validation](results/fairness_interventions/validation.json) and [aggregate results](results/fairness_interventions/aggregate/).
+Current settings/decisions: [project_log.md](project_log.md). Approved configurations: [EO](configs/fairness_interventions.json), [public LFR pilot](configs/lfr_reference_pilot.json). Completed evidence: [EO validation](results/fairness_interventions/validation.json), [LFR validation](results/lfr_reference_pilot/validation.json) and [LFR diagnostics](results/lfr_reference_pilot/aggregate/).

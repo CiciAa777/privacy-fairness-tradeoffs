@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **60 baseline/control training runs and 60 EO post-processing fits are complete.** Next: review EO's group/accuracy trade-offs, then prepare a sex-targeted LFR grid for approval. ACSIncome and a new clipping sweep remain deferred. See [findings.md](findings.md) and [plan.md](plan.md).
+A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **60 baseline/control training runs, 60 EO fits and six public-reference LFR pilot fits are complete.** The LFR pilot found collapsed decisions at fairness weight 50 and unresolved optimization checks; review before any private LFR-MLP training. ACSIncome and a new clipping sweep remain deferred. See [findings.md](findings.md) and [plan.md](plan.md).
 
 Read only these four notes:
 
@@ -18,6 +18,8 @@ Read only these four notes:
 | `configs/` | Experiment settings and a small historical privacy/baseline reference |
 | `data/` | Ignored raw/prepared data, fixed split assignments; keep local |
 | `results/controlled_v2/` | All current run records, aggregate CSV/JSON, audit checks, figure assets; local models/predictions remain ignored |
+| `results/fairness_interventions/` | Completed EO rules, per-model summaries and five-seed paired comparisons |
+| `results/lfr_reference_pilot/` | Six reference-only LFR fits, prototype parameters, diagnostics and verification; no private MLP results |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -51,7 +53,19 @@ Configuration: `configs/fairness_interventions.json`. The completed stage reuses
 .\.venv\Scripts\python.exe scripts/run_fairness.py --stage verify
 ```
 
-Completed matching runs are skipped. Outputs are under `results/fairness_interventions/`; row-level decision probabilities are ignored by Git. EO's expected-count summaries and paired method/intervention controls are described in the project log. Fairlearn 0.15.0 is pinned; its probability interface is independently checked against serialized rules. LFR needs separate review before execution.
+Completed matching runs are skipped. Outputs are under `results/fairness_interventions/`; row-level decision probabilities are ignored by Git. EO's expected-count summaries and paired method/intervention controls are described in the project log. Fairlearn 0.15.0 is pinned; its probability interface is independently checked against serialized rules.
+
+## Approved public-reference LFR pilot
+
+Configuration: `configs/lfr_reference_pilot.json`. Six fits compare K={5,10} and fairness weight Az={0,10,50}, with Ax=0.01, Ay=1, one initialization (42), and an 80/20 split of the original reference partition (split seed285, stratified by SEX and true Y). The existing 87-column encoder is unchanged. Only reference data is loaded. These diagnostics evaluate LFR's internal prototype head, **not a downstream MLP or a five-seed experiment**.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_lfr_pilot.py --stage run
+.\.venv\Scripts\python.exe scripts/run_lfr_pilot.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_lfr_pilot.py --stage verify
+```
+
+The implementation uses the AIF360 objective/bounds with checked automatic gradients instead of finite differences; optimization trajectories can differ from AIF360. Completed matching cells are skipped, including capped/collapsed fits; they are retained for diagnosis rather than silently retried. Output summaries report the stopping reason and projected gradient separately. There is no private-training stage in this runner. Row-level scores remain ignored; small reference-fitted parameters and aggregate diagnostics are tracked. See the log for the protocol and findings for the review recommendation.
 
 ## Overleaf workflow
 

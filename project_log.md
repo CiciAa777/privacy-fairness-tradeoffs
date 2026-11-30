@@ -2,7 +2,7 @@
 
 Updated November 30, 2026. This is the single record of data processing, experimental settings, decisions and completed work. Read [findings.md](findings.md) for results and [plan.md](plan.md) for next steps.
 
-**November 30 direction and outcome:** the user deferred ACSIncome and approved EO first on the existing five-seed Employment models, at C=1 with separate sex/supported-race targets. All 60 EO fits and 30 group-blind threshold controls are now complete. LFR remains a separate review stage; no LFR fitting, new MLP training, clipping sweep or final-test evaluation occurred. Calibration support was checked: both sexes and the five original headline races have both classes; RAC1P4 has one calibration positive and zero negatives.
+**November 30 direction and outcome:** the user deferred ACSIncome and approved EO first on the existing five-seed Employment models, at C=1 with separate sex/supported-race targets. All 60 EO fits and 30 group-blind threshold controls are complete. The user then approved a six-cell public-reference LFR pilot, now complete; its results require review before further fitting/private MLP training. No new MLP training, clipping sweep or final-test evaluation occurred. Calibration support was checked: both sexes and the five original headline races have both classes; RAC1P4 has one calibration positive and zero negatives.
 
 ## 1. Data and processing rules
 
@@ -101,7 +101,7 @@ Do not regenerate prepared splits over existing study data. Household overlap ex
 
 Completed evidence includes 12 public-reference smoke configurations, 13 unit tests, 30 accountant checks and 12 representative checkpoint/prediction reconstructions. Manual clipping-only updates match the zero-noise Opacus update. No private RNG states or raw per-example gradients are exported.
 
-**Main outcome:** unequal positive-prediction shifts and group accuracy losses; contrasting sex/race fairness effects; the large accuracy reduction is already present in the clipping-only control. Budget effects at fixed C=1 are much smaller, but not absent. This baseline interpretation motivated clipping sensitivity; the November 30 choice prioritized EO first. Review the completed EO trade-offs before preparing LFR; additional datasets remain deferred. See [findings.md](findings.md).
+**Main outcome:** unequal positive-prediction shifts and group accuracy losses; contrasting sex/race fairness effects; the large accuracy reduction is already present in the clipping-only control. Budget effects at fixed C=1 are much smaller, but not absent. This baseline interpretation motivated clipping sensitivity; the November 30 choice prioritized EO first, then a public-only LFR pilot. Additional datasets remain deferred. See [findings.md](findings.md).
 
 ### EO stage completed November 30
 
@@ -125,6 +125,35 @@ Main result: DP1 accuracy 75.52% becomes 73.63% with sex EO (sex separation 5.03
 
 New records are under `results/fairness_interventions/`: per-model `rules.json`, metrics, group counts and inherited privacy metadata; aggregate per-seed/mean-SD tables; paired changes versus original/global rules; DP-versus-matched-SGD losses; and `validation.json`. Row-level calibration/development probabilities remain Git-ignored. The public-reference encoder is reused without refitting. The frozen base checkpoint/hash and saved development predictions are checked before each fit. Completed matching EO runs are resumable and differing source/config fingerprints are rejected.
 
+### Public-reference LFR pilot completed November 30
+
+The user approved **the pilot first, then review**, K={5,10}, Az={0,10,50}. Their eventual preference is SGD + Poisson clipped/no-noise + DP epsilon1 at C=1 with seeds42/123/285/2026/2027. That downstream grid is a preference, **not execution approval**. With one selected K and all three weights it would require 45 MLP runs, including 15 new private releases; none has run.
+
+| Item | Implemented pilot setting |
+| --- | --- |
+| Data access | Original reference partition only; no train/development/calibration/test features or outcomes |
+| Fit / holdout | 24,211 / 6,053; 80/20 train_test_split, seed285, stratified by SEX x true Y; sorted/disjoint IDs |
+| Preprocessing | Existing reference-fitted 87-column include_sensitive encoder; no added scaling or protected columns; encoder was already fitted on the full original reference partition, including this pilot holdout |
+| Target / fairness attribute | Original Y=(ESR==1), preserved throughout; LFR penalty targets recorded SEX1/2; all nine races and 18 intersections audited |
+| Grid / initialization | K5/10 x Az0/10/50; Ax0.01, Ay1; NumPy RandomState42 uniform initialization; same initial parameters across Az within K |
+| Objective | Ax times sum of sex-specific reconstruction MSEs + Ay times pooled true-label BCE + Az times mean absolute sex difference in prototype membership |
+| Mapping / internal head | Membership = softmax(-Euclidean distance to prototypes); reconstructed X = membership x prototypes; internal score = membership x bounded prototype weights |
+| Optimization | SciPy L-BFGS-B; float64 Torch autograd; head weights [0,1], prototypes unbounded; maxiter500/maxfun2000/maxls50/maxcor10; ftol2.220446049250313e-9, gtol1e-5; 4 CPU threads |
+| Diagnostics | Internal head at threshold0.5; AUC/BCE; all fairness rate components; membership total variation; reconstruction error/variance/norms; collapse flags; stopping reason and projected gradient |
+| Scope of uncertainty | One LFR initialization and one fixed reference holdout; no sample SD or downstream MLP claim |
+| Runtime / environment | Six fitting-and-diagnostic records total 137.19 seconds; exact Python/library versions and source/config hashes are saved per fit |
+| Validation | 25 tests; 12 split metric sets and 4,872 group statistics reconstructed; six NumPy objectives checked; all 30,264 reference labels verified against ESR; 744 pre-existing artifacts unchanged |
+
+Implementation follows the [AIF360 LFR equations](https://github.com/Trusted-AI/AIF360/blob/master/aif360/algorithms/preprocessing/lfr_helpers/helpers.py) and [parameter bounds/initialization](https://github.com/Trusted-AI/AIF360/blob/master/aif360/algorithms/preprocessing/lfr.py), with automatic gradients replacing numerical derivatives. It is an objective-equivalent implementation, not an exact reproduction of AIF360's optimization path. Central finite differences independently verified the gradients. Unlike AIF360's transform output labels, the project's original Y is never replaced by LFR-generated labels. Future downstream input would be the reconstructed 87-column X, preserving the MLP input width; this has not been applied to private data.
+
+Az penalizes **mean prototype-membership differences**, not EO/separation. Its Lz averages over K, so weighted objectives alone are not comparable across K; we also save membership total variation = 0.5 * sum(abs(male mean membership - female mean membership)). This is a prototype-assignment diagnostic, not a guarantee that full reconstructed-feature distributions are independent of sex. Reconstruction variance retention is a ratio that can exceed 1 and matters for the geometry seen by clipping.
+
+**Outcome/review:** both Az=50 fits make almost-all-positive decisions and retain below 0.4% of original total feature variance. K=5/Az=10 is a promising diagnostic candidate (74.92% internal-head accuracy; sex independence 0.08 pp), but sex sufficiency worsens and optimizer stopping leaves a large projected gradient. Only K=5/Az=0 meets gtol; K=10/Az=0 reaches its 500-iteration cap. Five SciPy `success` flags reflect either gradient or loss-reduction stopping, not five fully verified optima. All capped/collapsed fits are preserved. See [findings.md](findings.md) for the full comparisons.
+
+Recommendation awaiting review: repeat a reference-only stability study over additional LFR initializations and a prespecified optimizer budget before selecting K/Az for downstream training. Preserve Az0 as the representation-only control. Do not silently discard Az50 failures, enlarge the current budget, refit on full reference, or begin private MLP runs. No public-pilot result supports a claim that LFR mitigates DP-related harm yet.
+
+Records: `results/lfr_reference_pilot/runs/k_*/az_*/` holds public prototype parameters, metric/group tables and optimization histories; `aggregate/` holds six-cell diagnostics; `validation.json` records checks. Reference row-level predictions are local/Git-ignored. Commands are in the README. No additional Markdown logs were created.
+
 ## 3. Metrics, units and data locations
 
 - Accuracy loss = matched SGD accuracy minus method accuracy: positive means harm. Pair within policy/group/initialization before averaging.
@@ -141,7 +170,7 @@ DP claims apply per model to individual training records conditional on fixed pu
 
 The old three private pilot releases had basic-composition epsilon 12.99822154032934 and delta 1.9825535289452814e-6. Their cost does not disappear when old files are deleted. [historical_pilot_reference.json](configs/historical_pilot_reference.json) preserves the bounds and the seed285 exclusion-baseline accuracy needed by active checks. Current aggregate composition includes separate v2-only and joint historical bounds.
 
-EO post-processing is complete as documented above. No LFR, ACSIncome, clipping-norm sweep, ten-seed expansion or final test evaluation has been completed.
+EO and the public-reference LFR pilot are complete as documented above. LFR preprocessing is treated as fixed public auxiliary information for any future private model; fitting it on private training records without DP would invalidate that interpretation. No LFR downstream MLP, ACSIncome, clipping-norm sweep, ten-seed expansion or final-test evaluation has been completed. The public pilot adds zero private training releases; prior composition records are unchanged.
 
 ## 5. Decisions and changes
 
@@ -153,8 +182,9 @@ EO post-processing is complete as documented above. No LFR, ACSIncome, clipping-
 | Nov 18, `fbcc0cc` / `dfb290a` | Added paired group-rate analysis and verified report figures/tables |
 | Nov 18, `1ee6df6` | Created the original two-page progress-report source and package |
 | Nov 18, `21d50cf` | Saved the team's downloaded Overleaf edits unchanged |
-| Nov 30, approved EO | Completed 60 EO fits and 30 group-blind controls; retained frozen base results and updated findings; LFR awaits review |
 | Nov 18, cleanup | Consolidated notes into this log and findings.md; removed V0/obsolete generators; made C sensitivity and ACSIncome the next priorities |
+| Nov 30, approved EO | Completed 60 EO fits and 30 group-blind controls; retained frozen base results and updated findings |
+| Nov 30, approved public LFR pilot | Completed six reference-only K/Az fits; recorded Az50 decision collapse and optimizer limits; private downstream training remains behind the review gate |
 
 Tracked history, including the original proposal, processing codebook, reports and V0 settings, is recoverable from `21d50cf` (for example `git show 21d50cf:V0/SETTINGS.txt`, or inspect that commit on GitHub). No history was rewritten. Eight ignored V0 checkpoints/prediction files, which Git cannot recover, were SHA-256 checked into the local backup `E:/UCSD/ece/285/output/privacy-fairness-local-backups/v0_ignored_2026-11-18.zip` before removing V0. Current data, 60-run results and checkpoints remain in place.
 

@@ -1,8 +1,8 @@
 # Findings: privacy, group outcomes and clipping
 
-**November 30 update:** EO is complete; [jump to the intervention results](#4-equalized-odds-intervention-completed-november-30). Targeted separation improves, with measurable accuracy costs and different effects across groups.
+**November 30 update:** EO is complete; [see its intervention results](#4-equalized-odds-intervention-completed-november-30). A subsequent [public-reference LFR pilot](#5-public-reference-lfr-pilot-completed-november-30) found useful weight10 candidates, decision collapse at weight50, and optimization uncertainty requiring review before private training.
 
-**Current evidence:** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values below are sample SD across seeds. Rates are percent; differences and gaps are percentage points (pp). See [project_log.md](project_log.md) for settings/definitions and [plan.md](plan.md) for remaining work.
+**Baseline and EO evidence:** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values below are sample SD across seeds. The separately labeled LFR pilot uses one initialization and reference-only evaluation. Rates are percent; differences and gaps are percentage points (pp). See [project_log.md](project_log.md) for settings/definitions and [plan.md](plan.md) for remaining work.
 
 ## 1. Unequal accuracy losses and positive-prediction shifts
 
@@ -62,7 +62,7 @@ These baseline findings motivated clipping-norm sensitivity. On November 30 the 
 
 ## 4. Equalized-odds intervention: completed November 30
 
-**Approved scope completed:** 30 existing primary C=1 models (SGD, two Poisson controls, DP epsilon1/4/8; five seeds), each with separate sex-targeted and supported-race-targeted EO: **60 EO fits**. Another 30 group-blind thresholds were fitted as controls. All rules use calibration only; results below are development-only. No neural network was retrained, and the final test set was not read. LFR remains awaiting review.
+**Approved scope completed:** 30 existing primary C=1 models (SGD, two Poisson controls, DP epsilon1/4/8; five seeds), each with separate sex-targeted and supported-race-targeted EO: **60 EO fits**. Another 30 group-blind thresholds were fitted as controls. All rules use calibration only; results below are development-only. No neural network was retrained, and the final test set was not read. The later public LFR pilot is reported separately below.
 
 EO is randomized. Results use its **expected confusion counts**, not a single lucky draw or a 0.5 cutoff on the decision probabilities. Accuracy/TPR/FPR are expected rates; PPV/NPV are ratios of expected counts, not the expected value of realized ratios. All +/- values are sample SD across five base-model seeds; paired changes are formed within the same model before averaging.
 
@@ -139,10 +139,54 @@ The three DP budgets remain close in these intervention results at C=1; this is 
 
 **Validation:** 20 tests passed; all 30 original models' development predictions were reproduced; 60 calibration EO equalities, 6,960 independent group confusion checks, 1,920 aggregate statistics and same-seed comparisons passed. All 547 pre-existing result artifact hashes remained unchanged. Existing DP-model privacy bounds are inherited under the public-calibration assumption; no new private training releases were added.
 
-Evidence: [EO completion](results/fairness_interventions/aggregate/completion.json), [verification](results/fairness_interventions/validation.json), and [numeric tables](results/fairness_interventions/aggregate/). Review these accuracy/group trade-offs before selecting the LFR grid. LFR, ACSIncome, new clipping norms and final-test evaluation have not been run.
+Evidence: [EO completion](results/fairness_interventions/aggregate/completion.json), [verification](results/fairness_interventions/validation.json), and [numeric tables](results/fairness_interventions/aggregate/). ACSIncome, new clipping norms and final-test evaluation have not been run.
+
+## 5. Public-reference LFR pilot: completed November 30
+
+**Six fits, one initialization, no private training.** The user approved K={5,10} prototypes and fairness weights Az={0,10,50}, with Ax=0.01 and Ay=1. We fit on 24,211 reference people and evaluated on the remaining 6,053 (SEX x Y stratification, split seed 285, initialization 42). These are LFR's **internal prototype-head predictions**, not downstream MLP predictions. The pilot holdout is different from the original development set; its accuracy must not be directly compared with the SGD/DP/EO tables above as an intervention effect. The original reference-fitted encoder is fixed, including its use of this public holdout when it was originally fitted.
+
+### Prediction and sex fairness on the reference holdout
+
+All gaps are pp; smaller means closer parity. Az=0 is the required representation-only control. A dash means an undefined conditional rate, not zero unfairness.
+
+| Prototypes K | Fairness weight Az | Accuracy (%) | Sex independence | Sex separation | Sex binary sufficiency |
+| --- | --- | --- | --- | --- | --- |
+| 5 | 0 | 73.15 | 12.67 | 9.82 | 6.46 |
+| 5 | 10 | 74.92 | 0.08 | 7.70 | 10.07 |
+| 5 | 50 | 57.15 | 0.03 | 0.07 | — |
+| 10 | 0 | 75.28 | 11.87 | 9.17 | 6.48 |
+| 10 | 10 | 73.48 | 0.76 | 6.42 | 9.84 |
+| 10 | 50 | 57.13 | 0.00 | 0.00 | — |
+
+**Weight 50 collapses decisions.** With K=5 it predicts positive for 6,052/6,053 people; with K=10, for everyone. The always-positive baseline is 57.13% accurate. Tiny independence/separation gaps here reflect nearly identical all-positive decisions, not a useful fairness improvement. Negative-prediction rates are absent for at least one sex, making sufficiency undefined. The reconstructed representations retain only 0.40%/0.19% of original total feature variance for K=5/10 respectively. Scores are not literally constant: K=10/Az=50 has AUC 0.612 despite its all-positive decisions at threshold 0.5.
+
+**Weight 10 improves independence but not every criterion.** For K=5, independence 12.67 -> 0.08 pp accompanies accuracy 73.15 -> 74.92%, but sufficiency 6.46 -> 10.07 pp and accuracy parity 5.16 -> 5.44 pp worsen. For K=10, independence 11.87 -> 0.76 pp accompanies an accuracy drop 75.28 -> 73.48%, and sufficiency also worsens. LFR penalizes sex differences in average prototype membership, not equalized odds; separation is not expected to be zero. One nonconvex fit per cell cannot establish that the K=5 accuracy gain will repeat.
+
+The K=5/Az=0 -> K=5/Az=10 comparison shows the group mechanisms (rates in %):
+
+| Sex (holdout n) | Accuracy | Predicted positive | TPR | FPR |
+| --- | --- | --- | --- | --- |
+| Male (2,984) | 75.77 -> 77.68 | 77.41 -> 69.94 | 93.24 -> 88.72 | 52.13 -> 39.95 |
+| Female (3,069) | 70.61 -> 72.24 | 64.74 -> 70.02 | 83.43 -> 89.96 | 43.78 -> 47.65 |
+
+Both groups gain accuracy in this particular fit, while female FPR rises and male TPR falls. Nearly equal selection rates therefore do not imply equal error rates. The sexes' true employment-label fractions differ (male 61.49%, female 52.88%), which helps explain these contrasting parity criteria.
+
+Race effects remain mixed: fixed-five race separation changes 24.23 -> 20.98 pp for K=5 but 19.39 -> 24.84 pp for K=10 when Az goes 0 -> 10. The five groups are kept fixed from the original study; their **pilot holdout** counts are White 3,794, Black 324, Asian 942, Some Other Race 662, Two or More Races 228. They do not all have pilot n>=500. All nine races/intersections remain in the group CSVs; RAC1P=4 has no holdout observations, so unrestricted all-race gaps are undefined. Small conditional counts are retained for inspection rather than imputed.
+
+### Optimization and the review decision
+
+Only **K=5/Az=0** meets the prespecified projected-gradient tolerance 1e-5. K=10/Az=0 reaches its 500-iteration limit (gradient 4.39e-5). The four Az=10/50 fits stop on relative loss reduction with projected gradients 0.047–0.549. SciPy reports five successes, but this is not evidence of five well-resolved optima. LFR's absolute-value fairness penalty is nonsmooth, and these stopping diagnostics do not establish global optimality. All six records, including the cap/collapse cases, are preserved; budgets were not silently enlarged.
+
+**Recommendation before private training:** run a prespecified reference-only stability check over more LFR initializations and a revised optimization budget, retaining Az=0 and Az=10. K=5/Az=10 is a candidate to investigate, not a selected final model. Retain Az=50 as documented pilot failures; decide explicitly whether to investigate their optimization before including that weight in downstream training. Compare K using prediction/reconstruction/assignment diagnostics rather than weighted loss alone, because the fairness loss averages over K.
+
+The eventual user preference is matched five-seed SGD, clipped/no-noise control and DP epsilon=1 at C=1. Full-reference LFR refits and that private training stage remain **unexecuted pending review**. No conclusion about whether LFR mitigates DP-induced disparities can be drawn yet. Reconstruction changes feature norms/variance, so the clipping-only control remains necessary.
+
+**Verification:** 25 tests passed, independent NumPy equations verified each fitted objective, 12 split metric sets and 4,872 group statistics were reconstructed from saved prototype parameters, and all 744 pre-existing source artifacts were unchanged. The same initialization is reused across weights within K; true ESR==1 labels are preserved. No private training release, development evaluation or final-test access was added.
+
+Evidence: [pilot metrics](results/lfr_reference_pilot/aggregate/metrics.csv), [group rates](results/lfr_reference_pilot/aggregate/group_metrics.csv), [optimizer diagnostics](results/lfr_reference_pilot/aggregate/optimization.csv), [completion](results/lfr_reference_pilot/aggregate/completion.json), and [verification](results/lfr_reference_pilot/validation.json). Protocol and implementation distinctions from AIF360 are recorded in the project log.
 
 ## Limits and supporting records
 
-One task/state/year, five seeds, development-only evaluation, fixed C=1/architecture/threshold, and omitted tiny groups in headline race gaps limit generalization. No final-test or LFR results exist yet; EO is evaluated above on development only. Public auxiliary-data assumptions and household overlap restrict the privacy interpretation; the repository as a whole is not a private release.
+One task/state/year, five base-model seeds, development-only baseline/EO evaluation, fixed C=1/architecture/threshold, and omitted tiny groups in headline race gaps limit generalization. LFR has only the one-initialization public pilot above, not five-seed downstream results. No final-test results exist. Public auxiliary-data assumptions and household overlap restrict the privacy interpretation; the repository as a whole is not a private release.
 
-Baseline detail remains in [controlled CSVs](results/controlled_v2/aggregate/) and [per-run records](results/controlled_v2/runs/); intervention detail is in [EO CSVs](results/fairness_interventions/aggregate/). The [current progress report](reports/progress_report/ECE285_progress_report.pdf) and the user-edited [Overleaf ZIP](reports/progress_report/ECE285_progress_report_overleaf.zip) are separate submission artifacts. This is the one maintained findings note; aggregation/figure scripts do not recreate old findings/log documents.
+Baseline detail remains in [controlled CSVs](results/controlled_v2/aggregate/) and [per-run records](results/controlled_v2/runs/); intervention detail is in [EO CSVs](results/fairness_interventions/aggregate/) and [LFR pilot CSVs](results/lfr_reference_pilot/aggregate/). The [current progress report](reports/progress_report/ECE285_progress_report.pdf) and the user-edited [Overleaf ZIP](reports/progress_report/ECE285_progress_report_overleaf.zip) are separate submission artifacts. This is the one maintained findings note; aggregation/figure scripts do not recreate old findings/log documents.

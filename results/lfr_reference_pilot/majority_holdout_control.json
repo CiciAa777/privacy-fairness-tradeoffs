@@ -1,0 +1,19 @@
+{
+  "n": 6053,
+  "tp": 3458,
+  "tn": 0,
+  "fp": 2595,
+  "fn": 0,
+  "accuracy": 0.5712869651412523,
+  "balanced_accuracy": 0.5,
+  "positive_rate": 0.5712869651412523,
+  "selection_rate": 1.0,
+  "tpr": 1.0,
+  "fpr": 1.0,
+  "ppv": 0.5712869651412523,
+  "npv": null,
+  "min_conditional_count": 0,
+  "bce": 0.6829488024882856,
+  "roc_auc": 0.5,
+  "predictor": "constant_reference_fit_positive_fraction"
+}

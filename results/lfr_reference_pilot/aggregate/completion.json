@@ -1,0 +1,16 @@
+{
+  "completed_reference_fits": 6,
+  "expected_reference_fits": 6,
+  "initialization_seeds": [
+    42
+  ],
+  "diagnostic_single_initialization": true,
+  "private_MLP_runs": 0,
+  "private_training_releases": 0,
+  "development_or_test_evaluated": false,
+  "original_Y_preserved": true,
+  "optimizer_successes": 5,
+  "projected_gradient_tolerance_successes": 1,
+  "next_stage": "Review pilot before any full-reference refit or private downstream training",
+  "comparison_note": "Prototype-head metrics are not downstream MLP results; no five-seed averages are claimed"
+}

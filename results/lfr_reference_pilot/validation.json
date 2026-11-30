@@ -1,0 +1,14 @@
+{
+  "reference_fits_checked": 6,
+  "reconstructed_split_metric_sets": 12,
+  "reconstructed_group_statistics": 4872,
+  "numpy_objectives_verified": true,
+  "same_initialization_across_fairness_weights": true,
+  "true_labels_preserved": true,
+  "fitting_and_holdout_disjoint": true,
+  "original_reference_only": true,
+  "development_or_test_used": false,
+  "private_training_releases": 0,
+  "interpretation": "Successful optimizer stopping does not establish global optimality or downstream MLP performance",
+  "pre_existing_source_artifacts_unchanged": 744
+}
