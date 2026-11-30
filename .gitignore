@@ -20,3 +20,5 @@ results/lfr_reference_pilot/**/.running
 results/lfr_reference_pilot/**/*_predictions.csv
 results/lfr_reference_stability/**/.running
 results/lfr_reference_stability/**/*_predictions.csv
+results/lfr_reference_warm_start/**/.running
+results/lfr_reference_warm_start/**/*_predictions.csv

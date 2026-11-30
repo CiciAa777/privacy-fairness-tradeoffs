@@ -178,6 +178,12 @@ The three collapsed Az10 fits retain only 0.18-0.27% of original total feature v
 
 Machine-readable evidence: `aggregate/seed_metrics.csv`, `metrics_mean_std.csv`, group equivalents, paired weight/group changes, `optimization.csv`, `seed42_budget_comparison.csv`, `completion.json` and `validation.json`. Rows remain reference-only; row-level score CSVs are Git-ignored. The four maintained Markdown notes remain the only narrative records.
 
+### Reference-only warm starts approved November 30
+
+After discussing the stability failures and alternatives, the user approved **six public-reference warm starts**, K={5,10}, source seeds={42,123,285}, Az=10. Each starts from all prediction weights and prototype coordinates in its converged same-K/same-seed Az0 checkpoint. L-BFGS curvature history resets. The objective, reference split, encoder, true labels, bounds, tolerances and maxiter=2000/maxfun=10000 remain fixed. This is an initialization variant, not AIF360's default random initialization.
+
+The original pilot/stability fitting code remains unchanged; the new runner imports the same objective and diagnostic functions. Configuration: `configs/lfr_reference_warm_start.json`; outputs: `results/lfr_reference_warm_start/`. Compare warm starts with both matched Az0 controls and random-start Az10 fits; retain all six new outcomes. Prior Az0 fitting time is recorded because warm starts benefit from that preceding optimization. All 931 existing result/reference files were hashed before execution. No full-reference refit, private MLP training, further optimizer changes or development/calibration/test evaluation is authorized by this stage.
+
 ## 3. Metrics, units and data locations
 
 - Accuracy loss = matched SGD accuracy minus method accuracy: positive means harm. Pair within policy/group/initialization before averaging.

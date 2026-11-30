@@ -80,6 +80,18 @@ The completed three-initialization reference-only follow-up uses the same frozen
 
 Configuration: `configs/lfr_reference_stability.json`; results: `results/lfr_reference_stability/`. Means/sample SD describe LFR initialization variation; paired changes compare weight 10 minus weight 0 within K/seed/group. Three of six weight-10 fits collapsed despite SciPy success flags; all six weight-0 controls met the gradient tolerance. Undefined rates retain valid-initialization counts. Original pilot records remain untouched; rerunning skips matching completed fits, including collapsed ones. Full-reference refits and private MLP training remain a separate review stage. The findings describe the proposed reference-only initialization repair; it has not run.
 
+## Approved reference-only warm starts
+
+The next approved stage runs six new weight-10 fits initialized from the converged same-K/same-seed weight-0 parameters: K={5,10}, source seeds={42,123,285}. The objective, 80/20 reference split, encoding and 2000/10000 limits stay fixed. Configuration: `configs/lfr_reference_warm_start.json`.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_lfr_warm_start.py --stage run
+.\.venv\Scripts\python.exe scripts/run_lfr_warm_start.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_lfr_warm_start.py --stage verify
+```
+
+Results go to `results/lfr_reference_warm_start/`; both earlier studies remain untouched. Source-checkpoint hashes and additional optimization work are recorded. Paired summaries compare warm starts with both the weight-0 controls and random-start weight-10 fits. No private MLP/full-reference refit stage exists in this runner. Review the outcomes before further fitting.
+
 ## Overleaf workflow
 
 After downloading a ZIP, replace `reports/progress_report/ECE285_progress_report_overleaf.zip`, then:

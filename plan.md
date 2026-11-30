@@ -25,7 +25,7 @@ Updated November 30, 2026. Final deadline: **December 7, 2026**.
 
 All six weight-0 fits meet the gradient tolerance; all six weight-10 fits stop on relative loss reduction without meeting it. No new iteration/evaluation cap was reached. Seed 42's previously capped K=10 control converges at iteration 546 with almost unchanged accuracy. More iterations alone therefore did not resolve weight-10 instability; see the findings for all seeds, gaps and valid counts.
 
-**Execution boundary:** both approved reference-only studies are complete. Initialization changes, full-reference refits and private downstream training require the promised review. No new clipping sweep, extra dataset or final-test evaluation has run. No result yet establishes whether LFR mitigates DP-related harm.
+**Execution boundary:** the pilot and stability studies are complete. The user has now approved the six reference-only warm starts below. Full-reference refits, further optimization changes and private downstream training remain behind review. No new clipping sweep, extra dataset or final-test evaluation has run. No result yet establishes whether LFR mitigates DP-related harm.
 
 EO remains the completed post-processing comparison: at DP epsilon=1, sex separation 5.03 -> 0.78 pp costs 1.89 accuracy points; race separation 31.24 -> 3.49 pp costs 2.49 points. Group benefits/harms and matched SGD-versus-DP losses are in the findings.
 
@@ -34,9 +34,9 @@ EO remains the completed post-processing comparison: at DP epsilon=1, sex separa
 - [x] Reviewed the pilot table, weight50 collapse and optimizer stopping reasons with the user.
 - [x] **Approved November 30:** K={5,10}, Az={0,10}, LFR initialization seeds={42,123,285}; same public 80/20 split, encoding/objective/bounds/tolerances; maxiter=2000/maxfun=10000 applied uniformly. Twelve fresh reference-only fits in `results/lfr_reference_stability/`; preserve the original six-cell pilot unchanged. Protocol: [lfr_reference_stability.json](configs/lfr_reference_stability.json).
 - [x] Ran/verified the approved public check; retained all three decision collapses and every seed in the summaries. Weight50 was not rerun; original failures remain documented.
-- [ ] Review the completed stability results before additional fitting. Avoid selecting only seed42's favorable K=5/weight10 result.
-- [ ] **Proposed repair, not approved:** initialize each weight-10 fit from its converged same-K/same-seed weight-0 parameters (a warm start). Six new public fits, K={5,10}, seeds={42,123,285}; reuse all six existing weight-0 controls. Keep the split, objective, bounds, tolerances and 2000/10000 limits fixed; use a separate output path. This changes initialization, not the LFR objective, and might still fail.
-- [ ] After review, either run that bounded initialization check or retain LFR instability as a limitation and prioritize the completed EO analysis/clipping follow-up. Do not expand optimizer/weight searches automatically.
+- [x] Reviewed the completed stability results; the user chose warm starts after clarification of the options. Avoid selecting only seed42's favorable K=5/weight10 result.
+- [x] **Approved November 30:** initialize each weight-10 fit from its converged same-K/same-seed weight-0 parameters. Six new public fits, K={5,10}, seeds={42,123,285}; reuse all six existing weight-0 controls. Keep the split, objective, bounds, tolerances and 2000/10000 limits fixed; results go to `results/lfr_reference_warm_start/`. [Approved configuration](configs/lfr_reference_warm_start.json).
+- [ ] Run/verify all six warm starts, compare against matched Az0 and random-start Az10, retain all outcomes and return for review. Account for the preceding Az0 fit when describing optimization work. Do not expand optimizer/weight searches automatically.
 - [ ] Select K/weights and a documented rule for choosing the public transform seed from public-only diagnostics. Do not rank K by weighted objective alone (fairness loss normalization depends on K).
 
 ## December 1-3: conditional five-seed downstream comparison
