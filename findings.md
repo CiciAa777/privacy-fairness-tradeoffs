@@ -1,8 +1,8 @@
 # Findings: privacy, group outcomes and clipping
 
-**November 30 update:** EO is complete; [see its intervention results](#4-equalized-odds-intervention-completed-november-30). The [LFR stability follow-up](#6-lfr-initialization-stability-completed-november-30) changes the first pilot's tentative interpretation: weight 10 collapsed in 3/6 fits across three initializations. Neither public LFR study has trained a private downstream MLP.
+**November 30 update:** EO is complete; [see its intervention results](#4-equalized-odds-intervention-completed-november-30). Random-start LFR collapsed in 3/6 stability fits. The [six subsequent warm starts](#7-lfr-warm-start-check-completed-november-30) avoided collapse, with stable K=10 utility and mixed fairness effects. None of the public LFR studies has trained a private downstream MLP.
 
-**Baseline and EO evidence:** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values below are sample SD across seeds. The separately labeled LFR studies use reference-only evaluation: one initialization in the pilot, three in the stability follow-up. Rates are percent; differences and gaps are percentage points (pp). See [project_log.md](project_log.md) for settings/definitions and [plan.md](plan.md) for remaining work.
+**Baseline and EO evidence:** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values below are sample SD across seeds. The separately labeled LFR studies use reference-only evaluation: one initialization in the pilot, three source initializations in the stability/warm-start checks. Rates are percent; differences and gaps are percentage points (pp). See [project_log.md](project_log.md) for settings/definitions and [plan.md](plan.md) for remaining work.
 
 ## 1. Unequal accuracy losses and positive-prediction shifts
 
@@ -231,7 +231,7 @@ All six weight-0 controls meet the gradient tolerance. Seed 42/K=10 converges at
 
 The absolute-value fairness penalty is nonsmooth, so the reported ordinary-gradient diagnostic alone cannot establish optimality. There is also direct evidence of different solution quality: at K=5/Az=10, final training objectives are 0.5472, 0.6861 and 0.6798 for seeds 42/123/285 on identical fitting data. The two collapsed solutions have higher loss than the non-collapsed solution under the same objective. This comparison is within K/Az; it does not compare differently normalized objectives across K.
 
-**Recommended next check, not executed:** initialize each weight-10 fit from its converged same-K/same-seed weight-0 parameters (a warm start). Reuse the six existing controls and run only six new reference-only fits, keeping K, seeds, split, objective, bounds, tolerances and 2000/10000 limits fixed. This tests a better starting point without changing the fairness objective; it is an optimization variant rather than AIF360's default random initialization. Retain all outcomes and preserve both completed studies. Review this proposal before fitting. Alternatively, document the LFR instability and prioritize EO/clipping before the deadline.
+**Stability-study recommendation, subsequently approved and completed below:** initialize each weight-10 fit from its converged same-K/same-seed weight-0 parameters. Reuse the six existing controls and run six new reference-only fits, keeping K, seeds, split, objective, bounds, tolerances and 2000/10000 limits fixed. This is an optimization variant rather than AIF360's default random initialization; the original failures remain recorded above.
 
 No full-reference refit or downstream MLP training has started, and no claim about mitigating DP-related harm is supported yet. If a useful LFR protocol is selected later, the preferred downstream comparison remains SGD, clipped/no-noise control and DP epsilon1 at C=1 with five matched MLP seeds, subject to its own review.
 
@@ -239,8 +239,73 @@ No full-reference refit or downstream MLP training has started, and no claim abo
 
 Evidence: [seed-level metrics](results/lfr_reference_stability/aggregate/seed_metrics.csv), [mean/SD with valid counts](results/lfr_reference_stability/aggregate/metrics_mean_std.csv), [group rates](results/lfr_reference_stability/aggregate/group_seed_metrics.csv), [paired changes](results/lfr_reference_stability/aggregate/paired_weight_changes_mean_std.csv), [optimizer diagnostics](results/lfr_reference_stability/aggregate/optimization.csv), [completion](results/lfr_reference_stability/aggregate/completion.json), and [verification](results/lfr_reference_stability/validation.json).
 
+## 7. LFR warm-start check: completed November 30
+
+**Six approved new fits, zero collapses.** Each Az=10 fit starts from all prototype/head parameters of its converged same-K/same-seed Az=0 control. K={5,10}, source seeds={42,123,285}; all other settings remain unchanged, including the 24,211/6,053 reference split, true labels, encoder, objective, bounds and 2000/10000 limits. L-BFGS curvature history resets. The protocol was committed/pushed before fitting (`13f5606`); both earlier studies remain unchanged.
+
+These are **LFR internal-head predictions on the fixed reference holdout**, not downstream neural-network or DP results. Three source initializations give mean +/- sample SD. All six new outcomes are included.
+
+| K | Initialization / fairness weight | Accuracy (%) | Sex independence (pp) | Collapsed decisions |
+| --- | --- | --- | --- | --- |
+| 5 | Reused weight-0 control | 74.48 +/- 1.15 | 12.12 +/- 0.47 | 0/3 |
+| 5 | Random start, weight 10 | 63.10 +/- 10.24 | 0.04 +/- 0.04 | 2/3 |
+| 5 | Warm start, weight 10 | 74.93 +/- 1.28 | 0.38 +/- 0.42 | 0/3 |
+| 10 | Reused weight-0 control | 75.18 +/- 0.05 | 11.83 +/- 0.03 | 0/3 |
+| 10 | Random start, weight 10 | 67.72 +/- 9.18 | 0.78 +/- 0.79 | 1/3 |
+| 10 | Warm start, weight 10 | **75.61 +/- 0.02** | **0.12 +/- 0.11** | **0/3** |
+
+Warm K=10 accuracies are 75.60%, 75.60%, 75.63% for source seeds 42/123/285; predicted-positive fractions are 70.92%, 69.70%, 69.67%. All six warm starts remain well below the collapse cutoff of 99% positives. Reconstructed total variance ratios are 1.15-1.22 relative to original features, compared with below 0.003 for the collapsed weight-10 random-start fits. The ratio can exceed 1; this is not a bounded information-retention score.
+
+Versus the same-seed weight-0 controls, accuracy gains average **+0.45 +/- 0.16 pp** for K=5 and **+0.43 +/- 0.06 pp** for K=10; all six changes are positive. Gains over the random-start weight-10 fits average +11.83 +/- 11.52 pp and +7.89 +/- 9.17 pp, largely reflecting avoided collapses. Warm starting is not uniformly better than every random-start solution: K=5/seed42 random-start accuracy 74.92% exceeds warm-start 73.45%.
+
+### Useful predictions still have fairness trade-offs
+
+For K=10, compare mean per-initialization gaps against the matched representation-only control. All displayed gaps are pp; smaller means closer parity. All warm/control headline metrics below are defined for 3/3 source initializations.
+
+| Criterion | Sex: weight0 -> warm weight10 | Fixed-five race: weight0 -> warm weight10 |
+| --- | --- | --- |
+| Accuracy parity | 5.31 -> 6.75 | 5.80 -> 5.29 |
+| Independence | 11.83 -> 0.12 | 14.74 -> 16.86 |
+| Separation | 9.14 -> 9.42 | 19.96 -> 18.82 |
+| Binary sufficiency | 6.36 -> 11.00 | 11.86 -> 10.41 |
+
+The sex independence improvement now occurs with useful predictions, but sex accuracy parity and binary sufficiency worsen. Sex separation also rises slightly: paired change **+0.28 +/- 0.10 pp**. LFR targets sex prototype-membership differences; it does not directly enforce EO. For K=5, separation instead changes 9.41 -> 8.43 pp, but sex accuracy parity/sufficiency also worsen. K=10 is a stable utility candidate, not the best setting for every fairness criterion.
+
+K=10 mean sex rates explain the changes (rates in %):
+
+| Sex (holdout n) | Predicted positive | TPR | FPR |
+| --- | --- | --- | --- |
+| Male (2,984) | 75.54 -> 70.04 | 93.42 -> 89.90 | 46.97 -> 38.32 |
+| Female (3,069) | 63.70 -> 70.15 | 84.29 -> 90.12 | 40.59 -> 47.74 |
+
+Male FPR falls while female FPR rises; TPRs become closer. Thus similar positive-prediction rates coexist with an FPR gap near 9.42 pp. The resulting accuracy changes differ across sexes even though overall accuracy rises. Group accuracies and matched changes are:
+
+| Group | Weight0 accuracy (%) | Warm weight10 accuracy (%) | Paired change (pp) |
+| --- | --- | --- | --- |
+| Male | 77.87 | 79.03 | +1.16 +/- 0.02 |
+| Female | 72.56 | 72.28 | -0.28 +/- 0.12 |
+| White alone | 76.41 | 76.64 | +0.23 +/- 0.02 |
+| Black alone | 71.19 | 72.53 | +1.34 +/- 0.64 |
+| Asian alone | 74.98 | 75.16 | +0.18 +/- 0.12 |
+| Some Other Race alone | 72.16 | 73.82 | +1.66 +/- 0.52 |
+| Two or More Races | 70.61 | 71.35 | +0.73 +/- 0.25 |
+
+The five headline races gain in mean accuracy, with unequal gains; this does not establish a benefit for every race-sex intersection. All nine races and 18 intersections remain in the CSVs, with missing/low-support rates preserved. The reference holdout counts remain those listed in the pilot section. Higher threshold accuracy also does not improve every predictive metric: K=10 mean AUC falls 0.811 -> 0.805 and BCE rises 0.532 -> 0.537.
+
+### Optimization limits and the next decision
+
+All six fits stop on relative loss reduction after 35-145 additional iterations; none reaches the new caps and none meets gtol. Projected-gradient norms range 0.0029-0.1423. Because the fairness penalty is nonsmooth, successful loss-reduction stopping and useful predictions do not establish global optimality. The experiment demonstrates avoidance of the observed collapse in these six fits, not universal convergence or stability on another split.
+
+Additional warm fitting/diagnostics total 50.03 seconds. Each fit also benefits from its prior Az0 optimization; the comparison does not hold total optimization work equal to the earlier random-start fits. The only procedural change in the fairness stage is the starting parameter vector; no scaling/objective/budget change or private data is introduced.
+
+**Recommended next stage, not executed:** freeze K=10, Az={0,10}, common public source seed42; fit Az0 on the full public reference then warm-start Az10 from it. Check representation quality before training. If approved, compare SGD, Poisson clipped/no-noise and DP epsilon1 at C=1 with the existing five MLP seeds (30 MLP runs, including 10 new private releases). Use the same 87-column reconstruction and original true labels, training schedule and development-only evaluation. No additional public optimizer search is proposed; review the concrete settings in the plan before execution. Final-test evaluation remains later.
+
+**Verification:** 32 tests passed. Six exact source checkpoints, 12 reconstructed metric sets, 4,872 group statistics, 348 independent group confusion matrices, 5,640 mean/SD statistics and 6,528 paired changes were checked. All 931 pre-existing result/reference files, including 187 earlier LFR-study artifacts, remain unchanged. Original labels and disjoint reference IDs were checked; zero downstream MLP runs, new private releases or development/calibration/test evaluations occurred.
+
+Evidence: [all three variants' seed metrics](results/lfr_reference_warm_start/aggregate/seed_metrics.csv), [mean/SD tables](results/lfr_reference_warm_start/aggregate/metrics_mean_std.csv), [group rates](results/lfr_reference_warm_start/aggregate/group_mean_std.csv), [paired comparisons](results/lfr_reference_warm_start/aggregate/paired_changes_mean_std.csv), [optimizer diagnostics](results/lfr_reference_warm_start/aggregate/optimization.csv), [completion](results/lfr_reference_warm_start/aggregate/completion.json), and [verification](results/lfr_reference_warm_start/validation.json).
+
 ## Limits and supporting records
 
-One task/state/year, five base-model seeds, development-only baseline/EO evaluation, fixed C=1/architecture/threshold, and omitted tiny groups in headline race gaps limit generalization. LFR has a one-initialization public pilot and a three-initialization public stability study, not five-seed downstream results. No final-test results exist. Public auxiliary-data assumptions and household overlap restrict the privacy interpretation; the repository as a whole is not a private release.
+One task/state/year, five base-model seeds, development-only baseline/EO evaluation, fixed C=1/architecture/threshold, and omitted tiny groups in headline race gaps limit generalization. LFR has a one-initialization public pilot and three-source-initialization random/warm checks on the same reference holdout, not five-seed downstream results. Public tuning repeatedly uses this reference holdout; it is not an independent final evaluation. No final-test results exist. Public auxiliary-data assumptions and household overlap restrict the privacy interpretation; the repository as a whole is not a private release.
 
-Baseline detail remains in [controlled CSVs](results/controlled_v2/aggregate/) and [per-run records](results/controlled_v2/runs/); intervention detail is in [EO CSVs](results/fairness_interventions/aggregate/), [LFR pilot CSVs](results/lfr_reference_pilot/aggregate/) and [LFR stability CSVs](results/lfr_reference_stability/aggregate/). The [current progress report](reports/progress_report/ECE285_progress_report.pdf) and the user-edited [Overleaf ZIP](reports/progress_report/ECE285_progress_report_overleaf.zip) are separate submission artifacts. This is the one maintained findings note; aggregation/figure scripts do not recreate old findings/log documents.
+Baseline detail remains in [controlled CSVs](results/controlled_v2/aggregate/) and [per-run records](results/controlled_v2/runs/); intervention detail is in [EO CSVs](results/fairness_interventions/aggregate/), [LFR pilot CSVs](results/lfr_reference_pilot/aggregate/), [LFR stability CSVs](results/lfr_reference_stability/aggregate/) and [warm-start CSVs](results/lfr_reference_warm_start/aggregate/). The [current progress report](reports/progress_report/ECE285_progress_report.pdf) and the user-edited [Overleaf ZIP](reports/progress_report/ECE285_progress_report_overleaf.zip) are separate submission artifacts. This is the one maintained findings note; aggregation/figure scripts do not recreate old findings/log documents.

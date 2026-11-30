@@ -2,7 +2,7 @@
 
 Updated November 30, 2026. This is the single record of data processing, experimental settings, decisions and completed work. Read [findings.md](findings.md) for results and [plan.md](plan.md) for next steps.
 
-**November 30 direction and outcome:** the user deferred ACSIncome and approved EO first on the existing five-seed Employment models, at C=1 with separate sex/supported-race targets. All 60 EO fits and 30 group-blind threshold controls are complete. The six-cell public LFR pilot and subsequently approved 12-fit stability study are also complete. Weight10 collapsed in 3/6 stability fits; review is required before changing initialization or starting private MLP training. No new MLP training, clipping sweep or final-test evaluation occurred. Calibration support was checked: both sexes and the five original headline races have both classes; RAC1P4 has one calibration positive and zero negatives.
+**November 30 direction and outcome:** the user deferred ACSIncome and approved EO first on the existing five-seed Employment models, at C=1 with separate sex/supported-race targets. All 60 EO fits and 30 group-blind threshold controls are complete. Public LFR stages are also complete: six pilot fits, 12 random-start stability fits and six approved warm starts. None of the six warm starts collapsed; K=10 has stable utility but mixed fairness effects. Full-reference refits/private MLP training remain behind review. No new MLP training, clipping sweep or final-test evaluation occurred. Calibration support was checked: both sexes and the five original headline races have both classes; RAC1P4 has one calibration positive and zero negatives.
 
 ## 1. Data and processing rules
 
@@ -174,15 +174,31 @@ Configuration is `configs/lfr_reference_stability.json`; results are in `results
 
 The three collapsed Az10 fits retain only 0.18-0.27% of original total feature variance. Tiny average gaps must therefore be read with collapse counts and absolute group outcomes. Means retain failed/collapsed seeds rather than selecting only favorable runs; undefined metrics have explicit valid counts. Smaller K5 mean race/sex separation is partly driven by trivial decisions, not evidence of a useful fairness improvement. All rate/gap changes are paired before averaging; `_change_pp` means weight10 minus weight0 in percentage points.
 
-**Next decision, awaiting user review:** test a warm start by initializing Az10 from the converged same-K/same-seed Az0 parameters, with the same six K/seed combinations, objective and 2000/10000 budget. Reuse the existing Az0 controls, preserve both completed studies and use a new output directory. This is a proposed optimization variant, not AIF360's default random initialization, and has not run. A larger maximum alone did not prevent early loss-reduction stopping/collapse. Do not select only the favorable seed42 transform for private training. The alternative is to document the current LFR limitation and prioritize EO/clipping within the remaining time.
+The stability-stage recommendation was a warm start from the converged same-K/same-seed Az0 parameters, with the same six K/seed combinations, objective and 2000/10000 budget. The user approved that variant after discussing the alternatives; it is completed below. Both earlier studies remain preserved. A larger maximum alone had not prevented the random-start early-stopping/collapse cases.
 
 Machine-readable evidence: `aggregate/seed_metrics.csv`, `metrics_mean_std.csv`, group equivalents, paired weight/group changes, `optimization.csv`, `seed42_budget_comparison.csv`, `completion.json` and `validation.json`. Rows remain reference-only; row-level score CSVs are Git-ignored. The four maintained Markdown notes remain the only narrative records.
 
-### Reference-only warm starts approved November 30
+### Reference-only warm starts completed November 30
 
 After discussing the stability failures and alternatives, the user approved **six public-reference warm starts**, K={5,10}, source seeds={42,123,285}, Az=10. Each starts from all prediction weights and prototype coordinates in its converged same-K/same-seed Az0 checkpoint. L-BFGS curvature history resets. The objective, reference split, encoder, true labels, bounds, tolerances and maxiter=2000/maxfun=10000 remain fixed. This is an initialization variant, not AIF360's default random initialization.
 
 The original pilot/stability fitting code remains unchanged; the new runner imports the same objective and diagnostic functions. Configuration: `configs/lfr_reference_warm_start.json`; outputs: `results/lfr_reference_warm_start/`. Compare warm starts with both matched Az0 controls and random-start Az10 fits; retain all six new outcomes. Prior Az0 fitting time is recorded because warm starts benefit from that preceding optimization. All 931 existing result/reference files were hashed before execution. No full-reference refit, private MLP training, further optimizer changes or development/calibration/test evaluation is authorized by this stage.
+
+| Completion / checks | Recorded result |
+| --- | --- |
+| Protocol checkpoint | `13f5606`, committed/pushed before fitting; old objective and stability modules unchanged |
+| Fits / time | All six warm starts completed; zero decision collapses; 50.03 seconds additional fitting/diagnostics, plus the inherited Az0 work |
+| Source provenance | Every prototype and head weight matches the converged same-K/same-seed Az0 checkpoint at initialization; hashes stored per fit; fresh L-BFGS memory |
+| K5 utility | Accuracy 74.93 +/- 1.28%; paired gain versus Az0 +0.45 +/- 0.16 pp; sex independence 0.38 +/- 0.42 pp |
+| K10 utility | Accuracy 75.61 +/- 0.02%; paired gain versus Az0 +0.43 +/- 0.06 pp; sex independence 0.12 +/- 0.11 pp |
+| K10 fairness costs | Sex accuracy gap 5.31 -> 6.75 pp; separation 9.14 -> 9.42 pp; sufficiency 6.36 -> 11.00 pp; male accuracy +1.16 pp, female -0.28 pp |
+| Optimization | Six loss-reduction success flags, 35-145 additional iterations; zero caps, zero gtol successes; no global optimum claimed |
+| Verification | 32 tests; six source checkpoints; 12 metric sets; 4,872 group statistics; 348 independent confusion matrices; 5,640 mean/SD checks; 6,528 paired changes |
+| Preservation / privacy | All 931 old artifacts unchanged, including 187 earlier LFR-study files; zero new MLP/private releases or development/calibration/test evaluations |
+
+Mean/sample SD refers to three inherited public source initializations. None of the six new fits collapsed, but this is not a convergence/generalization guarantee; all stop at the nonsmooth objective's loss-reduction criterion without meeting gtol. K5/source42 retains the lower utility of its source control; K10 is consistently around 75.6% across all three source seeds. K10 threshold accuracy gains coexist with slightly worse BCE/AUC and mixed fairness outcomes. Group/rate details are in the single findings note, including all five headline races and both sexes; all nine races/intersections remain in the CSVs.
+
+**Next review proposal, not executed:** K=10, Az0/Az10, common public source seed42, full-reference Az0 then warm Az10, followed by SGD/Poisson-clipped/DP epsilon1 at C=1 over five MLP seeds. This would require 30 MLP fits and 10 new DP releases with updated composition accounting. Use unchanged architecture/training schedule, reconstructed 87-column inputs and true Y; evaluate development only. Stop for review if full-reference quality checks fail. The plan lists the exact proposed settings; no full-reference refit or downstream training is approved yet.
 
 ## 3. Metrics, units and data locations
 
@@ -200,7 +216,7 @@ DP claims apply per model to individual training records conditional on fixed pu
 
 The old three private pilot releases had basic-composition epsilon 12.99822154032934 and delta 1.9825535289452814e-6. Their cost does not disappear when old files are deleted. [historical_pilot_reference.json](configs/historical_pilot_reference.json) preserves the bounds and the seed285 exclusion-baseline accuracy needed by active checks. Current aggregate composition includes separate v2-only and joint historical bounds.
 
-EO, the public-reference LFR pilot and its stability follow-up are complete as documented above. LFR preprocessing is treated as fixed public auxiliary information for any future private model; fitting it on private training records without DP would invalidate that interpretation. No LFR downstream MLP, ACSIncome, clipping-norm sweep, ten-seed expansion or final-test evaluation has been completed. Both public LFR studies add zero private training releases; prior composition records are unchanged.
+EO and all three public-reference LFR studies are complete as documented above. LFR preprocessing is treated as fixed public auxiliary information for any future private model; fitting it on private training records without DP would invalidate that interpretation. No LFR downstream MLP, ACSIncome, clipping-norm sweep, ten-seed expansion or final-test evaluation has been completed. All public LFR studies add zero private training releases; prior composition records are unchanged.
 
 ## 5. Decisions and changes
 
@@ -215,7 +231,8 @@ EO, the public-reference LFR pilot and its stability follow-up are complete as d
 | Nov 18, cleanup | Consolidated notes into this log and findings.md; removed V0/obsolete generators; made C sensitivity and ACSIncome the next priorities |
 | Nov 30, approved EO | Completed 60 EO fits and 30 group-blind controls; retained frozen base results and updated findings |
 | Nov 30, approved public LFR pilot | Completed six reference-only K/Az fits; recorded Az50 decision collapse and optimizer limits; private downstream training remains behind the review gate |
-| Nov 30, three-initialization stability, protocol `e22f6b6` | Completed 12 reference-only fits; all Az0 controls meet gtol, Az10 collapses in 3/6 fits despite larger limits; warm-start proposal awaits review |
+| Nov 30, three-initialization stability, protocol `e22f6b6` | Completed 12 reference-only fits; all Az0 controls meet gtol, Az10 collapses in 3/6 fits despite larger limits; motivated the subsequent warm-start check |
+| Nov 30, approved warm starts, protocol `13f5606` | Completed six reference-only warm starts with zero collapses; K10 stable utility, sex independence improves while other sex criteria worsen; downstream grid awaits review |
 
 Tracked history, including the original proposal, processing codebook, reports and V0 settings, is recoverable from `21d50cf` (for example `git show 21d50cf:V0/SETTINGS.txt`, or inspect that commit on GitHub). No history was rewritten. Eight ignored V0 checkpoints/prediction files, which Git cannot recover, were SHA-256 checked into the local backup `E:/UCSD/ece/285/output/privacy-fairness-local-backups/v0_ignored_2026-11-18.zip` before removing V0. Current data, 60-run results and checkpoints remain in place.
 

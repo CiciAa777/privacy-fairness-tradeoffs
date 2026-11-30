@@ -1,0 +1,28 @@
+{
+  "new_reference_fits": 6,
+  "expected_reference_fits": 6,
+  "reused_weight0_controls": 6,
+  "reused_random_weight10_fits": 6,
+  "initialization_seeds": [
+    42,
+    123,
+    285
+  ],
+  "prototype_counts": [
+    5,
+    10
+  ],
+  "fairness_weight": 10.0,
+  "warm_optimizer_successes": 6,
+  "warm_gradient_tolerance_successes": 0,
+  "warm_iteration_caps": 0,
+  "warm_function_caps": 0,
+  "warm_holdout_decision_collapses": 0,
+  "new_seconds": 50.02588629978709,
+  "private_MLP_runs": 0,
+  "private_training_releases": 0,
+  "development_or_test_used": false,
+  "uncertainty": "Three inherited source-control initializations; mean/sample SD ddof1, not five MLP seeds or a confidence interval",
+  "compute_note": "Warm starts additionally benefit from the preceding Az0 fit; not equal total optimization work to random-start Az10",
+  "next_stage": "Review warm-start outcomes before full-reference refits or any downstream private training"
+}

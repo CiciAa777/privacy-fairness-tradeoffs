@@ -1,0 +1,75 @@
+{
+  "completed": true,
+  "run_signature": "2ab069fbc3b27c8c77d250c04fa65be15513f5a95ad1cc959177498b04540c6f",
+  "k": 10,
+  "az": 10.0,
+  "initialization_seed": 123,
+  "initialization_kind": "all_prototype_weights_and_coordinates_from_converged_same_K_same_source_seed_Az0; fresh_LBFGS_memory",
+  "source_control": {
+    "control_path": "results/lfr_reference_stability/seed_123/runs/k_10/az_0",
+    "parameters_sha256": "6bfc5c27adea2c170ee884573ce9ae91a98b8870e9000c855ac83f70efb48f1d",
+    "summary_sha256": "e5fe6215488ca719530900eb073c89bca38742170b50866d646f2a7c70e179b9",
+    "packed_initialization_sha256": "41f5e5a9541a2ad3dd870766d8b1656a39aa18166ccba152264038ba96097e54",
+    "source_az": 0.0,
+    "source_seed": 123,
+    "source_k": 10,
+    "source_gradient_tolerance_met": true,
+    "source_seconds": 40.16908739996143,
+    "source_iterations": 411
+  },
+  "identity": {
+    "source_sha256": {
+      "results/controlled_v2/cache/include_sensitive/X_reference.npy": "64a11bddc2fbc5d82df7eb2616f7c19e338addf8f3b7c9bbc36015a18aca3630",
+      "results/controlled_v2/cache/include_sensitive/metadata_reference.csv": "e997303672f530dde2e4b3eefa07810df3203378429fa52cd608c83abecc9abd",
+      "results/controlled_v2/cache/include_sensitive/manifest.json": "7e1b01845e03fff8f1b584237631c1a028d52233fd063e3e0202d3b9e98b0ea0"
+    },
+    "feature_signature": "2e4e180e64ecb83e916fed8df1d67d489c89d80fc64f06237fe56de15c138e0c",
+    "fit_row_ids_sha256": "a0096283e4c549c3693af214e22a48043a5ce0b57a0d2274eee9f1e71681a713",
+    "holdout_row_ids_sha256": "8d1dbd9ae5a0ec0d2509a35a6da1178e77fa949fd58ef076a75b6ea11284a28b"
+  },
+  "initialization_sha256": "41f5e5a9541a2ad3dd870766d8b1656a39aa18166ccba152264038ba96097e54",
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "scipy": "1.18.0",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.0"
+  },
+  "ax": 0.01,
+  "ay": 1.0,
+  "parameter_count": 880,
+  "optimizer_success": true,
+  "optimizer_status": 0,
+  "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "iterations": 108,
+  "scipy_function_evaluations": 220,
+  "total_value_gradient_calls": 220,
+  "initial_objective": 0.6869793126889173,
+  "initial_components": {
+    "reconstruction_loss": 0.24891029101461742,
+    "prediction_bce": 0.5333278206930215,
+    "fairness_loss": 0.01511623890857496
+  },
+  "final_objective": 0.5411795115889745,
+  "projected_gradient_inf": 0.0038777942548367168,
+  "gradient_tolerance_met": false,
+  "iteration_cap_reached": false,
+  "function_cap_reached": false,
+  "seconds": 12.322264899965376,
+  "total_control_plus_fairness_seconds": 52.4913522999268,
+  "independent_numpy_objective_verified": true,
+  "holdout_decision_collapse": false,
+  "holdout_near_constant_scores": false,
+  "private_training_used": false,
+  "downstream_MLP_trained": false,
+  "development_or_test_used": false,
+  "source_partition": "original public reference only",
+  "predictor": "LFR internal prototype head",
+  "output_sha256": {
+    "metrics.csv": "b1aee2e33fa1cc2521a8d9e130bd90818c152329cbb50cd0ecaa4d7c76f1fb00",
+    "group_metrics.csv": "64f98551d5979304a8a0c0cba55fb635b4c4cf427e8d589510dada081b1581e4",
+    "optimization_history.csv": "08e6be080e7439f58dcde0fd3cee796e7b15cb06492d2af77cf66c693d2dad20",
+    "parameters.npz": "758cad42de06aa3defc34f4ebc85a0bae7f9cc64490c8fb265041e269f66a4aa"
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "warm_reference_fits_checked": 6,
+  "reused_source_fits": 12,
+  "checks": {
+    "exact_source_checkpoints": 6,
+    "split_metric_sets": 12,
+    "group_statistics": 4872,
+    "independent_group_confusions": 348,
+    "local_prediction_csvs": 12,
+    "aggregate_statistics": 5640,
+    "paired_statistics": 6528
+  },
+  "original_true_labels_preserved": true,
+  "fixed_disjoint_reference_split": true,
+  "original_reference_only": true,
+  "objective_and_tolerances_unchanged": true,
+  "all_initial_parameters_from_converged_matched_Az0": true,
+  "private_MLP_runs": 0,
+  "private_training_releases": 0,
+  "development_or_test_used": false,
+  "pre_existing_source_artifacts_unchanged": 931,
+  "previous_LFR_study_artifacts_unchanged": 187,
+  "protocol_checkpoint": "13f5606"
+}

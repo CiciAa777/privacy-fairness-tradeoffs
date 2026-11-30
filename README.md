@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **60 baseline/control training runs, 60 EO fits, six public-reference LFR pilot fits and 12 LFR stability fits are complete.** Weight 10 collapsed in 3/6 stability fits; private LFR-MLP training remains behind review. ACSIncome and a new clipping sweep remain deferred. See [findings.md](findings.md) and [plan.md](plan.md).
+A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **60 baseline/control training runs, 60 EO fits and 24 public-reference LFR fits are complete** (6 pilot, 12 stability, 6 warm starts). Warm starts avoided the observed collapses in all six new fits; K=10 gives stable accuracy and small sex selection-rate gaps, with mixed effects on other fairness criteria. Private LFR-MLP training remains behind review. ACSIncome and a new clipping sweep remain deferred. See [findings.md](findings.md) and [plan.md](plan.md).
 
 Read only these four notes:
 
@@ -21,6 +21,7 @@ Read only these four notes:
 | `results/fairness_interventions/` | Completed EO rules, per-model summaries and five-seed paired comparisons |
 | `results/lfr_reference_pilot/` | Six reference-only LFR fits, prototype parameters, diagnostics and verification; no private MLP results |
 | `results/lfr_reference_stability/` | Twelve reference-only fits across three LFR initializations; paired weight comparisons and mean/sample SD; no private MLP results |
+| `results/lfr_reference_warm_start/` | Six reference-only warm starts; comparisons with reused controls and random starts; no private MLP results |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -78,11 +79,11 @@ The completed three-initialization reference-only follow-up uses the same frozen
 .\.venv\Scripts\python.exe scripts/run_lfr_stability.py --stage verify
 ```
 
-Configuration: `configs/lfr_reference_stability.json`; results: `results/lfr_reference_stability/`. Means/sample SD describe LFR initialization variation; paired changes compare weight 10 minus weight 0 within K/seed/group. Three of six weight-10 fits collapsed despite SciPy success flags; all six weight-0 controls met the gradient tolerance. Undefined rates retain valid-initialization counts. Original pilot records remain untouched; rerunning skips matching completed fits, including collapsed ones. Full-reference refits and private MLP training remain a separate review stage. The findings describe the proposed reference-only initialization repair; it has not run.
+Configuration: `configs/lfr_reference_stability.json`; results: `results/lfr_reference_stability/`. Means/sample SD describe LFR initialization variation; paired changes compare weight 10 minus weight 0 within K/seed/group. Three of six weight-10 fits collapsed despite SciPy success flags; all six weight-0 controls met the gradient tolerance. Undefined rates retain valid-initialization counts. Original pilot records remain untouched; rerunning skips matching completed fits, including collapsed ones. The subsequent warm-start check is completed below. Full-reference refits and private MLP training remain a separate review stage.
 
 ## Approved reference-only warm starts
 
-The next approved stage runs six new weight-10 fits initialized from the converged same-K/same-seed weight-0 parameters: K={5,10}, source seeds={42,123,285}. The objective, 80/20 reference split, encoding and 2000/10000 limits stay fixed. Configuration: `configs/lfr_reference_warm_start.json`.
+The completed stage ran six new weight-10 fits initialized from the converged same-K/same-seed weight-0 parameters: K={5,10}, source seeds={42,123,285}. The objective, 80/20 reference split, encoding and 2000/10000 limits stayed fixed. Configuration: `configs/lfr_reference_warm_start.json`.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/run_lfr_warm_start.py --stage run
@@ -90,7 +91,7 @@ The next approved stage runs six new weight-10 fits initialized from the converg
 .\.venv\Scripts\python.exe scripts/run_lfr_warm_start.py --stage verify
 ```
 
-Results go to `results/lfr_reference_warm_start/`; both earlier studies remain untouched. Source-checkpoint hashes and additional optimization work are recorded. Paired summaries compare warm starts with both the weight-0 controls and random-start weight-10 fits. No private MLP/full-reference refit stage exists in this runner. Review the outcomes before further fitting.
+Results are in `results/lfr_reference_warm_start/`; both earlier studies remain untouched. None of the six warm starts collapsed; K=10 internal-head accuracy is 75.61 +/- 0.02% and sex independence 0.12 +/- 0.11 pp across three inherited source initializations. Sex separation/sufficiency worsen versus the matched weight-0 controls. All six stop on relative loss reduction without meeting gtol, so no global optimum is claimed. Source-checkpoint hashes and preceding weight-0 fitting work are recorded. Paired summaries compare warm starts with both controls and random starts. No private MLP/full-reference refit stage exists in this runner. Review the proposed 30-model downstream grid in the plan before execution.
 
 ## Overleaf workflow
 
