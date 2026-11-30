@@ -1,74 +1,97 @@
 # Project plan
 
-Updated November 30, 2026. Final deadline: **December 7, 2026**.
+Updated November 30, 2026. Progress report deadline: November 18. Final deadline: **December 7, 2026**.
 
-## Completed
+**Tracking rule:** tick only completed work. Deferred work stays listed and unchecked; postponing an experiment does not remove it from the project. The remaining dates below are proposed work windows, not claims that experiments have run. Review settings with the team before starting another training stage.
 
-- [x] Filtered California ACS Employment 2018 data, missingness audit/ESP removal, fixed splits and reference-only preprocessing.
-- [x] Five-seed SGD/DP epsilon 1/4/8 baselines under sensitive-feature inclusion/exclusion: **40 main runs** plus **20 Poisson diagnostic controls**.
-- [x] Paired group losses, all four fairness gaps, rate components, mean/sample SD, ESR/household audits and report assets.
-- [x] Saved the team's Overleaf edits; consolidated documentation into README, project_log, findings and this plan.
-- [x] User approved EO first: primary include_sensitive policy, C=1, five existing seeds, separate sex and five-supported-race interventions. **ACSIncome is deferred.**
-- [x] Implemented pinned Fairlearn EO with calibration-only fitting, development evaluation, original-threshold and accuracy-calibrated group-blind controls.
-- [x] Completed **60 EO fits** on 30 frozen base models plus 30 group-blind threshold fits. No neural-network retraining; no final-test access.
-- [x] Verified all 30 original model predictions, 60 calibration EO equalities, 6,960 expected group confusion matrices, 1,920 aggregate statistics and matched-seed comparisons. The EO-stage suite had **20 passing tests**; all 547 old result files were unchanged.
-- [x] Added the completed EO results and group-level trade-offs to [findings.md](findings.md).
-- [x] User approved a public-only sex-targeted LFR pilot: **K={5,10}, Az={0,10,50}**, then review before downstream training. Prespecified Ax=0.01, Ay=1, initialization42, unchanged encoding, reference 80/20 split and optimizer limits.
-- [x] Completed all six LFR reference fits, including the Az0 representation-only controls; audited true-label prediction, sex/race/intersection rates, reconstruction/collapse and optimization. **No downstream MLP was trained.**
-- [x] LFR validation: **25 tests**, 12 reconstructed split metric sets, 4,872 group statistics and independent objective checks; all **744 pre-existing source artifacts unchanged**. Recorded capped/collapsed fits rather than retrying silently.
-- [x] After user review, completed **12 fresh public stability fits**: K={5,10}, Az={0,10}, LFR seeds={42,123,285}, uniform maxiter=2000/maxfun=10000. Kept the original fitting code, split and six-cell pilot unchanged.
-- [x] Stability validation: **28 tests**, 24 metric sets, 9,744 group statistics, 696 independent group confusion matrices, 3,760 aggregate statistics and 3,264 paired changes. All **805 pre-existing artifacts**, including 61 first-pilot files, are unchanged.
-- [x] Completed the six approved reference-only warm starts from matched converged Az0 checkpoints. **Zero collapses**, unchanged objective/split/budget, both earlier studies preserved.
-- [x] Warm-start validation: **32 tests**, six exact source checkpoints, 12 metric sets, 4,872 group statistics, 348 independent confusion matrices, 5,640 mean/SD statistics and 6,528 paired changes; all **931 pre-existing result/reference files unchanged**.
-- [x] Both full-reference LFR fits passed prespecified gates; completed **30 downstream MLPs** at K10/Az0/Az10, three training methods and five MLP seeds, including **10 new DP releases**. Zero collapsed models or failed/repeated private attempts.
-- [x] Downstream verification: **40 tests**, four transform/split matrices, all 30 checkpoints,870 independent group confusions,5,220 rates,10 accountant checks,8,343 aggregate rows and 21,870 paired statistics; all **1,001 previous artifacts unchanged**. Added two inspected figures and updated cumulative privacy accounting.
+**Current status:** the main ACSEmployment baseline, EO and sex-targeted LFR comparisons are complete on development data. ACSIncome/additional datasets, new clipping norms, ten-seed expansion, broader LFR coverage, final-test evaluation and final deliverables remain unfinished. The final test set is untouched.
 
-## Current review: completed five-seed downstream results
+## Timeline
 
-**All approved refits and 30 MLP runs are complete.** Raw SGD/DP accuracies are 77.42%/75.52%; LFR10 gives 75.42%/75.27%. The extra DP accuracy loss narrows1.91 -> 0.15 pp, mainly alongside a lower non-private baseline, not higher mean DP accuracy. Rep0 already removes the mean extra loss.
+| Phase | Work window | Status |
+| --- | --- | --- |
+| 1. Data, repeated baselines and progress report | Nov 16-18 | Completed preparation/results; progress-report artifacts prepared |
+| 2. Employment fairness interventions | Nov 30 | EO and selected LFR comparisons completed |
+| 3. Clipping sensitivity and robustness | Dec 1-3, proposed | Pending; originally planned for Nov 19-24 |
+| 4. ACSIncome and cross-task checks | Dec 1-3, proposed | Deferred, retained in scope; originally planned for Nov 19-30 |
+| 5. Broader intervention/optional checks | After the core follow-ups, as time allows | Pending; retain in backlog if postponed |
+| 6. Freeze choices and evaluate final test | Dec 3-4 | Pending |
+| 7. Final report and submission | Dec 4-7 | Pending |
 
-Under DP epsilon 1, LFR10 changes sex independence 6.45 -> 0.15 pp, sex separation 5.03 -> 9.14 pp, sex sufficiency 8.72 -> 11.19 pp and race separation 31.24 -> 22.68 pp. Rep0 race separation is 19.99 pp, so the sex fairness penalty does not explain all race benefits. Some Other Race-alone gains0.98 accuracy points versus raw DP; Black-alone loses1.61. Review all criteria and absolute group rates in the [latest findings](findings.md#8-five-seed-downstream-lfr-mlps-completed-november-30).
+If time becomes tight, agree on priorities and record a deferral rather than deleting unchecked tasks. Current implementations/results are in [project_log.md](project_log.md) and [findings.md](findings.md).
 
-**Execution boundary:** the authorized 30-run stage is complete. No new epsilon/C settings, combined LFR+EO pipeline, extra dataset or final-test evaluation has run. Any further training grid requires the requested settings review. Existing EO results are complete and can now be compared with the actual LFR MLP outcomes.
+## Phase 1. Data, repeated baselines and progress report
 
-Next: review the trade-offs and decide whether a bounded raw-feature clipping sensitivity study is needed before freezing final evaluation. Do not automatically expand the public LFR optimizer search or privacy-budget grid.
+- [x] Prepare the California 2018 ACS Employment cohort; document target/features, eligibility rules, missingness, label/group counts and identifier checks.
+- [x] Drop ESP, retain GCL missingness as a category, save fixed reference/train/development/calibration/test assignments, and fit encoding on reference only.
+- [x] Set up the Python environment, reusable data/metric/model code, data-inspection workflow, requirements, README and Git ignore rules.
+- [x] Train ordinary SGD and DP-SGD at epsilon={1,4,8}, with five matched MLP seeds and sensitive-feature inclusion/exclusion: **40 main runs**.
+- [x] Run matched Poisson unclipped and clipped/no-noise controls: **20 additional runs**. Keep both controls labeled non-private.
+- [x] Report accuracy, group losses, selection/TPR/FPR/PPV/NPV, accuracy parity, independence, separation and binary sufficiency; pair by seed before averaging and report sample SD/support counts.
+- [x] Audit ESR label interpretation, household overlap, privacy accounting, model/checkpoint consistency and fixed-split alignment.
+- [x] Prepare progress-report figures/tables, LaTeX/PDF/Overleaf package; preserve the team's downloaded Overleaf edits.
 
-EO remains the completed post-processing comparison: at DP epsilon=1, sex separation 5.03 -> 0.78 pp costs 1.89 accuracy points; race separation 31.24 -> 3.49 pp costs 2.49 points. Group benefits/harms and matched SGD-versus-DP losses are in the findings.
+## Phase 2. Employment fairness interventions
 
-## November 30-December 1: review and public optimization stability
+- [x] Fit separate sex-targeted and supported-race-targeted EO rules on calibration data; audit both protected attributes and intersections on development data.
+- [x] Reuse five-seed SGD, Poisson controls and DP epsilon={1,4,8} models at C=1: **60 EO fits**, plus **30 group-blind threshold controls**.
+- [x] Implement sex-targeted LFR with a representation-only weight-0 control; investigate prototype/weight choices, instability and warm starts using reference data only.
+- [x] Refit the selected public transforms on the full reference partition: K=10, source seed42, weights={0,10}; both passed their prespecified quality gates.
+- [x] Train **30 downstream MLPs**: two representations x SGD/clipped-no-noise/DP epsilon1 x five MLP seeds, at C=1, using original true labels and unchanged training settings.
+- [x] Verify all30 checkpoints, all10 new DP records and transformed split matrices; preserve earlier artifacts, update privacy composition, and produce paired tables plus two inspected figures. **40 tests pass.**
+- [x] Compare actual LFR MLP outcomes with raw-feature controls and completed EO outcomes; distinguish absolute DP accuracy from the extra SGD-to-DP loss and retain group-specific benefits/harms.
 
-- [x] Reviewed the pilot table, weight50 collapse and optimizer stopping reasons with the user.
-- [x] **Approved November 30:** K={5,10}, Az={0,10}, LFR initialization seeds={42,123,285}; same public 80/20 split, encoding/objective/bounds/tolerances; maxiter=2000/maxfun=10000 applied uniformly. Twelve fresh reference-only fits in `results/lfr_reference_stability/`; preserve the original six-cell pilot unchanged. Protocol: [lfr_reference_stability.json](configs/lfr_reference_stability.json).
-- [x] Ran/verified the approved public check; retained all three decision collapses and every seed in the summaries. Weight50 was not rerun; original failures remain documented.
-- [x] Reviewed the completed stability results; the user chose warm starts after clarification of the options. Avoid selecting only seed 42's favorable K=5/weight10 result.
-- [x] **Approved November 30:** initialize each weight-10 fit from its converged same-K/same-seed weight-0 parameters. Six new public fits, K={5,10}, seeds={42,123,285}; reuse all six existing weight-0 controls. Keep the split, objective, bounds, tolerances and 2000/10000 limits fixed; results go to `results/lfr_reference_warm_start/`. [Approved configuration](configs/lfr_reference_warm_start.json).
-- [x] Ran/verified all six warm starts, compared against matched Az0 and random-start Az10, retained all outcomes and recorded preceding Az0 optimization work. [Warm-start configuration](configs/lfr_reference_warm_start.json).
-- [x] Reviewed/approved the K=10 downstream grid below. Keep public source seed 42 fixed across Az0/Az10, rather than selecting a transform from private outcomes; all three K=10 warm fits had similar utility. Do not expand public optimizer/weight searches automatically.
+Completed LFR downstream coverage is **sex-targeted, epsilon1/C1 only**. Its public fitting pilots are not additional five-seed downstream comparisons. Other coverage remains unchecked below.
 
-## Five-seed downstream comparison: completed November 30
+## Phase 3. Clipping sensitivity and robustness — pending
 
-- [x] User selected **full-reference refits and 30 MLP runs** on November 30; [approved configuration](configs/lfr_mlp.json).
-- [x] K=10, public source seed 42, Az={0,10}; full-reference Az0 fit then warm Az10. Both passed quality gates before downstream features/outcomes were loaded; fixed encoder, assignments and true labels retained.
-- [x] Completed **SGD + Poisson clipped/no-noise + DP epsilon=1**, C=1, seeds **42,123,285,2026,2027**: **30 MLPs/10 DP releases**. All private attempts were reserved before execution and completed once.
-- [x] Preserved MLP 87 -> 64 -> 32 -> 1,20 epochs, SGD lr0.05/momentum0, batch512, threshold0.5/final epoch; original Poisson schedule and RDP accounting. Training/development only; final test and new calibration evaluation untouched.
-- [x] Refit both fixed LFR transforms on the full public reference only; prepared reconstructed 87-column train/development features without extra scaling or label/split changes. Az0 is the representation-only control; frozen raw-feature models remain external controls.
-- [x] Verified/aggregated all runs: paired LFR10-minus-Az0, transformations-versus-raw, DP-versus-SGD and changes in privacy accuracy loss; all four criteria, group supports, mean/sample SD. Public transform is fixed across the five MLP seeds; no total uncertainty claim.
-- [x] Audited transformed feature geometry/clipping controls; all 10 private models have epsilon 0.9991596011 at delta 6.608511763e-7, sigma 1.4111328125, q 1/296 and 5,920 steps. Updated new/joint basic composition; no claim that LFR enforces EO.
+- [ ] Create a separate configuration/output study for **C={0.5,1,2,5} at fixed epsilon1**, keeping Employment data/splits, architecture, optimizer, epochs, sampling and threshold fixed. Reuse existing C=1 runs.
+- [ ] Use the primary include_sensitive policy and the same five initializations; add matched clipped/no-noise controls at the new C values. Retain the existing unclipped control.
+- [ ] Calibrate/check sigma and RDP accounting; Gaussian SD on the clipped sum is sigma*C. Record every additional private attempt/release; keep private sampler/noise entropy unpublished.
+- [ ] Compare overall/group accuracy losses, positive-prediction shifts, TPR/FPR and all four fairness gaps, with paired mean/sample SD and group support.
+- [ ] Inspect saved development score distributions by true label/group, ROC/AUC and threshold0.5 operating points. AUC values already exist; the dedicated score/ROC diagnosis remains unfinished.
+- [ ] If feasible, measure clipping frequency/gradient norms by label/group on permitted public-reference data or via separately budgeted DP summaries; do not publish unaccounted private gradient statistics.
+- [ ] Expand selected settings from **five to ten MLP seeds** after reviewing variability. Prespecify the additional seeds/settings; do not mark the five-seed results as a completed ten-seed study.
 
-## Conditional follow-ups, time permitting
+Scope to review before execution: new C={0.5,2,5} x clipped/no-noise and DP epsilon1 x five seeds would add30 model runs/15 DP releases. A smaller first grid is possible. **No clipping sweep or ten-seed expansion has run.**
 
-- [ ] Clipping sensitivity: C in {0.5,1,2,5} at fixed epsilon 1 in a separate output/configuration; noise SD on the clipped sum=sigma*C; correctly calibrated RDP accounting. Add matched clipped/no-noise controls and reuse existing C=1 evidence.
-- [ ] Before execution, review a concrete scope: raw include_sensitive features, C={0.5,2,5}, clipped/no-noise + DP epsilon 1, five existing seeds; reuse original SGD/C1. This would add30 model runs/15 DP releases. It is **proposed, not approved**; a smaller pilot remains an option.
-- [ ] Saved-score/ROC diagnostics and selected ten-seed follow-ups if they resolve a specific remaining uncertainty. No automatic expansion of the epsilon sweep.
-- [ ] ACSIncome and other Folktables tasks remain **deferred by the November 30 request**. The original instructor feedback is retained in the project log; no extra-task completion is claimed.
+## Phase 4. ACSIncome and additional datasets — deferred, not removed
 
-## December 3-4: freeze and final evaluation
+This retains the instructor's encouragement to try more Folktables tasks. ACSIncome remains the first planned additional task; the November30 decision postponed it while we completed Employment interventions.
 
-- [ ] Freeze targets, interventions, configurations and reporting choices before evaluating selected pipelines on the held-out test set.
-- [ ] Finalize accuracy-fairness/privacy trade-off figures, group-support reporting and limitations. EO requires the targeted protected attribute when applying its rules; its public-calibration assumption must remain explicit.
+- [ ] Define **ACSIncome** using the same state/year where applicable. Document its own target, cohort filters, inputs, missingness and sex/race/intersection support; do not automatically reuse Employment eligibility or labels.
+- [ ] Build a reproducible task-specific pipeline with its own saved splits, reference-fitted preprocessing and separate result paths; reserve its final test outcomes.
+- [ ] Run matched ACSIncome SGD, clipped/no-noise and DP baselines with five seeds, starting at epsilon1/C1 under reviewed settings.
+- [ ] Extend ACSIncome privacy-budget coverage to epsilon4/8 and selected clipping norms as planned, after reviewing runtime/privacy cost and initial results.
+- [ ] Compare Employment versus Income accuracy losses, group rates and the same fairness criteria, with mean/SD and support counts. Check whether clipping-related losses and prediction shifts repeat across tasks.
+- [ ] Extend EO/LFR to ACSIncome if feasible after its baseline comparisons; keep task-specific cohorts/definitions explicit.
+- [ ] Add another Folktables task after ACSIncome if time permits; choose/document its target and protocol before execution.
+- [ ] Retain UCI Adult as an optional debugging/generalization check from the original proposal.
 
-## December 5-7: final deliverables
+A second task from the same state/year checks cross-task robustness; it does not establish generalization across states/years. **No additional dataset has been prepared or trained yet.**
 
-- [ ] Final report, presentation, citations, reproducibility commands and final commit/push by December 7.
+## Phase 5. Broader intervention coverage and optional sensitivity checks
 
-Current settings/decisions: [project_log.md](project_log.md). Approved configurations: [EO](configs/fairness_interventions.json), [public LFR pilot](configs/lfr_reference_pilot.json), [stability](configs/lfr_reference_stability.json), [warm starts](configs/lfr_reference_warm_start.json), [downstream MLPs](configs/lfr_mlp.json). Latest evidence: [MLP verification](results/lfr_mlp/validation.json), [all numeric comparisons](results/lfr_mlp/aggregate/), [accuracy figure](results/lfr_mlp/report_assets/accuracy_and_privacy_cost.png) and [fairness figure](results/lfr_mlp/report_assets/dp_fairness_gaps.png).
+- [ ] Extend the selected Employment LFR downstream comparison to DP epsilon4/8, and selected C values if useful. Current LFR MLP results cover epsilon1/C1 only; EO/raw baseline coverage already includes epsilon1/4/8.
+- [ ] Revisit the originally listed supported binary race-targeted LFR comparison: define/review the race cohort and matched controls first. Current LFR targets sex and audits race; race-targeted LFR is not complete.
+- [ ] Consider combined **LFR + EO** after the separate intervention comparisons; specify calibration/privacy assumptions and controls before running.
+- [ ] Consider additional split-seed or household-disjoint sensitivity studies in separate protocols. Household overlap has been audited; household-disjoint experiments have not run.
+- [ ] Retain the optional **ages18-64 cohort sensitivity**; keep its cohort/target interpretation separate from the unchanged primary ages17-89 Employment benchmark.
+
+These are retained extensions, not automatically approved new grids. Decide their priority against ACSIncome, clipping sensitivity and the reporting deadline.
+
+## Phase 6. Freeze, final evaluation and interpretation — Dec 3-4
+
+- [ ] Freeze selected datasets/cohorts, models, interventions, settings, group-support rules and reporting choices before final-test evaluation.
+- [ ] Evaluate the selected frozen pipelines on held-out test data; report seed means/SD and paired uncertainty summaries where appropriate. **No final test has been evaluated.**
+- [ ] Finalize accuracy/privacy/fairness trade-off figures and absolute group-rate tables for the final report; distinguish development findings from final-test results.
+- [ ] Answer the research questions using completed evidence, including mixed/null results and any unfinished cross-task work. Discuss base rates, label interpretation, small groups, fixed-public-data assumptions and the scope of DP composition.
+
+## Phase 7. Final report and submission — Dec 4-7
+
+- [ ] Dec4: prepare the final report draft and required presentation materials, using saved results/figures and the course's final-report requirements.
+- [ ] Dec5: review claims, citations, author names, cohort/metric definitions, privacy accounting, experimental controls and limitations.
+- [ ] Dec6: verify reproducibility commands/representative artifacts, proofread and synchronize the final Overleaf/source/PDF submission package.
+- [ ] Dec7: complete the final submission check, commit/push final deliverables and submit before the course deadline.
+
+Latest completed evidence: [Employment LFR findings](findings.md#8-five-seed-downstream-lfr-mlps-completed-november-30), [EO findings](findings.md#4-equalized-odds-intervention-completed-november-30), [MLP validation](results/lfr_mlp/validation.json), [numeric comparisons](results/lfr_mlp/aggregate/) and [project log](project_log.md).
