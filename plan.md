@@ -4,7 +4,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 
 **Tracking rule:** tick only completed work. Deferred work stays listed and unchecked; postponing an experiment does not remove it from the project. The remaining dates below are proposed work windows, not claims that experiments have run. Review settings with the team before starting another training stage.
 
-**Current status:** the main ACSEmployment baseline, EO and sex-targeted LFR comparisons are complete on development data. ACSIncome/additional datasets, new clipping norms, ten-seed expansion, broader LFR coverage, final-test evaluation and final deliverables remain unfinished. The final test set is untouched.
+**Current status:** the main ACSEmployment baseline, EO and sex-targeted LFR comparisons are complete on development data. On November30 the team approved final-test evaluation of the existing pipelines; the protocol is frozen before test access. ACSIncome/additional datasets, new clipping norms, ten-seed expansion, broader LFR coverage and final deliverables remain on the unfinished list.
 
 ## Timeline
 
@@ -15,7 +15,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 | 3. Clipping sensitivity and robustness | Dec 1-3, proposed | Pending; originally planned for Nov 19-24 |
 | 4. ACSIncome and cross-task checks | Dec 1-3, proposed | Deferred, retained in scope; originally planned for Nov 19-30 |
 | 5. Broader intervention/optional checks | After the core follow-ups, as time allows | Pending; retain in backlog if postponed |
-| 6. Freeze choices and evaluate final test | Dec 3-4 | Pending |
+| 6. Freeze choices and evaluate final test | Nov30, moved forward from Dec3-4 | Approved; frozen protocol prepared |
 | 7. Final report and submission | Dec 4-7 | Pending |
 
 If time becomes tight, agree on priorities and record a deferral rather than deleting unchecked tasks. Current implementations/results are in [project_log.md](project_log.md) and [findings.md](findings.md).
@@ -82,7 +82,7 @@ These are retained extensions, not automatically approved new grids. Decide thei
 
 ## Phase 6. Freeze, final evaluation and interpretation — Dec 3-4
 
-- [ ] Freeze selected datasets/cohorts, models, interventions, settings, group-support rules and reporting choices before final-test evaluation.
+- [x] Freeze selected datasets/cohorts, models, interventions, settings, group-support rules and reporting choices before final-test evaluation. November30 approval covers the existing primary include_sensitive raw models/EO rules and sex-targeted LFR; config `configs/final_test.json` lists all60 checkpoints/150 pipeline-seed outcomes. No retraining/refitting or test-based tuning. The secondary exclude_sensitive test comparison remains deferred.
 - [ ] Evaluate the selected frozen pipelines on held-out test data; report seed means/SD and paired uncertainty summaries where appropriate. **No final test has been evaluated.**
 - [ ] Finalize accuracy/privacy/fairness trade-off figures and absolute group-rate tables for the final report; distinguish development findings from final-test results.
 - [ ] Answer the research questions using completed evidence, including mixed/null results and any unfinished cross-task work. Discuss base rates, label interpretation, small groups, fixed-public-data assumptions and the scope of DP composition.

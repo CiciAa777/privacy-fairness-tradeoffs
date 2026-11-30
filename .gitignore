@@ -25,3 +25,5 @@ results/lfr_reference_warm_start/**/*_predictions.csv
 results/lfr_mlp/cache/
 results/lfr_mlp/**/.running
 results/lfr_mlp/**/*_predictions.csv
+results/final_test/cache/
+results/final_test/**/*_predictions.csv

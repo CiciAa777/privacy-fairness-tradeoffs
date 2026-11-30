@@ -247,6 +247,8 @@ EO, all public LFR studies and the 30-model downstream grid are complete. All 10
 
 ## 5. Decisions and changes
 
+**Final-test protocol, November30 (before outcome access):** the user approved finishing held-out evaluation now. Freeze all existing primary include_sensitive raw methods (SGD, Poisson unclipped, clipped/no-noise, DP epsilon1/4/8) and saved original/global-threshold/sex-EO/race-EO rules; include both existing LFR representations with SGD/clipped-no-noise/DP epsilon1. Five seeds give60 unique checkpoints and150 pipeline-seed results. Keep C1, final epochs, threshold0.5, K10/source42/Az0/warmAz10 and the development-selected race codes1/2/6/8/9 fixed. All other races/intersections remain audited; unsupported EO races retain original decisions. Publish exact expected-count EO metrics, paired changes and sample SD, not confidence intervals. No training/refitting/threshold search or new private release is authorized. The secondary exclude_sensitive test comparison and every unrun extension stay deferred. Freeze source hashes and preserve older results before opening test outcomes. Synthetic/numerical suite:44 tests passed.
+
 | Date / checkpoint | What changed |
 | --- | --- |
 | Nov 16 | Prepared filtered CA2018 employment data; dropped ESP; retained GCL missingness and benchmark ESR==1 target |
