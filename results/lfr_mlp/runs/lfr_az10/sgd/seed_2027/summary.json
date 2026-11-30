@@ -1,0 +1,131 @@
+{
+  "completed": true,
+  "feature_policy": "lfr_az10",
+  "method": "sgd",
+  "model_seed": 2027,
+  "is_smoke": false,
+  "training_population": "fixed original training partition",
+  "run_signature": "46850a3ff2ecd4d6baeda23bee5fc6e7c0644a558032046a4a966cb602a7abd0",
+  "code_sha256": {
+    "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390"
+  },
+  "protocol": {
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "epochs": 20,
+    "batch_size": 512,
+    "learning_rate": 0.05,
+    "momentum": 0.0,
+    "threshold": 0.5,
+    "max_grad_norm": 1.0,
+    "accountant": "rdp",
+    "delta_rule": "1 / (10 * n_train)",
+    "secure_mode": false,
+    "cpu_threads": 4
+  },
+  "initialization_sha256": "5203dfd5d8084f085a3a99ed1deb5700bd736bfce3e1d34ba1bb23f1885ddf89",
+  "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+  "feature_signature": "63b378e6a6edb4367db6c4e5b08f348420bfdf3978539e25ab0e87910e51beba",
+  "input_dimension": 87,
+  "n_train": 151320,
+  "n_development": 30264,
+  "target_epsilon": null,
+  "epsilon": null,
+  "delta": null,
+  "noise_multiplier": 0.0,
+  "clipping_norm": null,
+  "private_training_mechanism": false,
+  "secure_mode": null,
+  "privacy_scope": "Per-run individual training records conditional on fixed public auxiliary data; releases compose",
+  "non_private_control": true,
+  "epochs": 20,
+  "steps": 5920,
+  "accounted_steps": 0,
+  "sampling": "shuffled without replacement",
+  "sample_rate": null,
+  "expected_batch_normalizer": null,
+  "gradient_normalization": "actual-batch mean",
+  "private_sampling_noise_rng_exported": false,
+  "nonprivate_sampler_seed": 2027,
+  "selection": "fixed final epoch",
+  "test_evaluated": false,
+  "overall": {
+    "n": 30264,
+    "tp": 14766,
+    "tn": 8066,
+    "fp": 4946,
+    "fn": 2486,
+    "accuracy": 0.7544277028813111,
+    "balanced_accuracy": 0.7378950490260681,
+    "positive_rate": 0.5700502246893999,
+    "selection_rate": 0.6513349193761565,
+    "tpr": 0.8559007651286807,
+    "fpr": 0.38011066707654473,
+    "ppv": 0.7490868506493507,
+    "npv": 0.7644048521607278,
+    "min_conditional_count": 10552,
+    "bce": 0.5225406885147095,
+    "roc_auc": 0.8046920487849453
+  },
+  "gaps": {
+    "RAC1P": {
+      "accuracy_gap": 0.3267326732673267,
+      "independence": 0.7280994240678994,
+      "tpr_gap": null,
+      "fpr_gap": 0.48377358490566036,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": 0.2647058823529411,
+      "sufficiency": null
+    },
+    "RAC1P_SEX": {
+      "accuracy_gap": 0.3366336633663366,
+      "independence": 0.748125,
+      "tpr_gap": null,
+      "fpr_gap": 0.5358910891089109,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": 0.3157894736842105,
+      "sufficiency": null
+    },
+    "SEX": {
+      "accuracy_gap": 0.06053954332492961,
+      "independence": 0.0034786212119138904,
+      "tpr_gap": 0.000642395930780526,
+      "fpr_gap": 0.09252615421377575,
+      "separation": 0.09252615421377575,
+      "ppv_gap": 0.11338558848553282,
+      "npv_gap": 0.0380583602551785,
+      "sufficiency": 0.11338558848553282
+    }
+  },
+  "headline_race_groups": [
+    "1",
+    "2",
+    "6",
+    "8",
+    "9"
+  ],
+  "headline_race_min_n": 500,
+  "headline_race_gaps": {
+    "accuracy_gap": 0.02020865139949113,
+    "independence": 0.2054327574012328,
+    "tpr_gap": 0.10952842153810682,
+    "fpr_gap": 0.2171069182389937,
+    "separation": 0.2171069182389937,
+    "ppv_gap": 0.023111998042689486,
+    "npv_gap": 0.03953944850531077,
+    "sufficiency": 0.03953944850531077
+  },
+  "seconds": 18.792203299934044,
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "opacus": "1.6.0"
+  }
+}

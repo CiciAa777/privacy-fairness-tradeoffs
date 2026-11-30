@@ -1,0 +1,11 @@
+feature_policy,model_seed,status,epsilon_bound,delta_bound,bound_scope
+lfr_az0,42,completed,0.9991596010919738,6.608511763150938e-07,completed full schedule
+lfr_az0,123,completed,0.9991596010919738,6.608511763150938e-07,completed full schedule
+lfr_az0,285,completed,0.9991596010919738,6.608511763150938e-07,completed full schedule
+lfr_az0,2026,completed,0.9991596010919738,6.608511763150938e-07,completed full schedule
+lfr_az0,2027,completed,0.9991596010919738,6.608511763150938e-07,completed full schedule
+lfr_az10,42,completed,0.9991596010919738,6.608511763150938e-07,completed full schedule
+lfr_az10,123,completed,0.9991596010919738,6.608511763150938e-07,completed full schedule
+lfr_az10,285,completed,0.9991596010919738,6.608511763150938e-07,completed full schedule
+lfr_az10,2026,completed,0.9991596010919738,6.608511763150938e-07,completed full schedule
+lfr_az10,2027,completed,0.9991596010919738,6.608511763150938e-07,completed full schedule

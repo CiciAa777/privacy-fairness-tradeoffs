@@ -1,0 +1,7 @@
+feature_policy,metric,mean,std,valid_seeds,completed_seeds
+lfr_az0,change_in_privacy_accuracy_loss_pp,-1.9647105471847781,0.732236075726943,5,5
+lfr_az0,raw_accuracy_loss_pp,1.9052339413164199,0.7129371405958193,5,5
+lfr_az0,transformed_accuracy_loss_pp,-0.059476605868358234,0.07756208428697767,5,5
+lfr_az10,change_in_privacy_accuracy_loss_pp,-1.7578641289981545,0.7725001162311163,5,5
+lfr_az10,raw_accuracy_loss_pp,1.9052339413164199,0.7129371405958193,5,5
+lfr_az10,transformed_accuracy_loss_pp,0.1473698123182654,0.06443722577696187,5,5

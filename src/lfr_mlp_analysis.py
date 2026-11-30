@@ -41,6 +41,10 @@ def collect(config):
                 rows.append(row);g=pd.read_csv(folder/'group_metrics.csv',dtype={'group':str})
                 groups.append(g.assign(**identity));records.append((folder,s,policy))
     frame,group=pd.DataFrame(rows),pd.concat(groups,ignore_index=True)
+    # JSON null fairness gaps must stay numeric NaN, including columns undefined
+    # for every seed. This also keeps independent scalar comparisons well-defined.
+    for column in metric_rates(frame)+['bce','roc_auc']:
+        frame[column]=pd.to_numeric(frame[column],errors='raise')
     assert len(frame)==45 and len(group)==45*29
     for seed in config['seeds']:
         matched=[s for _,s,_ in records if s['model_seed']==seed]

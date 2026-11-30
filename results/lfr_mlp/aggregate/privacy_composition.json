@@ -1,0 +1,15 @@
+{
+  "new_private_attempts": 10,
+  "new_completed_private_models": 10,
+  "new_basic_composition_epsilon": 9.991596010919737,
+  "new_basic_composition_delta": 6.608511763150939e-06,
+  "with_controlled_v2_and_historical_epsilon": 152.9720329545425,
+  "with_controlled_v2_and_historical_delta": 2.8416600581549035e-05,
+  "prior_controlled_private_models": 30,
+  "prior_historical_private_models": 3,
+  "includes_all_reserved_or_failed_attempts": true,
+  "whole_repository_private": false,
+  "public_auxiliary_assumption": true,
+  "private_rng_exported": false,
+  "note": "Conservative basic composition of model-training bounds; public LFR/EO add no private releases. Nonprivate models/audits are not DP releases."
+}

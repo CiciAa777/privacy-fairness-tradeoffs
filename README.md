@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **60 baseline/control runs, 60 EO fits and 24 public-reference pilot fits are complete.** Both approved full-reference LFR refits passed their quality gates; the 30-model downstream comparison is now running. ACSIncome and a new clipping sweep remain deferred. See [findings.md](findings.md) and [plan.md](plan.md).
+A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **The 30-model downstream LFR comparison is complete**, alongside the 60 original baseline/control runs and 60 EO fits. LFR reduces the extra SGD-to-DP accuracy loss, with slightly lower mean absolute DP accuracy and mixed fairness/group effects. Read the [latest five-seed findings](findings.md#8-five-seed-downstream-lfr-mlps-completed-november-30). New clipping norms, additional datasets and final-test evaluation remain unexecuted; see [plan.md](plan.md).
 
 Read only these four notes:
 
@@ -80,7 +80,7 @@ The completed three-initialization reference-only follow-up uses the same frozen
 .\.venv\Scripts\python.exe scripts/run_lfr_stability.py --stage verify
 ```
 
-Configuration: `configs/lfr_reference_stability.json`; results: `results/lfr_reference_stability/`. Means/sample SD describe LFR initialization variation; paired changes compare weight 10 minus weight 0 within K/seed/group. Three of six weight-10 fits collapsed despite SciPy success flags; all six weight-0 controls met the gradient tolerance. Undefined rates retain valid-initialization counts. Original pilot records remain untouched; rerunning skips matching completed fits, including collapsed ones. The subsequent warm-start check is completed below. Full-reference refits and private MLP training remain a separate review stage.
+Configuration: `configs/lfr_reference_stability.json`; results: `results/lfr_reference_stability/`. Means/sample SD describe LFR initialization variation; paired changes compare weight 10 minus weight 0 within K/seed/group. Three of six weight-10 fits collapsed despite SciPy success flags; all six weight-0 controls met the gradient tolerance. Undefined rates retain valid-initialization counts. Original pilot records remain untouched; rerunning skips matching completed fits, including collapsed ones. The subsequent warm-start and downstream MLP stages are completed below.
 
 ## Approved reference-only warm starts
 
@@ -92,11 +92,11 @@ The completed stage ran six new weight-10 fits initialized from the converged sa
 .\.venv\Scripts\python.exe scripts/run_lfr_warm_start.py --stage verify
 ```
 
-Results are in `results/lfr_reference_warm_start/`; both earlier studies remain untouched. None of the six warm starts collapsed; K=10 internal-head accuracy is 75.61 +/- 0.02% and sex independence 0.12 +/- 0.11 pp across three inherited source initializations. Sex separation/sufficiency worsen versus the matched weight-0 controls. All six stop on relative loss reduction without meeting gtol, so no global optimum is claimed. Source-checkpoint hashes and preceding weight-0 fitting work are recorded. Paired summaries compare warm starts with both controls and random starts. No private MLP/full-reference refit stage exists in this runner. Review the proposed 30-model downstream grid in the plan before execution.
+Results are in `results/lfr_reference_warm_start/`; both earlier studies remain untouched. None of the six warm starts collapsed; K=10 internal-head accuracy is 75.61 +/- 0.02% and sex independence 0.12 +/- 0.11 pp across three inherited source initializations. Sex separation/sufficiency worsen versus matched weight-0 controls. All six stop on relative loss reduction without meeting gtol, so no global optimum is claimed. Source-checkpoint hashes and preceding fitting work are recorded. These are public-head diagnostics; the separate completed 30-model downstream comparison is below.
 
 ## Approved downstream LFR-MLP comparison
 
-The user approved full-reference K=10/Az0 and warm Az10 refits, followed by SGD, clipped/no-noise and DP epsilon1 at C=1 over five MLP seeds:30 runs, including10 new private releases. Configuration: `configs/lfr_mlp.json`. Original training/architecture/splits/labels are preserved; development-only evaluation. Public source-fit gates must pass before downstream data is loaded. Earlier results remain frozen.
+The completed stage used full-reference K=10/Az0 and warm Az10 refits, followed by SGD, clipped/no-noise and DP epsilon1 at C=1 over five MLP seeds: 30 runs, including 10 new private releases. Configuration: `configs/lfr_mlp.json`. Both public source-fit gates passed before downstream access. Original architecture/training/splits/labels are preserved; development-only evaluation. Earlier results remain frozen.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/run_lfr_mlp.py --stage prepare
@@ -107,6 +107,8 @@ The user approved full-reference K=10/Az0 and warm Az10 refits, followed by SGD,
 ```
 
 The two feature policies may be run in independent processes using `--policy lfr_az0` / `--policy lfr_az10`; each uses four CPU threads and separate output/attempt records. Completed matching models are skipped. A private attempt with no completed summary blocks automatic retraining; recover/review its existing state and privacy cost first. Cache matrices, model checkpoints and row-level scores remain local/Git-ignored. Summarize/verify/figure commands require all 30 downstream runs; they never train or evaluate the final test set. Raw-feature comparisons reuse the 15 existing primary models with matching methods/seeds.
+
+All 40 tests and the full verification passed: 30 saved checkpoints, four transformed matrices and all 10 accountant records reconstructed; all 1,001 older result/cache files unchanged. See [numeric tables](results/lfr_mlp/aggregate/), [privacy composition](results/lfr_mlp/aggregate/privacy_composition.json), [accuracy/DP-cost figure](results/lfr_mlp/report_assets/accuracy_and_privacy_cost.png), and [all four DP fairness gaps](results/lfr_mlp/report_assets/dp_fairness_gaps.png). Verification needs the ignored local caches/checkpoints/scores; published tables and figures can be read from a fresh clone. A reproducibility check skips all 30 completed fits and adds no private attempt.
 
 ## Overleaf workflow
 

@@ -1,15 +1,17 @@
 """Scientific plots from completed five-seed LFR MLP aggregates; no training."""
 import json
+import os
 from pathlib import Path
 import sys
 
+ROOT=Path(__file__).resolve().parents[1]
+os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'tmp/matplotlib'))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from src.controlled_data import json_write,sha
 
@@ -74,6 +76,7 @@ def main():
     fig.tight_layout(rect=(0,.09,1,.89));fig.savefig(out/'dp_fairness_gaps.png',dpi=200);plt.close(fig)
     json_write(out/'provenance.json',dict(source_sha256={n:sha(aggregate/n) for n in
         ['metrics_mean_std.csv','method_changes_mean_std.csv','completion.json']},
+        builder_sha256=sha(Path(__file__)),
         seed_count=5,error_bars='sample SD ddof1',development_only=True,training_executed=False,
         assets=['accuracy_and_privacy_cost.png','dp_fairness_gaps.png']))
     print(f'Saved two scientific figures to {out}',flush=True)

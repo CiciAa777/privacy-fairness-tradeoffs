@@ -1,6 +1,6 @@
 # Findings: privacy, group outcomes and clipping
 
-**November 30 update:** EO is complete; [see its intervention results](#4-equalized-odds-intervention-completed-november-30). Random-start LFR collapsed in 3/6 stability fits; six warm starts avoided collapse. Both full-reference refits subsequently passed quality gates, and the approved 30-model downstream MLP grid is now running. Downstream conclusions will use all five MLP seeds; the public-head results below remain separately labeled.
+**November 30 update:** the [30-model downstream LFR comparison is complete](#8-five-seed-downstream-lfr-mlps-completed-november-30), alongside the [EO comparison](#4-equalized-odds-intervention-completed-november-30). LFR greatly reduces the extra SGD-to-DP accuracy loss, but does not improve mean absolute DP accuracy here. Sex independence improves strongly, while other fairness criteria/group outcomes remain mixed. Sections5-7 are historical public-head tuning diagnostics, not the final MLP results.
 
 **Baseline and EO evidence:** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values below are sample SD across seeds. The separately labeled LFR studies use reference-only evaluation: one initialization in the pilot, three source initializations in the stability/warm-start checks. Rates are percent; differences and gaps are percentage points (pp). See [project_log.md](project_log.md) for settings/definitions and [plan.md](plan.md) for remaining work.
 
@@ -179,7 +179,7 @@ Only **K=5/Az=0** meets the prespecified projected-gradient tolerance 1e-5. K=10
 
 **Pilot recommendation, subsequently approved and completed below:** run a prespecified reference-only stability check over more LFR initializations and a revised optimization budget, retaining Az=0 and Az=10. K=5/Az=10 was a candidate to investigate, not a selected final model. Retain Az=50 as documented pilot failures. Compare K using prediction/reconstruction/assignment diagnostics rather than weighted loss alone, because the fairness loss averages over K.
 
-The eventual user preference is matched five-seed SGD, clipped/no-noise control and DP epsilon=1 at C=1. Full-reference LFR refits and that private training stage remain **unexecuted pending review**. No conclusion about whether LFR mitigates DP-induced disparities can be drawn yet. Reconstruction changes feature norms/variance, so the clipping-only control remains necessary.
+At this pilot checkpoint, the planned five-seed downstream comparison was still pending. It is now completed in Section8. Reconstruction changes feature norms/variance, so the representation-only and clipping-only controls remain necessary.
 
 **Verification:** 25 tests passed, independent NumPy equations verified each fitted objective, 12 split metric sets and 4,872 group statistics were reconstructed from saved prototype parameters, and all 744 pre-existing source artifacts were unchanged. The same initialization is reused across weights within K; true ESR==1 labels are preserved. No private training release, development evaluation or final-test access was added.
 
@@ -233,7 +233,7 @@ The absolute-value fairness penalty is nonsmooth, so the reported ordinary-gradi
 
 **Stability-study recommendation, subsequently approved and completed below:** initialize each weight-10 fit from its converged same-K/same-seed weight-0 parameters. Reuse the six existing controls and run six new reference-only fits, keeping K, seeds, split, objective, bounds, tolerances and 2000/10000 limits fixed. This is an optimization variant rather than AIF360's default random initialization; the original failures remain recorded above.
 
-No full-reference refit or downstream MLP training has started, and no claim about mitigating DP-related harm is supported yet. If a useful LFR protocol is selected later, the preferred downstream comparison remains SGD, clipped/no-noise control and DP epsilon1 at C=1 with five matched MLP seeds, subject to its own review.
+At this stability checkpoint no full-reference refit or downstream MLP training had started. The later warm-start and five-seed MLP results are reported separately below; the cold-start failures alone did not establish an effect on DP-related harm.
 
 **Validation:** 28 tests passed; 24 split metric sets, 9,744 group statistics, 696 independent group confusion matrices, 3,760 mean/SD statistics, 3,264 paired changes and four seed 42 trajectory prefixes were verified. All 805 pre-existing result/reference artifacts, including all 61 first-pilot files, remain unchanged. All true labels and disjoint reference split IDs were checked. Zero new private training releases or development/calibration/test evaluations were added.
 
@@ -298,14 +298,88 @@ All six fits stop on relative loss reduction after 35-145 additional iterations;
 
 Additional warm fitting/diagnostics total 50.03 seconds. Each fit also benefits from its prior Az0 optimization; the comparison does not hold total optimization work equal to the earlier random-start fits. The only procedural change in the fairness stage is the starting parameter vector; no scaling/objective/budget change or private data is introduced.
 
-**Recommended next stage, not executed:** freeze K=10, Az={0,10}, common public source seed42; fit Az0 on the full public reference then warm-start Az10 from it. Check representation quality before training. If approved, compare SGD, Poisson clipped/no-noise and DP epsilon1 at C=1 with the existing five MLP seeds (30 MLP runs, including 10 new private releases). Use the same 87-column reconstruction and original true labels, training schedule and development-only evaluation. No additional public optimizer search is proposed; review the concrete settings in the plan before execution. Final-test evaluation remains later.
+**Warm-start follow-up, subsequently approved and completed below:** K=10, Az={0,10}, common public source seed42; full-reference Az0 then warm Az10, followed by SGD, clipped/no-noise and DP epsilon1 at C=1 across five MLP seeds. Final-test evaluation remains later.
 
 **Verification:** 32 tests passed. Six exact source checkpoints, 12 reconstructed metric sets, 4,872 group statistics, 348 independent group confusion matrices, 5,640 mean/SD statistics and 6,528 paired changes were checked. All 931 pre-existing result/reference files, including 187 earlier LFR-study artifacts, remain unchanged. Original labels and disjoint reference IDs were checked; zero downstream MLP runs, new private releases or development/calibration/test evaluations occurred.
 
 Evidence: [all three variants' seed metrics](results/lfr_reference_warm_start/aggregate/seed_metrics.csv), [mean/SD tables](results/lfr_reference_warm_start/aggregate/metrics_mean_std.csv), [group rates](results/lfr_reference_warm_start/aggregate/group_mean_std.csv), [paired comparisons](results/lfr_reference_warm_start/aggregate/paired_changes_mean_std.csv), [optimizer diagnostics](results/lfr_reference_warm_start/aggregate/optimization.csv), [completion](results/lfr_reference_warm_start/aggregate/completion.json), and [verification](results/lfr_reference_warm_start/validation.json).
 
+## 8. Five-seed downstream LFR MLPs: completed November 30
+
+**All 30 approved MLPs completed; zero collapses.** Two full-reference transforms (K10, source seed 42, Ax0.01/Ay1, Az0 or warm Az10) passed their prespecified quality gates before downstream data was loaded. Each reconstructed 87-column representation was used for SGD, Poisson clipped/no-noise and DP epsilon 1 at C=1, with model seeds 42/123/285/2026/2027. Architecture87 -> 64 -> 32 -> 1,20 epochs, lr0.05/momentum0, batch512, threshold0.5/final epoch and original assignments/true ESR==1 labels are unchanged. Results use the same30,264 development people as the raw-feature/EO comparisons, not the pilot reference holdout. The15 matching raw-feature models are reused, not retrained.
+
+The public transforms are fixed across the five MLP seeds. Mean +/- sample SD therefore measures MLP initialization/sampling/noise variation conditional on one selected public transform, not total LFR-fitting uncertainty or a confidence interval. Raw means original include_sensitive features; Rep0 means LFR representation-only control (Az0); LFR10 means warm, sex-targeted LFR (Az10).
+
+### Smaller privacy loss does not imply higher private accuracy
+
+Accuracies are%; the final column is paired SGD-minus-DP accuracy in pp, positive meaning additional DP harm.
+
+| Input pipeline | SGD accuracy | Clipped/no-noise accuracy | DP epsilon 1 accuracy | Additional DP accuracy loss |
+| --- | --- | --- | --- | --- |
+| Raw | 77.42 +/- 0.55 | 75.51 +/- 0.35 | 75.52 +/- 0.34 | 1.91 +/- 0.71 |
+| Rep0 | 75.27 +/- 0.07 | 75.33 +/- 0.03 | 75.33 +/- 0.03 | -0.06 +/- 0.08 |
+| LFR10 | 75.42 +/- 0.06 | 75.27 +/- 0.02 | 75.27 +/- 0.03 | 0.15 +/- 0.06 |
+
+LFR10 reduces the additional SGD-to-DP accuracy loss from 1.91 to 0.15 pp, a paired change of **-1.76 +/- 0.77 pp**. However, its SGD accuracy is about 2 pp below the raw SGD baseline, and its **absolute DP accuracy is lower in mean**:75.52 -> 75.27%, paired change **-0.25 +/- 0.35 pp**. Do not interpret the reduced privacy gap as improved private utility. Rep0 already removes the mean accuracy penalty, so the fairness penalty is not necessary for that result. Rep0's small negative loss is a finite five-seed observation, not evidence that privacy generally improves accuracy.
+
+Clipped/no-noise and DP remain nearly identical within each representation (DP-minus-clipped accuracy about 0.00 pp). The raw-feature race separation rise under privacy, **16.72 -> 31.24 pp**, becomes **19.95 -> 19.99 pp** for Rep0 and **22.39 -> 22.68 pp** for LFR10. Thus the representation changes the observed clipping/DP trade-off, but also changes the non-private reference point. This is not a proof of a per-example gradient mechanism.
+
+![Accuracy and extra DP cost](results/lfr_mlp/report_assets/accuracy_and_privacy_cost.png)
+
+### All four fairness gaps under DP epsilon 1
+
+Smaller gaps mean closer parity; all values below are mean per-seed gaps in pp, defined for 5/5 seeds. Sex-targeted LFR is not a joint race/sex constraint.
+
+| Sex criterion | Raw | Rep0 | LFR10 |
+| --- | --- | --- | --- |
+| Accuracy parity | 6.17 | 6.00 | 6.14 |
+| Independence | 6.45 | 12.65 | **0.15** |
+| Separation | **5.03** | 10.66 | 9.14 |
+| Binary sufficiency | 8.72 | **6.60** | 11.19 |
+
+| Fixed-five race criterion | Raw | Rep0 | LFR10 |
+| --- | --- | --- | --- |
+| Accuracy parity | 4.91 | 2.40 | **2.32** |
+| Independence | 25.26 | **18.05** | 20.66 |
+| Separation | 31.24 | **19.99** | 22.68 |
+| Binary sufficiency | **4.28** | 4.50 | 4.37 |
+
+Against the same-representation Rep0 control, LFR10 changes sex independence by **-12.49 +/- 0.33 pp** with a small accuracy cost **-0.06 +/- 0.05 pp**. But sex sufficiency worsens **+4.58 +/- 0.05 pp** and race separation worsens **+2.69 +/- 0.53 pp**. Against raw DP, LFR10 improves sex independence and race separation but worsens sex separation/sufficiency. Much of the race improvement is already present with representation-only preprocessing.
+
+![DP fairness gaps across the three input pipelines](results/lfr_mlp/report_assets/dp_fairness_gaps.png)
+
+### Which groups benefit or lose?
+
+All rows use the same development people. Accuracy columns are%; changes are paired LFR10-minus-raw DP accuracy in pp.
+
+| Group (n) | Raw DP | Rep0 DP | LFR10 DP | LFR10-minus-raw change |
+| --- | --- | --- | --- | --- |
+| Male (14,826) | 78.67 | 78.39 | 78.40 | -0.26 +/- 0.62 |
+| Female (15,438) | 72.49 | 72.40 | 72.26 | -0.23 +/- 0.11 |
+| White alone (18,889) | 75.98 | 75.71 | 75.47 | -0.52 +/- 0.30 |
+| Black alone (1,500) | 78.04 | 75.88 | 76.43 | -1.61 +/- 0.48 |
+| Asian alone (5,017) | 74.93 | 75.43 | 75.32 | +0.39 +/- 0.42 |
+| Some Other Race alone (3,299) | 73.13 | 73.48 | 74.11 | +0.98 +/- 0.58 |
+| Two or More Races (1,179) | 74.93 | 73.89 | 74.49 | -0.44 +/- 0.63 |
+
+The Black-alone/Some Other Race-alone FPR difference narrows from **26.61% versus 57.86%** under raw DP to **28.05% versus 50.73%** under LFR10 DP. This raises Black-alone FPR while reducing Some Other Race-alone FPR; the two groups' accuracy changes have opposite signs. Relative to Rep0, the fairness penalty raises Black-alone accuracy by 0.55 pp, yet it remains1.61 pp below raw DP. The reference pipeline matters.
+
+The sex mechanism is also mixed. Rep0 male/female selection rates are 72.96%/60.31%; LFR10 gives 66.98%/66.84%. Male TPR/FPR change91.72%/42.94% -> 86.87%/35.15%; female TPR/FPR change81.06%/37.24% -> 87.14%/44.28%. Similar positive-prediction rates coexist with different false-positive rates. All nine races and 18 intersections remain in the CSVs; tiny/undefined conditional rates are preserved rather than pooled or replaced with zero.
+
+For context, the completed sex-EO comparison has accuracy 73.63%, sex independence 3.25 pp and sex separation 0.78 pp, versus 75.27%,0.15 pp and 9.14 pp for LFR10. LFR10 retains more mean accuracy and closer independence; EO gives closer separation. EO metrics use exact expected counts for randomized decisions; LFR uses the fixed0.5 threshold. Neither intervention is uniformly best across these criteria.
+
+### Accounting, checks and limits
+
+All 10 new private runs have epsilon **0.9991596011**, delta **6.608511763e-7**, sigma 1.4111328125, q 1/296,5,920 accounted steps and expected-batch normalizer 511 at C=1. Exactly10 attempts were reserved/completed, with no failed/repeated private attempts or exported private RNG state. New-model conservative basic composition is **epsilon 9.9915960109, delta 6.608511763e-6**; including the existing controlled/historical releases gives **epsilon 152.9720329545, delta 2.841660058e-5**. These are model-training bounds under fixed public-auxiliary assumptions; the entire repository is not a DP release.
+
+Verification passed:40 tests; four reconstructed transform/split matrices; all 30 checkpoint predictions;870 independent group confusion matrices;5,220 rate checks;10 accountant checks;8,343 aggregate rows and 21,870 paired statistics. All 1001 pre-existing result/cache artifacts remain unchanged. The30 new run durations sum to 1,585.16 seconds; the two policy workers overlapped. No final-test or new calibration evaluation occurred. Figures were visually inspected.
+
+These results cover only epsilon 1/C1 and one selected public transform per weight. Public-head tuning uncertainty is separate from the five MLP seeds. No new privacy-budget sweep, clipping-norm sweep, additional dataset or final-test result is claimed. Review these trade-offs before approving another training stage.
+
+Evidence: [seed metrics](results/lfr_mlp/aggregate/seed_metrics.csv), [mean/SD tables](results/lfr_mlp/aggregate/metrics_mean_std.csv), [group rates/counts](results/lfr_mlp/aggregate/group_mean_std.csv), [paired pipeline effects](results/lfr_mlp/aggregate/policy_changes_mean_std.csv), [changes in privacy accuracy loss](results/lfr_mlp/aggregate/privacy_loss_difference_mean_std.csv), [privacy composition](results/lfr_mlp/aggregate/privacy_composition.json), and [verification](results/lfr_mlp/validation.json).
+
 ## Limits and supporting records
 
-One task/state/year, five base-model seeds, development-only baseline/EO evaluation, fixed C=1/architecture/threshold, and omitted tiny groups in headline race gaps limit generalization. LFR has a one-initialization public pilot and three-source-initialization random/warm checks on the same reference holdout, not five-seed downstream results. Public tuning repeatedly uses this reference holdout; it is not an independent final evaluation. No final-test results exist. Public auxiliary-data assumptions and household overlap restrict the privacy interpretation; the repository as a whole is not a private release.
+One task/state/year, five MLP seeds and development-only evaluation limit generalization. The LFR downstream comparison fixes epsilon 1/C1 and public source seed 42; its earlier reference-only fitting checks are a different uncertainty source. Public tuning repeatedly used the reference holdout; it is not an independent final evaluation. Final test, new clipping norms and more datasets remain unexecuted. Public auxiliary-data assumptions and household overlap restrict the privacy interpretation; the repository as a whole is not a private release.
 
-Baseline detail remains in [controlled CSVs](results/controlled_v2/aggregate/) and [per-run records](results/controlled_v2/runs/); intervention detail is in [EO CSVs](results/fairness_interventions/aggregate/), [LFR pilot CSVs](results/lfr_reference_pilot/aggregate/), [LFR stability CSVs](results/lfr_reference_stability/aggregate/) and [warm-start CSVs](results/lfr_reference_warm_start/aggregate/). The [current progress report](reports/progress_report/ECE285_progress_report.pdf) and the user-edited [Overleaf ZIP](reports/progress_report/ECE285_progress_report_overleaf.zip) are separate submission artifacts. This is the one maintained findings note; aggregation/figure scripts do not recreate old findings/log documents.
+Baseline detail remains in [controlled CSVs](results/controlled_v2/aggregate/); intervention detail is in [EO CSVs](results/fairness_interventions/aggregate/), [public LFR pilot records](results/lfr_reference_pilot/aggregate/), [stability checks](results/lfr_reference_stability/aggregate/), [warm-start checks](results/lfr_reference_warm_start/aggregate/) and [downstream MLP CSVs](results/lfr_mlp/aggregate/). The [progress report](reports/progress_report/ECE285_progress_report.pdf) and user-edited [Overleaf ZIP](reports/progress_report/ECE285_progress_report_overleaf.zip) remain separate submission artifacts. This is the one maintained findings note; scripts do not recreate extra narrative logs.

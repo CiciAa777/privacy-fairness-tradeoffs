@@ -1,0 +1,32 @@
+{
+  "new_MLP_runs": 30,
+  "expected_MLP_runs": 30,
+  "reused_raw_feature_models": 15,
+  "new_private_models": 10,
+  "seeds": [
+    42,
+    123,
+    285,
+    2026,
+    2027
+  ],
+  "policies": [
+    "lfr_az0",
+    "lfr_az10"
+  ],
+  "methods": [
+    "sgd",
+    "poisson_clipped",
+    "dp_epsilon_1"
+  ],
+  "training_people": 151320,
+  "development_people": 30264,
+  "epochs": 20,
+  "steps_per_run": 5920,
+  "decision_collapses": 0,
+  "final_test_or_calibration_evaluated": false,
+  "public_transforms_fixed": true,
+  "original_Y_and_assignments_preserved": true,
+  "uncertainty": "Mean/sample SD ddof1 over five initialization-matched MLP seeds; DP sampling/noise fresh per model; not confidence intervals",
+  "comparison": "Absolute utility, fair-versus-representation-only effects, matched DP-minus-SGD effects, and raw-reference changes in privacy accuracy loss"
+}

@@ -1,0 +1,16 @@
+{
+  "source_sha256": {
+    "metrics_mean_std.csv": "6456c957481bc93e5e88a452a7cadcdf3891d9c5757510a0e1c57a3cd899a4c6",
+    "method_changes_mean_std.csv": "8551e40f04730b89fc0bb4ff1c25bb06d6c0dccbc82864c239760d74f8d8379f",
+    "completion.json": "986617ea963d2a54830b4b2e2995897cc93f703ef85959cba89a03030952f617"
+  },
+  "builder_sha256": "ff649d75f5db1933840a0a16d5f66279b8f94cf9f42e10ec49a8b0253c8de903",
+  "seed_count": 5,
+  "error_bars": "sample SD ddof1",
+  "development_only": true,
+  "training_executed": false,
+  "assets": [
+    "accuracy_and_privacy_cost.png",
+    "dp_fairness_gaps.png"
+  ]
+}
