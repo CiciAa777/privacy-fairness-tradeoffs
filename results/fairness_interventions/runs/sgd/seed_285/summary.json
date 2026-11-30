@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "run_signature": "7eb9198a70ebe8a7982939b4d20f849b17fad88e32c6dfc3e471c089ee2d006e",
+  "feature_policy": "include_sensitive",
+  "method": "sgd",
+  "model_seed": 285,
+  "variants": [
+    "original",
+    "global_threshold",
+    "eo_sex",
+    "eo_supported_race"
+  ],
+  "source_hashes": {
+    "summary.json": "083a6e8660afc78f2ca261387a576161329856080702b6022f2ad28fb567e574",
+    "model.pt": "01a17c9a45ae88c4eb9c3edc5e11588ef348ed0f894adca3e4c675ff90e3042a",
+    "development_predictions.csv": "dc9d496229cbeda1c14f732fdd1de8e0428521c9b3e5d860373f6f757aa45bf2"
+  },
+  "signatures": {
+    "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+    "feature_signature": "2e4e180e64ecb83e916fed8df1d67d489c89d80fc64f06237fe56de15c138e0c",
+    "calibration_metadata_sha256": "0a43d4fc8ff6e8c4b4b50ac65622da47d10040c5f70f20bae55920f06f660507",
+    "calibration_row_ids_sha256": "60828982940aabca54f6bdc2b4add1c7067b3f92d5f682d135c532e15a28a1d1",
+    "development_row_ids_sha256": "258ab6a864e7574ff19fdff3b576025fc8d28f73340891b9426d32136f902f8c",
+    "reference_preprocessor_sha256": "a2acd46a3849e6ddc30386b93894b8c5176bd3d63faa9c61237db272f47a9cd8"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.0",
+    "fairlearn": "0.15.0"
+  },
+  "seconds": 0.6499578999355435,
+  "base_model_epsilon": null,
+  "base_model_delta": null,
+  "new_training_executed": false,
+  "test_evaluated": false,
+  "new_private_training_releases": 0,
+  "calibration_fit_only": true,
+  "evaluation": "metrics of expected confusion counts",
+  "rules_support_checked": true,
+  "serialized_rules_checked_against_pmf": true,
+  "output_sha256": {
+    "metrics.csv": "8ed45725baa945cd7bd188fc14410aab7cfa2f423beea8dc3c5539b9e0bd61c8",
+    "group_metrics.csv": "5558a8c1759431e8a072c6688f0c590b3fe2b2401461c23e9e0406603e33e9e8",
+    "rules.json": "1a16132cf075ecff3a6ce15e44b1f9daf349ce920a702ec22440ce6a3cf84954"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "run_signature": "33b38873b7ca439177c09b01768628be5499a1c089de0c518f42bad1947d7380",
+  "feature_policy": "include_sensitive",
+  "method": "dp_epsilon_8",
+  "model_seed": 285,
+  "variants": [
+    "original",
+    "global_threshold",
+    "eo_sex",
+    "eo_supported_race"
+  ],
+  "source_hashes": {
+    "summary.json": "b404f300939dd82d27a12d03d0e207d862214ba80e37a34d715be7dc693730fa",
+    "model.pt": "19771393dedfb7a8c6856749541ac402817cf54d7aa10f8294b8084caed4af22",
+    "development_predictions.csv": "15b070bd94d7c7bc80cb025846883e97e561167fa203f93bc0a1951c004795c5"
+  },
+  "signatures": {
+    "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+    "feature_signature": "2e4e180e64ecb83e916fed8df1d67d489c89d80fc64f06237fe56de15c138e0c",
+    "calibration_metadata_sha256": "0a43d4fc8ff6e8c4b4b50ac65622da47d10040c5f70f20bae55920f06f660507",
+    "calibration_row_ids_sha256": "60828982940aabca54f6bdc2b4add1c7067b3f92d5f682d135c532e15a28a1d1",
+    "development_row_ids_sha256": "258ab6a864e7574ff19fdff3b576025fc8d28f73340891b9426d32136f902f8c",
+    "reference_preprocessor_sha256": "a2acd46a3849e6ddc30386b93894b8c5176bd3d63faa9c61237db272f47a9cd8"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.0",
+    "fairlearn": "0.15.0"
+  },
+  "seconds": 0.6370338001288474,
+  "base_model_epsilon": 7.999650510019857,
+  "base_model_delta": 6.608511763150938e-07,
+  "new_training_executed": false,
+  "test_evaluated": false,
+  "new_private_training_releases": 0,
+  "calibration_fit_only": true,
+  "evaluation": "metrics of expected confusion counts",
+  "rules_support_checked": true,
+  "serialized_rules_checked_against_pmf": true,
+  "output_sha256": {
+    "metrics.csv": "182c4cecf839caa5ed57269d650344d2a6a34f5b94aeb6034697c4a4f9251399",
+    "group_metrics.csv": "977409abee7fb9d410b16f27737558c6b428254ab1140308e63e0a86d43bc23f",
+    "rules.json": "8a372ae25b8ff3eec64acf14688afd1211130772b6dc0207eb68cbb37f909027"
+  }
+}

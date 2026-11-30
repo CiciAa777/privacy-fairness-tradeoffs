@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **60 controlled runs completed; next priority: clipping-norm sensitivity and more Folktables tasks.**
+A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **60 baseline/control training runs and 60 EO post-processing fits are complete.** Next: review EO's group/accuracy trade-offs, then prepare a sex-targeted LFR grid for approval. ACSIncome and a new clipping sweep remain deferred. See [findings.md](findings.md) and [plan.md](plan.md).
 
 Read only these four notes:
 
@@ -40,6 +40,18 @@ On a **fresh clone only**, prepare/download data with `scripts/prepare_data.py`,
 ```
 
 The last three commands verify existing models/dev scores, regenerate numeric aggregates, and build figure/table assets respectively; they do not train or evaluate the final test set. They do not rewrite the maintained log/findings. See the plan before starting new work. The runner also supports `smoke`, `main`, and `controls`; completed matching runs are skipped. Changed protocol/source fingerprints are rejected. For stale `.running` locks, verify that the recorded process has ended before removing them. Never export private sampler/noise RNG state.
+
+## Approved EO experiment
+
+Configuration: `configs/fairness_interventions.json`. The completed stage reuses 30 primary-policy models, fits rules only on calibration, and evaluates development. It does not retrain the MLP or use test outcomes.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_fairness.py --stage run
+.\.venv\Scripts\python.exe scripts/run_fairness.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_fairness.py --stage verify
+```
+
+Completed matching runs are skipped. Outputs are under `results/fairness_interventions/`; row-level decision probabilities are ignored by Git. EO's expected-count summaries and paired method/intervention controls are described in the project log. Fairlearn 0.15.0 is pinned; its probability interface is independently checked against serialized rules. LFR needs separate review before execution.
 
 ## Overleaf workflow
 

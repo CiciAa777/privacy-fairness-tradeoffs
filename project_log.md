@@ -1,6 +1,8 @@
 # Project log
 
-Updated November 18, 2026. This is the single record of data processing, experimental settings, decisions and completed work. Read [findings.md](findings.md) for results and [plan.md](plan.md) for next steps.
+Updated November 30, 2026. This is the single record of data processing, experimental settings, decisions and completed work. Read [findings.md](findings.md) for results and [plan.md](plan.md) for next steps.
+
+**November 30 direction and outcome:** the user deferred ACSIncome and approved EO first on the existing five-seed Employment models, at C=1 with separate sex/supported-race targets. All 60 EO fits and 30 group-blind threshold controls are now complete. LFR remains a separate review stage; no LFR fitting, new MLP training, clipping sweep or final-test evaluation occurred. Calibration support was checked: both sexes and the five original headline races have both classes; RAC1P4 has one calibration positive and zero negatives.
 
 ## 1. Data and processing rules
 
@@ -99,7 +101,29 @@ Do not regenerate prepared splits over existing study data. Household overlap ex
 
 Completed evidence includes 12 public-reference smoke configurations, 13 unit tests, 30 accountant checks and 12 representative checkpoint/prediction reconstructions. Manual clipping-only updates match the zero-noise Opacus update. No private RNG states or raw per-example gradients are exported.
 
-**Main outcome:** unequal positive-prediction shifts and group accuracy losses; contrasting sex/race fairness effects; the large accuracy reduction is already present in the clipping-only control. Budget effects at fixed C=1 are much smaller, but not absent. The next priority is clipping-norm sensitivity and cross-task robustness, not a wider epsilon sweep. See [findings.md](findings.md).
+**Main outcome:** unequal positive-prediction shifts and group accuracy losses; contrasting sex/race fairness effects; the large accuracy reduction is already present in the clipping-only control. Budget effects at fixed C=1 are much smaller, but not absent. This baseline interpretation motivated clipping sensitivity; the November 30 choice prioritized EO first. Review the completed EO trade-offs before preparing LFR; additional datasets remain deferred. See [findings.md](findings.md).
+
+### EO stage completed November 30
+
+| Item | Implemented setting |
+| --- | --- |
+| Software / design | Fairlearn 0.15.0 ThresholdOptimizer; equalized_odds; maximize accuracy; prefit=True; grid_size=1000; flip=False |
+| Source models | Primary-policy SGD, Poisson-unclipped/clipped, DP epsilon1/4/8 at C=1; five seeds; 30 frozen models |
+| Fitting / evaluation | Fit rules on calibration 30,264; evaluate on development 30,264; no train/test matrices or test outcomes loaded |
+| Targets | Separate SEX={1,2} and RAC1P={1,2,6,8,9}; 60 fits |
+| Rare race fallback | Other races keep original 0.5-threshold decisions; 380 development people unchanged in race EO; no EO claim for them |
+| Controls | Original threshold 0.5; one group-blind accuracy-optimal calibration threshold per model (30 fits) |
+| Randomization | Metrics from exact expected confusion counts; no hard 0.5 threshold on EO probabilities; serialized rules independently match the pinned Fairlearn PMF |
+| Uncertainty | Same model/seed/people before and after; then mean and sample SD ddof1 over five base-model seeds |
+| Audits | Both sexes, all nine races, all 18 race-sex intersections, full rate components and all four gap criteria |
+| Validation | 20 tests; 30 original model predictions reproduced; 60 calibration equalities; 6,960 confusion checks; 1,920 aggregate checks; 547 old result files unchanged |
+| Privacy | Post-processing existing DP outputs with assumed-public calibration; inherited epsilon/delta unchanged; no new private training releases |
+
+Expected accuracy/TPR/FPR use linear expected counts. PPV/NPV are **ratios of expected counts**, not expectations of the realized random ratios. Calibration EO equality was verified; development parity was measured rather than assumed. Group-specific rules require protected-group membership when deployed. Original and calibrated baselines/controls remain non-private.
+
+Main result: DP1 accuracy 75.52% becomes 73.63% with sex EO (sex separation 5.03 -> 0.78 pp), or 73.02% with race EO (race separation 31.24 -> 3.49 pp). Some Other Race-alone gains 1.28 accuracy points under race EO, but Black-alone loses 6.31 and race sufficiency worsens. The matched SGD-minus-DP1 loss is 1.37 pp with sex EO versus 2.90 pp with race EO (original 1.91 pp). See the findings for paired SDs and group details. Review these trade-offs before choosing LFR hyperparameters.
+
+New records are under `results/fairness_interventions/`: per-model `rules.json`, metrics, group counts and inherited privacy metadata; aggregate per-seed/mean-SD tables; paired changes versus original/global rules; DP-versus-matched-SGD losses; and `validation.json`. Row-level calibration/development probabilities remain Git-ignored. The public-reference encoder is reused without refitting. The frozen base checkpoint/hash and saved development predictions are checked before each fit. Completed matching EO runs are resumable and differing source/config fingerprints are rejected.
 
 ## 3. Metrics, units and data locations
 
@@ -117,7 +141,7 @@ DP claims apply per model to individual training records conditional on fixed pu
 
 The old three private pilot releases had basic-composition epsilon 12.99822154032934 and delta 1.9825535289452814e-6. Their cost does not disappear when old files are deleted. [historical_pilot_reference.json](configs/historical_pilot_reference.json) preserves the bounds and the seed285 exclusion-baseline accuracy needed by active checks. Current aggregate composition includes separate v2-only and joint historical bounds.
 
-No LFR, EO, ACSIncome, clipping-norm sweep, ten-seed expansion, or final test evaluation has been completed yet.
+EO post-processing is complete as documented above. No LFR, ACSIncome, clipping-norm sweep, ten-seed expansion or final test evaluation has been completed.
 
 ## 5. Decisions and changes
 
@@ -129,6 +153,7 @@ No LFR, EO, ACSIncome, clipping-norm sweep, ten-seed expansion, or final test ev
 | Nov 18, `fbcc0cc` / `dfb290a` | Added paired group-rate analysis and verified report figures/tables |
 | Nov 18, `1ee6df6` | Created the original two-page progress-report source and package |
 | Nov 18, `21d50cf` | Saved the team's downloaded Overleaf edits unchanged |
+| Nov 30, approved EO | Completed 60 EO fits and 30 group-blind controls; retained frozen base results and updated findings; LFR awaits review |
 | Nov 18, cleanup | Consolidated notes into this log and findings.md; removed V0/obsolete generators; made C sensitivity and ACSIncome the next priorities |
 
 Tracked history, including the original proposal, processing codebook, reports and V0 settings, is recoverable from `21d50cf` (for example `git show 21d50cf:V0/SETTINGS.txt`, or inspect that commit on GitHub). No history was rewritten. Eight ignored V0 checkpoints/prediction files, which Git cannot recover, were SHA-256 checked into the local backup `E:/UCSD/ece/285/output/privacy-fairness-local-backups/v0_ignored_2026-11-18.zip` before removing V0. Current data, 60-run results and checkpoints remain in place.

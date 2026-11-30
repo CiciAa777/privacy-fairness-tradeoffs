@@ -1,0 +1,134 @@
+{
+  "global_threshold": 0.6273568272590637,
+  "global_calibration_accuracy": 0.7523129791171028,
+  "original_threshold": 0.5,
+  "targets": {
+    "sex": {
+      "column": "SEX",
+      "applied_groups": [
+        1,
+        2
+      ],
+      "rules": {
+        "1": {
+          "p0": 0.22430666666666713,
+          "p1": 0.7756933333333329,
+          "p_ignore": 0.12844106197900587,
+          "prediction_constant": 0.428,
+          "operation0": {
+            "operator": ">",
+            "threshold": 0.6341679990291595
+          },
+          "operation1": {
+            "operator": ">",
+            "threshold": 0.45325034856796265
+          }
+        },
+        "2": {
+          "p0": 0.20628571428570852,
+          "p1": 0.7937142857142915,
+          "p_ignore": 0.0,
+          "prediction_constant": 0.428,
+          "operation0": {
+            "operator": ">",
+            "threshold": 0.4685490131378174
+          },
+          "operation1": {
+            "operator": ">",
+            "threshold": 0.4582812190055847
+          }
+        }
+      },
+      "other_groups": "none",
+      "fitted_people": 30264,
+      "calibration_tpr_gap": 0.0,
+      "calibration_fpr_gap": 0.0
+    },
+    "supported_race": {
+      "column": "RAC1P",
+      "applied_groups": [
+        1,
+        2,
+        6,
+        8,
+        9
+      ],
+      "rules": {
+        "1": {
+          "p0": 0.02654601226993677,
+          "p1": 0.9734539877300632,
+          "p_ignore": 0.10444346905285111,
+          "prediction_constant": 0.451,
+          "operation0": {
+            "operator": ">",
+            "threshold": 0.3515450954437256
+          },
+          "operation1": {
+            "operator": ">",
+            "threshold": 0.293072909116745
+          }
+        },
+        "2": {
+          "p0": 0.9520125,
+          "p1": 0.04798749999999996,
+          "p_ignore": 0.12523327314098187,
+          "prediction_constant": 0.451,
+          "operation0": {
+            "operator": ">",
+            "threshold": 0.06914104893803596
+          },
+          "operation1": {
+            "operator": ">",
+            "threshold": 0.023919638246297836
+          }
+        },
+        "6": {
+          "p0": 0.02360479041916143,
+          "p1": 0.9763952095808386,
+          "p_ignore": 0.015955455759053952,
+          "prediction_constant": 0.451,
+          "operation0": {
+            "operator": ">",
+            "threshold": 0.8491685390472412
+          },
+          "operation1": {
+            "operator": ">",
+            "threshold": 0.6239668428897858
+          }
+        },
+        "8": {
+          "p0": 0.2066666666666551,
+          "p1": 0.7933333333333449,
+          "p_ignore": 0.0,
+          "prediction_constant": 0.451,
+          "operation0": {
+            "operator": ">",
+            "threshold": 0.8296149373054504
+          },
+          "operation1": {
+            "operator": ">",
+            "threshold": 0.8282116651535034
+          }
+        },
+        "9": {
+          "p0": 0.5020833333333334,
+          "p1": 0.49791666666666656,
+          "p_ignore": 0.06848132593117862,
+          "prediction_constant": 0.451,
+          "operation0": {
+            "operator": ">",
+            "threshold": 0.6482061445713043
+          },
+          "operation1": {
+            "operator": ">",
+            "threshold": 0.5416474640369415
+          }
+        }
+      },
+      "other_groups": "retain original model threshold0.5; audit but make no EO claim",
+      "fitted_people": 29868,
+      "calibration_tpr_gap": 0.0,
+      "calibration_fpr_gap": 1.6653345369377348e-16
+    }
+  }
+}

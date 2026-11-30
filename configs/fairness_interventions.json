@@ -1,0 +1,109 @@
+{
+  "status": "approved_for_EO_only",
+  "prepared_date": "2026-11-30",
+  "dataset": "existing_CA_2018_ACSEmployment",
+  "base_results_dir": "results/controlled_v2",
+  "feature_policy": "include_sensitive",
+  "model_seeds": [
+    42,
+    123,
+    285,
+    2026,
+    2027
+  ],
+  "base_methods": [
+    "sgd",
+    "poisson_unclipped",
+    "poisson_clipped",
+    "dp_epsilon_1",
+    "dp_epsilon_4",
+    "dp_epsilon_8"
+  ],
+  "clipping_norm": 1.0,
+  "phase_one": {
+    "intervention": "equalized_odds_postprocessing",
+    "implementation": "fairlearn.postprocessing.ThresholdOptimizer",
+    "constraints": "equalized_odds",
+    "objective": "accuracy_score",
+    "prefit": true,
+    "grid_size": 1000,
+    "flip": false,
+    "fit_split": "calibration",
+    "evaluation_split": "development",
+    "final_test_allowed": false,
+    "base_models_retrained": false,
+    "targets": {
+      "sex": {
+        "column": "SEX",
+        "groups": [
+          1,
+          2
+        ],
+        "other_groups": "none"
+      },
+      "supported_race": {
+        "column": "RAC1P",
+        "groups": [
+          1,
+          2,
+          6,
+          8,
+          9
+        ],
+        "group_selection": "fixed original development n>=500 headline subset",
+        "other_groups": "retain original model threshold0.5; audit but make no EO claim"
+      }
+    },
+    "comparison_controls": [
+      "original_threshold0.5",
+      "single_group_blind_accuracy_threshold_fit_on_calibration"
+    ],
+    "randomization_reporting": "primary metrics from expected confusion counts; do not threshold EO decision probabilities at0.5",
+    "uncertainty": "paired before/after changes per model seed, then mean and sample SD ddof1",
+    "audit_groups": [
+      "both_sexes",
+      "all_nine_races",
+      "all_18_race_by_sex_intersections"
+    ],
+    "audit_metrics": [
+      "accuracy",
+      "group_accuracy_loss",
+      "selection_rate",
+      "tpr",
+      "fpr",
+      "ppv",
+      "npv",
+      "accuracy_parity",
+      "independence",
+      "separation",
+      "binary_sufficiency"
+    ],
+    "supported_race_claim_scope": "five declared groups only; retain all people in the overall evaluation",
+    "probability_interface": "pinned Fairlearn _pmf_predict; serialized-rule probabilities independently checked"
+  },
+  "phase_two": {
+    "status": "await_review_after_EO_results",
+    "intervention": "LFR_preprocessing",
+    "initial_target": "SEX",
+    "fit_split": "public_reference",
+    "preserve_original_employment_labels": true,
+    "requires_new_downstream_training": true,
+    "include_representation_without_fairness_penalty_control": true,
+    "hyperparameters_and_training_grid": "to_be_reviewed_before_fitting"
+  },
+  "privacy_assumptions": {
+    "reference_and_calibration_are_public_auxiliary": true,
+    "EO_reuses_existing_private_models_without_new_private_training": true,
+    "nonprivate_baselines_controls_remain_nonprivate": true
+  },
+  "deferred": [
+    "ACSIncome",
+    "additional_Folktables_tasks",
+    "new_clipping_norm_sweep_pending_scope_choice"
+  ],
+  "execution_gate": "User approved separate sex/supported-race EO, existing C1 models and five seeds, then review before LFR. ACSIncome deferred.",
+  "approved_date": "2026-11-30",
+  "output_dir": "results/fairness_interventions",
+  "fairlearn_version": "0.15.0",
+  "cpu_threads": 4
+}

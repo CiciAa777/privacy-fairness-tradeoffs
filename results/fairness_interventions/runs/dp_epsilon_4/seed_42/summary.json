@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "run_signature": "a319cf2e97212901436ccfa8f07b0726f31c1063bfa64d5fe1c81f18c98c23b0",
+  "feature_policy": "include_sensitive",
+  "method": "dp_epsilon_4",
+  "model_seed": 42,
+  "variants": [
+    "original",
+    "global_threshold",
+    "eo_sex",
+    "eo_supported_race"
+  ],
+  "source_hashes": {
+    "summary.json": "a39337e9949bb0ba83e4b7a66c3835da09296dfad185414116a311ddc0b30de4",
+    "model.pt": "724bb7af8df27ef71d05f2dc47a4ea968c94202991f95e9f9c1b4f73f176754d",
+    "development_predictions.csv": "95c97c2ecd72d3fdbd49745f2fe83b2993e690a0b45ffef08b2d87f0a6210a6f"
+  },
+  "signatures": {
+    "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+    "feature_signature": "2e4e180e64ecb83e916fed8df1d67d489c89d80fc64f06237fe56de15c138e0c",
+    "calibration_metadata_sha256": "0a43d4fc8ff6e8c4b4b50ac65622da47d10040c5f70f20bae55920f06f660507",
+    "calibration_row_ids_sha256": "60828982940aabca54f6bdc2b4add1c7067b3f92d5f682d135c532e15a28a1d1",
+    "development_row_ids_sha256": "258ab6a864e7574ff19fdff3b576025fc8d28f73340891b9426d32136f902f8c",
+    "reference_preprocessor_sha256": "a2acd46a3849e6ddc30386b93894b8c5176bd3d63faa9c61237db272f47a9cd8"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.0",
+    "fairlearn": "0.15.0"
+  },
+  "seconds": 0.6556061001028866,
+  "base_model_epsilon": 3.999411429217509,
+  "base_model_delta": 6.608511763150938e-07,
+  "new_training_executed": false,
+  "test_evaluated": false,
+  "new_private_training_releases": 0,
+  "calibration_fit_only": true,
+  "evaluation": "metrics of expected confusion counts",
+  "rules_support_checked": true,
+  "serialized_rules_checked_against_pmf": true,
+  "output_sha256": {
+    "metrics.csv": "54716129e8b65848a2510f8b9ede6e206d7c568dc84d2b0bc7453479744747c8",
+    "group_metrics.csv": "131bfb5060fbe4cdbb994477104eb10fa1f15e6f3195c0164ef3436149cc00e5",
+    "rules.json": "9ae6cff30aa265079d98bd786f45033a0df9f80045bc06592555e7939b59cf29"
+  }
+}

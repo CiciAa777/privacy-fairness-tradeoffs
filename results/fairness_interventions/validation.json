@@ -1,0 +1,21 @@
+{
+  "completed_base_models": 30,
+  "original_models_reproduced": 30,
+  "independent_group_confusion_checks": 6960,
+  "exact_calibration_eo_checks": 60,
+  "unchanged_rare_race_decisions_per_model": 380,
+  "serialized_rules_verified": true,
+  "same_seeds_and_records": true,
+  "numeric_aggregate_checks": 1920,
+  "paired_comparisons_checked": true,
+  "matched_private_vs_sgd_checks": 60,
+  "model_privacy_bounds_unchanged": true,
+  "paired_group_change_checks": 10440,
+  "additional_sample_sd_checks": 15108,
+  "new_training_runs": 0,
+  "test_outcomes_loaded": false,
+  "interpretation": "Development fairness is evaluated, not assumed from calibration equality",
+  "baseline_study_artifact_hashes_checked": 547,
+  "all_baseline_study_artifacts_unchanged": true,
+  "completed_run_resume_check": "seed42: all six completed models skipped, no refitting"
+}

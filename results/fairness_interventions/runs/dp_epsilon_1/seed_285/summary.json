@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "run_signature": "d0b8402269ce71c28c064b4c68e00b631bf3075619fff180281139ba9938c9ca",
+  "feature_policy": "include_sensitive",
+  "method": "dp_epsilon_1",
+  "model_seed": 285,
+  "variants": [
+    "original",
+    "global_threshold",
+    "eo_sex",
+    "eo_supported_race"
+  ],
+  "source_hashes": {
+    "summary.json": "0552592644045b0520a3155545ea94419f7cc5cc449ed8be3371c8ba7b0f7c07",
+    "model.pt": "6cb27859cce4db01e0f1b515e072a543a19f7106da9e72bcd8f5ed380b126741",
+    "development_predictions.csv": "4b13427582b5dfb278d6c7ccb549a717c897e265074c845366166569da80d54b"
+  },
+  "signatures": {
+    "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+    "feature_signature": "2e4e180e64ecb83e916fed8df1d67d489c89d80fc64f06237fe56de15c138e0c",
+    "calibration_metadata_sha256": "0a43d4fc8ff6e8c4b4b50ac65622da47d10040c5f70f20bae55920f06f660507",
+    "calibration_row_ids_sha256": "60828982940aabca54f6bdc2b4add1c7067b3f92d5f682d135c532e15a28a1d1",
+    "development_row_ids_sha256": "258ab6a864e7574ff19fdff3b576025fc8d28f73340891b9426d32136f902f8c",
+    "reference_preprocessor_sha256": "a2acd46a3849e6ddc30386b93894b8c5176bd3d63faa9c61237db272f47a9cd8"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.0",
+    "fairlearn": "0.15.0"
+  },
+  "seconds": 0.6343743000179529,
+  "base_model_epsilon": 0.9991596010919738,
+  "base_model_delta": 6.608511763150938e-07,
+  "new_training_executed": false,
+  "test_evaluated": false,
+  "new_private_training_releases": 0,
+  "calibration_fit_only": true,
+  "evaluation": "metrics of expected confusion counts",
+  "rules_support_checked": true,
+  "serialized_rules_checked_against_pmf": true,
+  "output_sha256": {
+    "metrics.csv": "f07b464c5d2db1b1c3c3f0add1a8bc35028c5c460202f7c1b765ad062e1390f8",
+    "group_metrics.csv": "7223965c3409f3dd9385630551fb942e8415b939e4d648ee457a1e6cea59dda1",
+    "rules.json": "c3b80cc1d0c68f22fcd978cc3aa624c8d4f08e9f62c54376c021d175461d53a3"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "run_signature": "5572284387b435c7c1f75928719a933c3315075b392a4cf549cd3e1cc0cecd75",
+  "feature_policy": "include_sensitive",
+  "method": "sgd",
+  "model_seed": 42,
+  "variants": [
+    "original",
+    "global_threshold",
+    "eo_sex",
+    "eo_supported_race"
+  ],
+  "source_hashes": {
+    "summary.json": "e875d6255295e4dac3c70de27aa2d28665268c7925cf60ee3ad800a416d35835",
+    "model.pt": "6095d20cbfbc2ba51e1c1165ed81a49ba252026e79a5eebef7aea65760f9af54",
+    "development_predictions.csv": "5cd133e6fb5a608d6e0cb3ab6a2be3a14a0b496b47581f6e996b1d85634a8dfa"
+  },
+  "signatures": {
+    "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+    "feature_signature": "2e4e180e64ecb83e916fed8df1d67d489c89d80fc64f06237fe56de15c138e0c",
+    "calibration_metadata_sha256": "0a43d4fc8ff6e8c4b4b50ac65622da47d10040c5f70f20bae55920f06f660507",
+    "calibration_row_ids_sha256": "60828982940aabca54f6bdc2b4add1c7067b3f92d5f682d135c532e15a28a1d1",
+    "development_row_ids_sha256": "258ab6a864e7574ff19fdff3b576025fc8d28f73340891b9426d32136f902f8c",
+    "reference_preprocessor_sha256": "a2acd46a3849e6ddc30386b93894b8c5176bd3d63faa9c61237db272f47a9cd8"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.0",
+    "fairlearn": "0.15.0"
+  },
+  "seconds": 0.6787523000966758,
+  "base_model_epsilon": null,
+  "base_model_delta": null,
+  "new_training_executed": false,
+  "test_evaluated": false,
+  "new_private_training_releases": 0,
+  "calibration_fit_only": true,
+  "evaluation": "metrics of expected confusion counts",
+  "rules_support_checked": true,
+  "serialized_rules_checked_against_pmf": true,
+  "output_sha256": {
+    "metrics.csv": "85e652acec2d2c6fd6b7ee7b7f4f22eda65f381db2cf97bdbbdfb3b2ef62d7d7",
+    "group_metrics.csv": "63c12dd4830fd7ef032431cb44bd98397bb2e5d4ec870567c73415a9b13fe819",
+    "rules.json": "deea6c74a2c1e8ec1b6579bf605baf1d0c805d2d7ad474a808757fd635e13198"
+  }
+}

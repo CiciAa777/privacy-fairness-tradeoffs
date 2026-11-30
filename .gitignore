@@ -13,3 +13,6 @@ results/controlled_v2/cache/
 results/controlled_v2/**/.running
 results/controlled_v2/**/failure.json
 /tmp/
+results/fairness_interventions/cache/
+results/fairness_interventions/**/.running
+results/fairness_interventions/**/calibration_predictions.csv
