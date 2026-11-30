@@ -1,0 +1,26 @@
+{
+  "checks": {
+    "az_0": {
+      "optimizer_success": true,
+      "no_optimizer_cap": true,
+      "noncollapsed_decisions": true,
+      "informative_scores": true,
+      "noncollapsed_features": true,
+      "auc_above_chance": true,
+      "bce_beats_constant": true,
+      "control_gradient_tolerance": true
+    },
+    "az_10": {
+      "optimizer_success": true,
+      "no_optimizer_cap": true,
+      "noncollapsed_decisions": true,
+      "informative_scores": true,
+      "noncollapsed_features": true,
+      "auc_above_chance": true,
+      "bce_beats_constant": true
+    }
+  },
+  "all_passed": true,
+  "complete": true,
+  "checked_before_downstream_training": true
+}

@@ -2,7 +2,7 @@
 
 Updated November 30, 2026. This is the single record of data processing, experimental settings, decisions and completed work. Read [findings.md](findings.md) for results and [plan.md](plan.md) for next steps.
 
-**November 30 direction and outcome:** the user deferred ACSIncome and approved EO first on the existing five-seed Employment models, at C=1 with separate sex/supported-race targets. All 60 EO fits and 30 group-blind threshold controls are complete. Public LFR stages are also complete: six pilot fits, 12 random-start stability fits and six approved warm starts. None of the six warm starts collapsed; K=10 has stable utility but mixed fairness effects. Full-reference refits/private MLP training remain behind review. No new MLP training, clipping sweep or final-test evaluation occurred. Calibration support was checked: both sexes and the five original headline races have both classes; RAC1P4 has one calibration positive and zero negatives.
+**November 30 direction and outcome:** the user deferred ACSIncome and approved EO, then the public LFR pilot/stability/warm-start checks, all complete. They subsequently approved both full-reference refits and the 30-model LFR-MLP grid. Both public refits passed quality gates; downstream training is now running. Existing EO/calibration controls and all earlier results remain unchanged. No new dataset, clipping-norm sweep or final-test evaluation is included.
 
 ## 1. Data and processing rules
 
@@ -198,7 +198,7 @@ The original pilot/stability fitting code remains unchanged; the new runner impo
 
 Mean/sample SD refers to three inherited public source initializations. None of the six new fits collapsed, but this is not a convergence/generalization guarantee; all stop at the nonsmooth objective's loss-reduction criterion without meeting gtol. K5/source42 retains the lower utility of its source control; K10 is consistently around 75.6% across all three source seeds. K10 threshold accuracy gains coexist with slightly worse BCE/AUC and mixed fairness outcomes. Group/rate details are in the single findings note, including all five headline races and both sexes; all nine races/intersections remain in the CSVs.
 
-**Next review proposal, not executed:** K=10, Az0/Az10, common public source seed42, full-reference Az0 then warm Az10, followed by SGD/Poisson-clipped/DP epsilon1 at C=1 over five MLP seeds. This would require 30 MLP fits and 10 new DP releases with updated composition accounting. Use unchanged architecture/training schedule, reconstructed 87-column inputs and true Y; evaluate development only. Stop for review if full-reference quality checks fail. The plan lists the exact proposed settings; no full-reference refit or downstream training is approved yet.
+The warm-start follow-up proposal was K=10, Az0/Az10, common public source seed42, full-reference Az0 then warm Az10, followed by 30 MLP fits and 10 DP releases under the original training schedule. The user approved this stage, now in progress below. Original Y, reconstructed 87-column features and development-only evaluation remain fixed; full-reference quality gates precede downstream training.
 
 ### Full-reference LFR and 30 downstream MLPs approved November30
 
@@ -207,6 +207,8 @@ The user approved both full-reference refits and the complete 30-model grid: K=1
 Full-reference fitting uses all30,264 reference people. Prespecified gates require optimizer success/no caps, useful AUC/BCE, noncollapsed scores/decisions/reconstruction, and gtol for Az0. Az10 may use its existing nonsmooth loss-reduction stop. Train/development features and outcomes are loaded only after both public fits pass. MLP input is the reconstructed87-column float32 representation; true Y is unchanged and no extra scaling is fitted. Calibration/test data is not used. The frozen `controlled_training.run_one` implements all MLP updates unchanged.
 
 Each of the10 private attempts gets a persistent reservation before training, with its full-schedule conservative bound, followed by the actual accounted result. An interrupted private attempt cannot silently retrain. Private sampler/noise entropy remains fresh and is never exported. All1001 pre-existing result/cache artifacts were hashed before execution. The two feature policies may run independently with four CPU threads each on the16-logical-CPU machine. No changes to earlier studies or release costs are implied.
+
+Protocol was committed/pushed before execution (`1f960f8`). Both public refits passed: Az0 met gtol; warm Az10 stopped on relative loss reduction and passed its prespecified representation/prediction checks. Neither hit a cap or collapsed. Reconstructed training/development caches preserve all original row IDs and ESR==1 labels. The suite now has 40 passing tests, including matched-policy comparisons and the sign/units of privacy-loss changes. All 30 new checkpoints will be reconstructed and all 10 privacy records independently verified after the grid finishes.
 
 ## 3. Metrics, units and data locations
 
@@ -224,7 +226,7 @@ DP claims apply per model to individual training records conditional on fixed pu
 
 The old three private pilot releases had basic-composition epsilon 12.99822154032934 and delta 1.9825535289452814e-6. Their cost does not disappear when old files are deleted. [historical_pilot_reference.json](configs/historical_pilot_reference.json) preserves the bounds and the seed285 exclusion-baseline accuracy needed by active checks. Current aggregate composition includes separate v2-only and joint historical bounds.
 
-EO and all three public-reference LFR studies are complete as documented above. LFR preprocessing is treated as fixed public auxiliary information for any future private model; fitting it on private training records without DP would invalidate that interpretation. No LFR downstream MLP, ACSIncome, clipping-norm sweep, ten-seed expansion or final-test evaluation has been completed. All public LFR studies add zero private training releases; prior composition records are unchanged.
+EO and all three public-reference LFR studies are complete. Public LFR fitting adds zero private training releases; the approved downstream grid now records each new private attempt separately, and combined composition will include them. Prior release costs remain unchanged. ACSIncome, a new clipping-norm sweep, ten-seed expansion and final-test evaluation remain unexecuted. Fitting LFR on private training records without DP would invalidate the fixed-public-preprocessing interpretation.
 
 ## 5. Decisions and changes
 

@@ -1,0 +1,58 @@
+{
+  "completed": true,
+  "run_signature": "dcce41e52d1b8ecf29fd2b7a06146d8d9d19b84ebd65970ac330a8fc9c6244dc",
+  "az": 10.0,
+  "k": 10,
+  "source_seed": 42,
+  "origin": {
+    "kind": "full_reference_Az0",
+    "source_parameters_sha256": "4dea43ebc08c3fe8c15feff7ff98a0c981c084b25a0e157763ecddd68392a785"
+  },
+  "initial_parameters_sha256": "fa8d52299c42cc0a7ae7bab3ba7b6b9b3cf23801336d6fee5dfbdeab30b9266a",
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "scipy": "1.18.0",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.0"
+  },
+  "reference_only": true,
+  "reference_people": 30264,
+  "original_true_Y_preserved": true,
+  "optimizer_success": true,
+  "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "iterations": 48,
+  "function_evaluations": 111,
+  "projected_gradient_inf": 0.0034026321438159197,
+  "gradient_tolerance_met": false,
+  "iteration_cap_reached": false,
+  "function_cap_reached": false,
+  "initial_objective": 0.6923345587106332,
+  "final_objective": 0.5413057247857542,
+  "seconds": 11.432405799860135,
+  "code_sha256": {
+    "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+    "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "lfr_reference.py": "99dd366e9739627d5d00b78eba4eeec4a8c284298b38352e293f221cc33c1933",
+    "lfr_mlp.py": "41239e39273764a0866c83709881deb4ae3cd6e3e2fb1b417bef655998233e37"
+  },
+  "output_sha256": {
+    "parameters.npz": "b6d6a6934e05cf02e8b2b55f53df3a28b69f53d431655bc9cbbff1d81cb31f90",
+    "metrics.csv": "1663a50c86c64993ae34053730f0218a0aac7032857261df35a43cdd7cb5f9df",
+    "group_metrics.csv": "85946bc02b017dd198ffbb98e97acb1308d139cb398692a9a28f33562553de6b",
+    "optimization_history.csv": "c7e303a900112c503558607a0e9d41192b1c6b8ea924af1813e93b162779f821"
+  },
+  "quality_checks": {
+    "optimizer_success": true,
+    "no_optimizer_cap": true,
+    "noncollapsed_decisions": true,
+    "informative_scores": true,
+    "noncollapsed_features": true,
+    "auc_above_chance": true,
+    "bce_beats_constant": true
+  },
+  "quality_passed": true
+}

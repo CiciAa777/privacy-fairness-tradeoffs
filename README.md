@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **60 baseline/control training runs, 60 EO fits and 24 public-reference LFR fits are complete** (6 pilot, 12 stability, 6 warm starts). Warm starts avoided the observed collapses in all six new fits; K=10 gives stable accuracy and small sex selection-rate gaps, with mixed effects on other fairness criteria. Private LFR-MLP training remains behind review. ACSIncome and a new clipping sweep remain deferred. See [findings.md](findings.md) and [plan.md](plan.md).
+A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **60 baseline/control runs, 60 EO fits and 24 public-reference pilot fits are complete.** Both approved full-reference LFR refits passed their quality gates; the 30-model downstream comparison is now running. ACSIncome and a new clipping sweep remain deferred. See [findings.md](findings.md) and [plan.md](plan.md).
 
 Read only these four notes:
 
@@ -22,6 +22,7 @@ Read only these four notes:
 | `results/lfr_reference_pilot/` | Six reference-only LFR fits, prototype parameters, diagnostics and verification; no private MLP results |
 | `results/lfr_reference_stability/` | Twelve reference-only fits across three LFR initializations; paired weight comparisons and mean/sample SD; no private MLP results |
 | `results/lfr_reference_warm_start/` | Six reference-only warm starts; comparisons with reused controls and random starts; no private MLP results |
+| `results/lfr_mlp/` | Full-reference transforms, downstream MLP records, attempt ledger, comparisons and figures; local caches/models/scores ignored |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -100,9 +101,12 @@ The user approved full-reference K=10/Az0 and warm Az10 refits, followed by SGD,
 ```powershell
 .\.venv\Scripts\python.exe scripts/run_lfr_mlp.py --stage prepare
 .\.venv\Scripts\python.exe scripts/run_lfr_mlp.py --stage train
+.\.venv\Scripts\python.exe scripts/run_lfr_mlp.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_lfr_mlp.py --stage verify
+.\.venv\Scripts\python.exe scripts/build_lfr_mlp_assets.py
 ```
 
-The two feature policies may be run in independent processes using `--policy lfr_az0` / `--policy lfr_az10`; each uses four CPU threads and separate output/attempt records. Completed matching models are skipped. A private attempt with no completed summary blocks automatic retraining; recover/review its existing state and privacy cost first. Cache matrices, model checkpoints and row-level scores remain local/Git-ignored. Summary/verification commands will accompany the completed analysis.
+The two feature policies may be run in independent processes using `--policy lfr_az0` / `--policy lfr_az10`; each uses four CPU threads and separate output/attempt records. Completed matching models are skipped. A private attempt with no completed summary blocks automatic retraining; recover/review its existing state and privacy cost first. Cache matrices, model checkpoints and row-level scores remain local/Git-ignored. Summarize/verify/figure commands require all 30 downstream runs; they never train or evaluate the final test set. Raw-feature comparisons reuse the 15 existing primary models with matching methods/seeds.
 
 ## Overleaf workflow
 

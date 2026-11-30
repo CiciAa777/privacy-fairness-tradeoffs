@@ -21,13 +21,15 @@ Updated November 30, 2026. Final deadline: **December 7, 2026**.
 - [x] Completed the six approved reference-only warm starts from matched converged Az0 checkpoints. **Zero collapses**, unchanged objective/split/budget, both earlier studies preserved.
 - [x] Warm-start validation: **32 tests**, six exact source checkpoints, 12 metric sets, 4,872 group statistics, 348 independent confusion matrices, 5,640 mean/SD statistics and 6,528 paired changes; all **931 pre-existing result/reference files unchanged**.
 
-## Current review point: warm starts completed, downstream grid not run
+## Current execution: approved downstream MLP grid
 
 **Warm starts avoided the observed collapse in all six fits.** K=10 has internal-head accuracy 75.61 +/- 0.02%, versus 75.18 +/- 0.05% for its Az0 control; sex independence 11.83 -> 0.12 pp. The trade-off remains mixed: sex accuracy gap 5.31 -> 6.75 pp, separation 9.14 -> 9.42 pp and sufficiency 6.36 -> 11.00 pp. Male accuracy gains 1.16 pp while female accuracy loses 0.28 pp. These are three inherited **LFR source initializations on reference data**, not five MLP seeds or DP results.
 
 K=5 warm-start accuracy is 74.93 +/- 1.28%; its seed42 variation follows the lower-quality source control. K=10 is the recommended candidate for the next stage based on public utility/stability, not a claim of best downstream fairness. All warm starts stop on relative loss reduction without meeting gtol; no caps were reached and no global optimality is claimed. The earlier random-start failures remain in the findings.
 
 **Execution boundary:** all three public pilot studies are complete. The user approved the full-reference refits and 30-model downstream grid on November30. Run the public quality gates before private access/training; stop for review if they fail. No extra dataset, clipping-norm sweep or final-test evaluation is included.
+
+Both full-reference refits have now passed all prespecified gates. The 30 MLP runs are in progress; no new settings or seed selection is introduced. Compare all five seeds before drawing downstream conclusions.
 
 EO remains the completed post-processing comparison: at DP epsilon=1, sex separation 5.03 -> 0.78 pp costs 1.89 accuracy points; race separation 31.24 -> 3.49 pp costs 2.49 points. Group benefits/harms and matched SGD-versus-DP losses are in the findings.
 
@@ -44,10 +46,10 @@ EO remains the completed post-processing comparison: at DP epsilon=1, sex separa
 ## December 1-3: conditional five-seed downstream comparison
 
 - [x] User selected **full-reference refits and 30 MLP runs** on November30; [approved configuration](configs/lfr_mlp.json).
-- [ ] K=10, public source seed42, Az={0,10}; full-reference Az0 fit then warm Az10. Reuse the fixed reference-fitted encoder and all original data assignments/true Y. Check source fit and representation quality before the private grid; stop for review if these full-reference fits fail the prespecified gates.
+- [x] K=10, public source seed42, Az={0,10}; full-reference Az0 fit then warm Az10. Both passed quality gates before downstream features/outcomes were loaded; fixed encoder, assignments and true labels retained.
 - [ ] Approved: **SGD + Poisson clipped/no-noise + DP epsilon=1**, fixed C=1, model seeds **42,123,285,2026,2027**: **30 MLP runs, including 10 new DP releases**. Record each private attempt before execution; never silently repeat an interrupted attempt.
 - [ ] Preserve the original MLP architecture 87->64->32->1, 20 epochs, SGD lr=0.05/momentum=0, batch=512, threshold=0.5/final epoch; same controlled Poisson sampling/steps and RDP accounting for the relevant methods. Train on the original training split; evaluate development only. Keep calibration/test untouched.
-- [ ] Refit selected fixed LFR transforms on the full public reference only; preserve true Y and original splits. Use reconstructed 87-column features, with no private-fitted rescaling. Az0 remains the representation-only control; frozen raw-feature models remain external controls.
+- [x] Refit both fixed LFR transforms on the full public reference only; prepared reconstructed 87-column train/development features without extra scaling or label/split changes. Az0 is the representation-only control; frozen raw-feature models remain external controls.
 - [ ] Run/verify/aggregate after approval. Report paired intervention-minus-Az0 and matched DP-versus-SGD differences, mean/sample SD across five MLP seeds, group supports and all four criteria. Keep LFR-seed uncertainty distinct from MLP-seed uncertainty.
 - [ ] Check the transformed-feature norms and clipping interaction; calibrate DP accounting for the unchanged training schedule, and record every new private release. Do not claim LFR directly enforces EO.
 

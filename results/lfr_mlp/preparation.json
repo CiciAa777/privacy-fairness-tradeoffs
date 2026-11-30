@@ -1,0 +1,80 @@
+{
+  "policies": {
+    "lfr_az0": {
+      "feature_policy": "lfr_az0",
+      "feature_signature": "616e60973aad4ecb223e1299a8b1d382df717635461d9c867ddf33e087f4bfff",
+      "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+      "upstream_feature_signature": "2e4e180e64ecb83e916fed8df1d67d489c89d80fc64f06237fe56de15c138e0c",
+      "encoded_dimension": 87,
+      "source_policy": "include_sensitive",
+      "public_parameters_sha256": "4dea43ebc08c3fe8c15feff7ff98a0c981c084b25a0e157763ecddd68392a785",
+      "original_data_identity": {
+        "original_manifest_sha256": "51c635c5131d46e5bd18b4217e69d982cd6e0464fa52f5955da808ce3d24f354",
+        "fixed_assignments_sha256": "a0ae6cdde66bc148eab0608e198d10e981a5d51219ae5e8861e3037bc711d396",
+        "split_row_ids_sha256": {
+          "reference": "ef6852a4130774b445a635305fadcd8d6e8d89699abc32cf98be3638fdac9df4",
+          "train": "789ce02d9248fc5b1a01a4bb1b8d71599e53bd0e481ccd85fa4ca9cadb8138e2",
+          "development": "258ab6a864e7574ff19fdff3b576025fc8d28f73340891b9426d32136f902f8c"
+        }
+      },
+      "preprocessing_fitted_on": "reference",
+      "lfr_fitted_on": "full_reference_only",
+      "target": "ESR == 1",
+      "true_labels_preserved": true,
+      "code_sha256": {
+        "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+        "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+        "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+        "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+        "lfr_reference.py": "99dd366e9739627d5d00b78eba4eeec4a8c284298b38352e293f221cc33c1933",
+        "lfr_mlp.py": "41239e39273764a0866c83709881deb4ae3cd6e3e2fb1b417bef655998233e37"
+      },
+      "n_train": 151320,
+      "n_development": 30264,
+      "calibration_or_test_loaded": false
+    },
+    "lfr_az10": {
+      "feature_policy": "lfr_az10",
+      "feature_signature": "63b378e6a6edb4367db6c4e5b08f348420bfdf3978539e25ab0e87910e51beba",
+      "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+      "upstream_feature_signature": "2e4e180e64ecb83e916fed8df1d67d489c89d80fc64f06237fe56de15c138e0c",
+      "encoded_dimension": 87,
+      "source_policy": "include_sensitive",
+      "public_parameters_sha256": "b6d6a6934e05cf02e8b2b55f53df3a28b69f53d431655bc9cbbff1d81cb31f90",
+      "original_data_identity": {
+        "original_manifest_sha256": "51c635c5131d46e5bd18b4217e69d982cd6e0464fa52f5955da808ce3d24f354",
+        "fixed_assignments_sha256": "a0ae6cdde66bc148eab0608e198d10e981a5d51219ae5e8861e3037bc711d396",
+        "split_row_ids_sha256": {
+          "reference": "ef6852a4130774b445a635305fadcd8d6e8d89699abc32cf98be3638fdac9df4",
+          "train": "789ce02d9248fc5b1a01a4bb1b8d71599e53bd0e481ccd85fa4ca9cadb8138e2",
+          "development": "258ab6a864e7574ff19fdff3b576025fc8d28f73340891b9426d32136f902f8c"
+        }
+      },
+      "preprocessing_fitted_on": "reference",
+      "lfr_fitted_on": "full_reference_only",
+      "target": "ESR == 1",
+      "true_labels_preserved": true,
+      "code_sha256": {
+        "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+        "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+        "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+        "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+        "lfr_reference.py": "99dd366e9739627d5d00b78eba4eeec4a8c284298b38352e293f221cc33c1933",
+        "lfr_mlp.py": "41239e39273764a0866c83709881deb4ae3cd6e3e2fb1b417bef655998233e37"
+      },
+      "n_train": 151320,
+      "n_development": 30264,
+      "calibration_or_test_loaded": false
+    }
+  },
+  "reference_models_passed": true,
+  "reference_people": 30264,
+  "train_people": 151320,
+  "development_people": 30264,
+  "encoded_dimension": 87,
+  "original_Y_and_splits_preserved": true,
+  "new_scaling": false,
+  "calibration_or_test_used": false,
+  "approved_private_runs": 10,
+  "approved_total_MLP_runs": 30
+}

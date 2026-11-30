@@ -1,6 +1,6 @@
 # Findings: privacy, group outcomes and clipping
 
-**November 30 update:** EO is complete; [see its intervention results](#4-equalized-odds-intervention-completed-november-30). Random-start LFR collapsed in 3/6 stability fits. The [six subsequent warm starts](#7-lfr-warm-start-check-completed-november-30) avoided collapse, with stable K=10 utility and mixed fairness effects. None of the public LFR studies has trained a private downstream MLP.
+**November 30 update:** EO is complete; [see its intervention results](#4-equalized-odds-intervention-completed-november-30). Random-start LFR collapsed in 3/6 stability fits; six warm starts avoided collapse. Both full-reference refits subsequently passed quality gates, and the approved 30-model downstream MLP grid is now running. Downstream conclusions will use all five MLP seeds; the public-head results below remain separately labeled.
 
 **Baseline and EO evidence:** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values below are sample SD across seeds. The separately labeled LFR studies use reference-only evaluation: one initialization in the pilot, three source initializations in the stability/warm-start checks. Rates are percent; differences and gaps are percentage points (pp). See [project_log.md](project_log.md) for settings/definitions and [plan.md](plan.md) for remaining work.
 
