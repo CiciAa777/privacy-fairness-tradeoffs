@@ -1,0 +1,29 @@
+{
+  "completed_reference_fits": 12,
+  "expected_reference_fits": 12,
+  "initialization_seeds": [
+    42,
+    123,
+    285
+  ],
+  "prototype_counts": [
+    5,
+    10
+  ],
+  "fairness_weights": [
+    0.0,
+    10.0
+  ],
+  "optimizer_successes": 12,
+  "gradient_tolerance_successes": 6,
+  "iteration_caps": 0,
+  "function_caps": 0,
+  "holdout_decision_collapses": 3,
+  "seconds": 297.7099655002821,
+  "private_MLP_runs": 0,
+  "private_training_releases": 0,
+  "development_or_test_used": false,
+  "original_Y_preserved": true,
+  "uncertainty": "Mean/sample SD ddof1 over three LFR initializations on the same reference split; not MLP seeds or a confidence interval",
+  "next_stage": "Review reference stability before full-reference refits or any private downstream training"
+}

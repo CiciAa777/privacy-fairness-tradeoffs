@@ -1,0 +1,11 @@
+group,prototype,mean_membership,split
+1,0,0.15940404667711683,reference_holdout
+1,1,5.0037861036171374e-05,reference_holdout
+1,2,0.22913952945320823,reference_holdout
+1,3,7.815306490490625e-05,reference_holdout
+1,4,0.611328232943734,reference_holdout
+2,0,0.15358985397724587,reference_holdout
+2,1,6.70460933737439e-05,reference_holdout
+2,2,0.31054280367678455,reference_holdout
+2,3,7.130393516699307e-05,reference_holdout
+2,4,0.5357289923174289,reference_holdout

@@ -1,0 +1,22 @@
+{
+  "reference_fits_checked": 12,
+  "checks": {
+    "split_metric_sets": 24,
+    "group_statistics": 9744,
+    "independent_group_confusions": 696,
+    "aggregate_statistics": 3760,
+    "paired_statistics": 3264,
+    "pilot_prefixes": 4
+  },
+  "all_original_labels_preserved": true,
+  "fixed_disjoint_reference_fit_holdout": true,
+  "original_reference_only": true,
+  "frozen_pilot_implementation_reused": true,
+  "seed42_trajectory_prefixes_match_pilot": true,
+  "private_MLP_runs": 0,
+  "private_training_releases": 0,
+  "development_or_test_used": false,
+  "pre_existing_source_artifacts_unchanged": 805,
+  "first_pilot_artifacts_unchanged": 61,
+  "protocol_checkpoint": "e22f6b6"
+}

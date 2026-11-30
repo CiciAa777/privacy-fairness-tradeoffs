@@ -2,7 +2,7 @@
 
 Updated November 30, 2026. This is the single record of data processing, experimental settings, decisions and completed work. Read [findings.md](findings.md) for results and [plan.md](plan.md) for next steps.
 
-**November 30 direction and outcome:** the user deferred ACSIncome and approved EO first on the existing five-seed Employment models, at C=1 with separate sex/supported-race targets. All 60 EO fits and 30 group-blind threshold controls are complete. The user then approved a six-cell public-reference LFR pilot, now complete; its results require review before further fitting/private MLP training. No new MLP training, clipping sweep or final-test evaluation occurred. Calibration support was checked: both sexes and the five original headline races have both classes; RAC1P4 has one calibration positive and zero negatives.
+**November 30 direction and outcome:** the user deferred ACSIncome and approved EO first on the existing five-seed Employment models, at C=1 with separate sex/supported-race targets. All 60 EO fits and 30 group-blind threshold controls are complete. The six-cell public LFR pilot and subsequently approved 12-fit stability study are also complete. Weight10 collapsed in 3/6 stability fits; review is required before changing initialization or starting private MLP training. No new MLP training, clipping sweep or final-test evaluation occurred. Calibration support was checked: both sexes and the five original headline races have both classes; RAC1P4 has one calibration positive and zero negatives.
 
 ## 1. Data and processing rules
 
@@ -150,15 +150,33 @@ Az penalizes **mean prototype-membership differences**, not EO/separation. Its L
 
 **Outcome/review:** both Az=50 fits make almost-all-positive decisions and retain below 0.4% of original total feature variance. K=5/Az=10 is a promising diagnostic candidate (74.92% internal-head accuracy; sex independence 0.08 pp), but sex sufficiency worsens and optimizer stopping leaves a large projected gradient. Only K=5/Az=0 meets gtol; K=10/Az=0 reaches its 500-iteration cap. Five SciPy `success` flags reflect either gradient or loss-reduction stopping, not five fully verified optima. All capped/collapsed fits are preserved. See [findings.md](findings.md) for the full comparisons.
 
-Recommendation awaiting review: repeat a reference-only stability study over additional LFR initializations and a prespecified optimizer budget before selecting K/Az for downstream training. Preserve Az0 as the representation-only control. Do not silently discard Az50 failures, enlarge the current budget, refit on full reference, or begin private MLP runs. No public-pilot result supports a claim that LFR mitigates DP-related harm yet.
+The pilot recommendation was to repeat a reference-only stability study over more initializations and a prespecified optimizer budget. The user approved that follow-up, completed below. Preserve Az0 as the representation-only control and Az50 failures in reporting. No public-pilot result supports a claim that LFR mitigates DP-related harm yet.
 
 Records: `results/lfr_reference_pilot/runs/k_*/az_*/` holds public prototype parameters, metric/group tables and optimization histories; `aggregate/` holds six-cell diagnostics; `validation.json` records checks. Reference row-level predictions are local/Git-ignored. Commands are in the README. No additional Markdown logs were created.
 
-### Public-reference stability follow-up approved November 30
+### Public-reference stability follow-up completed November 30
 
 After reviewing the pilot, the user approved **both K=5 and K=10**, Az={0,10}, LFR initialization seeds={42,123,285}, with uniform maxiter=2000/maxfun=10000: **12 fresh reference-only fits**. The same 24,211/6,053 reference split, true labels, encoder, objective, parameter bounds and stopping tolerances are retained. Weight50 is excluded from this follow-up; its six-cell pilot records remain untouched.
 
-Configuration is `configs/lfr_reference_stability.json`; results go to `results/lfr_reference_stability/seed_*/runs/`. The new orchestrator imports `src/lfr_reference.py` unchanged and validates the approved scope. Paired comparisons match K, LFR seed, split and protected group; mean/sample SD and valid counts describe the three LFR initializations, not the eventual five MLP seeds. Seed42 trajectories will be checked against the first pilot until its earlier stopping point, isolating the budget extension from an implementation change. All 805 existing result/reference files were hashed before execution. The protocol/aggregation suite has 28 passing tests. Private MLP training and full-reference refits remain unapproved; no extra dataset or test evaluation is included.
+Configuration is `configs/lfr_reference_stability.json`; results are in `results/lfr_reference_stability/seed_*/runs/`. The new orchestrator imports `src/lfr_reference.py` unchanged and validates the approved scope. Paired comparisons match K, LFR seed, split and protected group; mean/sample SD and valid counts describe the three LFR initializations, not the eventual five MLP seeds. Seed42 trajectories match the first pilot through its earlier stopping point, isolating the budget extension from an implementation change. Protocol/code were committed and pushed **before fitting**, checkpoint `e22f6b6`. Private MLP training and full-reference refits remain unapproved; no extra dataset or test evaluation is included.
+
+| Completion / checks | Recorded result |
+| --- | --- |
+| Fits / runtime | All 12 fresh fits completed; 297.71 seconds total fitting/diagnostic time |
+| Optimization | 12 SciPy success flags; all six Az0 fits meet gtol; all six Az10 fits stop on relative loss reduction without meeting gtol; zero iteration/evaluation caps |
+| Decision collapse | Az10: K5/seeds123,285 and K10/seed123; zero collapses among Az0 controls; collapse criterion is <1% or >99% positives at threshold0.5 |
+| Capped pilot control | K10/seed42/Az0 now stops at 546 iterations and meets gtol; holdout accuracy 75.28 -> 75.24% |
+| Mean accuracy / sample SD | K5: Az0 74.48 +/- 1.15%, Az10 63.10 +/- 10.24%; K10: Az0 75.18 +/- 0.05%, Az10 67.72 +/- 9.18% |
+| Missing rates | Preserve NaNs and valid-initialization counts: Az10 sex sufficiency defined for 2/3 seeds at each K; race sufficiency 1/3 for K5 and 2/3 for K10 |
+| Verification | 28 tests; 24 reconstructed split metric sets; 9,744 group statistics; 696 independent confusion matrices; 3,760 mean/SD statistics; 3,264 paired changes; four seed42 trajectory prefixes |
+| Preservation | All 805 pre-existing result/reference artifacts unchanged, including all 61 first-pilot files; original true labels and split IDs checked |
+| Privacy / evaluation | Zero downstream MLP runs or new private releases; no development/calibration/test evaluation |
+
+The three collapsed Az10 fits retain only 0.18-0.27% of original total feature variance. Tiny average gaps must therefore be read with collapse counts and absolute group outcomes. Means retain failed/collapsed seeds rather than selecting only favorable runs; undefined metrics have explicit valid counts. Smaller K5 mean race/sex separation is partly driven by trivial decisions, not evidence of a useful fairness improvement. All rate/gap changes are paired before averaging; `_change_pp` means weight10 minus weight0 in percentage points.
+
+**Next decision, awaiting user review:** test a warm start by initializing Az10 from the converged same-K/same-seed Az0 parameters, with the same six K/seed combinations, objective and 2000/10000 budget. Reuse the existing Az0 controls, preserve both completed studies and use a new output directory. This is a proposed optimization variant, not AIF360's default random initialization, and has not run. A larger maximum alone did not prevent early loss-reduction stopping/collapse. Do not select only the favorable seed42 transform for private training. The alternative is to document the current LFR limitation and prioritize EO/clipping within the remaining time.
+
+Machine-readable evidence: `aggregate/seed_metrics.csv`, `metrics_mean_std.csv`, group equivalents, paired weight/group changes, `optimization.csv`, `seed42_budget_comparison.csv`, `completion.json` and `validation.json`. Rows remain reference-only; row-level score CSVs are Git-ignored. The four maintained Markdown notes remain the only narrative records.
 
 ## 3. Metrics, units and data locations
 
@@ -176,7 +194,7 @@ DP claims apply per model to individual training records conditional on fixed pu
 
 The old three private pilot releases had basic-composition epsilon 12.99822154032934 and delta 1.9825535289452814e-6. Their cost does not disappear when old files are deleted. [historical_pilot_reference.json](configs/historical_pilot_reference.json) preserves the bounds and the seed285 exclusion-baseline accuracy needed by active checks. Current aggregate composition includes separate v2-only and joint historical bounds.
 
-EO and the public-reference LFR pilot are complete as documented above. LFR preprocessing is treated as fixed public auxiliary information for any future private model; fitting it on private training records without DP would invalidate that interpretation. No LFR downstream MLP, ACSIncome, clipping-norm sweep, ten-seed expansion or final-test evaluation has been completed. The public pilot adds zero private training releases; prior composition records are unchanged.
+EO, the public-reference LFR pilot and its stability follow-up are complete as documented above. LFR preprocessing is treated as fixed public auxiliary information for any future private model; fitting it on private training records without DP would invalidate that interpretation. No LFR downstream MLP, ACSIncome, clipping-norm sweep, ten-seed expansion or final-test evaluation has been completed. Both public LFR studies add zero private training releases; prior composition records are unchanged.
 
 ## 5. Decisions and changes
 
@@ -191,6 +209,7 @@ EO and the public-reference LFR pilot are complete as documented above. LFR prep
 | Nov 18, cleanup | Consolidated notes into this log and findings.md; removed V0/obsolete generators; made C sensitivity and ACSIncome the next priorities |
 | Nov 30, approved EO | Completed 60 EO fits and 30 group-blind controls; retained frozen base results and updated findings |
 | Nov 30, approved public LFR pilot | Completed six reference-only K/Az fits; recorded Az50 decision collapse and optimizer limits; private downstream training remains behind the review gate |
+| Nov 30, three-initialization stability, protocol `e22f6b6` | Completed 12 reference-only fits; all Az0 controls meet gtol, Az10 collapses in 3/6 fits despite larger limits; warm-start proposal awaits review |
 
 Tracked history, including the original proposal, processing codebook, reports and V0 settings, is recoverable from `21d50cf` (for example `git show 21d50cf:V0/SETTINGS.txt`, or inspect that commit on GitHub). No history was rewritten. Eight ignored V0 checkpoints/prediction files, which Git cannot recover, were SHA-256 checked into the local backup `E:/UCSD/ece/285/output/privacy-fairness-local-backups/v0_ignored_2026-11-18.zip` before removing V0. Current data, 60-run results and checkpoints remain in place.
 

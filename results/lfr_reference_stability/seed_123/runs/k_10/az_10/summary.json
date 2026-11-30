@@ -1,0 +1,61 @@
+{
+  "completed": true,
+  "run_signature": "f792e5e4c96f9aaa768cfad6a37e7bc1dad8559829f1828ed8fac4552d5b6276",
+  "k": 10,
+  "az": 10.0,
+  "ax": 0.01,
+  "ay": 1.0,
+  "initialization_seed": 123,
+  "initialization_sha256": "db2267ac4242335d8ee74830105fb501c6ec96362ac8359b57c2027d9da78ddc",
+  "parameter_count": 880,
+  "identity": {
+    "source_sha256": {
+      "results/controlled_v2/cache/include_sensitive/X_reference.npy": "64a11bddc2fbc5d82df7eb2616f7c19e338addf8f3b7c9bbc36015a18aca3630",
+      "results/controlled_v2/cache/include_sensitive/metadata_reference.csv": "e997303672f530dde2e4b3eefa07810df3203378429fa52cd608c83abecc9abd",
+      "results/controlled_v2/cache/include_sensitive/manifest.json": "7e1b01845e03fff8f1b584237631c1a028d52233fd063e3e0202d3b9e98b0ea0"
+    },
+    "feature_signature": "2e4e180e64ecb83e916fed8df1d67d489c89d80fc64f06237fe56de15c138e0c",
+    "fit_row_ids_sha256": "a0096283e4c549c3693af214e22a48043a5ce0b57a0d2274eee9f1e71681a713",
+    "holdout_row_ids_sha256": "8d1dbd9ae5a0ec0d2509a35a6da1178e77fa949fd58ef076a75b6ea11284a28b"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "scipy": "1.18.0",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.0"
+  },
+  "optimizer_success": true,
+  "optimizer_status": 0,
+  "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "iterations": 56,
+  "scipy_function_evaluations": 100,
+  "total_value_gradient_calls": 100,
+  "initial_objective": 0.76014674894503,
+  "initial_components": {
+    "reconstruction_loss": 0.520786852587392,
+    "prediction_bce": 0.6859917030349383,
+    "fairness_loss": 0.006894717738421774
+  },
+  "final_objective": 0.6861685888458061,
+  "projected_gradient_inf": 0.02761068879527597,
+  "gradient_tolerance_met": false,
+  "iteration_cap_reached": false,
+  "function_cap_reached": false,
+  "seconds": 9.47372950008139,
+  "independent_numpy_objective_verified": true,
+  "holdout_decision_collapse": true,
+  "holdout_near_constant_scores": false,
+  "private_training_used": false,
+  "downstream_MLP_trained": false,
+  "development_or_test_used": false,
+  "source_partition": "original public reference only",
+  "predictor": "LFR internal prototype head",
+  "output_sha256": {
+    "metrics.csv": "44bf6bcff0d615a8d93e1a3d777f01ff3e847663ecb2990aacb8baf48b3449af",
+    "group_metrics.csv": "87dac4028383588934ffef7026347410e0f7dff4ac495a2535c585d9620ba542",
+    "optimization_history.csv": "81f663ca9ddbe3506aa02adbcf3c557d95f318a2aa35b808c66340ecface0e6e",
+    "parameters.npz": "3b6ce55c1e4d20c8ac78839ca12cc9532a582410473054a948735f486e2a232a"
+  }
+}

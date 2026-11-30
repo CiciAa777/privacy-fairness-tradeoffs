@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **60 baseline/control training runs, 60 EO fits and six public-reference LFR pilot fits are complete.** The LFR pilot found collapsed decisions at fairness weight 50 and unresolved optimization checks; review before any private LFR-MLP training. ACSIncome and a new clipping sweep remain deferred. See [findings.md](findings.md) and [plan.md](plan.md).
+A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **60 baseline/control training runs, 60 EO fits, six public-reference LFR pilot fits and 12 LFR stability fits are complete.** Weight 10 collapsed in 3/6 stability fits; private LFR-MLP training remains behind review. ACSIncome and a new clipping sweep remain deferred. See [findings.md](findings.md) and [plan.md](plan.md).
 
 Read only these four notes:
 
@@ -20,6 +20,7 @@ Read only these four notes:
 | `results/controlled_v2/` | All current run records, aggregate CSV/JSON, audit checks, figure assets; local models/predictions remain ignored |
 | `results/fairness_interventions/` | Completed EO rules, per-model summaries and five-seed paired comparisons |
 | `results/lfr_reference_pilot/` | Six reference-only LFR fits, prototype parameters, diagnostics and verification; no private MLP results |
+| `results/lfr_reference_stability/` | Twelve reference-only fits across three LFR initializations; paired weight comparisons and mean/sample SD; no private MLP results |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -69,7 +70,7 @@ The implementation uses the AIF360 objective/bounds with checked automatic gradi
 
 ## Approved LFR stability follow-up
 
-The approved three-initialization reference-only follow-up uses the same frozen fitting code, K={5,10}, Az={0,10}, and seeds 42/123/285, with uniform maxiter=2000/maxfun=10000. Its separate runner cannot train a downstream MLP:
+The completed three-initialization reference-only follow-up uses the same frozen fitting code, K={5,10}, Az={0,10}, and seeds 42/123/285, with uniform maxiter=2000/maxfun=10000. Its separate runner cannot train a downstream MLP:
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/run_lfr_stability.py --stage run
@@ -77,7 +78,7 @@ The approved three-initialization reference-only follow-up uses the same frozen 
 .\.venv\Scripts\python.exe scripts/run_lfr_stability.py --stage verify
 ```
 
-Configuration: `configs/lfr_reference_stability.json`; results: `results/lfr_reference_stability/`. Means/sample SD describe LFR initialization variation; paired changes compare weight10 minus weight0 within K/seed/group. Original pilot records remain untouched. Full-reference refits and private MLP training remain a separate review stage.
+Configuration: `configs/lfr_reference_stability.json`; results: `results/lfr_reference_stability/`. Means/sample SD describe LFR initialization variation; paired changes compare weight 10 minus weight 0 within K/seed/group. Three of six weight-10 fits collapsed despite SciPy success flags; all six weight-0 controls met the gradient tolerance. Undefined rates retain valid-initialization counts. Original pilot records remain untouched; rerunning skips matching completed fits, including collapsed ones. Full-reference refits and private MLP training remain a separate review stage. The findings describe the proposed reference-only initialization repair; it has not run.
 
 ## Overleaf workflow
 

@@ -1,0 +1,11 @@
+group,prototype,mean_membership,split
+1,0,0.1532106846902216,reference_fit
+1,1,5.111733229774357e-05,reference_fit
+1,2,0.2375050057687002,reference_fit
+1,3,7.894096394233033e-05,reference_fit
+1,4,0.6091542512448381,reference_fit
+2,0,0.1533443798319947,reference_fit
+2,1,6.74293517134116e-05,reference_fit
+2,2,0.31211019803186674,reference_fit
+2,3,7.152532130517866e-05,reference_fit
+2,4,0.53440646746312,reference_fit
