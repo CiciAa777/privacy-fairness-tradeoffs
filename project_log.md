@@ -154,6 +154,12 @@ Recommendation awaiting review: repeat a reference-only stability study over add
 
 Records: `results/lfr_reference_pilot/runs/k_*/az_*/` holds public prototype parameters, metric/group tables and optimization histories; `aggregate/` holds six-cell diagnostics; `validation.json` records checks. Reference row-level predictions are local/Git-ignored. Commands are in the README. No additional Markdown logs were created.
 
+### Public-reference stability follow-up approved November 30
+
+After reviewing the pilot, the user approved **both K=5 and K=10**, Az={0,10}, LFR initialization seeds={42,123,285}, with uniform maxiter=2000/maxfun=10000: **12 fresh reference-only fits**. The same 24,211/6,053 reference split, true labels, encoder, objective, parameter bounds and stopping tolerances are retained. Weight50 is excluded from this follow-up; its six-cell pilot records remain untouched.
+
+Configuration is `configs/lfr_reference_stability.json`; results go to `results/lfr_reference_stability/seed_*/runs/`. The new orchestrator imports `src/lfr_reference.py` unchanged and validates the approved scope. Paired comparisons match K, LFR seed, split and protected group; mean/sample SD and valid counts describe the three LFR initializations, not the eventual five MLP seeds. Seed42 trajectories will be checked against the first pilot until its earlier stopping point, isolating the budget extension from an implementation change. All 805 existing result/reference files were hashed before execution. The protocol/aggregation suite has 28 passing tests. Private MLP training and full-reference refits remain unapproved; no extra dataset or test evaluation is included.
+
 ## 3. Metrics, units and data locations
 
 - Accuracy loss = matched SGD accuracy minus method accuracy: positive means harm. Pair within policy/group/initialization before averaging.

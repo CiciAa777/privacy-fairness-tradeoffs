@@ -21,14 +21,14 @@ Updated November 30, 2026. Final deadline: **December 7, 2026**.
 
 **Weight 50 collapses decisions at both K values.** Weight 10 improves sex independence, but sufficiency worsens. K=5/Az=10 is promising (74.92% internal-head holdout accuracy, 0.08 pp sex independence); K=10/Az=10 is less accurate than its matched Az=0 control. These are single-initialization **reference-only prototype-head diagnostics**, not five-seed MLP or DP results. Only K=5/Az=0 met the gradient tolerance; K=10/Az=0 hit its iteration cap.
 
-**Execution boundary:** the approved pilot is complete. Further LFR fitting, full-reference refits and private downstream training require the promised review. No new clipping sweep, extra dataset or final-test evaluation has run. Do not count the pilot as evidence that LFR mitigates privacy-related harm.
+**Execution boundary:** the first pilot is complete. The user approved the 12-fit public stability check below; full-reference refits and private downstream training still require review. No new clipping sweep, extra dataset or final-test evaluation has run. Do not count the pilot as evidence that LFR mitigates privacy-related harm.
 
 EO remains the completed post-processing comparison: at DP epsilon=1, sex separation 5.03 -> 0.78 pp costs 1.89 accuracy points; race separation 31.24 -> 3.49 pp costs 2.49 points. Group benefits/harms and matched SGD-versus-DP losses are in the findings.
 
 ## November 30-December 1: review and public optimization stability
 
-- [ ] Review the pilot table, weight50 collapse and optimizer stopping reasons with the user.
-- [ ] **Proposed next run, not approved:** K={5,10}, Az={0,10}, LFR initialization seeds={42,123,285}; same public 80/20 split, encoding/objective/bounds/tolerances; maxiter=2000/maxfun=10000 applied uniformly. Twelve fresh reference-only fits in a separate study path. Smaller option: K=5 only, six fits. Preserve the original six-cell pilot unchanged.
+- [x] Reviewed the pilot table, weight50 collapse and optimizer stopping reasons with the user.
+- [x] **Approved November 30:** K={5,10}, Az={0,10}, LFR initialization seeds={42,123,285}; same public 80/20 split, encoding/objective/bounds/tolerances; maxiter=2000/maxfun=10000 applied uniformly. Twelve fresh reference-only fits in `results/lfr_reference_stability/`; preserve the original six-cell pilot unchanged. Protocol: [lfr_reference_stability.json](configs/lfr_reference_stability.json).
 - [ ] Decide whether to investigate weight50 separately; retain its pilot failures in reporting. Do not include a collapsed setting in the private grid automatically.
 - [ ] After approval, run the chosen public check; inspect seed stability, caps/stopping, prediction, reconstruction and all fairness criteria. Increasing iteration limits alone may not fix nonsmooth early stopping; return for review if unresolved.
 - [ ] Select K/weights and a documented rule for choosing the public transform seed from public-only diagnostics. Do not rank K by weighted objective alone (fairness loss normalization depends on K).

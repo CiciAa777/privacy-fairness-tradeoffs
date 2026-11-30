@@ -18,3 +18,5 @@ results/fairness_interventions/**/.running
 results/fairness_interventions/**/calibration_predictions.csv
 results/lfr_reference_pilot/**/.running
 results/lfr_reference_pilot/**/*_predictions.csv
+results/lfr_reference_stability/**/.running
+results/lfr_reference_stability/**/*_predictions.csv

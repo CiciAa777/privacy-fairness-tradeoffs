@@ -67,6 +67,18 @@ Configuration: `configs/lfr_reference_pilot.json`. Six fits compare K={5,10} and
 
 The implementation uses the AIF360 objective/bounds with checked automatic gradients instead of finite differences; optimization trajectories can differ from AIF360. Completed matching cells are skipped, including capped/collapsed fits; they are retained for diagnosis rather than silently retried. Output summaries report the stopping reason and projected gradient separately. There is no private-training stage in this runner. Row-level scores remain ignored; small reference-fitted parameters and aggregate diagnostics are tracked. See the log for the protocol and findings for the review recommendation.
 
+## Approved LFR stability follow-up
+
+The approved three-initialization reference-only follow-up uses the same frozen fitting code, K={5,10}, Az={0,10}, and seeds 42/123/285, with uniform maxiter=2000/maxfun=10000. Its separate runner cannot train a downstream MLP:
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_lfr_stability.py --stage run
+.\.venv\Scripts\python.exe scripts/run_lfr_stability.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_lfr_stability.py --stage verify
+```
+
+Configuration: `configs/lfr_reference_stability.json`; results: `results/lfr_reference_stability/`. Means/sample SD describe LFR initialization variation; paired changes compare weight10 minus weight0 within K/seed/group. Original pilot records remain untouched. Full-reference refits and private MLP training remain a separate review stage.
+
 ## Overleaf workflow
 
 After downloading a ZIP, replace `reports/progress_report/ECE285_progress_report_overleaf.zip`, then:
