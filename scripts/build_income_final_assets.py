@@ -59,7 +59,7 @@ def main():
         ax.grid(axis='y', alpha=.2)
         ax.set_axisbelow(True)
     fig.suptitle('Income held-out test: predictive accuracy', fontsize=14)
-    fig.text(.5, .015, '60,528 fixed test people; five matched MLP seeds; error bars = sample SD. C=1; no test-based tuning.',
+    fig.text(.5, .015, '39,144 fixed Income test people; five matched MLP seeds; error bars = sample SD. C=1; no test-based tuning.',
              ha='center', fontsize=8)
     fig.tight_layout(rect=(0, .055, 1, .95))
     fig.savefig(out/'test_accuracy.png', dpi=200)
@@ -96,10 +96,11 @@ def main():
                 ('lfr_az0', 'original', 'Representation only'), ('lfr_az10', 'original', 'Sex LFR')]
     race_codes = ['1', '2', '6', '8', '9']
     race_names = ['White', 'Black', 'Asian', 'Some Other\nRace', 'Two or More\nRaces']
-    fig, axes = plt.subplots(1, 2, figsize=(12, 5.2))
+    fig, axes = plt.subplots(1, 3, figsize=(16.8, 5.2))
     x = np.arange(5)
     for index, (policy, variant, label) in enumerate(selected):
-        for ax, metric, title in zip(axes, ['accuracy', 'fpr'], ['Accuracy by race', 'False-positive rate by race']):
+        for ax, metric, title in zip(axes, ['accuracy', 'tpr', 'fpr'],
+                ['Accuracy by race', 'True-positive rate by race', 'False-positive rate by race']):
             values = [stat(groups, feature_policy=policy, method='dp_epsilon_1', variant=variant,
                            attribute='RAC1P', group=code, metric=metric) for code in race_codes]
             ax.errorbar(x+(index-1.5)*.10, [v[0] for v in values], yerr=[v[1] for v in values],

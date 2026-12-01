@@ -27,6 +27,9 @@ Read only these four notes:
 | `results/clipping_sensitivity/` | Five-seed C sweep, privacy journals, public-reference diagnostics, paired tables and figures; no new test evaluation |
 | `results/income/` | Source checks, approved cohort/feature definitions, missingness/support tables and independent data audit |
 | `results/income_baselines/` | Completed five-seed baseline records, paired/group/cross-task tables, privacy ledger and figures; local models/predictions remain ignored |
+| `results/income_eo/` | Completed 40 EO fits, 20 threshold controls and expected-count development comparisons |
+| `results/income_lfr/` | Both public transforms passed quality gates; approved 30-model downstream grid in progress |
+| `results/income_final_test/` | Reserved destination for the approved 50-checkpoint/110-outcome evaluation after a separate pretest freeze |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -163,6 +166,22 @@ Frozen matching models are skipped and interrupted private attempts block silent
 All 20 checkpoints, 580 group confusion matrices, five accountants and paired statistics passed the [independent audit](results/income_baselines/validation.json); 1,651 older artifacts remain unchanged. The [compact summary](results/income_baselines/aggregate/report_summary.csv), [absolute group rates](results/income_baselines/report_assets/absolute_group_rates.csv), [paired differences](results/income_baselines/aggregate/paired_changes_mean_std.csv), [cross-task comparison](results/income_baselines/report_assets/income_cross_task.png) and [four inspected figures](results/income_baselines/report_assets/) are readable from a fresh clone. Raw long-table rates are fractions; compact rates are percentages and gaps/differences are pp. Means/sample SD cover five training seeds on one fixed split, not confidence intervals.
 
 Each Income private model achieved epsilon=1.000021 (target 1; calibration tolerance 0.001), delta=1.02261e-6, using its own sample-size-dependent schedule. The [privacy composition](results/income_baselines/aggregate/privacy_composition.json) includes all five new attempts and prior overlapping-person costs; this is not an end-to-end DP claim for the repository. Income EO/LFR and final-test evaluation have not run.
+
+## Approved Income EO/LFR and final-test follow-up
+
+Protocol checkpoint `c52e060` was pushed before fitting. Income EO is complete and verified; both full-reference LFR transforms passed their quality gates. The approved 30 downstream MLPs are in progress. These adapters retain all baseline source/data/results and the original income labels/person roles. Configurations are `configs/income_eo.json`, `configs/income_lfr.json` and `configs/income_final_test.json`.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_income_eo.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_income_eo.py --stage verify
+.\.venv\Scripts\python.exe scripts/run_income_lfr.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_income_lfr.py --stage verify
+.\.venv\Scripts\python.exe scripts/build_income_lfr_assets.py
+```
+
+EO fits only the calibration set. LFR fits only the reference set with K=10, source seed 42, weights 0/10 and a warm start, then uses unchanged SGD/clipping-only/DP training settings over five seeds. Its reconstructed inputs retain all 771 columns with no new scaling. The public quality gates have passed; any failed private attempt blocks silent retraining. Completed models are skipped. Do not start a duplicate training worker. Private matrices/checkpoints/predictions remain ignored.
+
+After all downstream runs and audits complete, `scripts/run_income_final_test.py --stage freeze` records all 50 selected checkpoints and saved rules before Income test access. Commit/push that record before `--stage run`; then `--stage summarize`, `--stage verify` and `scripts/build_income_final_assets.py` produce held-out comparisons. This inference-only stage has no fitting path; source mismatch is rejected. No combined LFR+EO, new C values or epsilon4/8 are included in this stage.
 
 ## Overleaf workflow
 

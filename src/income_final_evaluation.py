@@ -21,7 +21,7 @@ from .income_lfr import apply_transform
 from .lfr_warm_start import pack_parameters
 
 RATES = ['accuracy', 'balanced_accuracy', 'positive_rate', 'selection_rate', 'tpr', 'fpr', 'ppv', 'npv']
-GROUP_RATES = ['accuracy', 'balanced_accuracy', 'selection_rate', 'tpr', 'fpr', 'ppv', 'npv']
+GROUP_RATES = ['accuracy', 'balanced_accuracy', 'positive_rate', 'selection_rate', 'tpr', 'fpr', 'ppv', 'npv']
 GAPS = [f'{scope}_{metric}' for scope in ['SEX', 'RAC1P', 'RAC1P_SEX', 'RAC1P_n500']
         for metric in ['accuracy_gap', 'independence', 'tpr_gap', 'fpr_gap', 'separation', 'ppv_gap', 'npv_gap', 'sufficiency']]
 KEYS = ['feature_policy', 'method', 'variant', 'model_seed']

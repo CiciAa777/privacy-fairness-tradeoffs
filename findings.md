@@ -603,4 +603,52 @@ The [independent audit](results/income_baselines/validation.json) passed: 20 rec
 
 Each private Income model achieved **epsilon=1.0000209982**, delta=1.0226099050e-6, noise multiplier=1.654052734375, q=1/191 and 3,820 steps. The epsilon target is 1 with numerical calibration tolerance 0.001. All five private attempts completed; their basic composition is epsilon=5.0001049908/delta=5.1130495250e-6. Including all prior overlapping-person training costs gives the conservative bound **epsilon=172.9595319617/delta=4.3442417751e-5**, covering 63 private models. These bounds concern model training under fixed-public-auxiliary-data assumptions; descriptive audits and nonprivate baselines keep the repository outside an end-to-end DP guarantee. [Release ledger and composition](results/income_baselines/aggregate/privacy_composition.json).
 
-This stage fixes one state/year, one split, five training seeds, C=1 and one privacy target. Uncertainty is training-seed variability, not a population confidence interval. Metrics are unweighted; household overlap remains under person-level splits, and small/absent groups retain denominator warnings or undefined rates. **Income EO/LFR, additional C/epsilon settings, ten-seed checks and final-test evaluation remain pending** and need settings review before a new stage. No Income test outcome was evaluated, and the earlier Employment test comparison was preserved. Final-report/Overleaf artifacts were left intact.
+This baseline stage fixes one state/year, one split, five training seeds, C=1 and one privacy target. Uncertainty is training-seed variability, not a population confidence interval. Metrics are unweighted; household overlap remains under person-level splits, and small/absent groups retain denominator warnings or undefined rates. The subsequently approved Income intervention follow-up is in Section 12. Additional C/epsilon settings and ten-seed checks remain pending. The baseline stage evaluated no Income test outcome, preserved the earlier Employment test comparison and left final-report/Overleaf artifacts intact.
+
+## 12. Income fairness interventions and held-out evaluation
+
+The user approved a matched follow-up after the Income baselines: separate sex/race EO, sex-targeted LFR with its weight-0 control, and a later frozen final-test comparison. Cohort, target, split roles, training settings and metric definitions are unchanged from Section 11. All means/SD use the same five seeds. **Current status: development EO and both public LFR fits complete; 30 downstream MLPs running; Income test still unopened.**
+
+### EO reduces its target separation, with unequal costs
+
+Forty EO fits and 20 group-blind controls reuse the 20 raw baseline models. Rules fit only calibration data; the following results use development. Unsupported race codes retain their original decisions, with all people/groups kept in the audit. Metrics use exact expected confusion counts.
+
+| DP target epsilon=1 pipeline | Accuracy (%) | Sex separation (pp) | Five-race separation (pp) |
+| --- | --- | --- | --- |
+| Original threshold | 79.32 +/- 0.04 | 8.82 +/- 0.25 | 49.04 +/- 1.15 |
+| Group-blind threshold | 79.32 +/- 0.06 | 9.91 +/- 0.86 | 49.31 +/- 1.59 |
+| Sex EO | 78.99 +/- 0.13 | 0.64 +/- 0.15 | 52.17 +/- 0.80 |
+| Supported-race EO | 74.01 +/- 0.17 | 8.91 +/- 0.74 | 4.36 +/- 0.24 |
+
+Sex EO reduces sex separation with a mean accuracy cost of 0.33 pp, but race separation rises. Race EO reduces the five-race separation gap by about 44.68 pp, with a mean accuracy cost of 5.31 pp. Its race binary-sufficiency gap rises from 12.11 to 30.66 pp. Minimizing separation therefore carries costs under other criteria. The group-blind control changes accuracy very little and does not recover EO's targeted parity.
+
+![Income development EO accuracy and target separation](results/income_eo/report_assets/eo_accuracy_separation.png)
+
+Absolute group rates show how race EO achieves closer conditional-rate parity:
+
+| Group | Accuracy, original -> race EO (%) | TPR, original -> race EO (%) | FPR, original -> race EO (%) |
+| --- | --- | --- | --- |
+| Asian-alone, n=3,281 | 76.32 -> 71.64 | 80.13 -> 62.74 | 27.29 -> 19.94 |
+| Some Other Race-alone, n=2,235 | 84.03 -> 78.36 | 31.09 -> 65.26 | 3.97 -> 18.67 |
+
+Some Other Race-alone recovers many true positives, but its much larger FPR produces lower accuracy given its 18.48% true positive fraction. Asian-alone has fewer false positives and also substantially fewer true positives, lowering accuracy. Closer parity thus combines distinct changes and harms; a small gap alone would hide these costs. These are changes relative to the same DP models, distinct from the original SGD-to-DP losses.
+
+![Specific Income group outcomes under race EO](results/income_eo/report_assets/eo_group_outcomes.png)
+
+The [EO verification](results/income_eo/validation.json) passed: 20 reproduced source models, 4,640 independent group confusion matrices, 40 exact calibration EO equalities, 6,960 paired group changes and independent mean/SD checks. All 223 unsupported-race development people per model keep original decisions. EO adds no private training release under the existing public-calibration assumption. [All rates and paired results](results/income_eo/aggregate/).
+
+### Public LFR fitting checks precede downstream results
+
+Both full-reference fits passed their prespecified gates, using 19,622 reference people, K=10/source seed 42, Ax=0.01/Ay=1 and weights Az=0/10. Weight 10 warm-starts from the fitted weight-0 parameters. No private training label enters LFR fitting. The following one-source-fit diagnostics use LFR's internal prototype head on reference data; they are separate from the five-seed downstream MLP study.
+
+| Reference-only diagnostic | Weight 0 | Warm-started weight 10 |
+| --- | ---: | ---: |
+| Accuracy (%) | 78.32 | 77.23 |
+| Sex independence (pp) | 17.47 | 0.10 |
+| Sex separation (pp) | 15.26 | 8.61 |
+| Reconstructed variance / original variance | 5.38 | 5.01 |
+| Optimizer iterations | 317 | 14 |
+| Gradient tolerance met | Yes | No; loss-reduction stopping |
+| All prespecified quality gates | Pass | Pass |
+
+Both avoid decision/feature collapse and optimizer caps. Variance retention is a ratio that can exceed one; the transformed feature geometry may affect clipping. Original labels and split roles are preserved in both transformed train/development caches. The approved 30 MLPs compare SGD, clipping-only and DP at C=1 for both representations. Downstream accuracy, fairness and composed privacy costs will be reported after all five seeds and their audits complete. Income's 39,144 test people remain reserved until the separate 50-checkpoint/110-outcome freeze.

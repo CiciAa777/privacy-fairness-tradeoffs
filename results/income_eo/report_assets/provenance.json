@@ -1,0 +1,22 @@
+{
+  "split": "development",
+  "builder_sha256": "817e0a981c3cfa11286c59f19e4f5a2d25a2bc24374de7a5f47885340ef20f3e",
+  "source_tables": {
+    "group_mean_std.csv": "aa7bc5e38b4263d223057eeaabceff29db80288543f5904d49b1e7a5a23b860a",
+    "group_seed_metrics.csv": "7d0d2999acdf59291b854fe905c34c737bc16cfea9b29d1bdd9ef5e3a92da9f2",
+    "metrics_mean_std.csv": "6cbd05a6603a9e8f34703ea03bfdb16b5174f6e99ed711461d6af44f036f9597",
+    "paired_group_changes_mean_std.csv": "0577e1268f2cd42003fdeeff241fd28dd24f606f15a23264413c7f627c33c02d",
+    "paired_group_changes_seed.csv": "0aeb7c5b80fb6542da4bfa9774a4d735677029f06d32a165f081d90ce2abc03a",
+    "paired_variant_changes_mean_std.csv": "293109e079861a65451c08eb8cf5549ff4161b062fb43d403caf17c21929819f",
+    "paired_variant_changes_seed.csv": "664b64cc5ac2f7ea857f5647b1508d83a837920e0e79dadb490da3f2a3147acf",
+    "private_vs_matched_sgd_group_losses_mean_std.csv": "8fe79be4182fe65d9c4d7ce20f16a5098532e9a24f8736f18b98d4f51d42e8fc",
+    "private_vs_matched_sgd_group_losses_seed.csv": "523d33cdd144ccdf8ed591f32d2ed56b2776c1485258534505b2b4e6f483b8ab",
+    "private_vs_matched_sgd_mean_std.csv": "8a00ae36fce5ff9909634dcbb2f5a5a81c1acd1d4e7d849158fa490615aa9d17",
+    "private_vs_matched_sgd_seed.csv": "7ed63a1acaf2bd14d06ad40c7f94161583a164113836372f25fcc56ee8e68586",
+    "seed_metrics.csv": "d2b388b5454e78a4d5c6385db5373a984b268c3d317523a30dcf095079baa2f5"
+  },
+  "figures": {
+    "eo_accuracy_separation.png": "cfcd28f612aaf15331bfbd0d622536f61d1628e2918b45230d0f02ea11bdca89",
+    "eo_group_outcomes.png": "8a8e2f97b638fe70776933c11ebe72a57e90a0e3e5324c68896735bea41dcef2"
+  }
+}

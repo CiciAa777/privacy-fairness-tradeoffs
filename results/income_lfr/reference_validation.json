@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "reference_people": 19622,
+  "raw_PINCP_target_verified": true,
+  "original_person_roles_preserved": true,
+  "warm_start_source_verified": true,
+  "both_objectives_and_quality_gates_reproduced": true,
+  "reference_only": true,
+  "no_new_private_release": true,
+  "transforms": [
+    {
+      "az": 0,
+      "parameters_sha256": "7080101eba7cad5fbae04b38bf0bb2b173d98abb45b7d02b2849b27a9e1cf7d3",
+      "objective": 0.4712259499023569
+    },
+    {
+      "az": 10,
+      "parameters_sha256": "f262211396a882d7b735f13eadcac5f6a0fa18cccd0fceb3aedc8ddcb536ae48",
+      "objective": 0.48681923594399495
+    }
+  ]
+}
