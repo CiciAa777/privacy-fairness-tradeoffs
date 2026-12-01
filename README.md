@@ -5,7 +5,7 @@ A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Both
 Read only these four notes:
 
 - [project_log.md](project_log.md): data processing, feature/label definitions, settings, metrics and decision history.
-- [findings.md](findings.md): the three main findings, group losses, fairness and ablation tables.
+- [findings.md](findings.md#research-question-synthesis-both-completed-tasks): cross-task answers to our three research questions, with summary tables, group losses, all fairness criteria, ablations and links to complete results.
 - [plan.md](plan.md): completed progress and the next experiments through December 7.
 - This README: where things live and how to run them.
 

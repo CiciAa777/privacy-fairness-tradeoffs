@@ -1,5 +1,236 @@
 # Findings: privacy, group outcomes and clipping
 
+<!-- BEGIN CROSS-TASK RESEARCH SYNTHESIS -->
+## Research-question synthesis: both completed tasks
+
+Updated November 30, 2026. This section brings the completed evidence together for the final-report discussion. The detailed studies and figures remain below; it does not replace their records. **Main conclusions use the frozen held-out tests. The later clipping sweeps and C=5 EO comparison use development only.** No new experiments or test-based model selection were performed for this synthesis.
+
+Our original questions were: **(1)** Does DP-SGD worsen fairness or disproportionately reduce group accuracy? **(2)** Can LFR preprocessing and EO postprocessing mitigate these effects? **(3)** How do fairness-accuracy trade-offs change with the privacy budget?
+
+### How to read the numbers
+
+Accuracy and group rates are percentages. Gaps and changes are percentage points (pp). **Smaller gaps mean closer parity; higher accuracy means more correct predictions.** Values with +/- show sample SD over five matched MLP seeds, not confidence intervals. Paired changes are computed within a seed before averaging. Where only means are shown, the linked CSVs retain all seed SDs. Race headline gaps compare the same five prespecified supported groups: White, Black, Asian, Some Other Race, and Two or More Races; these are original Census categories, not merged groups. All nine races and sex-race intersections remain audited.
+
+| Measure | What we want equal across groups | Implemented gap |
+| --- | --- | --- |
+| Accuracy parity | Correct-prediction rate | max accuracy - min accuracy |
+| Independence | Positive-prediction rate, regardless of the true label | max selection rate - min selection rate |
+| Separation / equalized odds | TPR among actual positives AND FPR among actual negatives | larger of the TPR range and FPR range |
+| Binary sufficiency | PPV among predicted positives AND NPV among predicted negatives | larger of the PPV range and NPV range |
+
+TPR measures how many actual positives we find; FPR measures how many actual negatives we incorrectly label positive. PPV asks how often a positive prediction is correct; NPV asks how often a negative prediction is correct. Binary sufficiency here does not establish calibration of continuous scores. A lower parity gap can coexist with higher error rates for one or more groups.
+
+### Completed coverage and common settings
+
+| Item | Employment | Income |
+| --- | --- | --- |
+| Source / cohort | CA 2018 ACS; ages 17-89, PWGTP>=1; n=302,640 | Same source/age/weight rules, plus PINCP>100 and WKHP>0; n=195,599 |
+| Target Y=1 | ESR=1: civilian employed and at work | Personal income >$50,000 |
+| Primary predictors | 16 raw / 87 encoded; ESP dropped | 10 raw / 771 encoded |
+| Reference / train / development / calibration / test | 30,264 / 151,320 / 30,264 / 30,264 / 60,528 | 19,622 / 97,789 / 19,594 / 19,450 / 39,144 |
+| Initial baseline/control models | 60: include/exclude sensitive features, 5 seeds, SGD/Poisson/clipping/DP1/4/8 | 20: include sensitive features, 5 seeds, SGD/Poisson/clipping/DP1 |
+| EO at C=1 | 60 sex/race fits + 30 global-threshold controls | 40 sex/race fits + 20 global-threshold controls |
+| LFR downstream models | 30: weights 0/10 x SGD/clipping/DP1 x 5 seeds | Same 30-model grid |
+| Frozen test coverage | 60 checkpoints; 150 pipeline-seed outcomes | 50 checkpoints; 110 pipeline-seed outcomes |
+| Later development clipping sweep | C={0.5,1,2,5}; 30 new models / 15 DP models | C={1,2,5}; 20 new models / 10 DP models |
+| Later development EO at C=5 | 20 new sex/race fits + 10 global controls; no retraining | Not run |
+
+Shared MLP settings: input -> 64 -> 32 -> 1, ReLU, binary cross-entropy, SGD learning rate 0.05, 20 epochs, batch size 512, fixed final epoch and original decision threshold 0.5. Seeds: 42, 123, 285, 2026, 2027. Primary predictors include sex and race; both are audited separately. Encoding and LFR fit only on the assumed-public reference partition; EO fits only on the assumed-public calibration partition. Metrics/training are unweighted. Income preserves each overlapping person's Employment partition role. See [project_log.md](project_log.md) for the full codebook, missingness and processing decisions.
+
+### RQ1. Does DP-SGD worsen fairness and disproportionately harm groups?
+
+| Held-out task | SGD accuracy (%) | DP epsilon=1 accuracy (%) | Paired accuracy loss (pp) |
+| --- | --- | --- | --- |
+| Employment | 77.08 +/- 0.47 | 75.50 +/- 0.36 | 1.58 +/- 0.67 |
+| Income | 82.31 +/- 0.08 | 79.38 +/- 0.05 | 2.93 +/- 0.06 |
+
+**Overall accuracy falls on both tasks, but fairness changes depend on the attribute and definition.** The following table compares raw SGD with raw DP at C=1 on the held-out tests. Each cell is mean +/- seed SD; arrows in the interpretation refer to the means.
+
+| Task | Attribute | Gap (pp) | SGD | DP1 | Mean direction |
+| --- | --- | --- | --- | --- | --- |
+| Employment | Sex | Accuracy parity | 7.74 +/- 0.30 | 6.70 +/- 0.43 | Narrows |
+| Employment | Sex | Independence | 9.12 +/- 2.26 | 7.61 +/- 1.19 | Narrows |
+| Employment | Sex | Separation | 9.30 +/- 2.95 | 6.05 +/- 0.79 | Narrows |
+| Employment | Sex | Binary sufficiency | 9.93 +/- 0.45 | 9.15 +/- 0.67 | Narrows |
+| Employment | Five races | Accuracy parity | 1.54 +/- 0.62 | 1.87 +/- 0.21 | Widens |
+| Employment | Five races | Independence | 18.01 +/- 0.59 | 24.89 +/- 1.03 | Widens |
+| Employment | Five races | Separation | 13.82 +/- 1.90 | 26.21 +/- 1.57 | Widens |
+| Employment | Five races | Binary sufficiency | 8.70 +/- 1.34 | 8.16 +/- 0.79 | Narrows |
+| Income | Sex | Accuracy parity | 1.69 +/- 0.04 | 1.93 +/- 0.02 | Widens |
+| Income | Sex | Independence | 14.62 +/- 1.35 | 15.57 +/- 0.29 | Widens |
+| Income | Sex | Separation | 6.76 +/- 1.56 | 9.03 +/- 0.29 | Widens |
+| Income | Sex | Binary sufficiency | 3.81 +/- 0.94 | 4.13 +/- 0.19 | Widens |
+| Income | Five races | Accuracy parity | 5.32 +/- 0.22 | 7.15 +/- 0.18 | Widens |
+| Income | Five races | Independence | 36.58 +/- 1.26 | 44.02 +/- 0.53 | Widens |
+| Income | Five races | Separation | 36.27 +/- 1.84 | 52.62 +/- 1.08 | Widens |
+| Income | Five races | Binary sufficiency | 9.43 +/- 1.25 | 9.46 +/- 0.73 | Nearly unchanged |
+
+Employment sex separation narrows **9.30 -> 6.05 pp**, while race separation widens **13.82 -> 26.21 pp**. Income sex separation widens **6.76 -> 9.03 pp**, and race separation widens **36.27 -> 52.62 pp**. Thus the supported cross-task pattern is worse race separation, not a universal deterioration of every fairness measure. Income race binary sufficiency narrowed on development (14.55 -> 12.11 pp), but is almost unchanged on test (9.43 -> 9.46 pp); its development improvement should not be presented as replicated test evidence.
+
+**Group accuracy losses are unequal.** Base rate is the fraction with true Y=1, not a model prediction. The table uses held-out people and compares the same raw SGD/DP1 models. Accuracy columns are means; loss columns include paired seed SD.
+
+| Task | Group | Test n | True positive base rate (%) | SGD accuracy (%) | DP1 accuracy (%) | Loss (pp) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Employment | Male | 29,533 | 62.12 | 81.04 | 78.93 | 2.11 +/- 0.80 |
+| Employment | Female | 30,995 | 52.60 | 73.30 | 72.23 | 1.07 +/- 0.68 |
+| Employment | White alone | 37,937 | 56.56 | 77.35 | 75.93 | 1.42 +/- 0.63 |
+| Employment | Black alone | 2,975 | 46.79 | 77.33 | 75.24 | 2.09 +/- 0.63 |
+| Employment | Asian alone | 9,893 | 60.25 | 76.71 | 75.19 | 1.51 +/- 0.65 |
+| Employment | Some Other Race alone | 6,600 | 60.53 | 76.95 | 74.06 | 2.89 +/- 0.83 |
+| Employment | Two or More Races | 2,305 | 60.87 | 75.90 | 74.47 | 1.43 +/- 1.36 |
+| Income | Male | 20,638 | 47.15 | 81.51 | 78.47 | 3.05 +/- 0.08 |
+| Income | Female | 18,506 | 34.31 | 83.20 | 80.40 | 2.80 +/- 0.05 |
+| Income | White alone | 24,278 | 44.18 | 81.85 | 79.44 | 2.41 +/- 0.09 |
+| Income | Black alone | 1,678 | 36.23 | 80.02 | 75.67 | 4.35 +/- 0.29 |
+| Income | Asian alone | 6,601 | 47.39 | 81.85 | 77.17 | 4.68 +/- 0.17 |
+| Income | Some Other Race alone | 4,461 | 20.04 | 85.34 | 82.82 | 2.52 +/- 0.17 |
+| Income | Two or More Races | 1,623 | 35.86 | 83.93 | 81.54 | 2.39 +/- 0.29 |
+
+The largest mean test loss among supported races is Some Other Race-alone for Employment and Asian-alone for Income. Income's Asian group is larger than its Black group, so group size alone does not explain the ordering. Exact group effects also vary across development and test: Income Black-alone loss is 1.05 pp on development versus 4.35 pp on test. Five training seeds do not capture this split uncertainty. Original development feature-exclusion checks also reversed which sex lost more accuracy; removing protected columns did not consistently remove disparities. Those checks remain development-only, and were not repeated for Income or in the frozen test grid.
+
+Prediction changes also differ by task. On Employment development, DP1 increases both overall TPR (+5.97 pp) and FPR (+12.34 pp); the extra false positives dominate accuracy. On Income development, TPR falls (-4.36 pp) while FPR rises (+2.01 pp). The same intervention therefore does not produce one shared direction of prediction shifts across tasks.
+
+### RQ2. Can EO and LFR mitigate the disparities?
+
+The next table uses **held-out DP epsilon=1, C=1**. Accuracy includes seed SD; fairness columns show means in pp. Sex EO targets sex separation, race EO targets five-race separation, and sex LFR primarily targets dependence on sex. The weight-0 representation control uses the same LFR architecture without its fairness penalty.
+
+| Task | DP pipeline | Accuracy (%) | Sex independence | Sex separation | Race separation |
+| --- | --- | --- | --- | --- | --- |
+| Employment | Raw DP | 75.50 +/- 0.36 | 7.61 | 6.05 | 26.21 |
+| Employment | Global threshold | 75.71 +/- 0.31 | 7.72 | 7.09 | 25.43 |
+| Employment | Sex EO | 73.60 +/- 0.26 | 4.23 | 0.25 | 26.04 |
+| Employment | Race EO | 72.97 +/- 0.25 | 7.28 | 6.01 | 2.76 |
+| Employment | Representation only (weight 0) | 75.22 +/- 0.02 | 13.36 | 11.43 | 17.12 |
+| Employment | Sex LFR (weight 10) | 75.22 +/- 0.01 | 1.22 | 8.91 | 20.70 |
+| Income | Raw DP | 79.38 +/- 0.05 | 15.57 | 9.03 | 52.62 |
+| Income | Global threshold | 79.34 +/- 0.06 | 15.60 | 10.28 | 53.18 |
+| Income | Sex EO | 78.96 +/- 0.10 | 7.22 | 0.23 | 54.81 |
+| Income | Race EO | 74.26 +/- 0.14 | 14.18 | 9.24 | 5.30 |
+| Income | Representation only (weight 0) | 78.53 +/- 0.01 | 18.06 | 12.44 | 49.05 |
+| Income | Sex LFR (weight 10) | 77.24 +/- 0.02 | 0.64 | 8.64 | 52.48 |
+
+| Task | EO target | Original target gap (pp) | EO target gap (pp) | Paired accuracy cost (pp) |
+| --- | --- | --- | --- | --- |
+| Employment | Sex EO | 6.05 +/- 0.79 | 0.25 +/- 0.14 | 1.90 +/- 0.15 |
+| Employment | Race EO | 26.21 +/- 1.57 | 2.76 +/- 0.32 | 2.53 +/- 0.17 |
+| Income | Sex EO | 9.03 +/- 0.29 | 0.23 +/- 0.10 | 0.42 +/- 0.09 |
+| Income | Race EO | 52.62 +/- 1.08 | 5.30 +/- 0.89 | 5.12 +/- 0.12 |
+
+**EO substantially reduces its targeted separation on both tests, with different costs.** Sex EO costs about 1.90 pp accuracy on Employment but 0.42 pp on Income; race EO costs 2.53 and 5.12 pp respectively. The global-threshold controls do not reproduce the targeted parity gains. Fitted calibration equalities were verified, while test residual gaps are measured rather than assumed zero. Rules targeting one attribute do not guarantee fairness for the other: Income sex EO increases race separation from 52.62 to 54.81 pp.
+
+| Task | Group | Accuracy, raw -> race EO (%) | TPR, raw -> race EO (%) | FPR, raw -> race EO (%) |
+| --- | --- | --- | --- | --- |
+| Employment | Black alone | 75.24 -> 69.49 | 81.65 -> 83.57 | 30.40 -> 42.88 |
+| Employment | Some Other Race alone | 74.06 -> 74.25 | 94.05 -> 85.10 | 56.61 -> 42.40 |
+| Income | Asian alone | 77.17 -> 72.97 | 81.59 -> 64.22 | 26.81 -> 19.15 |
+| Income | Some Other Race alone | 82.82 -> 78.01 | 28.97 -> 62.92 | 3.68 -> 18.20 |
+
+For Employment, race EO raises Black-alone FPR while lowering Some Other Race-alone FPR; their parity improves but Black-alone accuracy falls. For Income, race EO greatly raises Some Other Race-alone TPR, but also raises its FPR. With only about 20% actual positives in that test group, the extra false positives outweigh the recovered positives in accuracy. Closer parity is not a benefit to every group.
+
+**LFR reliably improves sex independence in the selected downstream comparison, with mixed effects on other metrics and lower absolute private accuracy.** Employment sex independence falls 7.61 -> 1.22 pp, but sex separation rises 6.05 -> 8.91 pp and sex sufficiency rises 9.15 -> 11.79 pp. Income independence falls 15.57 -> 0.64 pp, while sufficiency rises 4.13 -> 13.25 pp and race separation is nearly unchanged (52.62 -> 52.48 pp). Employment race separation is lower than raw DP, but the weight-0 control already has a smaller race gap than weight 10 (17.12 versus 20.70 pp). Income race sufficiency also worsens with LFR (9.46 -> 18.14 pp), and with race EO (9.46 -> 28.68 pp). These interventions do not improve all fairness criteria together.
+
+| Task | Representation | SGD accuracy (%) | DP1 accuracy (%) | Extra SGD-to-DP loss (pp) |
+| --- | --- | --- | --- | --- |
+| Employment | Raw features | 77.08 +/- 0.47 | 75.50 +/- 0.36 | 1.58 +/- 0.67 |
+| Employment | Representation only, weight 0 | 75.21 +/- 0.03 | 75.22 +/- 0.02 | -0.01 +/- 0.03 |
+| Employment | Sex LFR, weight 10 | 75.23 +/- 0.03 | 75.22 +/- 0.01 | 0.00 +/- 0.03 |
+| Income | Raw features | 82.31 +/- 0.08 | 79.38 +/- 0.05 | 2.93 +/- 0.06 |
+| Income | Representation only, weight 0 | 78.54 +/- 0.02 | 78.53 +/- 0.01 | 0.00 +/- 0.03 |
+| Income | Sex LFR, weight 10 | 77.28 +/- 0.04 | 77.24 +/- 0.02 | 0.05 +/- 0.05 |
+
+LFR nearly removes the additional SGD-to-DP loss, but lowers the non-private baseline too. Absolute DP accuracy is about 0.28 pp lower than raw on Employment and 2.14 pp lower on Income. The weight-0 control also nearly removes the additional loss, so this effect cannot be credited solely to the fairness penalty. Public fitting records are optimization checks, not extra downstream accuracy evidence: Employment's weight-50 pilot collapsed at both prototype counts, random weight-10 initialization collapsed in 3/6 stability fits, and all six weight-10 warm starts avoided collapse. The selected full-reference fits passed quality gates on both tasks; they use K=10, source seed 42 and weights 0/10. MLP seed SDs do not include uncertainty from refitting the public representation.
+
+### RQ3. How do trade-offs change with epsilon, and what does clipping explain?
+
+**Smaller epsilon is stronger privacy at fixed delta.** The held-out Employment comparison varies epsilon at fixed C=1, model/training/sampling settings and cohort. Income and LFR currently have only the selected epsilon=1 comparison.
+
+| Employment epsilon | Pipeline | Test accuracy (%) | Sex separation (pp) | Race separation (pp) |
+| --- | --- | --- | --- | --- |
+| 1 (stronger privacy) | Raw DP | 75.50 +/- 0.36 | 6.05 +/- 0.79 | 26.21 +/- 1.57 |
+| 1 (stronger privacy) | Sex EO | 73.60 +/- 0.26 | 0.25 +/- 0.14 | 26.04 +/- 1.00 |
+| 1 (stronger privacy) | Race EO | 72.97 +/- 0.25 | 6.01 +/- 1.17 | 2.76 +/- 0.32 |
+| 4 | Raw DP | 75.54 +/- 0.36 | 6.08 +/- 0.61 | 25.72 +/- 1.46 |
+| 4 | Sex EO | 73.61 +/- 0.26 | 0.26 +/- 0.15 | 25.72 +/- 1.11 |
+| 4 | Race EO | 73.00 +/- 0.21 | 6.23 +/- 1.46 | 2.80 +/- 0.39 |
+| 8 (weaker privacy) | Raw DP | 75.47 +/- 0.41 | 6.05 +/- 0.55 | 26.35 +/- 1.83 |
+| 8 (weaker privacy) | Sex EO | 73.62 +/- 0.27 | 0.28 +/- 0.16 | 25.96 +/- 0.83 |
+| 8 (weaker privacy) | Race EO | 72.98 +/- 0.27 | 6.25 +/- 1.38 | 2.76 +/- 0.37 |
+
+Raw mean test accuracy differs by only 0.08 pp across these three budgets, and its separation gaps remain similar. Sex EO retains a roughly 0.25-0.28 pp target gap and race EO a 2.76-2.80 pp target gap, with similar accuracy costs across these budgets. We observed no useful monotonic accuracy improvement as epsilon increased in this fixed setting. This does not show that privacy budgets never matter; it limits what our current budget experiment supports. Income epsilon4/8 and LFR epsilon4/8 remain unrun.
+
+| Held-out task | Training control | Accuracy (%) | Race separation (pp) |
+| --- | --- | --- | --- |
+| Employment | Ordinary SGD | 77.08 +/- 0.47 | 13.82 +/- 1.90 |
+| Employment | Poisson-SGD, no clipping/no noise | 77.21 +/- 0.43 | 14.33 +/- 2.19 |
+| Employment | Poisson-SGD + clipping, no noise | 75.49 +/- 0.38 | 25.86 +/- 1.64 |
+| Employment | DP-SGD epsilon1 | 75.50 +/- 0.36 | 26.21 +/- 1.57 |
+| Income | Ordinary SGD | 82.31 +/- 0.08 | 36.27 +/- 1.84 |
+| Income | Poisson-SGD, no clipping/no noise | 82.37 +/- 0.04 | 37.99 +/- 1.49 |
+| Income | Poisson-SGD + clipping, no noise | 79.37 +/- 0.03 | 52.73 +/- 0.63 |
+| Income | DP-SGD epsilon1 | 79.38 +/- 0.05 | 52.62 +/- 1.08 |
+
+Poisson sampling alone changes accuracy little. Most of the C=1 accuracy reduction and race-separation increase are already present in clipped/no-noise training, before adding calibrated noise. This control pattern repeats across both tasks. It supports clipping/optimization as a major contributor under these settings, without proving a gradient mechanism or showing that noise has no effect.
+
+**Later development-only clipping sweep, target epsilon=1:** these rows are not new test results.
+
+| Task | Clipping C | DP accuracy (%) | Sex separation (pp) | Race separation (pp) |
+| --- | --- | --- | --- | --- |
+| Employment | 0.5 | 73.01 +/- 0.15 | 5.28 +/- 0.42 | 25.85 +/- 2.43 |
+| Employment | 1 | 75.52 +/- 0.34 | 5.03 +/- 0.71 | 31.24 +/- 1.44 |
+| Employment | 2 | 76.37 +/- 0.08 | 4.79 +/- 0.33 | 26.59 +/- 0.18 |
+| Employment | 5 | 77.33 +/- 0.13 | 4.87 +/- 0.17 | 21.13 +/- 2.25 |
+| Income | 1 | 79.32 +/- 0.04 | 8.82 +/- 0.25 | 49.04 +/- 1.15 |
+| Income | 2 | 80.55 +/- 0.08 | 8.13 +/- 0.55 | 45.64 +/- 0.91 |
+| Income | 5 | 81.59 +/- 0.09 | 7.55 +/- 0.50 | 39.75 +/- 2.17 |
+
+C=1 -> 5 increases development DP accuracy by **1.81 +/- 0.36 pp** for Employment and **2.27 +/- 0.10 pp** for Income; race separation falls by **10.11 +/- 2.56 pp** and **9.29 +/- 2.19 pp**. Absolute Gaussian noise SD is scaled with C, and per-model epsilon/delta accounting remains unchanged within each task; this is not a sweep that silently weakens privacy. Clipping sensitivity is substantial compared with the small tested epsilon effects. However, not every gap changes monotonically: Employment race separation peaks at C=1, and Income race sufficiency is smaller at C=2 than C=5. Income C=5 still has about 0.71 pp lower accuracy and 6.94 pp higher race separation than its development SGD baseline.
+
+The public-reference gradient diagnostic agrees with substantial clipping: using fixed final Employment SGD models, hypothetical clipping fractions average 89.49% at C=1 versus 45.87% at C=5. This is a public, fixed-model diagnostic, not a measurement of private per-step gradients or causal proof.
+
+**Employment EO after changing C, development only:**
+
+| Target | C | DP + EO accuracy (%) | Target separation (pp) | EO accuracy cost versus its own baseline (pp) |
+| --- | --- | --- | --- | --- |
+| Sex EO | 1 | 73.63 +/- 0.21 | 0.78 +/- 0.22 | 1.89 +/- 0.16 |
+| Sex EO | 5 | 74.73 +/- 0.10 | 0.78 +/- 0.15 | 2.60 +/- 0.10 |
+| Race EO | 1 | 73.02 +/- 0.33 | 3.49 +/- 0.77 | 2.49 +/- 0.14 |
+| Race EO | 5 | 75.44 +/- 0.15 | 4.33 +/- 1.02 | 1.89 +/- 0.13 |
+
+At C=5, race EO's relative accuracy cost is 0.60 +/- 0.19 pp smaller, but sex EO's cost is 0.71 +/- 0.15 pp larger. Both have higher absolute accuracy than at C=1. A better starting classifier therefore does not guarantee that every parity intervention becomes cheaper. This comparison adds no private training model and does not reopen test data.
+
+### What we can claim in the final report
+
+| Original question | Supported answer | Scope still missing |
+| --- | --- | --- |
+| Does DP-SGD deteriorate fairness? | It reduces accuracy unevenly and worsens race separation on both tasks; other fairness effects depend on the attribute, task and criterion. | One state/year, fixed split, five seeds; no universal claim about all groups or definitions. |
+| Can EO/LFR mitigate disparities? | EO greatly reduces targeted separation with unequal group costs. LFR greatly reduces sex independence with mixed other gaps and lower absolute DP accuracy. | No combined LFR+EO, race-targeted LFR, or broad intervention hyperparameter/epsilon/C grid. |
+| How does epsilon affect the trade-off? | At Employment C=1, epsilon1/4/8 have similar outcomes; clipping sweeps show much larger changes at fixed epsilon1. | Income/LFR epsilon4/8 unrun; C-sweep and C5 EO findings are development-only. |
+
+This extends the proposal in two useful ways: ACSIncome responds to the instructor's request for another Folktables task, and sampling/clipping/noise controls help interpret the weak trend from varying epsilon alone. The contribution is a controlled comparison of privacy-associated accuracy losses and different fairness interventions, with replicated and task-dependent outcomes. It is not evidence that all fairness definitions can be optimized together or that DP noise is always negligible.
+
+### Limits, privacy scope and complete supporting tables
+
+Five seeds quantify training variation on one fixed person-level split; they do not give population confidence intervals or account for LFR-source uncertainty. Mean gap directions are descriptive, not significance tests. The data are one state/year, unweighted and not household-disjoint. The Employment target is specifically ESR=1, and Income requires positive reported work hours and personal income >$100 through its task filters; task differences are not a clean experiment that isolates target alone. Public-reference/development/calibration/test assumptions are part of the privacy interpretation. EO needs group membership at inference and uses expected randomized confusion counts. Neither closer parity nor smaller additional SGD-to-DP loss guarantees better absolute outcomes.
+
+Per-model epsilon1 is approximately 0.99916 at delta=6.6085e-7 for Employment and 1.00002 at delta=1.0226e-6 for Income. These are not identical delta settings across tasks. All historical private training costs are retained: the latest conservative basic-composition bound is epsilon=192.95995192476363, delta=6.389461585126394e-5 across 83 private models. Reusing checkpoints, public LFR fitting, EO and test inference do not add private training releases under the fixed-public-auxiliary assumptions. Non-private controls and descriptive audits mean the repository is not an end-to-end DP release; guarantees are person-level, not household-level. See the [latest composition record](results/income_clipping/aggregate/privacy_composition.json).
+
+Complete tables retain all declared outcomes, four fairness notions, group support/base rates, selection/TPR/FPR/PPV/NPV and paired seed SDs:
+
+| Evidence | Summary / full records |
+| --- | --- |
+| Employment frozen test | [Setting summary](results/final_test/aggregate/report_summary.csv), [group rates](results/final_test/aggregate/group_report_summary.csv), [paired comparisons](results/final_test/aggregate/paired_changes_mean_std.csv), [figures and details](#9-held-out-test-results-completed-november-30) |
+| Income frozen test | [Setting summary](results/income_final_test/aggregate/report_summary.csv), [group rates and base rates](results/income_final_test/aggregate/group_report_summary.csv), [paired comparisons](results/income_final_test/aggregate/paired_changes_mean_std.csv), [figures and details](#12-income-fairness-interventions-and-held-out-evaluation) |
+| Cross-task test interventions | [Twelve DP pipeline/task rows](results/income_final_test/report_assets/cross_task_test_comparison.csv) |
+| Original Employment development controls | [All seed/aggregate records](results/controlled_v2/aggregate/), including sensitive-feature exclusion |
+| EO development grids | [Employment C1](results/fairness_interventions/aggregate/), [Income C1](results/income_eo/aggregate/) |
+| LFR public fitting and downstream | [Pilot](results/lfr_reference_pilot/aggregate/), [stability](results/lfr_reference_stability/aggregate/), [warm starts](results/lfr_reference_warm_start/aggregate/), [Employment downstream](results/lfr_mlp/aggregate/), [Income downstream](results/income_lfr/aggregate/) |
+| Clipping sensitivity, development | [Seven cross-task DP rows](results/income_clipping/report_assets/cross_task_clipping_summary.csv), [Employment full tables](results/clipping_sensitivity/aggregate/), [Income full tables](results/income_clipping/aggregate/), [Income group/base rates](results/income_clipping/report_assets/absolute_group_rates.csv) |
+| Employment C1/C5 EO, development | [Setting comparisons](results/employment_c5_eo/aggregate/clipping_comparison_mean_std.csv), [paired EO costs](results/employment_c5_eo/aggregate/EO_accuracy_cost_mean_std.csv), [group comparisons](results/employment_c5_eo/aggregate/group_clipping_comparison_mean_std.csv) |
+
+Final-report drafting/submission, selected ten-seed runs, dedicated ROC diagnosis and broader optional grids remain unfinished in [plan.md](plan.md). The team's progress-report/Overleaf artifacts are unchanged.
+
+<!-- END CROSS-TASK RESEARCH SYNTHESIS -->
+
 **November 30 follow-up:** [Employment C=5 EO](#13-employment-eo-at-c5-development-follow-up) and [Income clipping sensitivity](#14-income-clipping-sensitivity-development-follow-up) are complete. Employment race EO becomes cheaper at C=5, while sex EO becomes more expensive relative to its improved baseline. Income DP accuracy rises 79.32 -> 81.59% and race separation falls 49.04 -> 39.75 pp when C changes from 1 to 5 at fixed target epsilon=1. **These are development-only follow-ups. Sections 9 and 12 remain the original frozen Employment and Income test comparisons.** Both test studies are preserved; Sections 1-8 retain earlier development/reference findings.
 
 **Earlier baseline/EO evidence (Sections 1-4):** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values are sample SD across seeds. Sections 5-7 use reference-only evaluation: one initialization in the pilot, three in the stability/warm-start checks. Section 8 uses development data; Section 9 uses the final test. Rates are percent; differences/gaps are percentage points (pp). See [project_log.md](project_log.md) for definitions and [plan.md](plan.md) for remaining work.
