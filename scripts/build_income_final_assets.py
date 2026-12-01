@@ -114,8 +114,25 @@ def main():
     fig.tight_layout(rect=(0, .06, 1, .95))
     fig.savefig(out/'test_race_outcomes.png', dpi=200)
     plt.close(fig)
+    # Readable comparison of completed held-out studies; cohorts/targets differ.
+    cross=[]
+    metrics=['accuracy','SEX_independence','SEX_separation','RAC1P_n500_separation']
+    for task,folder,people in [('Employment','results/final_test',60528),
+                               ('Income','results/income_final_test',39144)]:
+        task_stats=pd.read_csv(ROOT/folder/'aggregate/metrics_mean_std.csv')
+        for policy,variant,label in comparisons:
+            row=dict(task=task,test_people=people,pipeline=label.replace('\n',' '),
+                     feature_policy=policy,variant=variant,method='dp_epsilon_1',seeds=5)
+            for metric in metrics:
+                mean,sd=stat(task_stats,feature_policy=policy,method='dp_epsilon_1',variant=variant,metric=metric)
+                row[metric+'_mean_pct_or_pp']=mean;row[metric+'_seed_sd_pp']=sd
+            cross.append(row)
+    pd.DataFrame(cross).to_csv(out/'cross_task_test_comparison.csv',index=False)
     json_write(out/'provenance.json', dict(split='final_test', builder_sha256=sha(Path(__file__)),
         source_tables={p.name: sha(p) for p in sorted(aggregate.glob('*.csv'))},
+        cross_task_Employment_source_sha256=sha(ROOT/'results/final_test/aggregate/metrics_mean_std.csv'),
+        cross_task_note='Different cohorts, labels and input widths; descriptive cross-task robustness only',
+        report_tables={p.name:sha(p) for p in sorted(out.glob('*.csv'))},
         figures={p.name: sha(p) for p in sorted(out.glob('*.png'))}))
     print('Built three final-test figures: accuracy, fairness gaps and absolute race outcomes.', flush=True)
 

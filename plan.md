@@ -4,7 +4,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 
 **Tracking rule:** tick only completed work. Deferred work stays listed and unchecked; postponing an experiment does not remove it from the project. The remaining dates below are proposed work windows, not claims that experiments have run. Review settings with the team before starting another training stage.
 
-**Current status:** Employment baselines, EO/LFR, selected held-out results and the clipping sweep are complete. Income's approved pipeline, 20 baselines and initial cross-task comparison are complete. **The team approved the full staged Income EO/LFR and final-test comparison on November 30.** Implementation and pretraining checks are ready; fitting is next. The public LFR quality gate must pass before its 30 MLPs; all selected pipelines must be frozen before test access. Broader grids, ten seeds, ROC diagnosis and final reporting remain unfinished.
+**Current status:** Employment baselines, EO/LFR, selected held-out results and the clipping sweep are complete. Income's pipeline, 20 baselines, 40 EO fits, public LFR transforms and all 30 downstream MLPs are complete and verified. **The selected 50 checkpoints/110 pipeline outcomes are frozen before Income test access.** Held-out execution is next. Broader grids, ten seeds, ROC diagnosis and final reporting remain unfinished.
 
 ## Timeline
 
@@ -13,7 +13,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 | 1. Data, repeated baselines and progress report | Nov 16-18 | Completed preparation/results; progress-report artifacts prepared |
 | 2. Employment fairness interventions | Nov 30 | EO and selected LFR comparisons completed |
 | 3. Clipping sensitivity and robustness | Nov30 | Full sweep/public diagnostics complete; ROC/ten-seed checks pending |
-| 4. ACSIncome and cross-task checks | Nov 30-Dec 1 | Data/audit, 20 baselines and initial C=1 cross-task comparison complete; extensions pending |
+| 4. ACSIncome and cross-task checks | Nov 30-Dec 1 | Data, baselines, EO and all LFR models verified; broader extensions pending |
 | 5. Broader intervention/optional checks | After the core follow-ups, as time allows | Pending; retain in backlog if postponed |
 | 6. Freeze choices and evaluate final test | Nov30, moved forward from Dec3-4 | Selected evaluation/figures completed; final-report synthesis remains |
 | 7. Final report and submission | Dec 4-7 | Pending |
@@ -69,7 +69,7 @@ This retains the instructor's encouragement to try more Folktables tasks. The re
 - [x] Review and approve the full Income follow-up: four baseline methods/five seeds, separate sex/race EO, K=10/source 42 LFR weights 0/10 with a warm start, 30 downstream MLPs and 110 frozen test outcomes. All 59 tests pass before fitting. Preserve the original baseline source/data/results.
 - [x] Fit Income's 40 EO rules and 20 group-blind threshold controls on calibration only; evaluate development and verify rules, expected counts, paired effects and rare-group fallback. All 20 source models, 4,640 group confusion matrices and 40 calibration EO equalities passed; all 223 unsupported-race development decisions per model are unchanged.
 - [x] Fit both Income LFR transforms on reference only; use the existing objective/optimizer limits and quality gates. Both pass, with no collapse/caps. Az0 meets gtol after 317 iterations; warm Az10 stops on relative loss reduction after 14 iterations. Verified both transformed caches before MLP training.
-- [ ] If both public gates pass, train and verify 30 Income LFR MLPs: two representations x SGD/clipped-no-noise/DP target epsilon=1 x five seeds at C=1. Journal all 10 private attempts and include prior costs in composition.
+- [x] After both public gates passed, train and verify 30 Income LFR MLPs: two representations x SGD/clipped-no-noise/DP target epsilon=1 x five seeds at C=1. All 10 private attempts completed with no retries; accountants/paired statistics passed, 1,820 older artifacts are unchanged, two figures inspected and composition updated. Resume skips all 30 without adding an attempt.
 - [ ] Add another Folktables task after ACSIncome if time permits; choose/document its target and protocol before execution.
 - [ ] Retain UCI Adult as an optional debugging/generalization check from the original proposal.
 

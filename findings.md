@@ -607,7 +607,7 @@ This baseline stage fixes one state/year, one split, five training seeds, C=1 an
 
 ## 12. Income fairness interventions and held-out evaluation
 
-The user approved a matched follow-up after the Income baselines: separate sex/race EO, sex-targeted LFR with its weight-0 control, and a later frozen final-test comparison. Cohort, target, split roles, training settings and metric definitions are unchanged from Section 11. All means/SD use the same five seeds. **Current status: development EO and both public LFR fits complete; 30 downstream MLPs running; Income test still unopened.**
+The user approved a matched follow-up after the Income baselines: separate sex/race EO, sex-targeted LFR with its weight-0 control, and a frozen final-test comparison. Cohort, target, split roles, training settings and metric definitions are unchanged from Section 11. All means/SD use the same five seeds. **Pretest checkpoint: EO, both public LFR fits and all 30 downstream MLPs are complete and verified; 50 checkpoints/110 pipeline outcomes are frozen before Income test access.**
 
 ### EO reduces its target separation, with unequal costs
 
@@ -651,4 +651,34 @@ Both full-reference fits passed their prespecified gates, using 19,622 reference
 | Gradient tolerance met | Yes | No; loss-reduction stopping |
 | All prespecified quality gates | Pass | Pass |
 
-Both avoid decision/feature collapse and optimizer caps. Variance retention is a ratio that can exceed one; the transformed feature geometry may affect clipping. Original labels and split roles are preserved in both transformed train/development caches. The approved 30 MLPs compare SGD, clipping-only and DP at C=1 for both representations. Downstream accuracy, fairness and composed privacy costs will be reported after all five seeds and their audits complete. Income's 39,144 test people remain reserved until the separate 50-checkpoint/110-outcome freeze.
+Both avoid decision/feature collapse and optimizer caps. Variance retention is a ratio that can exceed one; the transformed feature geometry may affect clipping. Original labels and split roles are preserved in both transformed train/development caches. The 30 downstream MLPs below compare SGD, clipping-only and DP at C=1 for both representations.
+
+### Downstream MLPs: lower additional DP loss, with lower absolute accuracy
+
+All 30 approved MLPs completed with no retries. This table uses development; public prototype-head diagnostics above are separate.
+
+| Inputs | SGD accuracy (%) | Clipping-only accuracy (%) | DP accuracy (%) | Paired SGD-minus-DP loss (pp) |
+| --- | --- | --- | --- | --- |
+| Raw features | 82.30 +/- 0.05 | 79.29 +/- 0.04 | 79.32 +/- 0.04 | 2.98 +/- 0.04 |
+| Representation only, weight 0 | 78.35 +/- 0.03 | 78.15 +/- 0.02 | 78.15 +/- 0.03 | 0.20 +/- 0.03 |
+| Sex LFR, weight 10 | 77.26 +/- 0.06 | 77.22 +/- 0.05 | 77.23 +/- 0.04 | 0.03 +/- 0.06 |
+
+Both transformations reduce the extra SGD-to-DP loss, but their absolute DP accuracy is lower than raw DP. The weight-0 representation already accounts for most of that smaller extra loss. Adding the sex fairness penalty lowers DP accuracy a further 0.92 pp relative to weight 0. A smaller privacy-related accuracy loss therefore needs to be read alongside the underlying nonprivate baseline.
+
+![Income downstream accuracy and paired privacy losses](results/income_lfr/report_assets/accuracy_and_privacy_cost.png)
+
+| DP inputs | Sex independence (pp) | Sex separation (pp) | Sex binary sufficiency (pp) | Five-race separation (pp) |
+| --- | ---: | ---: | ---: | ---: |
+| Raw features | 14.16 | 8.82 | 3.98 | 49.04 |
+| Weight 0 | 17.03 | 12.59 | 2.70 | 46.98 |
+| Weight 10 | 0.36 | 8.35 | 12.75 | 48.78 |
+
+Sex-targeted LFR substantially improves its intended independence criterion. It also improves sex separation relative to weight 0 and slightly relative to raw DP; sex sufficiency worsens. Race separation stays close to raw DP and is worse than the representation-only control. LFR's primary fairness effect therefore differs from EO's conditional-rate equalization. All criteria and absolute group outcomes are retained in the [development tables](results/income_lfr/aggregate/).
+
+![Income downstream fairness criteria](results/income_lfr/report_assets/dp_fairness_gaps.png)
+
+The [MLP audit](results/income_lfr/validation.json) reproduced 30 checkpoints, four transformed matrices, 870 group confusion matrices, 5,220 rate checks, ten accountants, 8,343 aggregate rows and 21,870 paired statistics. All 1,820 older artifacts are unchanged. Re-entering training skipped all 30 models, preserving all 210 run files and adding no private attempt. Both figures were visually inspected. Ten new private models each achieved epsilon=1.0000209982/delta=1.0226099050e-6; their basic composition is epsilon=10.0002099815/delta=1.0226099050e-5. With all prior training costs, the conservative bound is epsilon=182.9597419432/delta=5.3668516801e-5 across 73 private models. EO/public fitting add no training release; the repository retains the earlier public-auxiliary and nonprivate-audit limitations.
+
+### Frozen Income test scope
+
+Before any test outcome access, the existing 50 checkpoints and saved calibration rules were frozen for all 110 declared pipeline/seed outcomes on 39,144 people. No training, threshold tuning, LFR refitting or test-based model selection is included. All 2,217 older artifacts are snapshotted for preservation. The [frozen protocol](results/income_final_test/frozen_protocol.json) records this scope. Held-out results follow after execution and independent verification.

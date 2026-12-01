@@ -1,0 +1,20 @@
+{
+  "new_MLP_runs_verified": 30,
+  "reused_raw_feature_models": 15,
+  "checks": {
+    "transform_splits": 4,
+    "models_reconstructed": 30,
+    "independent_group_confusions": 870,
+    "group_rates": 5220,
+    "accountant_checks": 10,
+    "aggregate_statistics": 8343,
+    "paired_statistics": 21870
+  },
+  "original_Y_and_split_assignments_preserved": true,
+  "public_transforms_fixed": true,
+  "private_models_accounted": 10,
+  "private_rng_exported": false,
+  "final_test_or_calibration_used": false,
+  "passed": true,
+  "prior_artifacts_unchanged": 1820
+}

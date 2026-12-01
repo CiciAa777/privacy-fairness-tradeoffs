@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "feature_policy": "lfr_az10",
+  "method": "dp_epsilon_1",
+  "model_seed": 285,
+  "planned_full_schedule_bound": {
+    "epsilon": 1.000020998153662,
+    "delta": 1.0226099049995398e-06,
+    "noise_multiplier": 1.654052734375,
+    "sample_rate": 0.005235602094240838,
+    "steps": 3820,
+    "expected_batch_normalizer": 511,
+    "clipping_norm": 1.0
+  },
+  "private_rng_exported": false,
+  "actual_epsilon": 1.000020998153662,
+  "actual_delta": 1.0226099049995398e-06,
+  "completed_steps": 3820,
+  "summary_sha256": "b2127dccdd711dce255f3c665678a13748eb6b1d3189a3b17b15cba2c97598d5"
+}
