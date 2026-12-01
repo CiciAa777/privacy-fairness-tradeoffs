@@ -2,7 +2,7 @@
 
 Updated November 30, 2026. This is the single record of data processing, experimental settings, decisions and completed work. Read [findings.md](findings.md) for results and [plan.md](plan.md) for next steps.
 
-**November 30 outcome:** Employment EO/LFR, the selected held-out comparison and the five-seed clipping sweep are complete. At epsilon=1, increasing C from 1 to 5 raises development accuracy 75.52 -> 77.33% and reduces race separation 31.24 -> 21.13 pp. All 30 new models/15 private attempts completed; the audit passed and older artifacts are unchanged. Income raw data is verified; preprocessing/20-model grid are approved, with a cohort clarification pending before execution. Ten seeds, dedicated ROC diagnosis, broader intervention coverage and final reporting remain unfinished.
+**November 30 outcome:** Employment EO/LFR, held-out results and clipping sensitivity are complete. Income's cohort is now approved and prepared:195,599 people, reference-fitted771 inputs, no remaining predictor missingness. The independent data audit passed and the20-model/five-private-release protocol is frozen before training. Income uses its own>$50,000 personal-income target with the approved ages17-89 and work-hours/income filters. Other unfinished extensions and final reporting remain on the plan.
 
 ## 1. Data and processing rules
 
@@ -246,6 +246,23 @@ The old three private pilot releases had basic-composition epsilon 12.9982215403
 EO, all public LFR studies, the 30-model downstream grid, selected held-out evaluation and 30-model clipping sweep are complete. The [latest training composition](results/clipping_sensitivity/aggregate/privacy_composition.json) includes all 15 new clipping releases plus prior costs: epsilon167.9594269709221/delta3.8329368226275445e-5. Reused C=1 models are not charged again. Public LFR fitting and final-test inference add zero private training releases. Income preparation/training, ten seeds and broader coverage remain pending. Fitting LFR on private training records without DP would invalidate the fixed-public-preprocessing interpretation.
 
 ## 5. Decisions and changes
+
+**Income approval and preparation, November30:** the user accepted the recommended cohort: standard Income filters (AGEP>16, PINCP>100, WKHP>0, PWGTP>=1) plus ages17-89. Target remains PINCP>$50,000; ESR is supplementary metadata for the shared runner and is not the target or an input. All10 official predictors are retained, including sex/race. Scale age/hours and one-hot the other eight columns using reference data only; training/metrics are unweighted. Every overlapping person's original Employment role is preserved.
+
+| Prepared Income item | Verified result |
+| --- | --- |
+| Population | 195,599 of378,817 raw people;183,218 excluded by the declared task/age filters |
+| Partitions | Reference19,622; train97,789; development19,594; calibration19,450; test39,144. Approximate ratios result from preserving existing roles |
+| Inputs | Age, worker class, education, marital status, occupation, birthplace, household relationship, usual weekly hours, sex, race; all10 have zero missing values after cohort filtering |
+| Encoding | 771 columns: age/hours2, worker class8, education24, marital5, occupation510, birthplace194, relationship18, sex2, race8. Categories absent from reference map to zero within that column; people/groups are not dropped |
+| Visible support | Development male10,281/female9,313; headline White12,175/Black860/Asian3,281/Some Other Race2,235/Two or More Races820. Race code4 has zero development people; its undefined rates remain missing. All races/intersections are retained |
+| Label check | Train positive fraction41.01%; development41.15%. Every non-test label independently matches raw PINCP>$50,000, rather than ESR=1. Test label statistics were not computed |
+| Data verification | Independent pinned Folktables filter plus age cap,195,599 person IDs/roles, disjoint splits, reference-only category/scaling parameters and156,455 non-test matrix rows all checked |
+| Preflight corrections | Fixed a missing import used only by the final status print; corrected household-overlap audit to the Income subset. Saved cohorts, labels, split assignments and encodings did not change. Both corrections occurred before any training |
+| Approved models | Five seeds42/123/285/2026/2027 x SGD/Poisson-unclipped/clipped-no-noise/DP epsilon1 =20 models,5 private releases. Existing64/32 ReLU network,20 epochs,lr0.05,momentum0,batch512,threshold0.5, C1; development only |
+| Planned per-DP bound | Achieved epsilon1.000020998153662 at delta1.0226099049995398e-6; sigma1.654052734375; sample rate1/191;3,820 steps; expected gradient normalizer511. Epsilon calibration tolerance remains0.001 |
+
+The age cap intentionally differs from the unmodified ACSIncome benchmark; task filters/target are otherwise retained. Sparse encoded matrices/metadata and the encoder are local under `data/income/processed/`; public audit tables are in `results/income/data_audit/`. [Column meanings/values](results/income/data_audit/column_summary.csv), [all observed code counts](results/income/data_audit/visible_value_counts.csv), [missingness](results/income/data_audit/missingness.csv), [visible group/intersection support](results/income/data_audit/) and [validation](results/income/data_audit/validation.json) provide the processing record. The test outcomes are reserved. A fresh Income-sized privacy plan replaces the Employment calibration; prior model-release costs stay in cumulative composition.
 
 **Clipping follow-up approved November 30:** C={0.5,1,2,5}, epsilon=1, primary include_sensitive Employment policy, seeds 42/123/285/2026/2027. Reuse C=1 and existing SGD/Poisson-unclipped models. Train clipping-only and DP at the three new norms (30 models/15 private releases), using unchanged `controlled_training.run_one` with separate output paths and journaled private attempts. At fixed q/steps/delta, the dimensionless noise multiplier stays the same and absolute Gaussian SD is sigma*C. Development evaluation only: the earlier test comparison stays frozen. ACSIncome is requested after this sweep, with an explicit data-definition/preprocessing approval gate before task preparation/training.
 

@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "cohort_people": 195599,
+  "encoded_dimension": 771,
+  "reconstructed_non_test_matrix_rows": 156455,
+  "all_person_roles_preserved": true,
+  "split_IDs_disjoint": true,
+  "labels_match_PINCP_50000": true,
+  "encoder_fitted_on_reference_only": true,
+  "all_predictor_missing_counts_zero": true,
+  "test_labels_summarized": false,
+  "test_model_evaluation": false,
+  "zero_support_development_race_groups": [
+    "4"
+  ],
+  "audit_sha256": {
+    "column_summary.csv": "d1fc9225a3e84d95ad16e6a6f181ad90bde4eb47fe58039019ff64d053b70f0f",
+    "household_overlap.csv": "c4f9805d01e3e2ba9014b4e1ede66fa1678d8fece286e7a81c08ef9879a1871f",
+    "missingness.csv": "6105a392d0e44877fd82236a0cda20f6b83d64ced569f24ec57b79245239d749",
+    "visible_group_support.csv": "534b367465e300d3e341d49bbf06844fed3e09ed4065ea587314024708661939",
+    "visible_intersection_support.csv": "f6cf4590d5c959d6f958cae7086bdab8d8431de716b3f6604156383bde26d47c",
+    "visible_label_summary.csv": "6a35a0ece7c52fa6365e9f8b4ed91da083dcd7eb75739f34d2d586e7bdef07a0",
+    "visible_value_counts.csv": "0664579e759b5502401293fe9ece88c5a5e14d95a6a422c749b56dc1ca81e2b6"
+  }
+}

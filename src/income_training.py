@@ -79,10 +79,14 @@ def prepare(config):
     validate(config)
     manifest=read(ROOT/'data/income/processed/manifest.json')
     assert manifest['definition_sha256']==digest(definition(config))
+    audit=read(ROOT/'results/income/data_audit/validation.json')
+    assert audit['passed'] and audit['all_person_roles_preserved'] and audit['encoder_fitted_on_reference_only']
+    assert not audit['test_labels_summarized'] and not audit['test_model_evaluation']
     n=manifest['split_counts']['train']
     plans={m:privacy_bound(config,n,float(m.removeprefix('dp_epsilon_')))
         for m in config['baseline_methods'] if m.startswith('dp_')}
-    paths=[ROOT/'configs/income.json',ROOT/'scripts/run_income.py']+list((ROOT/'src').glob('*.py'))
+    paths=[ROOT/'configs/income.json',ROOT/'scripts/run_income.py',ROOT/'scripts/prepare_income.py',
+        ROOT/'scripts/verify_income_data.py',ROOT/'results/income/data_audit/validation.json']+list((ROOT/'src').glob('*.py'))
     protocol=dict(config=config,task='ACSIncome',manifest=manifest,privacy_plans=plans,
         source_hashes={p.relative_to(ROOT).as_posix():sha(p) for p in paths},
         prior_composition=read(ROOT/'results/clipping_sensitivity/aggregate/privacy_composition.json'),

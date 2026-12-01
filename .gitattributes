@@ -4,3 +4,5 @@
 results/final_test/aggregate/*.csv -text whitespace=cr-at-eol
 results/clipping_sensitivity/aggregate/*.csv -text whitespace=cr-at-eol
 results/clipping_sensitivity/reference_diagnostics/*.csv -text whitespace=cr-at-eol
+results/income/data_audit/*.csv -text whitespace=cr-at-eol
+results/income_baselines/aggregate/*.csv -text whitespace=cr-at-eol

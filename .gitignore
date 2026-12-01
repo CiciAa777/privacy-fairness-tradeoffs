@@ -29,3 +29,4 @@ results/final_test/cache/
 results/final_test/**/*_predictions.csv
 results/clipping_sensitivity/c_*/runs/include_sensitive/sgd/
 results/clipping_sensitivity/**/.running
+results/income_baselines/**/.running

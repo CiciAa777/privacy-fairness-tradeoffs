@@ -1,0 +1,11 @@
+split_a,split_b,shared_households
+calibration,development,2088
+calibration,reference,2076
+calibration,test,3891
+calibration,train,8562
+development,reference,2082
+development,test,4025
+development,train,8407
+reference,test,4004
+reference,train,8519
+test,train,16241

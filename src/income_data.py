@@ -1,5 +1,6 @@
 """Income preparation draft; execution stays behind the user's definition gate."""
 from itertools import combinations
+import json
 
 import joblib
 import numpy as np
@@ -131,7 +132,8 @@ def prepare(config):
                 support.append(dict(split=split,attribute=attribute,group=value,n=len(group),
                     positives=int(group.Y.sum()),negatives=int((1-group.Y).sum())))
     pd.DataFrame(support).to_csv(audit/'visible_group_support.csv',index=False)
-    household=assignments.assign(household=raw.SERIALNO.to_numpy())
+    household=cohort[['row_id','split']].copy()
+    household['household']=raw.loc[household.row_id,'SERIALNO'].to_numpy()
     sets={name:set(g.household) for name,g in household.groupby('split')}
     pd.DataFrame([dict(split_a=a,split_b=b,shared_households=len(sets[a]&sets[b]))
         for a,b in combinations(sets,2)]).to_csv(audit/'household_overlap.csv',index=False)

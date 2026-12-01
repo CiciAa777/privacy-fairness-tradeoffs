@@ -1,5 +1,6 @@
 {
-  "status": "awaiting_Income_cohort_clarification",
+  "status": "approved_Income_preparation_and_initial_baselines",
+  "approved_date": "2026-11-30",
   "preprocessing_approved": true,
   "initial_model_grid_approved": true,
   "state": "CA",
@@ -22,7 +23,7 @@
   "split_ratios": {"reference": 0.1, "train": 0.5, "development": 0.1, "calibration": 0.1, "test": 0.2},
   "split_ratio_note": "Preserving existing person roles gives approximate task-specific ratios; do not reshuffle overlapping people",
   "cohort_filters_and_target_follow_official_Folktables": false,
-  "preprocessing_note": "Project one-hot/scaling choices replace Folktables raw-code numeric conversion; target/cohort unchanged",
+  "preprocessing_note": "Retain standard Income filters/target with Employment ages17-89; reference-only one-hot/scaling replaces Folktables raw-code numeric conversion",
   "model_seeds": [42, 123, 285, 2026, 2027],
   "baseline_methods": ["sgd", "poisson_unclipped", "poisson_clipped", "dp_epsilon_1"],
   "hidden_sizes": [64, 32],
@@ -40,9 +41,9 @@
   "minimum_conditional_n": 30,
   "expected_initial_models": 20,
   "expected_initial_private_releases": 5,
-  "preparation_authorized": false,
+  "preparation_authorized": true,
   "training_authorized": true,
   "test_evaluation_authorized": false,
   "next_stages": ["Review baselines", "extend epsilon/clipping coverage", "Income-specific EO calibration", "Income public LFR pilot/refits and downstream comparison"],
-  "execution_gate": "Preprocessing and20-model grid approved; preparation blocked until cohort clarification. Match Employment ages17-89; retain Income filters unless user selects the full Employment cohort. Stop for unexpected audit failures."
+  "execution_gate": "User approved Income-specific filters plus Employment ages17-89, matched preprocessing/person roles and20 initial models. Prepare/audit before private training; stop for unexpected audit failures. Income final-test evaluation and EO/LFR fitting are not authorized in this stage."
 }
