@@ -1,0 +1,13 @@
+method,variant,split,metric,mean,std,valid_seeds,completed_seeds
+dp_epsilon_1,eo_sex,calibration,accuracy_cost_change_pp,0.5179697236134406,0.13541610545315325,5,5
+dp_epsilon_1,eo_sex,development,accuracy_cost_change_pp,0.7149289098228007,0.14885417133562467,5,5
+dp_epsilon_1,eo_supported_race,calibration,accuracy_cost_change_pp,-0.3947800123306777,0.31569921792872746,5,5
+dp_epsilon_1,eo_supported_race,development,accuracy_cost_change_pp,-0.6046882394488517,0.19467100382488778,5,5
+dp_epsilon_1,global_threshold,calibration,accuracy_cost_change_pp,0.1632302405498276,0.1710826147229064,5,5
+dp_epsilon_1,global_threshold,development,accuracy_cost_change_pp,0.17248215701823888,0.19929073631915137,5,5
+poisson_clipped,eo_sex,calibration,accuracy_cost_change_pp,0.5687198123147175,0.21402816598241353,5,5
+poisson_clipped,eo_sex,development,accuracy_cost_change_pp,0.8298795468084051,0.15489815304838425,5,5
+poisson_clipped,eo_supported_race,calibration,accuracy_cost_change_pp,-0.35347048342122767,0.18799940207591098,5,5
+poisson_clipped,eo_supported_race,development,accuracy_cost_change_pp,-0.48700750150013183,0.14031799393576178,5,5
+poisson_clipped,global_threshold,calibration,accuracy_cost_change_pp,0.1698387523129785,0.10774610480037605,5,5
+poisson_clipped,global_threshold,development,accuracy_cost_change_pp,0.22138514406555565,0.34271202971217174,5,5

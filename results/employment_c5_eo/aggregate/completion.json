@@ -1,0 +1,36 @@
+{
+  "completed_base_models": 20,
+  "eo_fits": 20,
+  "reused_eo_fits": 20,
+  "global_threshold_fits": 10,
+  "reused_global_controls": 10,
+  "seeds": [
+    42,
+    123,
+    285,
+    2026,
+    2027
+  ],
+  "methods": [
+    "sgd",
+    "poisson_unclipped",
+    "poisson_clipped",
+    "dp_epsilon_1"
+  ],
+  "variants": [
+    "original",
+    "global_threshold",
+    "eo_sex",
+    "eo_supported_race"
+  ],
+  "new_training_runs": 0,
+  "new_private_training_releases": 0,
+  "final_test_evaluated": false,
+  "inherited_private_epsilon_unchanged": true,
+  "public_auxiliary_calibration_assumed": true,
+  "lfr_executed": false,
+  "acs_income_executed": false,
+  "uncertainty": "Sample SD ddof1 over five initialization-matched base models; no Monte Carlo error added",
+  "ppv_npv": "Ratios of expected confusion counts, not expectations of realized random ratios",
+  "fairness_scope": "Race EO only targets the five declared groups; other race groups retain original decisions"
+}

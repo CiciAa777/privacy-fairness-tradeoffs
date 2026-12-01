@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "run_signature": "0deae2f8f5432d161e797987ca95f82a262e1f619511e90ea947e75350124d1f",
+  "feature_policy": "include_sensitive",
+  "method": "dp_epsilon_1",
+  "model_seed": 2027,
+  "variants": [
+    "original",
+    "global_threshold",
+    "eo_sex",
+    "eo_supported_race"
+  ],
+  "source_hashes": {
+    "summary.json": "36b22b44b157a43d3fd435a50a0ff288c2e00949dff8156319ef9f3d55beae98",
+    "model.pt": "d1c8bc3242acf82eadf114dff9b74d05ecfd07a46bec286a96b6b8aa7ac08fba",
+    "development_predictions.csv": "2a9c8c62db15a949d93227af44c695563e4cfce2bd3e9f24190be509caf56cf2"
+  },
+  "signatures": {
+    "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+    "feature_signature": "2e4e180e64ecb83e916fed8df1d67d489c89d80fc64f06237fe56de15c138e0c",
+    "calibration_metadata_sha256": "0a43d4fc8ff6e8c4b4b50ac65622da47d10040c5f70f20bae55920f06f660507",
+    "calibration_row_ids_sha256": "60828982940aabca54f6bdc2b4add1c7067b3f92d5f682d135c532e15a28a1d1",
+    "development_row_ids_sha256": "258ab6a864e7574ff19fdff3b576025fc8d28f73340891b9426d32136f902f8c",
+    "reference_preprocessor_sha256": "a2acd46a3849e6ddc30386b93894b8c5176bd3d63faa9c61237db272f47a9cd8"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.0",
+    "fairlearn": "0.15.0"
+  },
+  "seconds": 0.9139719000086188,
+  "base_model_epsilon": 0.9991596010919738,
+  "base_model_delta": 6.608511763150938e-07,
+  "new_training_executed": false,
+  "test_evaluated": false,
+  "new_private_training_releases": 0,
+  "calibration_fit_only": true,
+  "evaluation": "metrics of expected confusion counts",
+  "rules_support_checked": true,
+  "serialized_rules_checked_against_pmf": true,
+  "output_sha256": {
+    "metrics.csv": "163e22cb8ddbdd0454536639b5e0a41dfbe124bcced87d1b9330ab9c93bf4a6f",
+    "group_metrics.csv": "3baabba4a66a8f06f9e8e9b13e4a31eeb3621516685fefefeb00c735e964330d",
+    "rules.json": "cc122173307c735324bb01ae88165c353b4051e880a5d19b6acd2a880d8bcf6a"
+  }
+}

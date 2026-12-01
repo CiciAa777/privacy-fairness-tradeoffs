@@ -4,7 +4,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 
 **Tracking rule:** tick only completed work. Deferred work stays listed and unchecked; postponing an experiment does not remove it from the project. The remaining dates below are proposed work windows, not claims that experiments have run. Review settings with the team before starting another training stage.
 
-**Current status:** Both selected baseline/EO/LFR/test studies and Employment clipping sensitivity are complete. **The team approved two development-only follow-ups:** Employment EO on the saved C=5 models, and Income clipping sensitivity at C={1,2,5}, reusing C=1. Preparation is underway; both completed test studies remain frozen. Broader privacy grids, ten seeds, ROC diagnosis and final reporting remain unfinished.
+**Current status:** Both selected baseline/EO/LFR/test studies and Employment clipping sensitivity are complete. **Employment C=5 EO is now complete and verified; Income C=2/5 training is running**, reusing C=1. Both follow-ups use development only and preserve both completed test studies. Broader privacy grids, ten seeds, ROC diagnosis and final reporting remain unfinished.
 
 ## Timeline
 
@@ -52,7 +52,7 @@ Completed LFR downstream coverage is **sex-targeted, epsilon1/C1 only**. Its pub
 - [ ] Inspect saved development score distributions by true label/group, ROC/AUC and threshold0.5 operating points. AUC values already exist; the dedicated score/ROC diagnosis remains unfinished.
 - [x] Measure joint per-example gradient norms and hypothetical clipping fractions by label/group on the public reference set, using five saved final SGD models. `results/clipping_sensitivity/reference_diagnostics/` contains aggregate-only records. This is a fixed-model public diagnostic, not per-step/private-training clipping frequencies or causal proof; no private gradients were accessed/exported.
 - [ ] Expand selected settings from **five to ten MLP seeds** after reviewing variability. Prespecify the additional seeds/settings; do not mark the five-seed results as a completed ten-seed study.
-- [ ] Approved follow-up: fit sex/race EO on the ten saved Employment C=5 clipping-only/DP models over five seeds (20 new EO fits, 10 global controls), reusing the existing SGD/unclipped EO records. Fit only calibration; evaluate development; compare paired EO accuracy costs and group/fairness effects against C=1. No new training or test access.
+- [x] Approved follow-up: fit sex/race EO on the ten saved Employment C=5 clipping-only/DP models over five seeds (20 new EO fits, 10 global controls), reusing existing SGD/unclipped EO records. All audits passed, including C1 comparisons; 2,299 older artifacts unchanged; two figures inspected. Race EO cost decreases by 0.60 pp and sex EO cost increases by 0.71 pp at C=5. No new training or test access. Findings Section 13.
 
 **Completed November 30:** the approved C={0.5,1,2,5} grid added 30 models/15 private releases. All 1,358 older artifacts remain unchanged; the test was not reopened. At epsilon=1, C=1 -> C=5 improves development accuracy 75.52 -> 77.33% and race separation 31.24 -> 21.13 pp. Other fairness effects are mixed. See `results/clipping_sensitivity/` and findings Section 10. The original protocol is preserved; a verification-only missing-import correction is documented separately. Ten-seed expansion and dedicated ROC diagnosis remain pending.
 

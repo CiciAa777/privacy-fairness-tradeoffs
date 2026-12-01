@@ -722,3 +722,43 @@ The [independent test audit](results/income_final_test/validation.json) passed: 
 Across both held-out tasks, EO reduces its target separation and LFR reduces sex independence, with accuracy and other fairness costs. The magnitudes and group effects differ: Employment raw DP race separation is 26.21 pp versus Income 52.62 pp; race EO brings them to 2.76/5.30 pp, and sex LFR independence to 1.22/0.64 pp. [Cross-task held-out table](results/income_final_test/report_assets/cross_task_test_comparison.csv). These tasks have different labels, cohorts, input widths and sample-size-dependent privacy schedules, so this is descriptive robustness evidence.
 
 Both studies use five training seeds on one fixed person split, one fixed LFR source seed and assumed-public reference/calibration data. LFR-fitting uncertainty, household-disjoint splits, ten seeds, Income epsilon4/8/C sweeps and combined LFR+EO remain unfinished. Both test sets are now evaluated; preserve these frozen comparisons and keep future choices independent of their test outcomes. Final-report/Overleaf files were preserved.
+
+## 13. Employment EO at C=5: development follow-up
+
+**Completed and verified.** After the frozen test studies, the user approved EO on the existing C=5 Employment models and an Income clipping follow-up. This section evaluates development only; both earlier held-out studies remain unchanged. Protocol `6619c81` was pushed before execution. Ten saved C=5 models (clipping-only/DP x five seeds) received 20 new sex/race EO fits and ten global threshold controls. Existing SGD/unclipped EO controls and C=1 outcomes were reused; no model was trained.
+
+### Better absolute accuracy, with different EO costs by target
+
+The table focuses on DP target epsilon=1. Accuracy is percent; gaps/costs are pp. All +/- values are sample SD over five matched seeds. EO accuracy cost is original accuracy minus EO accuracy within the same C/seed, then averaged; negative cost means an accuracy gain.
+
+| C | Decision rule | Accuracy (%) | Sex separation | Five-race separation | Paired accuracy cost (pp) |
+| --- | --- | --- | ---: | ---: | --- |
+| 1 | Original | 75.52 +/- 0.34 | 5.03 | 31.24 | 0 |
+| 5 | Original | 77.33 +/- 0.13 | 4.87 | 21.13 | 0 |
+| 1 | Global threshold | 75.73 +/- 0.27 | 5.87 | 30.45 | -0.21 +/- 0.15 |
+| 5 | Global threshold | 77.36 +/- 0.06 | 5.48 | 20.45 | -0.04 +/- 0.11 |
+| 1 | Sex EO | 73.63 +/- 0.21 | 0.78 | 29.88 | 1.89 +/- 0.16 |
+| 5 | Sex EO | 74.73 +/- 0.10 | 0.78 | 20.66 | 2.60 +/- 0.10 |
+| 1 | Race EO | 73.02 +/- 0.33 | 5.26 | 3.49 | 2.49 +/- 0.14 |
+| 5 | Race EO | 75.44 +/- 0.15 | 6.44 | 4.33 | 1.89 +/- 0.13 |
+
+C=5 raises absolute accuracy after either EO intervention. However, race EO's paired cost decreases by **0.60 +/- 0.19 pp**, while sex EO's cost increases by **0.71 +/- 0.15 pp**. The original sex separation gap changes only slightly, and sex EO ends near 0.78 pp at both C values. Thus a stronger baseline or a smaller starting gap does not guarantee a cheaper parity adjustment. Race EO's development residual gap is slightly larger at C=5, while its accuracy is higher. Calibration equalities were verified; development equality is measured rather than assumed.
+
+![Employment C1/C5 absolute accuracy and target separation under EO](results/employment_c5_eo/report_assets/C1_C5_accuracy_separation.png)
+
+### Absolute group rates retain the costs hidden by a gap
+
+These are the same development people at both C values: Black-alone n=1,500; Some Other Race-alone n=3,299. Race categories are unchanged.
+
+| C | Group | Accuracy, original -> race EO (%) | FPR, original -> race EO (%) |
+| --- | --- | --- | --- |
+| 1 | Black-alone | 78.04 -> 71.73 | 26.61 -> 41.00 |
+| 5 | Black-alone | 79.43 -> 74.61 | 25.65 -> 31.89 |
+| 1 | Some Other Race-alone | 73.13 -> 74.42 | 57.86 -> 41.84 |
+| 5 | Some Other Race-alone | 76.05 -> 76.70 | 46.78 -> 32.68 |
+
+At C=5, race EO raises Black-alone FPR by 6.24 pp and lowers Some Other Race-alone FPR by 14.10 pp. Black-alone still loses 4.81 pp accuracy relative to its own C=5 baseline; Some Other Race-alone gains 0.66 pp. Their absolute EO outcomes improve compared with C=1, while the distribution of benefits/harms remains unequal. All TPR/FPR/selection/predictive-value rates, four fairness criteria, nine races and 18 intersections remain in the [comparison tables](results/employment_c5_eo/aggregate/).
+
+![Employment EO accuracy costs and specific race FPR changes](results/employment_c5_eo/report_assets/C1_C5_EO_cost_group_FPR.png)
+
+The [core audit](results/employment_c5_eo/validation.json) reproduced 20 source models including reused controls, 4,640 group confusion matrices, 40 calibration equalities including reused rules, paired group effects and sample SDs. The [C1 comparison audit](results/employment_c5_eo/C1_comparison_validation.json) checked 19,620 paired values and 11,700 mean/SD rows. All 380 unsupported-race development people per model keep original decisions. All 2,299 older artifacts remain unchanged; two figures were inspected. No private training release or test access was added. The reused C=5 DP models retain epsilon=0.9991596011/delta=6.6085e-7 under assumed-public calibration. The separate Income C=2/5 training grid is in progress.

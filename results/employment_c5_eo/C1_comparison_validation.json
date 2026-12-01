@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "paired_values": 19620,
+  "mean_SD_rows": 11700,
+  "C1_original_sources_preserved": true,
+  "accuracy_cost_sign": "original minus intervention; C5-minus-C1 negative means smaller cost",
+  "test_outcomes_loaded": false
+}
