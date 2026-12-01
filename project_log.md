@@ -251,6 +251,20 @@ EO, all public LFR studies, the 30-model downstream grid and the selected held-o
 
 **Preparation while the clipping workers run:** added a fixed-final-SGD diagnostic for hypothetical clipping on public reference people only (not private training gradients or per-step clipping frequencies); its functional gradient norms pass a direct-autograd check. The Income configuration/preparation draft is blocked until approval. Four synthetic Income checks verify the official filter, the distinct income target, reference-only encoding rules and preserving overlapping person roles. `acquire_income.py` obtains/reuses raw data only after clipping completion. No Income cohort, split, label summary or model has been produced at this checkpoint.
 
+**Income proposal awaiting review (not executed):** [configs/income.json](configs/income.json) keeps all authorization flags false. The proposed cohort/target follow the [official Folktables definition](https://github.com/socialfoundations/folktables/blob/main/folktables/acs.py), checked against pinned version0.0.12. Preparation/training code is drafted and covered by synthetic checks; it cannot run before approval.
+
+| Choice to review | Proposed setting |
+| --- | --- |
+| Source/target | CA2018 ACS person data; personal income PINCP > $50,000 is positive |
+| Standard cohort | Age >16, income >$100, usual weekly work hours >0, PWGTP>=1; no additional upper-age restriction |
+| Ten predictors | Age, class of worker, education, marital status, occupation, birthplace, household relationship, usual weekly hours, sex, race |
+| Encoding | Reference-only scaling of age/hours; one-hot other eight predictors; explicit categorical missing value, unknown-category handling; no new feature drops or survey weighting |
+| Roles | Preserve every overlapping Employment person's role; assign remaining raw people before applying Income filters. Task-specific reference/train/dev/calibration/test proportions are approximate10/50/10/10/20; do not reshuffle private people into public auxiliary roles |
+| First grid | Five existing seeds; SGD, Poisson-unclipped, clipped/no-noise and DP epsilon1 at C1:20 models/5 private releases; same64/32 network,20 epochs,lr0.05,batch512,threshold0.5; development only |
+| Later stages | Review baseline evidence before broader epsilon/C coverage and Income-specific EO/LFR; Income test remains reserved |
+
+Three additional synthetic checks cover training approval, Income-size-dependent privacy calibration and same-seed/group pairing. No real Income preparation/training has run. A synthetic CPU timing check supported retaining four threads; it used no real records and adds no private release.
+
 **Final-test protocol, November30 (before outcome access):** the user approved finishing held-out evaluation now. Freeze all existing primary include_sensitive raw methods (SGD, Poisson unclipped, clipped/no-noise, DP epsilon1/4/8) and saved original/global-threshold/sex-EO/race-EO rules; include both existing LFR representations with SGD/clipped-no-noise/DP epsilon1. Five seeds give60 unique checkpoints and150 pipeline-seed results. Keep C1, final epochs, threshold0.5, K10/source42/Az0/warmAz10 and the development-selected race codes1/2/6/8/9 fixed. All other races/intersections remain audited; unsupported EO races retain original decisions. Publish exact expected-count EO metrics, paired changes and sample SD, not confidence intervals. No training/refitting/threshold search or new private release is authorized. The secondary exclude_sensitive test comparison and every unrun extension stay deferred. Freeze source hashes and preserve older results before opening test outcomes. Synthetic/numerical suite:44 tests passed.
 
 | Date / checkpoint | What changed |

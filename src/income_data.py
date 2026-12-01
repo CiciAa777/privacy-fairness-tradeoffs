@@ -39,6 +39,14 @@ def eligibility(raw,age_restriction=None):
     return mask
 
 
+def definition(config):
+    """Training-grid edits must not silently regenerate an approved cohort/split."""
+    keys=['state','year','horizon','survey','task','standard_filters','extra_age_restriction','target',
+        'features','numeric_features','protected_attributes','protected_attributes_included_as_predictors',
+        'categorical_encoding','numeric_encoding','weighted_training_or_metrics','split_policy','split_seed','split_ratios']
+    return {key:config[key] for key in keys}
+
+
 def shared_roles(raw_rows,employment_roles,seed=285):
     """Assign before Income filtering; never move an existing person to a new role."""
     assert employment_roles.row_id.is_unique and employment_roles.split.isin([s for s,_ in SPLITS]).all()
@@ -74,7 +82,7 @@ def prepare(config):
     out=ROOT/'data/income/processed';audit=ROOT/'results/income/data_audit'
     if (out/'manifest.json').exists():
         previous=read(out/'manifest.json')
-        if previous['config_sha256']!=digest(config):raise ValueError('Existing Income settings differ; do not overwrite saved splits')
+        if previous['definition_sha256']!=digest(definition(config)):raise ValueError('Existing Income definition differs; do not overwrite saved splits')
         print('Existing approved Income preparation matches; no data regenerated.',flush=True)
         return previous
     raw=pd.read_csv(source,usecols=FEATURES+['PINCP','PWGTP','ESR','SERIALNO','SPORDER'],dtype={'SERIALNO':str})
@@ -131,13 +139,16 @@ def prepare(config):
     identity=dict(task='ACSIncome',target=config['target'],standard_filters=config['standard_filters'],
         extra_age_restriction=config['extra_age_restriction'],split_row_ids_sha256={name:digest(sorted(v)) for name,v in ids.items()},
         person_roles_preserved_from_Employment=True)
-    manifest=dict(task='ACSIncome',config_sha256=digest(config),data_signature=digest(identity),
+    manifest=dict(task='ACSIncome',config_sha256=digest(config),definition_sha256=digest(definition(config)),data_signature=digest(identity),
         feature_signature=digest(dict(identity=identity,features=FEATURES,encoded_features=names)),
         data_identity=identity,target=config['target'],model_inputs=FEATURES,encoded_features=names,
         encoded_dimension=len(names),preprocessing_fitted_on='reference',weighted_training_or_metrics=False,
         raw_rows=len(raw),eligible_rows=len(cohort),excluded_rows=len(raw)-len(cohort),
         split_counts=cohort.split.value_counts().to_dict(),original_labels_preserved=True,
         original_Employment_files_modified=False,test_model_evaluation=False)
+    counts=visible.loc[visible.split.eq('development')].RAC1P.value_counts()
+    manifest['headline_race_groups']=[str(code) for code in range(1,10) if counts.get(code,0)>=config['minimum_headline_race_n']]
+    manifest['headline_race_rule']='Own development support n>=500; fixed before training; all races/intersections audited'
     json_write(out/'manifest.json',manifest)
     json_write(out/'local_validation.json',dict(raw_source_sha256=sha(source),
         files={p.name:sha(p) for p in out.iterdir() if p.name!='local_validation.json'}))
