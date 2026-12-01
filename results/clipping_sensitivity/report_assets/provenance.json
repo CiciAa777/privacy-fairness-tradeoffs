@@ -1,0 +1,24 @@
+{
+  "split": "development",
+  "builder_sha256": "0e2e87846d7500ffe83ae5715b9f2b6884d812f0647ae22e43dc8ec5790f7ef9",
+  "source_tables": {
+    "group_metrics_mean_std.csv": "5d350528c08c3da3219859eb9fb5db64fff4edc9f64413934a100d1fed0b6913",
+    "group_paired_changes_mean_std.csv": "9f1fcb61e6c91df98d3ac2ed5ee80c3348265eb03d1b82b6a6ada05a83ef58f7",
+    "group_paired_changes_seed.csv": "23a9eac5830938c9e67d808cb2a191597250490cac513bea6c41b1785556f4d9",
+    "group_seed_metrics.csv": "21e075668e68b4e025a594b050b292bc15573ef5f4abb4ed2975c55961e55b99",
+    "metrics_mean_std.csv": "628dd416db59d4e1df2b4a88102d8b771373d10c9b86f24d26d371d7cc68f5a8",
+    "paired_changes_mean_std.csv": "7a42759e9d7b4940eec21d2000f4466c5c62c828df05309eaa30594a9d10f0ef",
+    "paired_changes_seed.csv": "387b4b044d7a9609ae72a1fdf403b2a4864ca6c378a907674e571f305e816f8a",
+    "private_release_ledger.csv": "aeada7467edfe24cce859c48ec46f9837bab6e2cb54a2e17d7d483ff4913e1f4",
+    "reference_group_seed_metrics.csv": "2ae07a70c22cae5e3f66f26f528f35f9f6a59f1541590c173733cbde6bc5eb38",
+    "reference_metrics_mean_std.csv": "db6829e0d3cd040d2924b7b448884326d65169b4cec96be20761f562bfebcc71",
+    "reference_seed_metrics.csv": "b421359f6016d1d9e45b0c803be6c4f079545ec898dccf42493a6cff461233f8",
+    "report_summary.csv": "964fcbe5a3e94a310846f9af3ea77175c5bd011ba98c406a06f0e8ab6abe589a",
+    "seed_metrics.csv": "1b2e7141410d997bfb71a0575383c768717c8dd7da63c5a70f3661beed9b15a1"
+  },
+  "figures": {
+    "clipping_accuracy.png": "c6ac81cbd0aa312d9b4b02878f6c7be49f3ebac76bedfb42df7c30134d4a7565",
+    "clipping_fairness.png": "cd7011ee82228817ba61cd94b0a1b58247657a33fc421248d4031b1a4c921e51",
+    "clipping_group_outcomes.png": "c39a233702685f2a46d5a8b06644de1d8a32539400e5e64f02cc539053ab3927"
+  }
+}

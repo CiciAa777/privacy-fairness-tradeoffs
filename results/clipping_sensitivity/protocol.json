@@ -266,7 +266,7 @@
     "scripts/run_clipping.py": "3cd58935673538e5e5b55758d218c26255cb77f0a2b7bd2f7d0e34ca929ce2f8",
     "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "src/baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
-    "src/clipping_analysis.py": "9cbfa491e8ed29de6e61e0a3d1750dece2f914a29b091a0b62b14bf53e2575e4",
+    "src/clipping_analysis.py": "04bc2b02c3040bf40c73ff8b409298dd983e14452bf235d023051c33f9136ee7",
     "src/clipping_sensitivity.py": "f77c458ec2e0e0206b4d651481989940deed2d594d5cabda54e7dada3082e9a5",
     "src/controlled_analysis.py": "85d64194ddffa914fa956924a27c3f363d6e8558ffee679bf8241efd21ddd2e0",
     "src/controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
@@ -321,5 +321,7 @@
     }
   ],
   "source_final_test": "results/final_test/frozen_protocol.json",
-  "test_will_not_be_reopened": true
+  "test_will_not_be_reopened": true,
+  "pretraining_protocol": "results/clipping_sensitivity/protocol_pretraining.json",
+  "verification_only_amendment": "results/clipping_sensitivity/verification_amendment.json"
 }

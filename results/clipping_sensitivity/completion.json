@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "new_models": 30,
+  "new_private_models": 15,
+  "reused_C1_models": 10,
+  "reused_SGD_unclipped_models": 10,
+  "clipping_norms": [
+    0.5,
+    1.0,
+    2.0,
+    5.0
+  ],
+  "evaluation_split": "development",
+  "final_test_reopened": false,
+  "all_declared_runs_included": true,
+  "no_new_datasets_prepared": true,
+  "uncertainty": "Same five public initialization seeds; fresh private sampling/noise; sample SD, not confidence intervals"
+}

@@ -1,0 +1,11 @@
+{
+  "reason": "Missing import prevented verification; add gaps_from_frame import only",
+  "original_protocol_commit": "c73ea68",
+  "original_protocol_sha256": "ed030917034311ae859206a6ee718d38d70907c3c622b1a855e0b43f9386cdf8",
+  "original_source_sha256": "9cbfa491e8ed29de6e61e0a3d1750dece2f914a29b091a0b62b14bf53e2575e4",
+  "corrected_source_sha256": "04bc2b02c3040bf40c73ff8b409298dd983e14452bf235d023051c33f9136ee7",
+  "changed_file": "src/clipping_analysis.py",
+  "training_settings_changed": false,
+  "trained_models_or_metrics_changed": false,
+  "new_private_training_releases": 0
+}

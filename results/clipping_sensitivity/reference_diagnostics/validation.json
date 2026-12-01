@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "public_reference_only": true,
+  "source_checkpoints": 5,
+  "support_rows": 450,
+  "independent_mean_SD_rows": 630,
+  "threshold_fractions_monotone": true,
+  "private_gradients_accessed": false,
+  "row_level_norms_exported": false
+}

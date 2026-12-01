@@ -24,6 +24,7 @@ class IncomeDataTests(unittest.TestCase):
         self.assertEqual(selected.PINCP.gt(50000).astype(int).tolist(),[1,1,0])
         self.assertEqual(selected.ESR.eq(1).astype(int).tolist(),[0,1,1])
         self.assertEqual(raw.index[eligibility(raw,[18,64])].tolist(),[4])
+        self.assertEqual(raw.index[eligibility(raw,[17,89])].tolist(),[1,4])
 
     def test_person_roles_preserve_all_overlapping_people_before_task_filtering(self):
         old=pd.DataFrame(dict(row_id=[0,2,4,6,8],split=['train','reference','development','calibration','test']))

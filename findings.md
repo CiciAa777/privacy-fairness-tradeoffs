@@ -1,6 +1,6 @@
 # Findings: privacy, group outcomes and clipping
 
-**November 30 final-test update:** the [held-out evaluation is now complete](#9-held-out-test-results-completed-november-30): 60 frozen checkpoints, 150 pipeline-seed results, 60,528 test people. EO gives closer targeted error rates at an accuracy cost. Sex-targeted LFR improves selection-rate parity, with mixed effects on other criteria and no higher mean absolute DP accuracy. **Section 9 is the final-test evidence.** Sections 1-8 retain the earlier development/reference findings; Sections 5-7 are public-head fitting diagnostics.
+**November 30 update:** the [clipping-norm follow-up is complete](#10-clipping-norm-sensitivity-completed-november-30): 30 new models, five seeds, fixed epsilon=1. Increasing C from 1 to 5 improves mean development accuracy by 1.81 pp and reduces race separation by 10.11 pp; other criteria remain mixed. **Section 10 is development evidence; Section 9 is the earlier frozen held-out comparison.** Income raw data is verified; its cohort clarification is pending before preparation/training. Sections 1-8 retain earlier development/reference findings.
 
 **Earlier baseline/EO evidence (Sections 1-4):** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values are sample SD across seeds. Sections 5-7 use reference-only evaluation: one initialization in the pilot, three in the stability/warm-start checks. Section 8 uses development data; Section 9 uses the final test. Rates are percent; differences/gaps are percentage points (pp). See [project_log.md](project_log.md) for definitions and [plan.md](plan.md) for remaining work.
 
@@ -380,7 +380,7 @@ Evidence: [seed metrics](results/lfr_mlp/aggregate/seed_metrics.csv), [mean/SD t
 
 ## Limits and supporting records
 
-At this development checkpoint, one task/state/year and five MLP seeds limited generalization. The LFR downstream comparison fixes epsilon 1/C1 and public source seed 42; its earlier reference-only fitting checks are a different uncertainty source. Public tuning repeatedly used the reference holdout; it is not an independent final evaluation. The subsequent final-test evaluation is reported in Section 9; new clipping norms and more datasets remain unexecuted. Public auxiliary-data assumptions and household overlap restrict the privacy interpretation; the repository as a whole is not a private release.
+At this development checkpoint, one task/state/year and five MLP seeds limited generalization. The LFR downstream comparison fixes epsilon 1/C1 and public source seed 42; its earlier reference-only fitting checks are a different uncertainty source. Public tuning repeatedly used the reference holdout; it is not an independent final evaluation. Subsequent final-test and clipping results appear in Sections 9-10; additional datasets await preparation/training. Public auxiliary-data assumptions and household overlap restrict the privacy interpretation; the repository as a whole is not a private release.
 
 Baseline detail remains in [controlled CSVs](results/controlled_v2/aggregate/); intervention detail is in [EO CSVs](results/fairness_interventions/aggregate/), [public LFR pilot records](results/lfr_reference_pilot/aggregate/), [stability checks](results/lfr_reference_stability/aggregate/), [warm-start checks](results/lfr_reference_warm_start/aggregate/) and [downstream MLP CSVs](results/lfr_mlp/aggregate/). The [progress report](reports/progress_report/ECE285_progress_report.pdf) and user-edited [Overleaf ZIP](reports/progress_report/ECE285_progress_report_overleaf.zip) remain separate submission artifacts. This is the one maintained findings note; scripts do not recreate extra narrative logs.
 
@@ -455,6 +455,64 @@ The main trade-offs persist, while exact values change: raw DP race separation i
 
 **Verification:** 44 tests passed before test access. The [independent audit](results/final_test/validation.json) reproduced all 60 checkpoints/150 pipeline probabilities, 4,500 confusion matrices, 27,000 rate checks, 4,800 fairness gaps, 78,975 paired statistics and 30,825 aggregate rows. All 1,268 older result/cache files are unchanged. Three figures were visually inspected. No private training release was added, so the existing conservative training composition remains epsilon=152.9720329545425/delta=2.8416600581549035e-5. Descriptive test metrics and non-private baselines are not an end-to-end DP release.
 
-The scope remains one task/state/year, one person split, five MLP seeds, a fixed public LFR source and epsilon=1/C=1 LFR coverage. ACSIncome, new clipping norms, ten-seed extensions and broader LFR coverage remain pending. The test set is now evaluated; later studies must preserve this history rather than describe these outcomes as unseen. Final-report/Overleaf artifacts were not rewritten by this evaluation.
+The frozen-test scope remains one task/state/year, one person split, five MLP seeds, a fixed public LFR source and epsilon=1/C=1 LFR coverage. The subsequent development-only clipping sweep is in Section 10. ACSIncome preparation, ten-seed extensions and broader LFR coverage remain pending. The test set is now evaluated; later studies must preserve this history rather than describe these outcomes as unseen. Final-report/Overleaf artifacts were not rewritten by this evaluation.
 
 Start with the [compact 30-setting summary](results/final_test/aggregate/report_summary.csv), [absolute group-rate summary](results/final_test/aggregate/group_report_summary.csv), [paired comparisons](results/final_test/aggregate/paired_changes_mean_std.csv) and [frozen protocol](results/final_test/frozen_protocol.json). Earlier experiment folders remain the original development/reference records.
+
+## 10. Clipping-norm sensitivity: completed November 30
+
+**The full approved sweep is complete.** We added 30 models: C={0.5,2,5} x clipping-only/DP epsilon=1 x seeds 42/123/285/2026/2027. The ten C=1 models and ten SGD/Poisson-unclipped references were reused. Architecture, inputs, train/development assignments, 20 epochs, learning rate 0.05, batch 512 and threshold0.5 are unchanged. Clipping-only controls share the same nonprivate Poisson batches across C; private sampling/noise remain fresh for each DP model. This follow-up uses the **30,264 development people**, not the test set. Its C=1 values therefore match earlier development tables rather than Section 9's test table.
+
+### Accuracy improves substantially when C is increased
+
+All +/- values are sample SD across five seeds. Accuracy is percent; fairness gaps and paired differences are percentage points (pp).
+
+| C | Clipping-only accuracy (%) | DP accuracy (%) | DP sex separation (pp) | DP race separation (pp) |
+| --- | --- | --- | --- | --- |
+| 0.5 | 73.01 +/- 0.14 | 73.01 +/- 0.15 | 5.28 +/- 0.41 | 25.85 +/- 2.43 |
+| 1 | 75.51 +/- 0.35 | 75.52 +/- 0.34 | 5.03 +/- 0.71 | 31.24 +/- 1.44 |
+| 2 | 76.39 +/- 0.06 | 76.37 +/- 0.08 | 4.79 +/- 0.34 | 26.59 +/- 0.18 |
+| 5 | 77.41 +/- 0.09 | 77.33 +/- 0.13 | 4.87 +/- 0.17 | 21.13 +/- 2.26 |
+
+Relative to C=1, C=5 changes DP accuracy by **+1.81 +/- 0.36 pp** and race separation by **-10.11 +/- 2.56 pp**. Mean DP accuracy is now close to raw SGD (77.42%); the paired SGD-minus-DP loss is 0.10 +/- 0.46 pp. Race separation still exceeds the raw SGD mean of 16.72 pp. These are five-seed observations, not evidence that privacy has no cost.
+
+Clipping-only and DP remain close within each C. At C=5, adding noise changes accuracy by -0.08 +/- 0.07 pp and race separation by +1.12 +/- 2.23 pp. This strengthens the earlier finding that **the clipping choice accounts for much of the observed trade-off under this training setup**. It does not show that noise never matters.
+
+![Clipping accuracy and matched SGD losses](results/clipping_sensitivity/report_assets/clipping_accuracy.png)
+
+### Fairness is not monotonic in C
+
+Race separation is largest at C=1, rather than at the smallest C. C=0.5 has a smaller race gap than C=1 despite much worse accuracy. The table below shows why checking absolute rates matters: both illustrated groups have higher FPRs at C=0.5.
+
+| DP clipping norm | Black-alone accuracy (%) | Black-alone FPR (%) | Some Other Race-alone accuracy (%) | Some Other Race-alone FPR (%) |
+| --- | --- | --- | --- | --- |
+| 0.5 | 72.05 | 39.40 | 70.20 | 65.25 |
+| 1 | 78.04 | 26.61 | 73.13 | 57.86 |
+| 2 | 79.44 | 26.33 | 74.67 | 52.92 |
+| 5 | 79.43 | 25.65 | 76.05 | 46.78 |
+
+Development support stays Black-alone n=1,500 and Some Other Race-alone n=3,299. From C=1 to 5, FPR decreases for both illustrated groups, with a larger reduction for Some Other Race-alone. This differs from race EO's approach of equalizing rates partly by increasing Black-alone FPR. Full per-group means/SD, counts and all rates are in the [group statistics](results/clipping_sensitivity/aggregate/group_metrics_mean_std.csv).
+
+Other criteria favor different settings. Sex independence is 8.15/6.45/4.43/5.29 pp at C=0.5/1/2/5, while sex binary sufficiency is 7.23/8.72/9.91/9.77 pp. Thus the highest-accuracy C does not minimize every fairness gap. All four criteria, both protected attributes and every race/intersection remain in the tables.
+
+![All clipping fairness criteria](results/clipping_sensitivity/report_assets/clipping_fairness.png)
+
+![Absolute clipping group outcomes](results/clipping_sensitivity/report_assets/clipping_group_outcomes.png)
+
+### Privacy and public gradient diagnostics
+
+**Larger C did not weaken the per-model epsilon guarantee in this sweep.** All DP models retain achieved epsilon=0.9991596011, delta=6.6085e-7, dimensionless noise multiplier 1.4111328125, q=1/296 and 5,920 steps. Gaussian SD on the clipped sum is sigma*C: 0.706/1.411/2.822/7.056 at C=0.5/1/2/5. The expected gradient normalizer remains 511. Both sensitivity and absolute noise increase with C; the accountant-calibrated relative privacy level stays fixed.
+
+On the **public reference set**, five saved final SGD models have hypothetical clipping fractions of 89.49 +/- 0.64% at C=1 and 45.87 +/- 2.90% at C=5. This contextualizes the thresholds. These are fixed-model public gradients, **not private-training gradients or per-step clipping frequencies**, and they do not establish a causal mechanism. No row-level norms were published. [Reference-only records and audit](results/clipping_sensitivity/reference_diagnostics/).
+
+### Verification, limitations and next stage
+
+The audit passed: 50 saved checkpoints including references, 1,450 independent group confusion matrices, 8,700 rate checks, 20 accountants including reused C=1, 15 new attempt journals, 10,302 aggregate rows and 31,590 paired statistics. All 1,358 older artifacts, including the frozen final-test results, are unchanged. The full 55-test suite passes. A missing import initially blocked verification; its one-line fix is recorded in [verification_amendment.json](results/clipping_sensitivity/verification_amendment.json), and [protocol_pretraining.json](results/clipping_sensitivity/protocol_pretraining.json) preserves the original protocol. Training settings, models and computed tables were unchanged by that correction.
+
+All 15 new private attempts completed with no retries. Their basic composition is epsilon=14.9873940164/delta=9.9127676447e-6; with all prior model-training releases, epsilon=167.9594269709/delta=3.8329368226e-5. Reused C=1 models are not charged again. These are conservative model-training bounds; the nonprivate baselines/audits and repository are not an end-to-end DP release.
+
+The study fixes 20 epochs and one learning rate, so the results can reflect both clipping-related reweighting and slower optimization at smaller C. It is one dataset/state/year, five seeds and development-only follow-up after the initial test evaluation. We did not select a new C using test outcomes or reopen the test set. Ten-seed expansion and dedicated score/ROC diagnosis remain unfinished.
+
+ACSIncome raw acquisition is verified: the existing CA2018 Census file contains all required columns, so no second download was needed. The team approved matched preprocessing and an initial 20-model/five-private-release grid; the remaining clarification is whether to retain Income-specific eligibility filters while matching Employment ages 17-89, or use the broader Employment adult cohort. **No Income cohort or model has been generated yet.**
+
+Read the [compact clipping table](results/clipping_sensitivity/aggregate/report_summary.csv), [paired comparisons](results/clipping_sensitivity/aggregate/paired_changes_mean_std.csv), [validation](results/clipping_sensitivity/validation.json) and [privacy ledger](results/clipping_sensitivity/aggregate/privacy_composition.json).

@@ -29,7 +29,7 @@ def validate(config):
         test_evaluation_authorized=False)
     for key,value in required.items():
         if config.get(key)!=value:raise ValueError(f'Unreviewed Income definition: {key}')
-    if config['extra_age_restriction'] not in [None,[18,64]]:
+    if config['extra_age_restriction'] not in [None,[18,64],[17,89]]:
         raise ValueError('Unreviewed additional Income age restriction')
 
 

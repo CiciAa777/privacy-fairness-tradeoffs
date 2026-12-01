@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **The selected held-out test comparison is complete:** 60 saved checkpoints, 150 pipeline-seed outcomes, 60,528 test people, no retraining/refitting. EO improves targeted error-rate parity at an accuracy cost; sex LFR improves independence with mixed other fairness/group effects and no higher mean absolute DP accuracy. Read the [final-test findings](findings.md#9-held-out-test-results-completed-november-30). New clipping norms, additional datasets and broader coverage remain pending in [plan.md](plan.md).
+A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Employment's held-out comparison and five-seed clipping sweep are complete.** At fixed epsilon=1, increasing C from 1 to 5 improves development accuracy by 1.81 pp and reduces race separation by 10.11 pp. Read the [clipping findings](findings.md#10-clipping-norm-sensitivity-completed-november-30) and [frozen held-out findings](findings.md#9-held-out-test-results-completed-november-30). Income raw data is ready; its cohort clarification is pending before preparation/training. Other unfinished work remains in [plan.md](plan.md).
 
 Read only these four notes:
 
@@ -24,6 +24,8 @@ Read only these four notes:
 | `results/lfr_reference_warm_start/` | Six reference-only warm starts; comparisons with reused controls and random starts; no private MLP results |
 | `results/lfr_mlp/` | Full-reference transforms, downstream MLP records, attempt ledger, comparisons and figures; local caches/models/scores ignored |
 | `results/final_test/` | Frozen protocol, held-out tables, paired/group comparisons, validation and figures; local matrices/individual predictions ignored |
+| `results/clipping_sensitivity/` | Five-seed C sweep, privacy journals, public-reference diagnostics, paired tables and figures; no new test evaluation |
+| `results/income/` | Verified raw-source availability; task preparation remains behind the cohort approval gate |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -125,6 +127,26 @@ Configuration: `configs/final_test.json`. Protocol checkpoint `344492c` was comm
 The completed run command skips inference when the frozen source hashes match. It has no training/refitting path. The separate `--stage freeze` recorded the original settings/artifact hashes before execution; keep that record. Inference/verification require the original ignored checkpoints, encoder, LFR manifests, local data and preservation snapshot. Published [compact summary](results/final_test/aggregate/report_summary.csv), [absolute group rates](results/final_test/aggregate/group_report_summary.csv), [paired comparisons](results/final_test/aggregate/paired_changes_mean_std.csv), [validation](results/final_test/validation.json) and [figures](results/final_test/report_assets/) are readable from a fresh clone.
 
 Raw rates in seed/long tables are fractions; the compact summaries convert to percent/pp. Gaps are computed per seed before averaging; sample SD is not a confidence interval. All declared settings are retained, including the representation-only and group-blind threshold controls. The test is now evaluated; later extensions must preserve this history and keep training choices independent of these test outcomes.
+
+## Completed clipping-norm follow-up
+
+Configuration: `configs/clipping_sensitivity.json`; pretraining protocol checkpoint `c73ea68`. The full C={0.5,1,2,5} comparison added 30 models/15 private releases, reusing C=1 and the ordinary/unclipped references. All other Employment training settings stay fixed; this follow-up evaluates development only.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_clipping.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_clipping.py --stage verify
+.\.venv\Scripts\python.exe scripts/build_clipping_assets.py
+```
+
+The completed training stage also skips matching models and cannot silently retry an interrupted private attempt. Protocol preparation was run before the first training stage; preserve that record. A one-import verification fix is documented in `verification_amendment.json`; the original record remains in `protocol_pretraining.json`. No training settings, models or computed tables changed in that correction. Verification requires local checkpoints/caches and the preservation snapshot; published [compact table](results/clipping_sensitivity/aggregate/report_summary.csv), [group rates](results/clipping_sensitivity/aggregate/group_metrics_mean_std.csv), [paired differences](results/clipping_sensitivity/aggregate/paired_changes_mean_std.csv), [privacy composition](results/clipping_sensitivity/aggregate/privacy_composition.json) and [figures](results/clipping_sensitivity/report_assets/) are readable from a fresh clone.
+
+The supplementary `scripts/diagnose_reference_clipping.py` uses only public-reference features/labels and five saved final SGD models. It publishes aggregate hypothetical clipping fractions, not private gradients or per-step training frequencies. Its separate audit validates all support/statistic rows.
+
+## ACSIncome approval gate
+
+The same CA2018 Census download contains the Income columns; `scripts/acquire_income.py` verified the unchanged cached source after clipping. See [raw readiness](results/income/data_acquisition.json) and the [data/grid proposal](configs/income.json). The team approved reference-only preprocessing, preserving shared person roles and an initial 20-model/five-private-release grid. One cohort choice remains: match Employment ages 17-89 with standard Income filters, or use the broad Employment adult cohort. **No Income cohort or model exists yet.**
+
+Preparation/training code is ready but gated by the cohort decision. Income keeps its own target (personal income >$50,000), task-specific inputs and fitted encoder. The first grid retains five seeds, the 64/32 MLP, 20 epochs, learning rate 0.05, batch 512 and C=1, with development-only evaluation. Income test outcomes remain reserved. Broader epsilon/C coverage and Income-specific EO/LFR follow review of those baselines.
 
 ## Overleaf workflow
 

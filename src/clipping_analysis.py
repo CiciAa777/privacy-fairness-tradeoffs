@@ -10,6 +10,7 @@ from .baseline import ROOT, make_model
 from .clipping_sensitivity import bound, check_protocol, collect, paths_for, read, validate
 from .controlled_analysis import aggregate
 from .controlled_data import json_write, load_policy, sha
+from .controlled_training import gaps_from_frame
 from .final_evaluation import GAPS, GROUP_RATES, RATES
 from .final_test_analysis import independent_counts
 

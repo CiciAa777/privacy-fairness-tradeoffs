@@ -8,6 +8,7 @@ os.environ.setdefault('MPLCONFIGDIR',str(ROOT/'tmp/matplotlib'))
 import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
+from matplotlib.ticker import NullLocator,NullFormatter
 import numpy as np
 import pandas as pd
 
@@ -35,6 +36,7 @@ def main():
     methods=[('poisson_clipped','Clipping only','#287e91','--'),('dp_epsilon_1','DP epsilon=1','#b05c35','-')]
     def format_axis(ax):
         ax.set_xscale('log');ax.set_xticks([.5,1,2,5],['0.5','1','2','5'])
+        ax.xaxis.set_minor_locator(NullLocator());ax.xaxis.set_minor_formatter(NullFormatter())
         ax.set_xlabel('Clipping norm C');ax.grid(axis='y',alpha=.2)
     fig,axes=plt.subplots(1,2,figsize=(12,4.7))
     for method,label,color,line in methods:
@@ -51,7 +53,7 @@ def main():
     for ax in axes:format_axis(ax)
     axes[0].legend(frameon=False,fontsize=8)
     fig.suptitle('Employment: clipping-norm sensitivity at fixed epsilon=1',fontsize=14)
-    fig.text(.5,.015,'Five matched initialization seeds; mean +/- sample SD. Noise multiplier fixed; absolute noise scales with C. Development only.',ha='center',fontsize=8)
+    fig.text(.5,.015,'Five matched seeds; mean +/- sample SD. DP epsilon=1; noise SD scales with C. Clipping-only is nonprivate. Development only.',ha='center',fontsize=8)
     fig.tight_layout(rect=(0,.06,1,.94));fig.savefig(out/'clipping_accuracy.png',dpi=200);plt.close(fig)
 
     fig,axes=plt.subplots(2,2,figsize=(11.5,8))
@@ -64,7 +66,7 @@ def main():
         ax.set(title=title,ylabel='Gap (pp); smaller = closer parity');format_axis(ax)
     axes[0,0].legend(frameon=False,fontsize=8)
     fig.suptitle('Clipping changes fairness criteria differently',fontsize=14)
-    fig.text(.5,.015,'Mean of per-seed gaps +/- sample SD. Fixed development groups and threshold0.5. All races/intersections retained in tables.',ha='center',fontsize=8)
+    fig.text(.5,.015,'Mean of per-seed gaps +/- sample SD. Fixed development groups and threshold 0.5. All races/intersections retained in tables.',ha='center',fontsize=8)
     fig.tight_layout(rect=(0,.05,1,.95));fig.savefig(out/'clipping_fairness.png',dpi=200);plt.close(fig)
 
     fig,axes=plt.subplots(2,2,figsize=(11.5,7.7))
@@ -77,7 +79,7 @@ def main():
             ax.set(title=name,ylabel=label);format_axis(ax)
     axes[0,0].legend(frameon=False,fontsize=9)
     fig.suptitle('Absolute group outcomes across clipping norms',fontsize=14)
-    fig.text(.5,.015,'Same development people and five initialization seeds at every C. Error bars: sample SD. See tables for all nine races and18 intersections.',ha='center',fontsize=8)
+    fig.text(.5,.015,'Same development people and five initialization seeds at every C. Error bars: sample SD. See tables for all nine races and 18 intersections.',ha='center',fontsize=8)
     fig.tight_layout(rect=(0,.05,1,.95));fig.savefig(out/'clipping_group_outcomes.png',dpi=200);plt.close(fig)
     json_write(out/'provenance.json',dict(split='development',builder_sha256=sha(Path(__file__)),
         source_tables={p.name:sha(p) for p in source.glob('*.csv')},figures={p.name:sha(p) for p in out.glob('*.png')}))

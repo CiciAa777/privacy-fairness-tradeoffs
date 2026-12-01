@@ -1,0 +1,325 @@
+{
+  "config": {
+    "status": "approved_clipping_sensitivity",
+    "approved_date": "2026-11-30",
+    "output_dir": "results/clipping_sensitivity",
+    "base_config": "configs/controlled_v2.json",
+    "base_results": "results/controlled_v2",
+    "feature_policy": "include_sensitive",
+    "clipping_norms": [
+      0.5,
+      1.0,
+      2.0,
+      5.0
+    ],
+    "reuse_clipping_norm": 1.0,
+    "methods": [
+      "poisson_clipped",
+      "dp_epsilon_1"
+    ],
+    "seeds": [
+      42,
+      123,
+      285,
+      2026,
+      2027
+    ],
+    "epsilon": 1.0,
+    "expected_new_models": 30,
+    "expected_new_private_releases": 15,
+    "evaluation_split": "development",
+    "test_access_authorized": false,
+    "training_settings": "Unchanged controlled_v2 protocol except clipping norm; reuse raw SGD/unclipped/C1 models",
+    "noise_rule": "Calibrate the same dimensionless sigma at fixed epsilon/delta/sampling/steps; absolute noise SD is sigma*C",
+    "failure_policy": "Journal each private attempt before training; interrupted attempts block automatic retry",
+    "private_rng_exported": false,
+    "headline_race_groups": [
+      1,
+      2,
+      6,
+      8,
+      9
+    ],
+    "uncertainty": "Same five public initialization seeds; fresh private sampling/noise; sample SD, not confidence intervals",
+    "interpretation": "Follow-up specified after earlier Employment test evaluation; development-only, separate from frozen test study"
+  },
+  "base_training_config": {
+    "output_dir": "results/controlled_v2",
+    "feature_policies": [
+      "include_sensitive",
+      "exclude_sensitive"
+    ],
+    "seeds": [
+      42,
+      123,
+      285,
+      2026,
+      2027
+    ],
+    "target_epsilons": [
+      1.0,
+      4.0,
+      8.0
+    ],
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "epochs": 20,
+    "batch_size": 512,
+    "learning_rate": 0.05,
+    "momentum": 0.0,
+    "threshold": 0.5,
+    "max_grad_norm": 1.0,
+    "accountant": "rdp",
+    "delta_rule": "1 / (10 * n_train)",
+    "secure_mode": false,
+    "cpu_threads": 4,
+    "minimum_headline_race_n": 500,
+    "minimum_conditional_n": 30
+  },
+  "reused_references": [
+    {
+      "method": "sgd",
+      "model_seed": 42,
+      "folder": "results/controlled_v2/runs/include_sensitive/sgd/seed_42"
+    },
+    {
+      "method": "sgd",
+      "model_seed": 123,
+      "folder": "results/controlled_v2/runs/include_sensitive/sgd/seed_123"
+    },
+    {
+      "method": "sgd",
+      "model_seed": 285,
+      "folder": "results/controlled_v2/runs/include_sensitive/sgd/seed_285"
+    },
+    {
+      "method": "sgd",
+      "model_seed": 2026,
+      "folder": "results/controlled_v2/runs/include_sensitive/sgd/seed_2026"
+    },
+    {
+      "method": "sgd",
+      "model_seed": 2027,
+      "folder": "results/controlled_v2/runs/include_sensitive/sgd/seed_2027"
+    },
+    {
+      "method": "poisson_unclipped",
+      "model_seed": 42,
+      "folder": "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_42"
+    },
+    {
+      "method": "poisson_unclipped",
+      "model_seed": 123,
+      "folder": "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_123"
+    },
+    {
+      "method": "poisson_unclipped",
+      "model_seed": 285,
+      "folder": "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_285"
+    },
+    {
+      "method": "poisson_unclipped",
+      "model_seed": 2026,
+      "folder": "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_2026"
+    },
+    {
+      "method": "poisson_unclipped",
+      "model_seed": 2027,
+      "folder": "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_2027"
+    },
+    {
+      "method": "poisson_clipped",
+      "model_seed": 42,
+      "folder": "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_42"
+    },
+    {
+      "method": "poisson_clipped",
+      "model_seed": 123,
+      "folder": "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_123"
+    },
+    {
+      "method": "poisson_clipped",
+      "model_seed": 285,
+      "folder": "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_285"
+    },
+    {
+      "method": "poisson_clipped",
+      "model_seed": 2026,
+      "folder": "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_2026"
+    },
+    {
+      "method": "poisson_clipped",
+      "model_seed": 2027,
+      "folder": "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_2027"
+    },
+    {
+      "method": "dp_epsilon_1",
+      "model_seed": 42,
+      "folder": "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_42"
+    },
+    {
+      "method": "dp_epsilon_1",
+      "model_seed": 123,
+      "folder": "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_123"
+    },
+    {
+      "method": "dp_epsilon_1",
+      "model_seed": 285,
+      "folder": "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_285"
+    },
+    {
+      "method": "dp_epsilon_1",
+      "model_seed": 2026,
+      "folder": "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_2026"
+    },
+    {
+      "method": "dp_epsilon_1",
+      "model_seed": 2027,
+      "folder": "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_2027"
+    }
+  ],
+  "source_hashes": {
+    "configs/clipping_sensitivity.json": "3497a43093c600b89d15b333dd9f8a9640dd96efbe52ab8a4e2ade62849296d1",
+    "configs/controlled_v2.json": "582be54298ee9ecee82f04031f3718ff9e45bc3d747dbd4c15d5db0b76f80162",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_123/development_predictions.csv": "b69d7c33ab5083678869e98ade2905b0c21e3c624c41d3e3770b4311fc31a9bb",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_123/group_metrics.csv": "cfe9acc501715ea2bd31f3860b2210b80e69554410da3fb9d9ef44b9d96471bd",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_123/model.pt": "19b0bfe084985e21a23376e4ad381eba2d3f48783d8a6eecdafaa9450bb03c79",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_123/summary.json": "debd38ccb34204cca7d3b8b5df850bcfc636daebc13bf80c82ddd34d0c7c0f2e",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_2026/development_predictions.csv": "e3fcd31fecb4d508c495c0f5d51ee62e847bdf3224cc71bc649fa075d0e50759",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_2026/group_metrics.csv": "d3467a566407f0fa0d831504bc9a959f62c386280c661c24c0529d08ab335e01",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_2026/model.pt": "39c4fbfa0a21246625abebe52cb16f6279a11a0be46bf09a0b4bd189f7dd5ec3",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_2026/summary.json": "d56f0d390d91b14ce4c33aa04b1f2181f37aa1a6aab6d195d9e0f59240fb22d2",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_2027/development_predictions.csv": "af595f940ab68751bac6ed48534ab966d7dae0910d3d138912c188615b6b1c42",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_2027/group_metrics.csv": "42e9b499cd1ded94eb62cb4e3263c1aab812f207ed88e0f28cf59809965057ab",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_2027/model.pt": "d5ca3c76b39d2a97b3e5f042235d6abb794941c8c0c14524008d5c09935785e2",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_2027/summary.json": "aa32a4b0956f2b395d49fe0b10118334c01b670a285e27c536ddbd8e931e8fef",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_285/development_predictions.csv": "4b13427582b5dfb278d6c7ccb549a717c897e265074c845366166569da80d54b",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_285/group_metrics.csv": "66dd9ef95ea695251e9b185e9aa62455554ad26b46d6492c442393746345d2b5",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_285/model.pt": "6cb27859cce4db01e0f1b515e072a543a19f7106da9e72bcd8f5ed380b126741",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_285/summary.json": "0552592644045b0520a3155545ea94419f7cc5cc449ed8be3371c8ba7b0f7c07",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_42/development_predictions.csv": "5ac4accf31c584c40a484f92469449d9468c712be2f16f9b6c0de3aadbe07996",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_42/group_metrics.csv": "af2e2187404ab44e6b7c538175adc953867853053626802f828d83f3f99f5753",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_42/model.pt": "41ae817645cc3abe631802c559d064fb51fa76fe01707eb62209845db36f6626",
+    "results/controlled_v2/runs/include_sensitive/dp_epsilon_1/seed_42/summary.json": "2eab44dec0b4d8b8f51a9e7454cbb8a48c6ec49d3bfc8fa9a7a18b52b090abd3",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_123/development_predictions.csv": "509eb1f84d88199f8207b4e56e7deb910d31af002bb44859a2a85603525847f6",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_123/group_metrics.csv": "caf40624581361875e719f1d0dd0f24980f1d24ec7ba11cb260cce3b4c9f5e73",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_123/model.pt": "bce61d620ac4a64178fb547823aadf5df3aef3326549ed3ad56aa9b14312b1e4",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_123/summary.json": "c7e6cd91f444b0580d026646ff38305b20973810f6b178c3cd9915a638523ee2",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_2026/development_predictions.csv": "7da0d3f0f804c5a5182aa1dbe840028fe193ccf85e5bbd7793f4735ea4024d90",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_2026/group_metrics.csv": "33002a85f30c63770fbc55d38e2344d06db4e28e83157df931afc2231629596d",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_2026/model.pt": "1c0cfc3fa0bfaa9692179d54400328d088cd54bc9e00e0f675189a8041ab0932",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_2026/summary.json": "a8a666b57be97342478f9583b048c06b4503497268cf1e1a5040a178361bdada",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_2027/development_predictions.csv": "17cc8d3163a0e2f785e0ba36b8032d3203bdce6a1d4bd3dd02db49e3a4b250dd",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_2027/group_metrics.csv": "71f0159d5c9513ac480ee44b8cd2f0b3cc88dce73c6f1e1ab43288b4fab57438",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_2027/model.pt": "8ee52e1b0eb2909a1dbc98ea95cb1f9426d2e47b3c65ee39a1affb90a328c157",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_2027/summary.json": "1dd60f5f77b07cb35faf18d4eca1d000260d32e64d9fbf17e922de6c0c941a70",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_285/development_predictions.csv": "819e0f38efd981cbec8c5ca227920f97501083cfb6dc039803c2816a17629173",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_285/group_metrics.csv": "49c7feb32387d6104d0390333bc2465cf483ee2117c0255b4d55bb0924029b63",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_285/model.pt": "27367f9f06ec77e7ea94fc17379480a622e3f4b44ebeb1fc26dcd7614e15f48e",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_285/summary.json": "e2eace31731c75eff3e454350e0ecb70903afad0ea4b434320b88394ca95cc39",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_42/development_predictions.csv": "cc2523d83a32565a5d11bad01e0b556d7b119dcf9ac41aac282cb61f629be085",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_42/group_metrics.csv": "87df4e293cbc700e3666f8bbad13bcf4d44273b4080b6d4429052baa6cc8918a",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_42/model.pt": "658cd4eb41277afb1e3d8b2a067bd1b90480f313dfad17b7c1ad85012c6e0db3",
+    "results/controlled_v2/runs/include_sensitive/poisson_clipped/seed_42/summary.json": "e6ced4d35d799653f3df19759dfcc73199e1b7376ee7c1e81286acf62c16717d",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_123/development_predictions.csv": "57f84ad6c4e5fcd2afba3c24232e08090c435fe8a4bac8dc0d8e0ea3d20dc951",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_123/group_metrics.csv": "251e5b5e0c3b47c5082c02693ea08300996d97b4bc2e9ec09f84ca5b497b187e",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_123/model.pt": "022d835c3dfd8a4e2b48fb471e7c103fa4d59d063adaa0132d787417efc06075",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_123/summary.json": "61d2481db8e6354da459242584f1f626c6d506ae604db8f44fada7629e04ea1f",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_2026/development_predictions.csv": "696b64f3a124ce26cc3fa0ac5e7b1203197561fccc619ee0b3b139f63edca686",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_2026/group_metrics.csv": "a9e82d3b71fca904a05f83a34c3452a7e4f69ca13e143891b1e4c937246809d2",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_2026/model.pt": "f288376635ccda10ed147a89a92e9b86a2cdcaee081c1c578252f0ed7e5211e9",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_2026/summary.json": "02dad8a0121ad3d3cfb8044d30c4175ce44fbe29a69aaeb0a45fe8b8310e90b1",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_2027/development_predictions.csv": "e12e3e0a1c8f32c7fbb64ca75a605ad013d90b8b608a1159cad2335ffcd08d68",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_2027/group_metrics.csv": "a39b7120c5e7e7ea44130786e7f5bd49776468295e69e3b17795719cf1e0f7d4",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_2027/model.pt": "2a55d73f2417667c034be8d4fb191f299e8755c883493a8c3ae8a58de9870df9",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_2027/summary.json": "37387ca101eb739ecd52af399cea4986cb594c0e8ef1b880145ec014231d4a86",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_285/development_predictions.csv": "70262ee32fc68e4ed20362ea3652ab3a21c9b1a8d2547fd27a6bc46f634694d1",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_285/group_metrics.csv": "850c82e7f91c837c72908360148c7c5994c6b802b788207981e94cc7cc997da1",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_285/model.pt": "7074bdc932802fce4b65bded29e2a99c75810a5f7c50a589ab7707f7ec3d8e28",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_285/summary.json": "8e476ba9f0007dc177dfc26914135d6c94924458676af59789c900cf25103297",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_42/development_predictions.csv": "48b8c85342f29eb0ead6591726aac3c23b638914ed6cdf26baefb641272aac73",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_42/group_metrics.csv": "0ac6bd9c3b02dfd23fc87b89591b74e437a5029120ea566e059f2ebfa1540918",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_42/model.pt": "9233cb8140d375a95cbe91e55f4c838b14e3cdc3636c17bee9ddaf6d8bd8afe9",
+    "results/controlled_v2/runs/include_sensitive/poisson_unclipped/seed_42/summary.json": "4a5104409713cad68aef40716b32021748c9e351aff119a08da53296c5d1eaba",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_123/development_predictions.csv": "7e93073d13c78c45696009291c5c4724df11200a7c9493ad849aff76309eab22",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_123/group_metrics.csv": "d159d456b2c6e43fd935430219e089be7cf837bb3d71f12239fbbd64bc49bf2f",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_123/model.pt": "7b315702ef3aa577b87953c7e8221817634c808ddac0f044ff5003e085f1f65f",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_123/summary.json": "3eb34d399234facc256210da517b214215027bcc7351407d61fe2a73e6c2ce94",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_2026/development_predictions.csv": "cbd2b693f219942f025c3169cd98f914dda330d36075b84d3a60473045d5d9d3",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_2026/group_metrics.csv": "5b4f0fb810c7a790b99f792a2d3cb6c123a7b9f172278de2d65863e2ae52209f",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_2026/model.pt": "76bafb436503b1b49a232b3b4653ecddfc9ad5f2dec635d68db4bbbab7b030bc",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_2026/summary.json": "9618ea57c736168aa86aa747e44cd76536530fa01e7c6394cd20321336f5977b",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_2027/development_predictions.csv": "15913e04b75053b05faa15ac4238ee87c92288351f85bf60a5ec0e4111a41f19",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_2027/group_metrics.csv": "554331b2035ebc2009d0316225f9a990cbce23856d029b57feaa3d0c99863047",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_2027/model.pt": "4ecf2dbb30f441ae2e3f16ca81142bfd7198191cc09a166845889615d2e9c7d3",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_2027/summary.json": "b38a1d385af077498a970701d17f25fea34e68a0e9fafdc682bd38955ef7a66b",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_285/development_predictions.csv": "dc9d496229cbeda1c14f732fdd1de8e0428521c9b3e5d860373f6f757aa45bf2",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_285/group_metrics.csv": "8ddee2bc098e88dd03e38c5fab2f2d65b2b65227177ce8d17ad77a0df690de69",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_285/model.pt": "01a17c9a45ae88c4eb9c3edc5e11588ef348ed0f894adca3e4c675ff90e3042a",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_285/summary.json": "083a6e8660afc78f2ca261387a576161329856080702b6022f2ad28fb567e574",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_42/development_predictions.csv": "5cd133e6fb5a608d6e0cb3ab6a2be3a14a0b496b47581f6e996b1d85634a8dfa",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_42/group_metrics.csv": "2ef5883d1b85705854b7a7b33c4a12b4365f5659866ffacac4146e541e7f4113",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_42/model.pt": "6095d20cbfbc2ba51e1c1165ed81a49ba252026e79a5eebef7aea65760f9af54",
+    "results/controlled_v2/runs/include_sensitive/sgd/seed_42/summary.json": "e875d6255295e4dac3c70de27aa2d28665268c7925cf60ee3ad800a416d35835",
+    "scripts/run_clipping.py": "3cd58935673538e5e5b55758d218c26255cb77f0a2b7bd2f7d0e34ca929ce2f8",
+    "src/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+    "src/clipping_analysis.py": "9cbfa491e8ed29de6e61e0a3d1750dece2f914a29b091a0b62b14bf53e2575e4",
+    "src/clipping_sensitivity.py": "f77c458ec2e0e0206b4d651481989940deed2d594d5cabda54e7dada3082e9a5",
+    "src/controlled_analysis.py": "85d64194ddffa914fa956924a27c3f363d6e8558ffee679bf8241efd21ddd2e0",
+    "src/controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "src/controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "src/controlled_validation.py": "eab3340b26b7187ad83bd5e6b05cfd0a82f5ccd965eae9617cdce2f66ade6b4a",
+    "src/data.py": "62f4af9afeae33d38b2f4fff0d6e6584f345e2c0b62475ffd85bba1899c26fb5",
+    "src/dp.py": "72df4f18b8cbf460a9b0b1fb8632685331a13fda9387b433b9e17819ac9883c3",
+    "src/fairness_analysis.py": "f864daa8f28324390b52635d6ecf88557dcd8cafc2ca109a776a2afb78e3f7de",
+    "src/fairness_interventions.py": "3ebdc7aaca7fbfeeef02381bf77859b3e61631de7d52a36fcba613ef7ea0e9e0",
+    "src/final_evaluation.py": "8fac57630560dbeb8e85b082f55ea5f3e78e08b5e5575086e6062fec899367da",
+    "src/final_test_analysis.py": "9e57f4d5c2c20aae534d01abfd7bc0887bb795793ef8d865ad70478554d07160",
+    "src/lfr_mlp.py": "41239e39273764a0866c83709881deb4ae3cd6e3e2fb1b417bef655998233e37",
+    "src/lfr_mlp_analysis.py": "f4f618d73468d53215ee2e53651933cd77f8f67128b49821f4ee0d191ceb0084",
+    "src/lfr_reference.py": "99dd366e9739627d5d00b78eba4eeec4a8c284298b38352e293f221cc33c1933",
+    "src/lfr_stability.py": "9ace656c2a2d6a09a5bf99a1500d7dc3b20f612b107c86561a27b21b2b37f45e",
+    "src/lfr_warm_start.py": "64f4375879a6523c97d2c586c8838f6822bd40ceaf0e86a98ff274692be41ce7",
+    "src/metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d"
+  },
+  "privacy_plans": [
+    {
+      "epsilon": 0.9991596010919738,
+      "delta": 6.608511763150938e-07,
+      "noise_multiplier": 1.4111328125,
+      "sample_rate": 0.0033783783783783786,
+      "steps": 5920,
+      "expected_batch_normalizer": 511,
+      "clipping_norm": 0.5,
+      "noise_std_on_clipped_sum": 0.70556640625,
+      "noise_std_on_normalized_gradient": 0.0013807561766144814
+    },
+    {
+      "epsilon": 0.9991596010919738,
+      "delta": 6.608511763150938e-07,
+      "noise_multiplier": 1.4111328125,
+      "sample_rate": 0.0033783783783783786,
+      "steps": 5920,
+      "expected_batch_normalizer": 511,
+      "clipping_norm": 2.0,
+      "noise_std_on_clipped_sum": 2.822265625,
+      "noise_std_on_normalized_gradient": 0.005523024706457926
+    },
+    {
+      "epsilon": 0.9991596010919738,
+      "delta": 6.608511763150938e-07,
+      "noise_multiplier": 1.4111328125,
+      "sample_rate": 0.0033783783783783786,
+      "steps": 5920,
+      "expected_batch_normalizer": 511,
+      "clipping_norm": 5.0,
+      "noise_std_on_clipped_sum": 7.0556640625,
+      "noise_std_on_normalized_gradient": 0.013807561766144814
+    }
+  ],
+  "source_final_test": "results/final_test/frozen_protocol.json",
+  "test_will_not_be_reopened": true
+}

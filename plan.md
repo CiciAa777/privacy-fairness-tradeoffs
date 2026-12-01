@@ -4,7 +4,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 
 **Tracking rule:** tick only completed work. Deferred work stays listed and unchecked; postponing an experiment does not remove it from the project. The remaining dates below are proposed work windows, not claims that experiments have run. Review settings with the team before starting another training stage.
 
-**Current status:** the main ACSEmployment baseline, EO and sex-targeted LFR comparisons now have completed development **and held-out test** results. On November 30, 60 frozen checkpoints produced 150 pipeline-seed test outcomes without retraining/refitting; the audit passed. ACSIncome/additional datasets, new clipping norms, ten-seed expansion, broader LFR coverage and final deliverables remain unfinished.
+**Current status:** Employment baselines, EO/LFR and the selected held-out comparison are complete. The fixed-epsilon **clipping sweep is also complete**: 30 new models, five seeds, all audits passed. ACSIncome raw data is verified; preprocessing and the first 20 models are approved, with one cohort clarification pending before execution. Ten-seed expansion, dedicated score/ROC diagnosis, broader intervention coverage and final deliverables remain unfinished.
 
 ## Timeline
 
@@ -12,8 +12,8 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 | --- | --- | --- |
 | 1. Data, repeated baselines and progress report | Nov 16-18 | Completed preparation/results; progress-report artifacts prepared |
 | 2. Employment fairness interventions | Nov 30 | EO and selected LFR comparisons completed |
-| 3. Clipping sensitivity and robustness | Nov30-Dec1 | Full five-seed clipping grid running; no test reopening |
-| 4. ACSIncome and cross-task checks | After clipping, Dec1-3 | Requested next; review task/preprocessing choices before preparation/training |
+| 3. Clipping sensitivity and robustness | Nov30 | Full sweep/public diagnostics complete; ROC/ten-seed checks pending |
+| 4. ACSIncome and cross-task checks | After clipping, Dec1-3 | Raw source verified; cohort clarification pending, preprocessing/20-model grid approved |
 | 5. Broader intervention/optional checks | After the core follow-ups, as time allows | Pending; retain in backlog if postponed |
 | 6. Freeze choices and evaluate final test | Nov30, moved forward from Dec3-4 | Selected evaluation/figures completed; final-report synthesis remains |
 | 7. Final report and submission | Dec 4-7 | Pending |
@@ -43,24 +43,25 @@ If time becomes tight, agree on priorities and record a deferral rather than del
 
 Completed LFR downstream coverage is **sex-targeted, epsilon1/C1 only**. Its public fitting pilots are not additional five-seed downstream comparisons. Other coverage remains unchecked below.
 
-## Phase 3. Clipping sensitivity and robustness — pending
+## Phase 3. Clipping sensitivity and robustness — sweep complete; other checks pending
 
 - [x] Create a separate configuration/output study for **C={0.5,1,2,5} at fixed epsilon1**, keeping Employment data/splits, architecture, optimizer, epochs, sampling and threshold fixed. Reuse existing C=1 runs. Approved November 30; protocol prepared before training, and 47 tests pass.
-- [ ] Use the primary include_sensitive policy and the same five initializations; add matched clipped/no-noise controls at the new C values. Retain the existing unclipped control.
-- [ ] Calibrate/check sigma and RDP accounting; Gaussian SD on the clipped sum is sigma*C. Record every additional private attempt/release; keep private sampler/noise entropy unpublished.
-- [ ] Compare overall/group accuracy losses, positive-prediction shifts, TPR/FPR and all four fairness gaps, with paired mean/sample SD and group support.
+- [x] Use the primary include_sensitive policy and the same five initializations; add matched clipped/no-noise controls at the new C values. Completed all 30 new runs, retaining C=1, SGD and Poisson-unclipped references.
+- [x] Check sigma*C and RDP accounting; all 15 new private attempts completed with no retries, all accountant/journal checks pass, and cumulative composition includes prior costs. Private sampling/noise entropy stays unpublished.
+- [x] Compare overall/group accuracy losses, positive-prediction shifts, TPR/FPR and all four fairness gaps, with paired mean/sample SD/support. Tables, three inspected figures and findings Section 10 are complete; 55 tests and the independent audit pass.
 - [ ] Inspect saved development score distributions by true label/group, ROC/AUC and threshold0.5 operating points. AUC values already exist; the dedicated score/ROC diagnosis remains unfinished.
 - [x] Measure joint per-example gradient norms and hypothetical clipping fractions by label/group on the public reference set, using five saved final SGD models. `results/clipping_sensitivity/reference_diagnostics/` contains aggregate-only records. This is a fixed-model public diagnostic, not per-step/private-training clipping frequencies or causal proof; no private gradients were accessed/exported.
 - [ ] Expand selected settings from **five to ten MLP seeds** after reviewing variability. Prespecify the additional seeds/settings; do not mark the five-seed results as a completed ten-seed study.
 
-**November 30 approval:** run the full grid C={0.5,1,2,5}, reusing C=1 and adding C={0.5,2,5} x clipped/no-noise and DP epsilon1 x five seeds: 30 new models/15 private releases. Keep the original primary include_sensitive data, architecture/training and seed list unchanged. Evaluate development only; preserve the completed frozen test comparison. Configuration: `configs/clipping_sensitivity.json`. The new runs are not yet completed; ten-seed expansion is still pending.
+**Completed November 30:** the approved C={0.5,1,2,5} grid added 30 models/15 private releases. All 1,358 older artifacts remain unchanged; the test was not reopened. At epsilon=1, C=1 -> C=5 improves development accuracy 75.52 -> 77.33% and race separation 31.24 -> 21.13 pp. Other fairness effects are mixed. See `results/clipping_sensitivity/` and findings Section 10. The original protocol is preserved; a verification-only missing-import correction is documented separately. Ten-seed expansion and dedicated ROC diagnosis remain pending.
 
 ## Phase 4. ACSIncome and additional datasets — deferred, not removed
 
 This retains the instructor's encouragement to try more Folktables tasks. The user has now requested ACSIncome **after clipping**. Obtain/reuse the official raw data, then ask the team to define/approve the Income cohort, target, features, preprocessing and split/privacy assumptions before preparing task-specific data or starting Income training. This supersedes the earlier postponement; all unfinished extensions remain listed.
 
 - [ ] Define **ACSIncome** using the same state/year where applicable. Document its own target, cohort filters, inputs, missingness and sex/race/intersection support; do not automatically reuse Employment eligibility or labels.
-- [ ] After clipping, acquire/reuse the official CA2018 raw source and review the Income data proposal with the team before preparation. `configs/income.json` is a **draft**, and preparation/training flags remain false. Draft code has synthetic checks only; no Income cohort has been created.
+- [x] After clipping, acquire/reuse the official CA2018 raw source. Verified 378,817 raw people, all required Income columns, unique identifiers and unchanged source checksum; no second download needed. `results/income/data_acquisition.json` records readiness only.
+- [ ] Resolve the Income cohort clarification before preparation. The team approved preprocessing and the initial 20-model grid. Match Employment ages 17-89; confirm whether to retain Income-specific income/work-hours filters or use the full Employment adult cohort. Execution stays blocked until that choice; no Income cohort/model exists yet.
 - [ ] Build a reproducible task-specific pipeline with its own saved splits, reference-fitted preprocessing and separate result paths; reserve its final test outcomes.
 - [ ] Run matched ACSIncome SGD, clipped/no-noise and DP baselines with five seeds, starting at epsilon1/C1 under reviewed settings.
 - [ ] Extend ACSIncome privacy-budget coverage to epsilon4/8 and selected clipping norms as planned, after reviewing runtime/privacy cost and initial results.
@@ -69,7 +70,7 @@ This retains the instructor's encouragement to try more Folktables tasks. The us
 - [ ] Add another Folktables task after ACSIncome if time permits; choose/document its target and protocol before execution.
 - [ ] Retain UCI Adult as an optional debugging/generalization check from the original proposal.
 
-A second task from the same state/year checks cross-task robustness; it does not establish generalization across states/years. **No additional dataset has been prepared or trained yet.**
+A second task from the same state/year checks cross-task robustness; it does not establish generalization across states/years. **Income raw acquisition is verified, but task preparation/training have not run.** The first approved grid has 20 models/five private releases: SGD, Poisson-unclipped, clipped/no-noise and DP epsilon1/C1 over the existing five seeds, development only. Broader grids and Income-specific EO/LFR remain separate follow-ups.
 
 ## Phase 5. Broader intervention coverage and optional sensitivity checks
 
@@ -97,4 +98,4 @@ These are retained extensions, not automatically approved new grids. Decide thei
 
 The test set is now evaluated. Keep the frozen protocol/results as the completed comparison; do not tune later variants against these test outcomes or describe a later extension as the original unseen-test study. All deferred tasks above remain unchecked.
 
-Latest completed evidence: [held-out findings](findings.md#9-held-out-test-results-completed-november-30), [test audit](results/final_test/validation.json), [test tables/figures](results/final_test/), [development LFR findings](findings.md#8-five-seed-downstream-lfr-mlps-completed-november-30), [EO findings](findings.md#4-equalized-odds-intervention-completed-november-30) and [project log](project_log.md).
+Latest completed evidence: [clipping findings](findings.md#10-clipping-norm-sensitivity-completed-november-30), [clipping audit](results/clipping_sensitivity/validation.json), [Income raw readiness](results/income/data_acquisition.json), [held-out findings](findings.md#9-held-out-test-results-completed-november-30), [test audit](results/final_test/validation.json) and [project log](project_log.md).

@@ -1,0 +1,14 @@
+{
+  "new_private_attempts": 15,
+  "completed_new_private_models": 15,
+  "new_basic_composition_epsilon": 14.987394016379607,
+  "new_basic_composition_delta": 9.912767644726408e-06,
+  "with_prior_controlled_historical_LFR_epsilon": 167.9594269709221,
+  "with_prior_controlled_historical_LFR_delta": 3.8329368226275445e-05,
+  "prior_private_models": 43,
+  "all_reserved_or_failed_attempts_included": true,
+  "reused_C1_models_not_charged_again": true,
+  "whole_repository_private": false,
+  "final_test_not_reopened": true,
+  "private_rng_exported": false
+}
