@@ -1,0 +1,9 @@
+{
+  "raw_people": 378817,
+  "Employment_eligible_age_weight": 302640,
+  "then_Income_above_100": 261150,
+  "then_positive_work_hours": 195599,
+  "standard_Income_without_upper_age": 195665,
+  "excluded_by_added_age_cap": 66,
+  "Income_test_outcomes_summarized": false
+}

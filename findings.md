@@ -1,6 +1,6 @@
 # Findings: privacy, group outcomes and clipping
 
-**November 30 update:** the [clipping-norm follow-up is complete](#10-clipping-norm-sensitivity-completed-november-30): 30 new models, five seeds, fixed epsilon=1. Increasing C from 1 to 5 improves mean development accuracy by 1.81 pp and reduces race separation by 10.11 pp; other criteria remain mixed. **Section 10 is development evidence; Section 9 is the earlier frozen held-out comparison.** Income raw data is verified; its cohort clarification is pending before preparation/training. Sections 1-8 retain earlier development/reference findings.
+**November 30 update:** the [clipping-norm follow-up is complete](#10-clipping-norm-sensitivity-completed-november-30):30 new models, five seeds, fixed epsilon=1. Increasing C from 1 to 5 improves mean development accuracy by1.81 pp and reduces race separation by10.11 pp; other criteria remain mixed. **Section 10 is development evidence; Section 9 is the earlier frozen held-out comparison.** Income data is prepared/audited, and its approved20-model baseline grid is running. Sections1-8 retain earlier development/reference findings.
 
 **Earlier baseline/EO evidence (Sections 1-4):** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values are sample SD across seeds. Sections 5-7 use reference-only evaluation: one initialization in the pilot, three in the stability/warm-start checks. Section 8 uses development data; Section 9 uses the final test. Rates are percent; differences/gaps are percentage points (pp). See [project_log.md](project_log.md) for definitions and [plan.md](plan.md) for remaining work.
 
@@ -58,7 +58,7 @@ Poisson sampling has little mean effect on accuracy here. Adding clipping to the
 
 At fixed C=1, mean accuracy spans only **0.098 pp** across epsilon1/4/8; the largest mean span among the eight sex/race fairness gaps is 0.451 pp. Effects are small, not absent: epsilon8 minus epsilon1 accuracy is **-0.066 +/- 0.042 pp**, negative in 5/5 primary pairs. Larger epsilon gives weaker privacy at fixed delta; it does not guarantee more accuracy in a finite training run.
 
-These baseline findings motivated clipping-norm sensitivity. On November 30 the team prioritized EO interventions first and deferred ACSIncome; the completed EO comparisons are below. A new C sweep and additional tasks remain unexecuted.
+These baseline findings motivated clipping-norm sensitivity. At that checkpoint the team prioritized EO first and deferred Income. Later held-out, clipping and Income updates appear below; the earlier results remain unchanged.
 
 ## 4. Equalized-odds intervention: completed November 30
 
@@ -139,7 +139,7 @@ The three DP budgets remain close in these intervention results at C=1; this is 
 
 **Validation:** 20 tests passed; all 30 original models' development predictions were reproduced; 60 calibration EO equalities, 6,960 independent group confusion checks, 1,920 aggregate statistics and same-seed comparisons passed. All 547 pre-existing result artifact hashes remained unchanged. Existing DP-model privacy bounds are inherited under the public-calibration assumption; no new private training releases were added.
 
-Evidence: [EO completion](results/fairness_interventions/aggregate/completion.json), [verification](results/fairness_interventions/validation.json), and [numeric tables](results/fairness_interventions/aggregate/). ACSIncome, new clipping norms and final-test evaluation have not been run.
+Evidence: [EO completion](results/fairness_interventions/aggregate/completion.json), [verification](results/fairness_interventions/validation.json), and [numeric tables](results/fairness_interventions/aggregate/). Income, new clipping norms and final-test evaluation were pending at this EO checkpoint; later sections record their subsequent status.
 
 ## 5. Public-reference LFR pilot: completed November 30
 
@@ -513,6 +513,6 @@ All 15 new private attempts completed with no retries. Their basic composition i
 
 The study fixes 20 epochs and one learning rate, so the results can reflect both clipping-related reweighting and slower optimization at smaller C. It is one dataset/state/year, five seeds and development-only follow-up after the initial test evaluation. We did not select a new C using test outcomes or reopen the test set. Ten-seed expansion and dedicated score/ROC diagnosis remain unfinished.
 
-ACSIncome raw acquisition is verified: the existing CA2018 Census file contains all required columns, so no second download was needed. The team approved matched preprocessing and an initial 20-model/five-private-release grid; the remaining clarification is whether to retain Income-specific eligibility filters while matching Employment ages 17-89, or use the broader Employment adult cohort. **No Income cohort or model has been generated yet.**
+After this clipping checkpoint, the team approved Income-specific eligibility plus ages17-89. Its195,599-person cohort and771-input encoder are now prepared and independently audited. The approved20-model/five-private-release baseline grid is running, with Income's test outcomes reserved. [Processing record](project_log.md) and [data audit](results/income/data_audit/validation.json).
 
 Read the [compact clipping table](results/clipping_sensitivity/aggregate/report_summary.csv), [paired comparisons](results/clipping_sensitivity/aggregate/paired_changes_mean_std.csv), [validation](results/clipping_sensitivity/validation.json) and [privacy ledger](results/clipping_sensitivity/aggregate/privacy_composition.json).

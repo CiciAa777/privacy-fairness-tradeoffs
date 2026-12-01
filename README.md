@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Employment's held-out comparison and five-seed clipping sweep are complete.** At fixed epsilon=1, increasing C from 1 to 5 improves development accuracy by 1.81 pp and reduces race separation by 10.11 pp. Read the [clipping findings](findings.md#10-clipping-norm-sensitivity-completed-november-30) and [frozen held-out findings](findings.md#9-held-out-test-results-completed-november-30). Income raw data is ready; its cohort clarification is pending before preparation/training. Other unfinished work remains in [plan.md](plan.md).
+A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Employment's held-out comparison and five-seed clipping sweep are complete.** At fixed epsilon=1, increasing C from 1 to 5 improves development accuracy by 1.81 pp and reduces race separation by 10.11 pp. Read the [clipping findings](findings.md#10-clipping-norm-sensitivity-completed-november-30) and [frozen held-out findings](findings.md#9-held-out-test-results-completed-november-30). Income data is prepared/audited and its approved20-model baseline grid is running; its test set stays reserved. Other unfinished work remains in [plan.md](plan.md).
 
 Read only these four notes:
 
@@ -142,11 +142,22 @@ The completed training stage also skips matching models and cannot silently retr
 
 The supplementary `scripts/diagnose_reference_clipping.py` uses only public-reference features/labels and five saved final SGD models. It publishes aggregate hypothetical clipping fractions, not private gradients or per-step training frequencies. Its separate audit validates all support/statistic rows.
 
-## ACSIncome approval gate
+## Approved ACSIncome study
 
-The same CA2018 Census download contains the Income columns; `scripts/acquire_income.py` verified the unchanged cached source after clipping. See [raw readiness](results/income/data_acquisition.json) and the [data/grid proposal](configs/income.json). The team approved reference-only preprocessing, preserving shared person roles and an initial 20-model/five-private-release grid. One cohort choice remains: match Employment ages 17-89 with standard Income filters, or use the broad Employment adult cohort. **No Income cohort or model exists yet.**
+The team approved standard Income eligibility plus Employment ages17-89: personal income>$100, usual weekly hours>0, PWGTP>=1. The target is personal income>$50,000. All10 official predictors are retained, including sex/race. The cohort has195,599 people; reference-only scaling/one-hot encoding produces771 inputs, with no remaining predictor missingness. Shared people keep their original Employment split roles. The age cap is an explicit change from the unmodified Folktables Income task.
 
-Preparation/training code is ready but gated by the cohort decision. Income keeps its own target (personal income >$50,000), task-specific inputs and fitted encoder. The first grid retains five seeds, the 64/32 MLP, 20 epochs, learning rate 0.05, batch 512 and C=1, with development-only evaluation. Income test outcomes remain reserved. Broader epsilon/C coverage and Income-specific EO/LFR follow review of those baselines.
+The initial grid is approved:20 models/five private releases, using SGD/Poisson-unclipped/clipped-no-noise/DP epsilon1 across seeds42/123/285/2026/2027, with the64/32 MLP,20 epochs, learning rate0.05, batch512, threshold0.5 and C1. Income test outcomes remain reserved; broader epsilon/C coverage and Income-specific EO/LFR follow baseline review. Protocol checkpoint: `09354ef`.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/prepare_income.py
+.\.venv\Scripts\python.exe scripts/verify_income_data.py
+.\.venv\Scripts\python.exe scripts/run_income.py --stage train
+.\.venv\Scripts\python.exe scripts/run_income.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_income.py --stage verify
+.\.venv\Scripts\python.exe scripts/build_income_assets.py --stage results
+```
+
+The training grid is currently running; do not start a duplicate worker. Frozen matching models are skipped and interrupted private attempts block silent retraining. The data command preserves matching prepared files; protocol creation was performed before training. Local data live under `data/income/processed/` and are Git-ignored. Read the [data validation](results/income/data_audit/validation.json), [column meanings and values](results/income/data_audit/column_summary.csv), [missingness picture](results/income/data_audit/missingness.png) and [model protocol](results/income_baselines/protocol.json). Private model/prediction files stay local. Income uses its own sample-size-dependent privacy calibration, with prior costs retained in composition.
 
 ## Overleaf workflow
 
