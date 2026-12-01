@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Employment's held-out comparison and five-seed clipping sweep are complete.** At fixed epsilon=1, increasing C from 1 to 5 improves development accuracy by 1.81 pp and reduces race separation by 10.11 pp. Read the [clipping findings](findings.md#10-clipping-norm-sensitivity-completed-november-30) and [frozen held-out findings](findings.md#9-held-out-test-results-completed-november-30). Income data is prepared/audited and its approved20-model baseline grid is running; its test set stays reserved. Other unfinished work remains in [plan.md](plan.md).
+A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Employment's held-out comparison, clipping sweep and the first 20 Income baselines are complete.** On Income development data, SGD accuracy is 82.30%, clipping-only 79.29% and DP-SGD 79.32% at target epsilon=1/C=1. Race separation increases from 32.81 to 49.04 pp. Read the [Income findings](findings.md#11-five-seed-income-baselines-completed-november-30), [Employment clipping findings](findings.md#10-clipping-norm-sensitivity-completed-november-30) and [frozen Employment test findings](findings.md#9-held-out-test-results-completed-november-30). Income's test set stays reserved. Other unfinished work remains in [plan.md](plan.md).
 
 Read only these four notes:
 
@@ -25,7 +25,8 @@ Read only these four notes:
 | `results/lfr_mlp/` | Full-reference transforms, downstream MLP records, attempt ledger, comparisons and figures; local caches/models/scores ignored |
 | `results/final_test/` | Frozen protocol, held-out tables, paired/group comparisons, validation and figures; local matrices/individual predictions ignored |
 | `results/clipping_sensitivity/` | Five-seed C sweep, privacy journals, public-reference diagnostics, paired tables and figures; no new test evaluation |
-| `results/income/` | Verified raw-source availability; task preparation remains behind the cohort approval gate |
+| `results/income/` | Source checks, approved cohort/feature definitions, missingness/support tables and independent data audit |
+| `results/income_baselines/` | Completed five-seed baseline records, paired/group/cross-task tables, privacy ledger and figures; local models/predictions remain ignored |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -142,11 +143,11 @@ The completed training stage also skips matching models and cannot silently retr
 
 The supplementary `scripts/diagnose_reference_clipping.py` uses only public-reference features/labels and five saved final SGD models. It publishes aggregate hypothetical clipping fractions, not private gradients or per-step training frequencies. Its separate audit validates all support/statistic rows.
 
-## Approved ACSIncome study
+## Completed initial ACSIncome study
 
-The team approved standard Income eligibility plus Employment ages17-89: personal income>$100, usual weekly hours>0, PWGTP>=1. The target is personal income>$50,000. All10 official predictors are retained, including sex/race. The cohort has195,599 people; reference-only scaling/one-hot encoding produces771 inputs, with no remaining predictor missingness. Shared people keep their original Employment split roles. The age cap is an explicit change from the unmodified Folktables Income task.
+The team approved standard Income eligibility plus Employment ages 17-89: personal income >$100, usual weekly hours >0, PWGTP>=1. The target is personal income >$50,000. All 10 official predictors are retained, including sex/race. The cohort has 195,599 people; reference-only scaling/one-hot encoding produces 771 inputs, with no remaining predictor missingness. Shared people keep their original Employment split roles. The age cap is an explicit change from the unmodified Folktables Income task.
 
-The initial grid is approved:20 models/five private releases, using SGD/Poisson-unclipped/clipped-no-noise/DP epsilon1 across seeds42/123/285/2026/2027, with the64/32 MLP,20 epochs, learning rate0.05, batch512, threshold0.5 and C1. Income test outcomes remain reserved; broader epsilon/C coverage and Income-specific EO/LFR follow baseline review. Protocol checkpoint: `09354ef`.
+The initial grid is complete: 20 models/five private releases, using SGD/Poisson-unclipped/clipped-no-noise/DP epsilon=1 across seeds 42/123/285/2026/2027, with the 771 -> 64 -> 32 -> 1 MLP, 20 epochs, learning rate 0.05, batch 512, threshold 0.5 and C=1. Evaluation uses 19,594 development people. Income test outcomes remain reserved; broader epsilon/C coverage and Income-specific EO/LFR follow baseline review. Protocol checkpoint: `09354ef`, committed/pushed before training.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/prepare_income.py
@@ -157,7 +158,11 @@ The initial grid is approved:20 models/five private releases, using SGD/Poisson-
 .\.venv\Scripts\python.exe scripts/build_income_assets.py --stage results
 ```
 
-The training grid is currently running; do not start a duplicate worker. Frozen matching models are skipped and interrupted private attempts block silent retraining. The data command preserves matching prepared files; protocol creation was performed before training. Local data live under `data/income/processed/` and are Git-ignored. Read the [data validation](results/income/data_audit/validation.json), [column meanings and values](results/income/data_audit/column_summary.csv), [missingness picture](results/income/data_audit/missingness.png) and [model protocol](results/income_baselines/protocol.json). Private model/prediction files stay local. Income uses its own sample-size-dependent privacy calibration, with prior costs retained in composition.
+Frozen matching models are skipped and interrupted private attempts block silent retraining. A resume check preserved all 140 run files and exactly five private attempts. The data command preserves matching prepared files; protocol creation was performed before training. Local data live under `data/income/processed/` and are Git-ignored. Read the [data validation](results/income/data_audit/validation.json), [column meanings and values](results/income/data_audit/column_summary.csv), [missingness picture](results/income/data_audit/missingness.png) and [model protocol](results/income_baselines/protocol.json). Private model/prediction files stay local.
+
+All 20 checkpoints, 580 group confusion matrices, five accountants and paired statistics passed the [independent audit](results/income_baselines/validation.json); 1,651 older artifacts remain unchanged. The [compact summary](results/income_baselines/aggregate/report_summary.csv), [absolute group rates](results/income_baselines/report_assets/absolute_group_rates.csv), [paired differences](results/income_baselines/aggregate/paired_changes_mean_std.csv), [cross-task comparison](results/income_baselines/report_assets/income_cross_task.png) and [four inspected figures](results/income_baselines/report_assets/) are readable from a fresh clone. Raw long-table rates are fractions; compact rates are percentages and gaps/differences are pp. Means/sample SD cover five training seeds on one fixed split, not confidence intervals.
+
+Each Income private model achieved epsilon=1.000021 (target 1; calibration tolerance 0.001), delta=1.02261e-6, using its own sample-size-dependent schedule. The [privacy composition](results/income_baselines/aggregate/privacy_composition.json) includes all five new attempts and prior overlapping-person costs; this is not an end-to-end DP claim for the repository. Income EO/LFR and final-test evaluation have not run.
 
 ## Overleaf workflow
 

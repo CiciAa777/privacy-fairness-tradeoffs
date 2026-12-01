@@ -1,0 +1,29 @@
+{
+  "split": "development",
+  "builder_sha256": "78ec3809d7f6032aec5c937f2a19f65f19fbd18c4668f0f6f6328f4b21f5e00c",
+  "source_tables": {
+    "cross_task_mean_std.csv": "b659eb5c0426eff4b70cd4dc6a4d9ba6a9c52258a31618825bccc18a18abab0c",
+    "cross_task_seed_metrics.csv": "d13ec6471b00480c54e455fe8d35aefa42ecb04d352b9c59dfe539958020a275",
+    "group_metrics_mean_std.csv": "47b3da813802dedd91ebde8cad0a44d02a2e3d4d0cc8e990478d8d298b7c6853",
+    "group_paired_changes_mean_std.csv": "a4397d48a9bb8826845ffa6f711bfdc8604fe6f43f1f7c924384cd94b4b45f88",
+    "group_paired_changes_seed.csv": "c7f2e221b79a06e92d664e953c09af5afdc9630881425027435da19a9f909a8f",
+    "group_seed_metrics.csv": "dcffde0563d8cea7575da8046fa8774820ac7d5e1e2367acc01f8ebdc44cf75e",
+    "metrics_mean_std.csv": "2ec13031360621b708f6980c05327b4c4a42425c938d4115e6e85b1536c4eb4b",
+    "paired_changes_mean_std.csv": "601c68a0b08db3944759c7713d4de25021d680818787b1300b7ecf29bd4a1dea",
+    "paired_changes_seed.csv": "bca57d5bbc3a4c5455bffd9b970e2e2bd0289cfe17ff5cbafb55309a1c5a028d",
+    "private_release_ledger.csv": "a4eb55ca2c63bf293453f54c0c2dfc8eb1ba13cc34013cbf5c30084e704481e7",
+    "report_summary.csv": "3b14a3eb8748030a7792df6a2f9cc8c94dddfe9b4b6cf213801c665a78b45d4a",
+    "seed_metrics.csv": "1470f196edc270bad67130e398d055cc4b09c6199515d68cefff5e6c37ff936c"
+  },
+  "report_tables": {
+    "absolute_group_rates.csv": "a5915a888be10fbabeb17a3933ae1080567f5768b1e8e7d81fa7ff23d802e4c1",
+    "cross_task_rate_changes_mean_std.csv": "fd7ce5fde9f7c724d64b0076a21138ee68dfe5bedf0715005029809b4aa21150",
+    "cross_task_rate_changes_seed.csv": "4c519d43732a06d780d14332e390e88a1b3ecc307cd871a494cd4d45a665ded5"
+  },
+  "figures": {
+    "income_accuracy.png": "50add51e43f1b6c9b1785365f602114d1330dd21fa3179310040ef75271882a4",
+    "income_cross_task.png": "3ed0dfc9cd141d2bc76bb0c8a5f846161aa5ec0449cb87cd5299ec863189e287",
+    "income_fairness_gaps.png": "c198637bda01635a703acd1eff2934e673687873c7d04ec731663cc54ddbdb86",
+    "income_group_changes.png": "f0ceddab9f171deac6527ea4a4fdca98a30cdc052663abc7090be05cde626032"
+  }
+}

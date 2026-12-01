@@ -1,6 +1,6 @@
 # Findings: privacy, group outcomes and clipping
 
-**November 30 update:** the [clipping-norm follow-up is complete](#10-clipping-norm-sensitivity-completed-november-30):30 new models, five seeds, fixed epsilon=1. Increasing C from 1 to 5 improves mean development accuracy by1.81 pp and reduces race separation by10.11 pp; other criteria remain mixed. **Section 10 is development evidence; Section 9 is the earlier frozen held-out comparison.** Income data is prepared/audited, and its approved20-model baseline grid is running. Sections1-8 retain earlier development/reference findings.
+**November 30 update:** the [first five-seed Income baselines are complete](#11-five-seed-income-baselines-completed-november-30): 20 models, four methods, C=1/target epsilon=1. Income accuracy drops 2.98 pp from SGD to DP; clipping-only explains most of this gap. Race separation worsens, while group prediction shifts differ from Employment. The [Employment clipping sweep](#10-clipping-norm-sensitivity-completed-november-30) is also complete. **Sections 10-11 use development data; Section 9 is the frozen Employment held-out comparison.** Income test outcomes remain reserved. Sections 1-8 retain earlier development/reference findings.
 
 **Earlier baseline/EO evidence (Sections 1-4):** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values are sample SD across seeds. Sections 5-7 use reference-only evaluation: one initialization in the pilot, three in the stability/warm-start checks. Section 8 uses development data; Section 9 uses the final test. Rates are percent; differences/gaps are percentage points (pp). See [project_log.md](project_log.md) for definitions and [plan.md](plan.md) for remaining work.
 
@@ -455,7 +455,7 @@ The main trade-offs persist, while exact values change: raw DP race separation i
 
 **Verification:** 44 tests passed before test access. The [independent audit](results/final_test/validation.json) reproduced all 60 checkpoints/150 pipeline probabilities, 4,500 confusion matrices, 27,000 rate checks, 4,800 fairness gaps, 78,975 paired statistics and 30,825 aggregate rows. All 1,268 older result/cache files are unchanged. Three figures were visually inspected. No private training release was added, so the existing conservative training composition remains epsilon=152.9720329545425/delta=2.8416600581549035e-5. Descriptive test metrics and non-private baselines are not an end-to-end DP release.
 
-The frozen-test scope remains one task/state/year, one person split, five MLP seeds, a fixed public LFR source and epsilon=1/C=1 LFR coverage. The subsequent development-only clipping sweep is in Section 10. ACSIncome preparation, ten-seed extensions and broader LFR coverage remain pending. The test set is now evaluated; later studies must preserve this history rather than describe these outcomes as unseen. Final-report/Overleaf artifacts were not rewritten by this evaluation.
+The frozen-test scope remains one task/state/year, one person split, five MLP seeds, a fixed public LFR source and epsilon=1/C=1 LFR coverage. Subsequent development-only studies are in Sections 10-11: Employment clipping and initial Income baselines. Ten-seed extensions and broader LFR coverage remain pending. The Employment test set is now evaluated; later studies must preserve this history. Income's separate test remains reserved. Final-report/Overleaf artifacts were not rewritten by this evaluation.
 
 Start with the [compact 30-setting summary](results/final_test/aggregate/report_summary.csv), [absolute group-rate summary](results/final_test/aggregate/group_report_summary.csv), [paired comparisons](results/final_test/aggregate/paired_changes_mean_std.csv) and [frozen protocol](results/final_test/frozen_protocol.json). Earlier experiment folders remain the original development/reference records.
 
@@ -513,6 +513,94 @@ All 15 new private attempts completed with no retries. Their basic composition i
 
 The study fixes 20 epochs and one learning rate, so the results can reflect both clipping-related reweighting and slower optimization at smaller C. It is one dataset/state/year, five seeds and development-only follow-up after the initial test evaluation. We did not select a new C using test outcomes or reopen the test set. Ten-seed expansion and dedicated score/ROC diagnosis remain unfinished.
 
-After this clipping checkpoint, the team approved Income-specific eligibility plus ages17-89. Its195,599-person cohort and771-input encoder are now prepared and independently audited. The approved20-model/five-private-release baseline grid is running, with Income's test outcomes reserved. [Processing record](project_log.md) and [data audit](results/income/data_audit/validation.json).
+After this clipping checkpoint, the team approved Income-specific eligibility plus ages 17-89. Its 195,599-person cohort and 771-input encoder are prepared and independently audited. All 20 initial baseline models are complete in Section 11, with Income's test outcomes reserved. [Processing record](project_log.md) and [data audit](results/income/data_audit/validation.json).
 
 Read the [compact clipping table](results/clipping_sensitivity/aggregate/report_summary.csv), [paired comparisons](results/clipping_sensitivity/aggregate/paired_changes_mean_std.csv), [validation](results/clipping_sensitivity/validation.json) and [privacy ledger](results/clipping_sensitivity/aggregate/privacy_composition.json).
+
+## 11. Five-seed Income baselines: completed November 30
+
+**Income repeats the clipping-related accuracy loss, with different group effects.** The approved study trained all 20 models: SGD, Poisson-unclipped, Poisson clipped/no-noise and DP-SGD at target epsilon=1/C=1, each with seeds 42/123/285/2026/2027. The protocol was committed/pushed at `09354ef` before training. No Income fairness intervention has run yet.
+
+The target is **personal income >$50,000**, using California 2018 people aged 17-89 with personal income >$100, positive usual weekly work hours and PWGTP>=1. This retains the official task filters with an explicitly added upper-age cap. There are 195,599 eligible people, including 97,789 training and **19,594 development people**. All ten official predictors, including sex/race, produce 771 reference-fitted inputs. The MLP is 771 -> 64 -> 32 -> 1, with the same 20 epochs, lr=0.05, batch 512 and threshold 0.5. Overlapping people keep their original Employment split roles. Income's 39,144-person test remains reserved.
+
+All +/- values below are sample SD over five matched training seeds on one fixed split. Accuracy/rates are percent; gaps and differences are percentage points (pp). Race headline gaps cover the same five development-supported codes 1/2/6/8/9; all nine races and 18 intersections remain in the audit tables.
+
+### Most of the accuracy reduction is already present with clipping alone
+
+| Method | Accuracy (%) | Sex separation (pp) | Race separation (pp) |
+| --- | --- | --- | --- |
+| SGD | 82.30 +/- 0.05 | 6.78 +/- 1.79 | 32.81 +/- 2.06 |
+| Poisson-SGD, unclipped | 82.36 +/- 0.06 | 7.16 +/- 1.49 | 34.26 +/- 1.96 |
+| Poisson-SGD, clipped/no-noise | 79.29 +/- 0.04 | 9.02 +/- 0.23 | 49.15 +/- 0.56 |
+| DP-SGD, target epsilon=1 | 79.32 +/- 0.04 | 8.82 +/- 0.25 | 49.04 +/- 1.15 |
+
+The paired SGD-minus-DP accuracy loss is **2.98 +/- 0.04 pp**. Adding noise to the clipped control changes accuracy by only **+0.03 +/- 0.05 pp** and race separation by -0.11 +/- 0.89 pp. Poisson sampling alone changes accuracy little. These matched controls support the clipping explanation at C=1 under the fixed training schedule. Income clipping-norm sensitivity and other privacy budgets remain untested.
+
+![Income accuracy and paired losses across the four methods](results/income_baselines/report_assets/income_accuracy.png)
+
+### Group accuracy and base rates reveal unequal effects
+
+The positive fraction is the share whose true personal income exceeds $50,000. Losses are paired SGD-minus-DP within each seed before averaging.
+
+| Group | Development n | True positive fraction (%) | SGD accuracy (%) | DP accuracy (%) | Accuracy loss (pp) |
+| --- | ---: | ---: | ---: | ---: | --- |
+| Male | 10,281 | 46.61 | 81.66 | 78.68 | 2.98 +/- 0.06 |
+| Female | 9,313 | 35.12 | 83.00 | 80.02 | 2.97 +/- 0.06 |
+| White-alone | 12,175 | 44.62 | 81.96 | 79.16 | 2.80 +/- 0.09 |
+| Black-alone | 860 | 33.95 | 80.30 | 79.26 | 1.05 +/- 0.46 |
+| Asian-alone | 3,281 | 48.64 | 81.17 | 76.32 | 4.85 +/- 0.12 |
+| Some Other Race-alone | 2,235 | 18.48 | 85.76 | 84.03 | 1.74 +/- 0.29 |
+| Two or More Races | 820 | 33.66 | 84.95 | 81.44 | 3.51 +/- 0.37 |
+
+Asian-alone experiences the largest supported-race accuracy loss, despite having more development examples than Black-alone. The two sexes lose almost equal accuracy, even though their separation gap worsens. Group size and accuracy parity alone therefore give an incomplete account of the effects.
+
+Some Other Race-alone illustrates why we also need TPR/FPR. Its 1.74 pp accuracy loss accompanies a much larger reduction in detecting people whose income exceeds $50,000:
+
+| Group | Selection rate, SGD -> DP (%) | TPR, SGD -> DP (%) | FPR, SGD -> DP (%) |
+| --- | --- | --- | --- |
+| Asian-alone | 50.69 -> 52.99 | 82.74 -> 80.13 | 20.32 -> 27.29 |
+| Some Other Race-alone | 14.23 -> 8.98 | 49.98 -> 31.09 | 6.13 -> 3.97 |
+
+For Some Other Race-alone, TPR falls **18.89 pp**; its low positive fraction and falling FPR partly offset this harm in overall accuracy. Asian-alone instead has a 6.97 pp FPR increase. Positive-prediction shifts thus vary in direction across race groups. The mean DP TPR difference between these two groups is about **49.04 pp**, explaining the large race separation gap. Gaps are calculated per seed before averaging.
+
+![Income group-level paired changes in accuracy and prediction rates](results/income_baselines/report_assets/income_group_changes.png)
+
+### Fairness gaps: most widen, while race binary sufficiency narrows
+
+Smaller gaps mean closer parity under each definition. Accuracy parity compares group accuracy; independence compares positive-prediction rates; separation takes the larger of the TPR and FPR ranges; binary sufficiency takes the larger of the PPV and NPV ranges.
+
+| Attribute | Gap (pp) | SGD | DP | Interpretation |
+| --- | --- | ---: | ---: | --- |
+| Sex | Accuracy parity | 1.33 | 1.34 | Nearly unchanged |
+| Sex | Independence | 13.53 | 14.16 | Wider selection-rate difference |
+| Sex | Separation | 6.78 | 8.82 | Wider conditional-error difference |
+| Sex | Binary sufficiency | 3.24 | 3.98 | Wider predictive-value difference |
+| Race, five supported groups | Accuracy parity | 5.46 | 7.71 | Wider accuracy difference |
+| Race, five supported groups | Independence | 36.46 | 44.01 | Wider selection-rate difference |
+| Race, five supported groups | Separation | 32.81 | 49.04 | Much wider conditional-error difference |
+| Race, five supported groups | Binary sufficiency | 14.55 | 12.11 | Narrower predictive-value difference |
+
+The paired race separation increase is **16.23 +/- 1.02 pp**. The smaller binary-sufficiency gap does not imply improved prediction quality for every group: mean PPV decreases for all five supported races. Binary sufficiency here audits thresholded predictions; full score calibration is a separate question. [Absolute rates with SD/support for every group](results/income_baselines/report_assets/absolute_group_rates.csv) and [all gap means/SD](results/income_baselines/aggregate/report_summary.csv) retain the components behind these summaries.
+
+![All four Income fairness criteria across methods](results/income_baselines/report_assets/income_fairness_gaps.png)
+
+### What repeats across tasks, and what changes?
+
+This comparison uses **development results for both tasks**, at C=1/target epsilon=1 with the same five seeds. Their cohorts, targets and predictor sets differ, so it measures cross-task robustness under the stated protocols.
+
+| Task | Paired SGD-minus-DP accuracy loss (pp) | Sex separation, SGD -> DP (pp) | Race separation, SGD -> DP (pp) |
+| --- | --- | --- | --- |
+| Employment | 1.91 +/- 0.71 | 7.75 -> 5.03 | 16.72 -> 31.24 |
+| Income | 2.98 +/- 0.04 | 6.78 -> 8.82 | 32.81 -> 49.04 |
+
+Clipping-only tracks DP closely in both tasks, and race separation worsens in both. Sex separation improves for Employment and worsens for Income. Overall TPR/FPR rise by 5.97/12.34 pp for Employment; for Income, TPR falls 4.36 pp while FPR rises 2.01 pp. Income's overall selection-rate change is only -0.61 pp, hiding opposing racial shifts. Thus the earlier Employment prediction pattern does not transfer unchanged to another target. [Paired rate-shift tables](results/income_baselines/report_assets/cross_task_rate_changes_mean_std.csv).
+
+![Development comparison of Employment and Income](results/income_baselines/report_assets/income_cross_task.png)
+
+### Verification, privacy and remaining scope
+
+The [independent audit](results/income_baselines/validation.json) passed: 20 reconstructed checkpoints, 580 group confusion matrices, 3,480 rate checks, five accountants, 4,860 paired statistics and 2,652 aggregate rows. All **1,651 older artifacts remain unchanged**. A [delivery check](results/income_baselines/delivery_validation.json) independently reproduced 160 headline race-gap values, 116 compact group rows and the cross-task statistics; all 20 models avoid decision collapse. Four figures were visually inspected. A resume check preserved all 140 run files and exactly five private attempts, with no retraining/retries.
+
+Each private Income model achieved **epsilon=1.0000209982**, delta=1.0226099050e-6, noise multiplier=1.654052734375, q=1/191 and 3,820 steps. The epsilon target is 1 with numerical calibration tolerance 0.001. All five private attempts completed; their basic composition is epsilon=5.0001049908/delta=5.1130495250e-6. Including all prior overlapping-person training costs gives the conservative bound **epsilon=172.9595319617/delta=4.3442417751e-5**, covering 63 private models. These bounds concern model training under fixed-public-auxiliary-data assumptions; descriptive audits and nonprivate baselines keep the repository outside an end-to-end DP guarantee. [Release ledger and composition](results/income_baselines/aggregate/privacy_composition.json).
+
+This stage fixes one state/year, one split, five training seeds, C=1 and one privacy target. Uncertainty is training-seed variability, not a population confidence interval. Metrics are unweighted; household overlap remains under person-level splits, and small/absent groups retain denominator warnings or undefined rates. **Income EO/LFR, additional C/epsilon settings, ten-seed checks and final-test evaluation remain pending** and need settings review before a new stage. No Income test outcome was evaluated, and the earlier Employment test comparison was preserved. Final-report/Overleaf artifacts were left intact.

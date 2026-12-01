@@ -4,7 +4,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 
 **Tracking rule:** tick only completed work. Deferred work stays listed and unchecked; postponing an experiment does not remove it from the project. The remaining dates below are proposed work windows, not claims that experiments have run. Review settings with the team before starting another training stage.
 
-**Current status:** Employment baselines, EO/LFR, selected held-out results and the clipping sweep are complete. The team approved Income-specific filters with ages17-89. **Income data is prepared and independently audited:** 195,599 people, 771 inputs; the first20-model/five-seed protocol is frozen before training. Income test evaluation, broader coverage, ten seeds, dedicated ROC diagnosis and final reporting remain unfinished.
+**Current status:** Employment baselines, EO/LFR, selected held-out results and the clipping sweep are complete. **Income's approved data pipeline and first 20 baselines are also complete:** 195,599 people, 771 inputs, four methods over five seeds, development-only evaluation. The initial cross-task comparison is complete. Income EO/LFR, Income test evaluation, broader coverage, ten seeds, dedicated ROC diagnosis and final reporting remain unfinished.
 
 ## Timeline
 
@@ -13,7 +13,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 | 1. Data, repeated baselines and progress report | Nov 16-18 | Completed preparation/results; progress-report artifacts prepared |
 | 2. Employment fairness interventions | Nov 30 | EO and selected LFR comparisons completed |
 | 3. Clipping sensitivity and robustness | Nov30 | Full sweep/public diagnostics complete; ROC/ten-seed checks pending |
-| 4. ACSIncome and cross-task checks | Nov30-Dec1 | Cohort approved; data/audit complete; initial20-model protocol prepared |
+| 4. ACSIncome and cross-task checks | Nov 30-Dec 1 | Data/audit, 20 baselines and initial C=1 cross-task comparison complete; extensions pending |
 | 5. Broader intervention/optional checks | After the core follow-ups, as time allows | Pending; retain in backlog if postponed |
 | 6. Freeze choices and evaluate final test | Nov30, moved forward from Dec3-4 | Selected evaluation/figures completed; final-report synthesis remains |
 | 7. Final report and submission | Dec 4-7 | Pending |
@@ -55,22 +55,22 @@ Completed LFR downstream coverage is **sex-targeted, epsilon1/C1 only**. Its pub
 
 **Completed November 30:** the approved C={0.5,1,2,5} grid added 30 models/15 private releases. All 1,358 older artifacts remain unchanged; the test was not reopened. At epsilon=1, C=1 -> C=5 improves development accuracy 75.52 -> 77.33% and race separation 31.24 -> 21.13 pp. Other fairness effects are mixed. See `results/clipping_sensitivity/` and findings Section 10. The original protocol is preserved; a verification-only missing-import correction is documented separately. Ten-seed expansion and dedicated ROC diagnosis remain pending.
 
-## Phase 4. ACSIncome and additional datasets — approved Income study in progress
+## Phase 4. ACSIncome and additional datasets — initial baselines complete; extensions pending
 
-This retains the instructor's encouragement to try more Folktables tasks. The user has now requested ACSIncome **after clipping**. Obtain/reuse the official raw data, then ask the team to define/approve the Income cohort, target, features, preprocessing and split/privacy assumptions before preparing task-specific data or starting Income training. This supersedes the earlier postponement; all unfinished extensions remain listed.
+This retains the instructor's encouragement to try more Folktables tasks. The requested ACSIncome follow-up ran **after clipping**, following approval of its cohort, target, features, preprocessing and split/privacy assumptions. That approval covers the completed initial grid below; review its evidence before selecting another stage. All unfinished extensions remain listed.
 
 - [x] Define Income on CA2018 using its own target PINCP>$50,000 and standard filters (income>$100, usual weekly hours>0, PWGTP>=1), plus the approved Employment age range17-89. Document all10 inputs, missingness and sex/race/intersection support. This age cap is a declared change from the unmodified Folktables Income cohort.
 - [x] After clipping, acquire/reuse the official CA2018 raw source. Verified 378,817 raw people, all required Income columns, unique identifiers and unchanged source checksum; no second download needed. `results/income/data_acquisition.json` records readiness only.
 - [x] Resolve the Income cohort clarification: user approved the recommended Income-specific filters plus ages17-89, matched preprocessing and the initial20-model grid on November30. No additional settings approval is needed for this grid.
 - [x] Build/audit a task-specific pipeline preserving overlapping person roles. Counts: reference19,622/train97,789/development19,594/calibration19,450/test39,144. Reference-only encoding gives771 inputs; no predictors are missing after filtering. Independent audit reconstructed156,455 non-test matrix rows and verified all Income labels/roles. Income test outcomes remain unsummarized and unevaluated.
-- [ ] Run matched ACSIncome SGD, clipped/no-noise and DP baselines with five seeds, starting at epsilon1/C1 under reviewed settings.
+- [x] Run matched ACSIncome SGD, Poisson-unclipped, clipped/no-noise and DP baselines with five seeds at target epsilon=1/C=1: **20 completed models/five private releases**, protocol checkpoint `09354ef`. Verify checkpoints, group confusion matrices, accountants and paired statistics; preserve all 1,651 older artifacts. Income test outcomes remain reserved.
 - [ ] Extend ACSIncome privacy-budget coverage to epsilon4/8 and selected clipping norms as planned, after reviewing runtime/privacy cost and initial results.
-- [ ] Compare Employment versus Income accuracy losses, group rates and the same fairness criteria, with mean/SD and support counts. Check whether clipping-related losses and prediction shifts repeat across tasks.
+- [x] Complete the initial Employment-versus-Income comparison at C=1/target epsilon=1: accuracy losses, group rates and the same fairness criteria, with paired mean/sample SD and support counts. Clipping-only tracks DP in both tasks; prediction shifts and sex-fairness effects differ. Findings Section 11 and four inspected figures retain these results. Broader cross-task grids remain unchecked above.
 - [ ] Extend EO/LFR to ACSIncome if feasible after its baseline comparisons; keep task-specific cohorts/definitions explicit.
 - [ ] Add another Folktables task after ACSIncome if time permits; choose/document its target and protocol before execution.
 - [ ] Retain UCI Adult as an optional debugging/generalization check from the original proposal.
 
-A second task from the same state/year checks cross-task robustness; it does not establish generalization across states/years. **Income acquisition/preparation/audit are complete; baseline training is next.** The approved grid has20 models/five private releases: SGD, Poisson-unclipped, clipped/no-noise and DP epsilon1/C1 over the existing five seeds, development only. The Income-sized accountant plans achieved epsilon1.0000209982/delta1.0226099050e-6, sigma1.654052734375, q=1/191 and3,820 steps. Broader grids and Income-specific EO/LFR remain separate follow-ups.
+A second task from the same state/year checks cross-task robustness; it does not establish generalization across states/years. **Income acquisition, preparation, audit and all 20 initial models are complete.** Development accuracy is 82.30% for SGD, 79.29% for clipping-only and 79.32% for DP; supported-race separation increases from 32.81 to 49.04 pp. Each DP model achieved epsilon=1.0000209982/delta=1.0226099050e-6 (target epsilon=1, tolerance 0.001), sigma=1.654052734375, q=1/191 and 3,820 steps. **Next: review these group outcomes, then agree on Income EO/LFR or selected C values before training.** Broader grids remain separate follow-ups.
 
 ## Phase 5. Broader intervention coverage and optional sensitivity checks
 
@@ -88,6 +88,7 @@ These are retained extensions, not automatically approved new grids. Decide thei
 - [x] Evaluate the selected frozen pipelines on held-out test data; report five-seed means/sample SD and paired comparisons. **Completed November 30:** 60,528 people, 60 checkpoints, 150 pipeline-seed results; all verification passed. No training/refitting or new private releases.
 - [x] Produce accuracy/privacy/fairness figures and absolute group-rate tables for the selected frozen comparison; distinguish development findings from final-test results. Three inspected test figures and complete tables are in `results/final_test/`; findings Section 9 explains them. Additional experiments, if later run, need their own clearly labeled outputs.
 - [ ] Answer the research questions using completed evidence, including mixed/null results and any unfinished cross-task work. Discuss base rates, label interpretation, small groups, fixed-public-data assumptions and the scope of DP composition.
+- [ ] After reviewing Income development results and any approved interventions, freeze its selected pipelines and reporting choices before evaluating the separate 39,144-person Income test. This evaluation has not run.
 
 ## Phase 7. Final report and submission — Dec 4-7
 
@@ -96,6 +97,6 @@ These are retained extensions, not automatically approved new grids. Decide thei
 - [ ] Dec6: verify reproducibility commands/representative artifacts, proofread and synchronize the final Overleaf/source/PDF submission package.
 - [ ] Dec7: complete the final submission check, commit/push final deliverables and submit before the course deadline.
 
-The test set is now evaluated. Keep the frozen protocol/results as the completed comparison; do not tune later variants against these test outcomes or describe a later extension as the original unseen-test study. All deferred tasks above remain unchecked.
+Employment's selected test comparison is now evaluated; Income's 39,144-person test remains reserved. Keep the frozen Employment protocol/results as the completed comparison; do not tune later variants against those test outcomes or describe a later extension as the original unseen-test study. All deferred tasks above remain unchecked.
 
-Latest completed evidence: [clipping findings](findings.md#10-clipping-norm-sensitivity-completed-november-30), [clipping audit](results/clipping_sensitivity/validation.json), [Income raw readiness](results/income/data_acquisition.json), [held-out findings](findings.md#9-held-out-test-results-completed-november-30), [test audit](results/final_test/validation.json) and [project log](project_log.md).
+Latest completed evidence: [Income findings](findings.md#11-five-seed-income-baselines-completed-november-30), [Income audit](results/income_baselines/validation.json), [clipping findings](findings.md#10-clipping-norm-sensitivity-completed-november-30), [clipping audit](results/clipping_sensitivity/validation.json), [Employment held-out findings](findings.md#9-held-out-test-results-completed-november-30), [test audit](results/final_test/validation.json) and [project log](project_log.md).

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "checks": {
+    "checkpoints": 20,
+    "group_confusions": 580,
+    "rate_checks": 3480,
+    "accountants": 5,
+    "paired_statistics": 4860,
+    "aggregate_rows": 2652
+  },
+  "prior_artifacts_unchanged": 1651,
+  "task": "ACSIncome",
+  "target": "PINCP > 50000",
+  "test_evaluated": false,
+  "public_person_roles_preserved": true,
+  "output_sha256": {
+    "cross_task_mean_std.csv": "b659eb5c0426eff4b70cd4dc6a4d9ba6a9c52258a31618825bccc18a18abab0c",
+    "cross_task_seed_metrics.csv": "d13ec6471b00480c54e455fe8d35aefa42ecb04d352b9c59dfe539958020a275",
+    "group_metrics_mean_std.csv": "47b3da813802dedd91ebde8cad0a44d02a2e3d4d0cc8e990478d8d298b7c6853",
+    "group_paired_changes_mean_std.csv": "a4397d48a9bb8826845ffa6f711bfdc8604fe6f43f1f7c924384cd94b4b45f88",
+    "group_paired_changes_seed.csv": "c7f2e221b79a06e92d664e953c09af5afdc9630881425027435da19a9f909a8f",
+    "group_seed_metrics.csv": "dcffde0563d8cea7575da8046fa8774820ac7d5e1e2367acc01f8ebdc44cf75e",
+    "metrics_mean_std.csv": "2ec13031360621b708f6980c05327b4c4a42425c938d4115e6e85b1536c4eb4b",
+    "paired_changes_mean_std.csv": "601c68a0b08db3944759c7713d4de25021d680818787b1300b7ecf29bd4a1dea",
+    "paired_changes_seed.csv": "bca57d5bbc3a4c5455bffd9b970e2e2bd0289cfe17ff5cbafb55309a1c5a028d",
+    "private_release_ledger.csv": "a4eb55ca2c63bf293453f54c0c2dfc8eb1ba13cc34013cbf5c30084e704481e7",
+    "report_summary.csv": "3b14a3eb8748030a7792df6a2f9cc8c94dddfe9b4b6cf213801c665a78b45d4a",
+    "seed_metrics.csv": "1470f196edc270bad67130e398d055cc4b09c6199515d68cefff5e6c37ff936c"
+  }
+}

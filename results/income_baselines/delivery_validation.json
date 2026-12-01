@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "headline_gap_values": 160,
+  "compact_group_rows": 116,
+  "cross_task_mean_SD_rows": 40,
+  "cross_task_seed_changes": 50,
+  "all_20_models_noncollapsed": true,
+  "all_29_audit_groups_preserved_per_model": true,
+  "figures_inspected": 4,
+  "final_test_evaluated": false,
+  "resume_preserved_run_files": 140,
+  "resume_private_attempt_count": 5
+}

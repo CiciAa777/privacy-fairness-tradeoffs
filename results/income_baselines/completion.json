@@ -1,0 +1,41 @@
+{
+  "completed": true,
+  "task": "ACSIncome",
+  "models": 20,
+  "new_private_models": 5,
+  "evaluation": "development_only",
+  "test_evaluated": false,
+  "original_Employment_test_study_unchanged": true,
+  "headline_race_groups": [
+    "1",
+    "2",
+    "6",
+    "8",
+    "9"
+  ],
+  "cohort_and_target": {
+    "task": "ACSIncome",
+    "target": "Y = 1 if PINCP > 50000, else 0",
+    "standard_filters": [
+      "AGEP > 16",
+      "PINCP > 100",
+      "WKHP > 0",
+      "PWGTP >= 1"
+    ],
+    "extra_age_restriction": [
+      17,
+      89
+    ],
+    "split_row_ids_sha256": {
+      "reference": "25786edac63e4ea7368d764832766d5010578568a430f403b466930772aa088c",
+      "train": "a6ea6344a70641d0ce4996aef9fe2c98348cff19bb63895052e57293f67e7aca",
+      "development": "506dd56a40be7b26a1169fdcb6bdd0154a1006eeff07b21d8c6353e0bfefd3bf",
+      "calibration": "e82675a7ddec77b0d239a1b8bc1247ade4ced94d49c16048c27e9ceb6b9ee609",
+      "test": "f1f7ef03e9e710d1313c00e73b1feb9aeec045b25086c6c80a21bd2a419ec643"
+    },
+    "person_roles_preserved_from_Employment": true
+  },
+  "uncertainty": "Five MLP initialization seeds, sample SD on one split; not confidence intervals",
+  "ESR_metadata_is_not_the_target": true,
+  "interventions_not_yet_run": true
+}
