@@ -2,6 +2,8 @@
 
 A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Both selected baseline/EO/LFR/test studies and clipping follow-ups are complete.** The latest development-only studies show different Employment EO costs at C=5, and Income accuracy improving 79.32 -> 81.59% with race separation 49.04 -> 39.75 pp when C changes from 1 to 5 at fixed target epsilon=1. Read the [Employment C5 EO findings](findings.md#13-employment-eo-at-c5-development-follow-up), [Income clipping findings](findings.md#14-income-clipping-sensitivity-development-follow-up) and [original Income held-out findings](findings.md#12-income-fairness-interventions-and-held-out-evaluation). Both frozen test studies are preserved. Unfinished extensions remain in [plan.md](plan.md).
 
+**December 1 follow-up:** the approved five-group race-LFR public pilot is prepared, with six reference-only fits at K=10/source seed42/weights0,1,10. All 70 tests pass and its protocol is frozen before fitting. Private/downstream training and further test evaluation are not approved by this pilot. See the [staged plan](plan.md#race-targeted-lfr-proposed-staged-follow-up-december-1).
+
 Read only these four notes:
 
 - [project_log.md](project_log.md): data processing, feature/label definitions, settings, metrics and decision history.
@@ -32,6 +34,7 @@ Read only these four notes:
 | `results/income_final_test/` | Completed frozen 50-checkpoint/110-outcome evaluation, absolute group/base-rate tables, audit and three figures |
 | `results/employment_c5_eo/` | Completed development-only C5 EO; paired C1 comparisons, accuracy costs, group rates, audits and two figures |
 | `results/income_clipping/` | Completed development-only C={1,2,5} sweep; C1/SGD/unclipped references, complete group/base-rate tables, privacy ledger, audits and three figures |
+| `results/race_lfr_reference_pilot/` | Frozen six-fit public race-LFR protocol and preservation hashes; reference-only optimization/evaluation records as fits complete |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
