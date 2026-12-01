@@ -2,3 +2,4 @@
 *.py text eol=lf
 # Preserve verified table bytes and their SHA-256 provenance on every platform.
 results/final_test/aggregate/*.csv -text whitespace=cr-at-eol
+results/clipping_sensitivity/aggregate/*.csv -text whitespace=cr-at-eol

@@ -12,8 +12,8 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 | --- | --- | --- |
 | 1. Data, repeated baselines and progress report | Nov 16-18 | Completed preparation/results; progress-report artifacts prepared |
 | 2. Employment fairness interventions | Nov 30 | EO and selected LFR comparisons completed |
-| 3. Clipping sensitivity and robustness | Dec 1-3, proposed | Pending; originally planned for Nov 19-24 |
-| 4. ACSIncome and cross-task checks | Dec 1-3, proposed | Deferred, retained in scope; originally planned for Nov 19-30 |
+| 3. Clipping sensitivity and robustness | Nov30-Dec1 | Full five-seed clipping grid approved; preparation in progress |
+| 4. ACSIncome and cross-task checks | After clipping, Dec1-3 | Requested next; review task/preprocessing choices before preparation/training |
 | 5. Broader intervention/optional checks | After the core follow-ups, as time allows | Pending; retain in backlog if postponed |
 | 6. Freeze choices and evaluate final test | Nov30, moved forward from Dec3-4 | Selected evaluation/figures completed; final-report synthesis remains |
 | 7. Final report and submission | Dec 4-7 | Pending |
@@ -45,7 +45,7 @@ Completed LFR downstream coverage is **sex-targeted, epsilon1/C1 only**. Its pub
 
 ## Phase 3. Clipping sensitivity and robustness — pending
 
-- [ ] Create a separate configuration/output study for **C={0.5,1,2,5} at fixed epsilon1**, keeping Employment data/splits, architecture, optimizer, epochs, sampling and threshold fixed. Reuse existing C=1 runs.
+- [x] Create a separate configuration/output study for **C={0.5,1,2,5} at fixed epsilon1**, keeping Employment data/splits, architecture, optimizer, epochs, sampling and threshold fixed. Reuse existing C=1 runs. Approved November 30; protocol prepared before training, and 47 tests pass.
 - [ ] Use the primary include_sensitive policy and the same five initializations; add matched clipped/no-noise controls at the new C values. Retain the existing unclipped control.
 - [ ] Calibrate/check sigma and RDP accounting; Gaussian SD on the clipped sum is sigma*C. Record every additional private attempt/release; keep private sampler/noise entropy unpublished.
 - [ ] Compare overall/group accuracy losses, positive-prediction shifts, TPR/FPR and all four fairness gaps, with paired mean/sample SD and group support.
@@ -53,11 +53,11 @@ Completed LFR downstream coverage is **sex-targeted, epsilon1/C1 only**. Its pub
 - [ ] If feasible, measure clipping frequency/gradient norms by label/group on permitted public-reference data or via separately budgeted DP summaries; do not publish unaccounted private gradient statistics.
 - [ ] Expand selected settings from **five to ten MLP seeds** after reviewing variability. Prespecify the additional seeds/settings; do not mark the five-seed results as a completed ten-seed study.
 
-Scope to review before execution: new C={0.5,2,5} x clipped/no-noise and DP epsilon1 x five seeds would add30 model runs/15 DP releases. A smaller first grid is possible. **No clipping sweep or ten-seed expansion has run.**
+**November 30 approval:** run the full grid C={0.5,1,2,5}, reusing C=1 and adding C={0.5,2,5} x clipped/no-noise and DP epsilon1 x five seeds: 30 new models/15 private releases. Keep the original primary include_sensitive data, architecture/training and seed list unchanged. Evaluate development only; preserve the completed frozen test comparison. Configuration: `configs/clipping_sensitivity.json`. The new runs are not yet completed; ten-seed expansion is still pending.
 
 ## Phase 4. ACSIncome and additional datasets — deferred, not removed
 
-This retains the instructor's encouragement to try more Folktables tasks. ACSIncome remains the first planned additional task; the November30 decision postponed it while we completed Employment interventions.
+This retains the instructor's encouragement to try more Folktables tasks. The user has now requested ACSIncome **after clipping**. Obtain/reuse the official raw data, then ask the team to define/approve the Income cohort, target, features, preprocessing and split/privacy assumptions before preparing task-specific data or starting Income training. This supersedes the earlier postponement; all unfinished extensions remain listed.
 
 - [ ] Define **ACSIncome** using the same state/year where applicable. Document its own target, cohort filters, inputs, missingness and sex/race/intersection support; do not automatically reuse Employment eligibility or labels.
 - [ ] Build a reproducible task-specific pipeline with its own saved splits, reference-fitted preprocessing and separate result paths; reserve its final test outcomes.
