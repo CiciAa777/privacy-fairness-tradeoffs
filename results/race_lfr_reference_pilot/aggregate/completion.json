@@ -1,0 +1,14 @@
+{
+  "completed_public_fits": 6,
+  "expected_public_fits": 6,
+  "public_source_seeds": [
+    42
+  ],
+  "quality_passes": 6,
+  "private_training_releases": 0,
+  "downstream_MLP_runs": 0,
+  "development_calibration_or_test_evaluated": false,
+  "stage_complete": true,
+  "next_stage_requires_review": true,
+  "no_seed_SD_from_single_source": true
+}

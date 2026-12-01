@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "public_fits": 6,
+  "confusion_matrices": 696,
+  "group_rate_values": 10440,
+  "objective_gradient_checks": 6,
+  "pair_membership_checks": 240,
+  "aggregate_values": 19464,
+  "preserved_prior_artifacts": 2587,
+  "original_sources_unchanged": true,
+  "original_targets_preserved": true,
+  "exact_warm_starts_verified": true,
+  "only_reference_data_loaded": true,
+  "new_private_training_releases": 0,
+  "prior_composition_unchanged": true,
+  "full_reference_or_downstream_stage_authorized": false
+}

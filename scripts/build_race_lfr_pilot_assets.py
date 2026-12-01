@@ -1,7 +1,11 @@
 """Build scientific figures from the completed public pilot; no fitting."""
 from pathlib import Path
 import json
+import os
 import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+os.environ.setdefault('MPLCONFIGDIR', str(ROOT/'tmp/matplotlib'))
 
 import matplotlib
 matplotlib.use('Agg')
@@ -9,7 +13,6 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from src.race_lfr_reference import CONFIG, completed
 
@@ -28,6 +31,19 @@ if __name__ == '__main__':
         'optimizer_success', 'gradient_tolerance_met', 'iterations', 'seconds']} for s in states]),
         on=['task', 'az'], validate='one_to_one')
     report.to_csv(root/'public_pilot_summary.csv', index=False)
+    holdout_groups = groups.loc[groups.split.eq('reference_holdout_all')].copy()
+    rates = ['accuracy', 'balanced_accuracy', 'selection_rate', 'tpr', 'fpr', 'ppv', 'npv']
+    group_changes = []
+    for _, row in holdout_groups.loc[holdout_groups.az.gt(0)].iterrows():
+        original = holdout_groups.loc[holdout_groups.task.eq(row.task) & holdout_groups.az.eq(0) &
+            holdout_groups.attribute.eq(row.attribute) & holdout_groups.group.eq(row.group)].iloc[0]
+        assert row.n == original.n
+        changed = dict(task=row.task, az=row.az, source_seed=42, attribute=row.attribute,
+                       group=row.group, n=row.n, positive_rate=row.positive_rate)
+        for name in rates:
+            changed[name+'_change_pp'] = 100*(row[name]-original[name])
+        group_changes.append(changed)
+    pd.DataFrame(group_changes).to_csv(root/'group_weight_changes.csv', index=False)
     plt.rcParams.update({'font.size': 10, 'axes.spines.top': False, 'axes.spines.right': False})
     colors = ['#6b7280', '#2563eb', '#c2410c']
     fig, axes = plt.subplots(2, 3, figsize=(11, 6.6), constrained_layout=True)

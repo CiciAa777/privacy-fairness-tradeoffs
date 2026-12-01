@@ -1,0 +1,21 @@
+{
+  "source_sha256": {
+    "results/controlled_v2/cache/include_sensitive/X_reference.npy": "64a11bddc2fbc5d82df7eb2616f7c19e338addf8f3b7c9bbc36015a18aca3630",
+    "results/controlled_v2/cache/include_sensitive/metadata_reference.csv": "e997303672f530dde2e4b3eefa07810df3203378429fa52cd608c83abecc9abd",
+    "results/controlled_v2/cache/include_sensitive/manifest.json": "7e1b01845e03fff8f1b584237631c1a028d52233fd063e3e0202d3b9e98b0ea0"
+  },
+  "feature_signature": "2e4e180e64ecb83e916fed8df1d67d489c89d80fc64f06237fe56de15c138e0c",
+  "split_rows_sha256": {
+    "reference_fit_all": "6781119835f31b51ed27f9df9c885129367f515961b97890f9df882260c2c90a",
+    "reference_fit_supported": "dabc7bb7107fc62cd6ef3d107f492341bcb5f56fb45eb4cb8b080acef85a3c75",
+    "reference_holdout_all": "7cafb36f25bf58c8396f4b9240ca1e57db00a99cda7943683df01aaaff6e06bb",
+    "reference_holdout_supported": "e3984314e0843ebfe0be964a28a85ff7b6502600e18d5fc4a41d89bffd00ac22"
+  },
+  "split_people": {
+    "reference_fit_all": 24211,
+    "reference_fit_supported": 23904,
+    "reference_holdout_all": 6053,
+    "reference_holdout_supported": 5976
+  },
+  "only_original_reference_partition_used": true
+}

@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "fairness_gaps": 384,
+  "membership_values": 480,
+  "paired_changes": 928,
+  "report_values": 54,
+  "group_change_values": 812,
+  "public_fits": 6,
+  "private_training_releases": 0,
+  "prior_composition_unchanged": true,
+  "independent_group_and_pair_normalization": true,
+  "no_individual_predictions_exported": true,
+  "no_downstream_checkpoints": true
+}

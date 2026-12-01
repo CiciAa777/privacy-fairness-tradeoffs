@@ -2,7 +2,7 @@
 
 A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Both selected baseline/EO/LFR/test studies and clipping follow-ups are complete.** The latest development-only studies show different Employment EO costs at C=5, and Income accuracy improving 79.32 -> 81.59% with race separation 49.04 -> 39.75 pp when C changes from 1 to 5 at fixed target epsilon=1. Read the [Employment C5 EO findings](findings.md#13-employment-eo-at-c5-development-follow-up), [Income clipping findings](findings.md#14-income-clipping-sensitivity-development-follow-up) and [original Income held-out findings](findings.md#12-income-fairness-interventions-and-held-out-evaluation). Both frozen test studies are preserved. Unfinished extensions remain in [plan.md](plan.md).
 
-**December 1 follow-up:** the approved five-group race-LFR public pilot is prepared, with six reference-only fits at K=10/source seed42/weights0,1,10. All 70 tests pass and its protocol is frozen before fitting. Private/downstream training and further test evaluation are not approved by this pilot. See the [staged plan](plan.md#race-targeted-lfr-proposed-staged-follow-up-december-1).
+**December 1 follow-up:** the five-group race-LFR public pilot is complete and verified, with six reference-only fits at K=10/source seed42/weights0,1,10. All six pass quality checks without collapse/caps; all 70 preflight tests pass, 2,587 earlier artifacts are unchanged and two figures inspected. These are internal prototype-head results; private/downstream training and further test evaluation await review. See [findings Section 15](findings.md#15-race-targeted-lfr-public-pilot-completed-december-1) and the [staged plan](plan.md#race-targeted-lfr-public-pilot-and-staged-follow-up-december-1).
 
 Read only these four notes:
 
@@ -34,7 +34,7 @@ Read only these four notes:
 | `results/income_final_test/` | Completed frozen 50-checkpoint/110-outcome evaluation, absolute group/base-rate tables, audit and three figures |
 | `results/employment_c5_eo/` | Completed development-only C5 EO; paired C1 comparisons, accuracy costs, group rates, audits and two figures |
 | `results/income_clipping/` | Completed development-only C={1,2,5} sweep; C1/SGD/unclipped references, complete group/base-rate tables, privacy ledger, audits and three figures |
-| `results/race_lfr_reference_pilot/` | Frozen six-fit public race-LFR protocol and preservation hashes; reference-only optimization/evaluation records as fits complete |
+| `results/race_lfr_reference_pilot/` | Completed six-fit public race-LFR pilot, matched controls, group/pair/optimization tables, audits and two figures; no private or downstream MLPs |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -207,6 +207,19 @@ Pretraining protocol `6619c81` was pushed before execution. Employment added 20 
 All 63 tests passed before execution. Independent model/accountant/paired/export checks passed afterward; five figures were inspected. Completed run/train stages skip matching records; resume checks add no fits/private attempts. An interrupted private attempt blocks silent retraining. Training/verification requires local ignored data, caches and checkpoints; published tables/figures are readable from a fresh clone.
 
 Read [Employment EO costs](results/employment_c5_eo/aggregate/EO_accuracy_cost_mean_std.csv), [paired changes in those costs](results/employment_c5_eo/aggregate/EO_cost_C5_minus_C1_mean_std.csv), [Income compact results](results/income_clipping/aggregate/report_summary.csv), [232 absolute group/base-rate rows](results/income_clipping/report_assets/absolute_group_rates.csv), [cross-task clipping summary](results/income_clipping/report_assets/cross_task_clipping_summary.csv) and [Income audit](results/income_clipping/validation.json). At fixed target epsilon=1, absolute noise scales with C; the per-model accountant bound stays fixed. The [latest conservative composition](results/income_clipping/aggregate/privacy_composition.json) includes all 83 private models: epsilon=192.9599519248/delta=6.3894615851e-5, under the documented public-auxiliary assumptions. Descriptive metrics/nonprivate controls remain outside an end-to-end repository DP claim. Final-report/Overleaf files are unchanged.
+
+## Completed race-LFR public pilot
+
+Protocol `5ee96a3` was pushed before fitting. This stage covers six reference-only fits across Employment/Income, five original supported race groups, K=10/source seed42 and weights0/1/10. Each positive weight starts from the same new race-study control. The documented multi-group extension averages membership differences across ten group pairs and balances reconstruction across the five groups. It preserves the existing encodings/true labels and audits smaller groups using the shared fixed map. No downstream MLP, private training or development/calibration/test evaluation is part of this approval.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_race_lfr_pilot.py --stage run
+.\.venv\Scripts\python.exe scripts/run_race_lfr_pilot.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_race_lfr_pilot.py --stage verify
+.\.venv\Scripts\python.exe scripts/build_race_lfr_pilot_assets.py
+```
+
+Use `--dataset employment` or `--dataset income` with the run stage to execute the two tasks separately. The run stage skips verified completed fits; a changed protocol or an existing failed attempt requires review instead of silent reuse/retry. All six pass public quality checks; positive-weight fits stop on relative loss reduction rather than gradient tolerance. All 70 tests passed before fitting. The [audit](results/race_lfr_reference_pilot/validation.json) verifies 2,587 earlier artifacts unchanged; resume skips six fits and preserves 64 pilot files. Individual predictions are not exported. Read the [six-row public summary](results/race_lfr_reference_pilot/report_assets/public_pilot_summary.csv), [all group rates](results/race_lfr_reference_pilot/aggregate/all_group_holdout_rates.csv), [paired group changes](results/race_lfr_reference_pilot/report_assets/group_weight_changes.csv) and [figures](results/race_lfr_reference_pilot/report_assets/). Public pilot values have one source initialization, not five downstream training seeds; review them before authorizing any later stage. This stage adds no private release or test evaluation.
 
 ## Overleaf workflow
 
