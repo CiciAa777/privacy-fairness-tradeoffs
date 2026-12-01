@@ -30,3 +30,10 @@ results/final_test/**/*_predictions.csv
 results/clipping_sensitivity/c_*/runs/include_sensitive/sgd/
 results/clipping_sensitivity/**/.running
 results/income_baselines/**/.running
+results/income_eo/**/*_predictions.csv
+results/income_eo/**/.running
+results/income_lfr/cache/
+results/income_lfr/**/*_predictions.csv
+results/income_lfr/**/.running
+results/income_final_test/cache/
+results/income_final_test/**/*_predictions.csv

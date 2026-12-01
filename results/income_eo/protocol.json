@@ -1,0 +1,109 @@
+{
+  "config": {
+    "status": "approved_Income_EO",
+    "prepared_date": "2026-11-30",
+    "dataset": "existing_CA_2018_ACSIncome_ages17_89",
+    "base_results_dir": "results/income_baselines",
+    "feature_policy": "include_sensitive",
+    "model_seeds": [
+      42,
+      123,
+      285,
+      2026,
+      2027
+    ],
+    "base_methods": [
+      "sgd",
+      "poisson_unclipped",
+      "poisson_clipped",
+      "dp_epsilon_1"
+    ],
+    "clipping_norm": 1.0,
+    "phase_one": {
+      "intervention": "equalized_odds_postprocessing",
+      "implementation": "fairlearn.postprocessing.ThresholdOptimizer",
+      "constraints": "equalized_odds",
+      "objective": "accuracy_score",
+      "prefit": true,
+      "grid_size": 1000,
+      "flip": false,
+      "fit_split": "calibration",
+      "evaluation_split": "development",
+      "final_test_allowed": false,
+      "base_models_retrained": false,
+      "targets": {
+        "sex": {
+          "column": "SEX",
+          "groups": [
+            1,
+            2
+          ],
+          "other_groups": "none"
+        },
+        "supported_race": {
+          "column": "RAC1P",
+          "groups": [
+            1,
+            2,
+            6,
+            8,
+            9
+          ],
+          "group_selection": "fixed original development n>=500 headline subset",
+          "other_groups": "retain original model threshold0.5; audit but make no EO claim"
+        }
+      },
+      "comparison_controls": [
+        "original_threshold0.5",
+        "single_group_blind_accuracy_threshold_fit_on_calibration"
+      ],
+      "randomization_reporting": "primary metrics from expected confusion counts; do not threshold EO decision probabilities at0.5",
+      "uncertainty": "paired before/after changes per model seed, then mean and sample SD ddof1",
+      "audit_groups": [
+        "both_sexes",
+        "all_nine_races",
+        "all_18_race_by_sex_intersections"
+      ],
+      "audit_metrics": [
+        "accuracy",
+        "group_accuracy_loss",
+        "selection_rate",
+        "tpr",
+        "fpr",
+        "ppv",
+        "npv",
+        "accuracy_parity",
+        "independence",
+        "separation",
+        "binary_sufficiency"
+      ],
+      "supported_race_claim_scope": "five declared groups only; retain all people in the overall evaluation",
+      "probability_interface": "pinned Fairlearn _pmf_predict; serialized-rule probabilities independently checked"
+    },
+    "phase_two": {
+      "status": "approved_in_separate_income_lfr_config"
+    },
+    "privacy_assumptions": {
+      "reference_and_calibration_are_public_auxiliary": true,
+      "EO_reuses_existing_private_models_without_new_private_training": true,
+      "nonprivate_baselines_controls_remain_nonprivate": true
+    },
+    "deferred": [],
+    "execution_gate": "User approved full staged Income comparison November30:40 EO fits/20 global controls, gated public LFR and30 MLPs, then frozen final test.",
+    "approved_date": "2026-11-30",
+    "output_dir": "results/income_eo",
+    "fairlearn_version": "0.15.0",
+    "cpu_threads": 4
+  },
+  "source_hashes": {
+    "configs/income_eo.json": "a941855a0527fc50be45f2cd0c6833ebd03b04c9ff4b8bf0290b6b6493204ec9",
+    "scripts/run_income_eo.py": "569d34bfb37501802687f75a16d6f11abbd024fde9af88d86af4ef962b09f579",
+    "src/income_eo.py": "dd0fc12dd02223bd9e3648254d1278a8203090aeccd53bd5c0fd22f27bb711f2",
+    "src/income_eo_analysis.py": "a3e25e8ff6f569ca443f8510fecf214217fbea13c93c757064db40279ce7f8d5",
+    "results/income_baselines/protocol.json": "4dc8a5c8a308ce1c699522e277b84a0c74053de20f1abb059cc012eaa0b5ac7c"
+  },
+  "EO_fits": 40,
+  "global_controls": 20,
+  "new_private_training_releases": 0,
+  "test_outcomes_loaded": false
+}

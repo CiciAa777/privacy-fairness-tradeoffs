@@ -1,0 +1,82 @@
+{
+  "output_dir": "results/income_lfr",
+  "feature_policies": [
+    "lfr_az0",
+    "lfr_az10"
+  ],
+  "seeds": [
+    42,
+    123,
+    285,
+    2026,
+    2027
+  ],
+  "target_epsilons": [
+    1.0
+  ],
+  "hidden_sizes": [
+    64,
+    32
+  ],
+  "epochs": 20,
+  "batch_size": 512,
+  "learning_rate": 0.05,
+  "momentum": 0.0,
+  "threshold": 0.5,
+  "max_grad_norm": 1.0,
+  "accountant": "rdp",
+  "delta_rule": "1 / (10 * n_train)",
+  "secure_mode": false,
+  "cpu_threads": 4,
+  "minimum_headline_race_n": 500,
+  "minimum_conditional_n": 30,
+  "status": "approved_Income_reference_and_30_MLP_runs",
+  "approved_date": "2026-11-30",
+  "methods": [
+    "sgd",
+    "poisson_clipped",
+    "dp_epsilon_1"
+  ],
+  "reference_cache": "data/income/processed",
+  "lfr": {
+    "k": 10,
+    "source_seed": 42,
+    "weights": [
+      0.0,
+      10.0
+    ],
+    "ax": 0.01,
+    "ay": 1.0,
+    "optimization": {
+      "method": "L-BFGS-B",
+      "gradient": "torch_autograd_float64_checked_against_reference_equations",
+      "maxiter": 2000,
+      "maxfun": 10000,
+      "maxls": 50,
+      "maxcor": 10,
+      "ftol": 2.220446049250313e-09,
+      "gtol": 1e-05
+    },
+    "input_dimension": 771,
+    "fit_partition": "all_original_reference_only",
+    "fair_initialization": "full_reference_Az0_parameters",
+    "downstream_input": "reconstructed771_float32_no_additional_scaling",
+    "quality_gate": {
+      "require_optimizer_success": true,
+      "require_control_gtol": true,
+      "min_selection_rate": 0.01,
+      "max_selection_rate": 0.99,
+      "min_score_std": 0.0001,
+      "min_variance_ratio": 0.01,
+      "require_auc_above_chance": true,
+      "require_bce_better_than_constant": true
+    }
+  },
+  "private_training_authorized": true,
+  "development_evaluation_authorized": true,
+  "calibration_or_test_authorized": false,
+  "expected_MLP_runs": 30,
+  "expected_new_DP_releases": 10,
+  "privacy_release_policy": "Fresh_private_sampling_noise; never_repeat_a_private_attempt_silently; journal_attempts_and_account_steps",
+  "failure_policy": "Stop_for_review_if_full_reference_quality_fails; retain_all_attempts"
+}

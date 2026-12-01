@@ -4,7 +4,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 
 **Tracking rule:** tick only completed work. Deferred work stays listed and unchecked; postponing an experiment does not remove it from the project. The remaining dates below are proposed work windows, not claims that experiments have run. Review settings with the team before starting another training stage.
 
-**Current status:** Employment baselines, EO/LFR, selected held-out results and the clipping sweep are complete. **Income's approved data pipeline and first 20 baselines are also complete:** 195,599 people, 771 inputs, four methods over five seeds, development-only evaluation. The initial cross-task comparison is complete. Income EO/LFR, Income test evaluation, broader coverage, ten seeds, dedicated ROC diagnosis and final reporting remain unfinished.
+**Current status:** Employment baselines, EO/LFR, selected held-out results and the clipping sweep are complete. Income's approved pipeline, 20 baselines and initial cross-task comparison are complete. **The team approved the full staged Income EO/LFR and final-test comparison on November 30.** Implementation and pretraining checks are ready; fitting is next. The public LFR quality gate must pass before its 30 MLPs; all selected pipelines must be frozen before test access. Broader grids, ten seeds, ROC diagnosis and final reporting remain unfinished.
 
 ## Timeline
 
@@ -66,11 +66,14 @@ This retains the instructor's encouragement to try more Folktables tasks. The re
 - [x] Run matched ACSIncome SGD, Poisson-unclipped, clipped/no-noise and DP baselines with five seeds at target epsilon=1/C=1: **20 completed models/five private releases**, protocol checkpoint `09354ef`. Verify checkpoints, group confusion matrices, accountants and paired statistics; preserve all 1,651 older artifacts. Income test outcomes remain reserved.
 - [ ] Extend ACSIncome privacy-budget coverage to epsilon4/8 and selected clipping norms as planned, after reviewing runtime/privacy cost and initial results.
 - [x] Complete the initial Employment-versus-Income comparison at C=1/target epsilon=1: accuracy losses, group rates and the same fairness criteria, with paired mean/sample SD and support counts. Clipping-only tracks DP in both tasks; prediction shifts and sex-fairness effects differ. Findings Section 11 and four inspected figures retain these results. Broader cross-task grids remain unchecked above.
-- [ ] Extend EO/LFR to ACSIncome if feasible after its baseline comparisons; keep task-specific cohorts/definitions explicit.
+- [x] Review and approve the full Income follow-up: four baseline methods/five seeds, separate sex/race EO, K=10/source 42 LFR weights 0/10 with a warm start, 30 downstream MLPs and 110 frozen test outcomes. All 59 tests pass before fitting. Preserve the original baseline source/data/results.
+- [ ] Fit Income's 40 EO rules and 20 group-blind threshold controls on calibration only; evaluate development and verify rules, expected counts, paired effects and rare-group fallback.
+- [ ] Fit both Income LFR transforms on reference only; use the existing objective/optimizer limits and quality gates. Stop for review if either fails; retain failed outcomes.
+- [ ] If both public gates pass, train and verify 30 Income LFR MLPs: two representations x SGD/clipped-no-noise/DP target epsilon=1 x five seeds at C=1. Journal all 10 private attempts and include prior costs in composition.
 - [ ] Add another Folktables task after ACSIncome if time permits; choose/document its target and protocol before execution.
 - [ ] Retain UCI Adult as an optional debugging/generalization check from the original proposal.
 
-A second task from the same state/year checks cross-task robustness; it does not establish generalization across states/years. **Income acquisition, preparation, audit and all 20 initial models are complete.** Development accuracy is 82.30% for SGD, 79.29% for clipping-only and 79.32% for DP; supported-race separation increases from 32.81 to 49.04 pp. Each DP model achieved epsilon=1.0000209982/delta=1.0226099050e-6 (target epsilon=1, tolerance 0.001), sigma=1.654052734375, q=1/191 and 3,820 steps. **Next: review these group outcomes, then agree on Income EO/LFR or selected C values before training.** Broader grids remain separate follow-ups.
+A second task from the same state/year checks cross-task robustness; it does not establish generalization across states/years. **Income acquisition, preparation, audit and all 20 initial models are complete.** Development accuracy is 82.30% for SGD, 79.29% for clipping-only and 79.32% for DP; supported-race separation increases from 32.81 to 49.04 pp. Each DP model achieved epsilon=1.0000209982/delta=1.0226099050e-6 (target epsilon=1, tolerance 0.001), sigma=1.654052734375, q=1/191 and 3,820 steps. The approved next stage uses separate Income EO/LFR outputs and a later pretest freeze. Broader C/epsilon grids remain separate follow-ups.
 
 ## Phase 5. Broader intervention coverage and optional sensitivity checks
 

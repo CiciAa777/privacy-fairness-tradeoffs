@@ -247,6 +247,12 @@ EO, all public LFR studies, the 30-model downstream grid, selected Employment he
 
 ## 5. Decisions and changes
 
+### Approved Income intervention/test follow-up, November 30
+
+After reviewing the initial baselines, the user approved the full staged comparison: 40 EO fits (separate sex and five-supported-race targets) plus 20 group-blind calibration controls across all four raw methods and five seeds; two full-reference sex-targeted LFR fits at K=10/source seed 42, Ax=0.01/Ay=1/Az={0,10}, with Az10 initialized from Az0; then 30 MLPs/10 private releases if both public gates pass. Downstream settings remain 771 -> 64 -> 32 -> 1, 20 epochs, lr=0.05, batch 512, threshold 0.5 and C=1. LFR inputs are reconstructed 771-column features with no additional scaling and original income labels. Both reference fits retain maxiter=2000/maxfun=10000 and the Employment quality gates; any failure stops the dependent stages for review.
+
+The final approved scope is 50 checkpoints/110 pipeline-seed outcomes on Income's 39,144 test people, after a separate freeze: raw methods with original/global/sex-EO/race-EO decisions, plus both LFR representations with SGD/clipping-only/DP and original decisions. EO fits only calibration; LFR fits only reference. No combined LFR+EO, broader epsilon/C grid or ten-seed expansion is included. New adapters preserve all frozen Employment and Income-baseline source files; all 59 tests pass before fitting. Configurations are `configs/income_eo.json`, `configs/income_lfr.json` and `configs/income_final_test.json`. Current status: approved and prepared; fits/tests remain to be completed below.
+
 **Income approval and preparation, November 30:** the user accepted the recommended cohort: standard Income filters (AGEP>16, PINCP>100, WKHP>0, PWGTP>=1) plus ages 17-89. Target remains PINCP>$50,000; ESR is supplementary metadata for the shared runner and is not the target or an input. All 10 official predictors are retained, including sex/race. Scale age/hours and one-hot the other eight columns using reference data only; training/metrics are unweighted. Every overlapping person's original Employment role is preserved.
 
 | Prepared Income item | Verified result |
