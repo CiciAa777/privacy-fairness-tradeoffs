@@ -1,8 +1,8 @@
 # Findings: privacy, group outcomes and clipping
 
-**November 30 update:** the [30-model downstream LFR comparison is complete](#8-five-seed-downstream-lfr-mlps-completed-november-30), alongside the [EO comparison](#4-equalized-odds-intervention-completed-november-30). LFR greatly reduces the extra SGD-to-DP accuracy loss, but does not improve mean absolute DP accuracy here. Sex independence improves strongly, while other fairness criteria/group outcomes remain mixed. Sections5-7 are historical public-head tuning diagnostics, not the final MLP results.
+**November 30 final-test update:** the [held-out evaluation is now complete](#9-held-out-test-results-completed-november-30): 60 frozen checkpoints, 150 pipeline-seed results, 60,528 test people. EO gives closer targeted error rates at an accuracy cost. Sex-targeted LFR improves selection-rate parity, with mixed effects on other criteria and no higher mean absolute DP accuracy. **Section 9 is the final-test evidence.** Sections 1-8 retain the earlier development/reference findings; Sections 5-7 are public-head fitting diagnostics.
 
-**Baseline and EO evidence:** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values below are sample SD across seeds. The separately labeled LFR studies use reference-only evaluation: one initialization in the pilot, three source initializations in the stability/warm-start checks. Rates are percent; differences and gaps are percentage points (pp). See [project_log.md](project_log.md) for settings/definitions and [plan.md](plan.md) for remaining work.
+**Earlier baseline/EO evidence (Sections 1-4):** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values are sample SD across seeds. Sections 5-7 use reference-only evaluation: one initialization in the pilot, three in the stability/warm-start checks. Section 8 uses development data; Section 9 uses the final test. Rates are percent; differences/gaps are percentage points (pp). See [project_log.md](project_log.md) for definitions and [plan.md](plan.md) for remaining work.
 
 ## 1. Unequal accuracy losses and positive-prediction shifts
 
@@ -380,6 +380,81 @@ Evidence: [seed metrics](results/lfr_mlp/aggregate/seed_metrics.csv), [mean/SD t
 
 ## Limits and supporting records
 
-One task/state/year, five MLP seeds and development-only evaluation limit generalization. The LFR downstream comparison fixes epsilon 1/C1 and public source seed 42; its earlier reference-only fitting checks are a different uncertainty source. Public tuning repeatedly used the reference holdout; it is not an independent final evaluation. Final test, new clipping norms and more datasets remain unexecuted. Public auxiliary-data assumptions and household overlap restrict the privacy interpretation; the repository as a whole is not a private release.
+At this development checkpoint, one task/state/year and five MLP seeds limited generalization. The LFR downstream comparison fixes epsilon 1/C1 and public source seed 42; its earlier reference-only fitting checks are a different uncertainty source. Public tuning repeatedly used the reference holdout; it is not an independent final evaluation. The subsequent final-test evaluation is reported in Section 9; new clipping norms and more datasets remain unexecuted. Public auxiliary-data assumptions and household overlap restrict the privacy interpretation; the repository as a whole is not a private release.
 
 Baseline detail remains in [controlled CSVs](results/controlled_v2/aggregate/); intervention detail is in [EO CSVs](results/fairness_interventions/aggregate/), [public LFR pilot records](results/lfr_reference_pilot/aggregate/), [stability checks](results/lfr_reference_stability/aggregate/), [warm-start checks](results/lfr_reference_warm_start/aggregate/) and [downstream MLP CSVs](results/lfr_mlp/aggregate/). The [progress report](reports/progress_report/ECE285_progress_report.pdf) and user-edited [Overleaf ZIP](reports/progress_report/ECE285_progress_report_overleaf.zip) remain separate submission artifacts. This is the one maintained findings note; scripts do not recreate extra narrative logs.
+
+## 9. Held-out test results: completed November 30
+
+**The selected downstream-and-test comparison is complete.** Protocol commit `344492c` was committed/pushed before opening test outcomes. The [frozen protocol](results/final_test/frozen_protocol.json) identifies 60 saved final-epoch networks: 30 primary raw-feature models and 30 LFR MLPs. Saved original/global/sex-EO/race-EO rules give 120 raw-feature outcomes, plus 30 LFR outcomes: **30 settings with five seeds each**. All use the same 60,528 original test people. No model was retrained, no EO rule was refitted, and no threshold was tuned on test outcomes. LFR remains K=10, public source seed 42, Az=0 or warm Az=10. The secondary exclude_sensitive test comparison remains deferred.
+
+Values below are **mean +/- sample SD across five matched MLP seeds**. Accuracy/rates are percent; gaps/differences are percentage points (pp). Smaller gaps mean closer parity. The SD is training variation on one fixed split, not a confidence interval. Race gaps retain the five development-selected groups; all nine races and 18 intersections remain in the detailed tables. EO uses exact expected confusion counts, with PPV/NPV calculated as ratios of expected counts.
+
+### What held up on the test set?
+
+| Pipeline at epsilon=1, C=1 | Accuracy (%) | Sex independence (pp) | Sex separation (pp) | Race separation (pp) |
+| --- | --- | --- | --- | --- |
+| Raw DP | 75.50 +/- 0.36 | 7.61 +/- 1.19 | 6.05 +/- 0.79 | 26.21 +/- 1.57 |
+| Raw DP + global threshold | 75.71 +/- 0.31 | 7.72 +/- 1.07 | 7.09 +/- 0.84 | 25.43 +/- 1.25 |
+| Raw DP + sex EO | 73.60 +/- 0.26 | 4.23 +/- 0.11 | 0.25 +/- 0.14 | 26.04 +/- 1.00 |
+| Raw DP + race EO | 72.97 +/- 0.25 | 7.28 +/- 0.55 | 6.01 +/- 1.17 | 2.76 +/- 0.32 |
+| Representation-only DP (Az=0) | 75.22 +/- 0.02 | 13.36 +/- 0.21 | 11.43 +/- 0.30 | 17.12 +/- 0.16 |
+| Sex-targeted LFR DP (Az=10) | 75.22 +/- 0.01 | 1.22 +/- 0.11 | 8.91 +/- 0.08 | 20.70 +/- 0.14 |
+
+**EO still substantially improves its targeted separation criterion.** Sex separation falls from 6.05 to 0.25 pp, with paired accuracy change -1.90 +/- 0.15 pp. Race separation falls from 26.21 to 2.76 pp, with accuracy change -2.53 +/- 0.17 pp. A group-blind calibrated threshold slightly improves accuracy (+0.21 +/- 0.11 pp) but leaves large race separation; ordinary threshold calibration does not explain EO's parity result.
+
+**LFR still improves independence, while other fairness effects are mixed.** Against raw DP, the sex selection-rate gap falls from 7.61 to 1.22 pp. However, sex separation rises from 6.05 to 8.91 pp, and binary sufficiency rises from 9.15 to 11.79 pp. Against the Az=0 control, the fairness penalty improves sex independence by 12.13 +/- 0.30 pp and separation by 2.52 +/- 0.34 pp, but worsens sex sufficiency by 4.50 +/- 0.08 pp and race separation by 3.58 +/- 0.13 pp. Mean accuracy is effectively identical to Az=0 (paired change -0.00066 +/- 0.01212 pp). Much of the race-separation benefit over raw DP is already present in the representation-only control.
+
+![Final-test accuracy and training controls](results/final_test/report_assets/test_accuracy.png)
+
+![All four final-test fairness criteria](results/final_test/report_assets/test_fairness_gaps.png)
+
+### Does LFR reduce the accuracy cost of DP?
+
+| Representation | SGD accuracy (%) | Clipped/no-noise accuracy (%) | DP epsilon=1 accuracy (%) | Paired SGD-minus-DP loss (pp) |
+| --- | --- | --- | --- | --- |
+| Raw | 77.08 +/- 0.47 | 75.49 +/- 0.38 | 75.50 +/- 0.36 | 1.58 +/- 0.67 |
+| Az=0 | 75.21 +/- 0.03 | 75.22 +/- 0.003 | 75.22 +/- 0.02 | -0.014 +/- 0.028 |
+| Az=10 | 75.23 +/- 0.03 | 75.24 +/- 0.02 | 75.22 +/- 0.01 | 0.004 +/- 0.029 |
+
+**The extra SGD-to-DP loss nearly disappears, but absolute DP accuracy does not improve.** Az=10 lowers mean DP accuracy by 0.28 +/- 0.37 pp versus raw, while also lowering its SGD baseline by about 1.85 pp. Its reduction in additional privacy-associated loss is 1.58 +/- 0.68 pp. Az=0 gives the same broad result, so this benefit cannot be attributed solely to the fairness penalty. Tiny positive/negative losses on five seeds do not show that privacy generally improves accuracy or has zero cost.
+
+### What happens to particular groups?
+
+These selected means show the directions hidden by a gap. Full support counts, mean/SD and all selection/TPR/FPR/PPV/NPV rates are in the [group table](results/final_test/aggregate/group_report_summary.csv).
+
+| Group | Quantity | Raw DP | Race EO | Az=0 DP | Az=10 DP |
+| --- | --- | --- | --- | --- | --- |
+| Black-alone (n=2,975) | Accuracy (%) | 75.24 | 69.49 | 72.89 | 74.33 |
+| Black-alone | FPR (%) | 30.40 | 42.88 | 31.91 | 30.01 |
+| Some Other Race-alone (n=6,600) | Accuracy (%) | 74.06 | 74.25 | 74.28 | 74.19 |
+| Some Other Race-alone | FPR (%) | 56.61 | 42.40 | 49.04 | 50.71 |
+
+Race EO brings these FPRs close by raising Black-alone FPR and lowering Some Other Race-alone FPR. Black-alone accuracy falls 5.75 pp while Some Other Race-alone gains 0.19 pp. Closer parity is therefore not a uniform group benefit. LFR improves Black-alone accuracy by 1.43 pp versus Az=0, while remaining 0.91 pp below raw DP. Some Other Race-alone gains only 0.14 pp versus raw, and loses 0.08 pp versus Az=0. These magnitudes and some directions differ from development; the earlier tables are not test estimates.
+
+For sex-targeted LFR, male/female selection rates become 67.58%/66.35%, compared with 72.93%/65.32% for raw DP. However, male/female FPRs become 35.27%/44.18%. More equal positive-prediction rates do not imply equal false-positive rates.
+
+![Absolute race-group test accuracy and false-positive rates](results/final_test/report_assets/test_race_outcomes.png)
+
+### Clipping and privacy budgets
+
+| Raw training method | Test accuracy (%) | Sex separation (pp) | Race separation (pp) |
+| --- | --- | --- | --- |
+| SGD | 77.08 +/- 0.47 | 9.30 | 13.82 |
+| Poisson-SGD | 77.21 +/- 0.43 | 9.41 | 14.33 |
+| Poisson-SGD + clipping | 75.49 +/- 0.38 | 5.90 | 25.86 |
+| DP epsilon=1 | 75.50 +/- 0.36 | 6.05 | 26.21 |
+| DP epsilon=4 | 75.54 +/- 0.36 | 6.08 | 25.72 |
+| DP epsilon=8 | 75.47 +/- 0.41 | 6.05 | 26.35 |
+
+The clipping pattern also holds: clipped/no-noise already accounts for most of the observed accuracy drop and race-separation increase. Adding noise produces little further mean change at C=1, and epsilon=1/4/8 remain similar here. This supports the planned clipping sensitivity study; it does not establish that privacy budgets never matter or prove a gradient-level mechanism.
+
+### Development versus test, validation and limits
+
+The main trade-offs persist, while exact values change: raw DP race separation is 31.24 pp on development versus 26.21 pp on test; race EO is 3.49 versus 2.76 pp; LFR sex independence is 0.15 versus 1.22 pp; LFR's additional SGD-to-DP loss is 0.15 versus 0.004 pp. [Test-minus-development tables](results/final_test/aggregate/test_minus_development_mean_std.csv) retain every declared setting; no pipeline was reselected from these outcomes.
+
+**Verification:** 44 tests passed before test access. The [independent audit](results/final_test/validation.json) reproduced all 60 checkpoints/150 pipeline probabilities, 4,500 confusion matrices, 27,000 rate checks, 4,800 fairness gaps, 78,975 paired statistics and 30,825 aggregate rows. All 1,268 older result/cache files are unchanged. Three figures were visually inspected. No private training release was added, so the existing conservative training composition remains epsilon=152.9720329545425/delta=2.8416600581549035e-5. Descriptive test metrics and non-private baselines are not an end-to-end DP release.
+
+The scope remains one task/state/year, one person split, five MLP seeds, a fixed public LFR source and epsilon=1/C=1 LFR coverage. ACSIncome, new clipping norms, ten-seed extensions and broader LFR coverage remain pending. The test set is now evaluated; later studies must preserve this history rather than describe these outcomes as unseen. Final-report/Overleaf artifacts were not rewritten by this evaluation.
+
+Start with the [compact 30-setting summary](results/final_test/aggregate/report_summary.csv), [absolute group-rate summary](results/final_test/aggregate/group_report_summary.csv), [paired comparisons](results/final_test/aggregate/paired_changes_mean_std.csv) and [frozen protocol](results/final_test/frozen_protocol.json). Earlier experiment folders remain the original development/reference records.

@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **The 30-model downstream LFR comparison is complete**, alongside the 60 original baseline/control runs and 60 EO fits. LFR reduces the extra SGD-to-DP accuracy loss, with slightly lower mean absolute DP accuracy and mixed fairness/group effects. Read the [latest five-seed findings](findings.md#8-five-seed-downstream-lfr-mlps-completed-november-30). New clipping norms, additional datasets and final-test evaluation remain unexecuted; see [plan.md](plan.md).
+A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **The selected held-out test comparison is complete:** 60 saved checkpoints, 150 pipeline-seed outcomes, 60,528 test people, no retraining/refitting. EO improves targeted error-rate parity at an accuracy cost; sex LFR improves independence with mixed other fairness/group effects and no higher mean absolute DP accuracy. Read the [final-test findings](findings.md#9-held-out-test-results-completed-november-30). New clipping norms, additional datasets and broader coverage remain pending in [plan.md](plan.md).
 
 Read only these four notes:
 
@@ -23,6 +23,7 @@ Read only these four notes:
 | `results/lfr_reference_stability/` | Twelve reference-only fits across three LFR initializations; paired weight comparisons and mean/sample SD; no private MLP results |
 | `results/lfr_reference_warm_start/` | Six reference-only warm starts; comparisons with reused controls and random starts; no private MLP results |
 | `results/lfr_mlp/` | Full-reference transforms, downstream MLP records, attempt ledger, comparisons and figures; local caches/models/scores ignored |
+| `results/final_test/` | Frozen protocol, held-out tables, paired/group comparisons, validation and figures; local matrices/individual predictions ignored |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -109,6 +110,21 @@ The completed stage used full-reference K=10/Az0 and warm Az10 refits, followed 
 The two feature policies may be run in independent processes using `--policy lfr_az0` / `--policy lfr_az10`; each uses four CPU threads and separate output/attempt records. Completed matching models are skipped. A private attempt with no completed summary blocks automatic retraining; recover/review its existing state and privacy cost first. Cache matrices, model checkpoints and row-level scores remain local/Git-ignored. Summarize/verify/figure commands require all 30 downstream runs; they never train or evaluate the final test set. Raw-feature comparisons reuse the 15 existing primary models with matching methods/seeds.
 
 All 40 tests and the full verification passed: 30 saved checkpoints, four transformed matrices and all 10 accountant records reconstructed; all 1,001 older result/cache files unchanged. See [numeric tables](results/lfr_mlp/aggregate/), [privacy composition](results/lfr_mlp/aggregate/privacy_composition.json), [accuracy/DP-cost figure](results/lfr_mlp/report_assets/accuracy_and_privacy_cost.png), and [all four DP fairness gaps](results/lfr_mlp/report_assets/dp_fairness_gaps.png). Verification needs the ignored local caches/checkpoints/scores; published tables and figures can be read from a fresh clone. A reproducibility check skips all 30 completed fits and adds no private attempt.
+
+## Completed held-out test evaluation
+
+Configuration: `configs/final_test.json`. Protocol checkpoint `344492c` was committed/pushed before accessing test outcomes. The selected existing primary raw-feature/EO and LFR pipelines were evaluated once with their fixed rules. Old development records remain unchanged. No extra model training or private training release was added.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_final_test.py --stage run
+.\.venv\Scripts\python.exe scripts/run_final_test.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_final_test.py --stage verify
+.\.venv\Scripts\python.exe scripts/build_final_test_assets.py
+```
+
+The completed run command skips inference when the frozen source hashes match. It has no training/refitting path. The separate `--stage freeze` recorded the original settings/artifact hashes before execution; keep that record. Inference/verification require the original ignored checkpoints, encoder, LFR manifests, local data and preservation snapshot. Published [compact summary](results/final_test/aggregate/report_summary.csv), [absolute group rates](results/final_test/aggregate/group_report_summary.csv), [paired comparisons](results/final_test/aggregate/paired_changes_mean_std.csv), [validation](results/final_test/validation.json) and [figures](results/final_test/report_assets/) are readable from a fresh clone.
+
+Raw rates in seed/long tables are fractions; the compact summaries convert to percent/pp. Gaps are computed per seed before averaging; sample SD is not a confidence interval. All declared settings are retained, including the representation-only and group-blind threshold controls. The test is now evaluated; later extensions must preserve this history and keep training choices independent of these test outcomes.
 
 ## Overleaf workflow
 

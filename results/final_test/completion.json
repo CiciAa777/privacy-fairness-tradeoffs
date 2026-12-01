@@ -1,0 +1,41 @@
+{
+  "test_evaluated": true,
+  "test_people": 60528,
+  "checkpoints": 60,
+  "pipeline_seed_results": 150,
+  "pipeline_settings": 30,
+  "seeds": [
+    42,
+    123,
+    285,
+    2026,
+    2027
+  ],
+  "new_training_runs": 0,
+  "new_private_training_releases": 0,
+  "calibration_rules_refitted": false,
+  "thresholds_tuned_on_test": false,
+  "source_protocol_sha256": "88dba6be22131285f58d75639e70a361ec803870f81234248e5eed075bd74279",
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "torch": "2.13.0+cpu"
+  },
+  "training_privacy_composition_unchanged": {
+    "new_private_attempts": 10,
+    "new_completed_private_models": 10,
+    "new_basic_composition_epsilon": 9.991596010919737,
+    "new_basic_composition_delta": 6.608511763150939e-06,
+    "with_controlled_v2_and_historical_epsilon": 152.9720329545425,
+    "with_controlled_v2_and_historical_delta": 2.8416600581549035e-05,
+    "prior_controlled_private_models": 30,
+    "prior_historical_private_models": 3,
+    "includes_all_reserved_or_failed_attempts": true,
+    "whole_repository_private": false,
+    "public_auxiliary_assumption": true,
+    "private_rng_exported": false,
+    "note": "Conservative basic composition of model-training bounds; public LFR/EO add no private releases. Nonprivate models/audits are not DP releases."
+  },
+  "scope": "Primary include_sensitive Employment, existing C1 methods, sex LFR epsilon1 only; deferred grids remain deferred"
+}

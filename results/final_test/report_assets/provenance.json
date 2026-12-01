@@ -1,0 +1,28 @@
+{
+  "split": "final_test",
+  "builder_sha256": "370aeae5f2de44aac8cac2159b8e99057b2c47cc37555d61cbf97aa5bb18f7d6",
+  "source_tables": {
+    "development_seed_metrics.csv": "dddf2697ca09e1e87cc50d34779df49742652bc6c83809492a8f9a12997df188",
+    "group_metrics_mean_std.csv": "c8912b59b679392ef37fda32ce22320769f23187375d8f79dccae1809269d090",
+    "group_paired_changes_mean_std.csv": "a370bce44a8e0ff4b68cad2a0634b20369841c042dfe13a9f42be066b7542a20",
+    "group_paired_changes_seed.csv": "565d137199c532f62ebcb878b4a0236a9eb2c41b02294726ee44c386a89af5ae",
+    "group_privacy_loss_changes_mean_std.csv": "887ff818c68e0d680ecb76ea4d82428a1d38e127223e735318a91b4c117ead29",
+    "group_privacy_loss_changes_seed.csv": "b2748ed4100303002cf194ef1d6189087790520953a35551885812d6775f6dad",
+    "group_report_summary.csv": "e5849d10618de77a4c88ddcf14cffec4c475e9fc6993a96a97cdb9f7304ed77c",
+    "group_seed_metrics.csv": "b519dac75b7849233878f15a3eaf91a732fdb13139167ec950483927935d5bf4",
+    "metrics_mean_std.csv": "fe00509cd466f5f65e970862b97884f2d6d08dc3a3049c173f3493f06ff4e176",
+    "paired_changes_mean_std.csv": "ec36faab2d9bc544c6696200838c8c2eb36db633aaef5f898c5dc544e02fcbd8",
+    "paired_changes_seed.csv": "6584c7f9f5e84800884e174fa4f1136bf1b9f1ae16eb6210a0555095e2e07546",
+    "privacy_loss_changes_mean_std.csv": "ea145b296eb465813fe5c4fe91ab71daf414f740bdd05b4a286eee8f255fe5b4",
+    "privacy_loss_changes_seed.csv": "0cef11ba0243076cd4c24a42ffcc061398e931fcd6f0652a36f5f232107d905f",
+    "report_summary.csv": "160861a96ef9905ee1542fbcdb8ff3b78175b743a634b7c026f2166e2ab8ed7f",
+    "seed_metrics.csv": "2a5f44a8a14fb1c190e792feface5b6f72aa9f2bb8af0a6858f629203c61fa86",
+    "test_minus_development_mean_std.csv": "e64249b8ecfd54cf815b9783c82cac90c769f52757361786a75c375ec546b084",
+    "test_minus_development_seed.csv": "c4cf8a182ea1ed0f63e24b0397f1370d6b3e6c96ca57dac1290f6660b5e0cb32"
+  },
+  "figures": {
+    "test_accuracy.png": "00ce405d01b0935ae0cbe41ae6834e0b38b27ab474e019dbc814f7bf1f8f15eb",
+    "test_fairness_gaps.png": "afdc0e984f8f0d65c21fdb6e5b121a367bd26fc20328096d135402619ce71da8",
+    "test_race_outcomes.png": "b9aa4e54f433bc097ba8303b9e80b36bd32b4f44fdb222e2649d4724e6b24a95"
+  }
+}

@@ -4,7 +4,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 
 **Tracking rule:** tick only completed work. Deferred work stays listed and unchecked; postponing an experiment does not remove it from the project. The remaining dates below are proposed work windows, not claims that experiments have run. Review settings with the team before starting another training stage.
 
-**Current status:** the main ACSEmployment baseline, EO and sex-targeted LFR comparisons are complete on development data. On November30 the team approved final-test evaluation of the existing pipelines; the protocol is frozen before test access. ACSIncome/additional datasets, new clipping norms, ten-seed expansion, broader LFR coverage and final deliverables remain on the unfinished list.
+**Current status:** the main ACSEmployment baseline, EO and sex-targeted LFR comparisons now have completed development **and held-out test** results. On November 30, 60 frozen checkpoints produced 150 pipeline-seed test outcomes without retraining/refitting; the audit passed. ACSIncome/additional datasets, new clipping norms, ten-seed expansion, broader LFR coverage and final deliverables remain unfinished.
 
 ## Timeline
 
@@ -15,7 +15,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 | 3. Clipping sensitivity and robustness | Dec 1-3, proposed | Pending; originally planned for Nov 19-24 |
 | 4. ACSIncome and cross-task checks | Dec 1-3, proposed | Deferred, retained in scope; originally planned for Nov 19-30 |
 | 5. Broader intervention/optional checks | After the core follow-ups, as time allows | Pending; retain in backlog if postponed |
-| 6. Freeze choices and evaluate final test | Nov30, moved forward from Dec3-4 | Approved; frozen protocol prepared |
+| 6. Freeze choices and evaluate final test | Nov30, moved forward from Dec3-4 | Selected evaluation/figures completed; final-report synthesis remains |
 | 7. Final report and submission | Dec 4-7 | Pending |
 
 If time becomes tight, agree on priorities and record a deferral rather than deleting unchecked tasks. Current implementations/results are in [project_log.md](project_log.md) and [findings.md](findings.md).
@@ -80,11 +80,11 @@ A second task from the same state/year checks cross-task robustness; it does not
 
 These are retained extensions, not automatically approved new grids. Decide their priority against ACSIncome, clipping sensitivity and the reporting deadline.
 
-## Phase 6. Freeze, final evaluation and interpretation — Dec 3-4
+## Phase 6. Freeze, final evaluation and interpretation — evaluated Nov30; synthesis Dec3-4
 
-- [x] Freeze selected datasets/cohorts, models, interventions, settings, group-support rules and reporting choices before final-test evaluation. November30 approval covers the existing primary include_sensitive raw models/EO rules and sex-targeted LFR; config `configs/final_test.json` lists all60 checkpoints/150 pipeline-seed outcomes. No retraining/refitting or test-based tuning. The secondary exclude_sensitive test comparison remains deferred.
-- [ ] Evaluate the selected frozen pipelines on held-out test data; report seed means/SD and paired uncertainty summaries where appropriate. **No final test has been evaluated.**
-- [ ] Finalize accuracy/privacy/fairness trade-off figures and absolute group-rate tables for the final report; distinguish development findings from final-test results.
+- [x] Freeze selected datasets/cohorts, models, interventions, settings, group-support rules and reporting choices before final-test evaluation. November 30 approval covers the existing primary include_sensitive raw models/EO rules and sex-targeted LFR; config `configs/final_test.json` lists all 60 checkpoints/150 pipeline-seed outcomes. No retraining/refitting or test-based tuning. The secondary exclude_sensitive test comparison remains deferred.
+- [x] Evaluate the selected frozen pipelines on held-out test data; report five-seed means/sample SD and paired comparisons. **Completed November 30:** 60,528 people, 60 checkpoints, 150 pipeline-seed results; all verification passed. No training/refitting or new private releases.
+- [x] Produce accuracy/privacy/fairness figures and absolute group-rate tables for the selected frozen comparison; distinguish development findings from final-test results. Three inspected test figures and complete tables are in `results/final_test/`; findings Section 9 explains them. Additional experiments, if later run, need their own clearly labeled outputs.
 - [ ] Answer the research questions using completed evidence, including mixed/null results and any unfinished cross-task work. Discuss base rates, label interpretation, small groups, fixed-public-data assumptions and the scope of DP composition.
 
 ## Phase 7. Final report and submission — Dec 4-7
@@ -94,4 +94,6 @@ These are retained extensions, not automatically approved new grids. Decide thei
 - [ ] Dec6: verify reproducibility commands/representative artifacts, proofread and synchronize the final Overleaf/source/PDF submission package.
 - [ ] Dec7: complete the final submission check, commit/push final deliverables and submit before the course deadline.
 
-Latest completed evidence: [Employment LFR findings](findings.md#8-five-seed-downstream-lfr-mlps-completed-november-30), [EO findings](findings.md#4-equalized-odds-intervention-completed-november-30), [MLP validation](results/lfr_mlp/validation.json), [numeric comparisons](results/lfr_mlp/aggregate/) and [project log](project_log.md).
+The test set is now evaluated. Keep the frozen protocol/results as the completed comparison; do not tune later variants against these test outcomes or describe a later extension as the original unseen-test study. All deferred tasks above remain unchecked.
+
+Latest completed evidence: [held-out findings](findings.md#9-held-out-test-results-completed-november-30), [test audit](results/final_test/validation.json), [test tables/figures](results/final_test/), [development LFR findings](findings.md#8-five-seed-downstream-lfr-mlps-completed-november-30), [EO findings](findings.md#4-equalized-odds-intervention-completed-november-30) and [project log](project_log.md).

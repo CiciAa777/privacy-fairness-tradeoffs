@@ -2,7 +2,7 @@
 
 Updated November 30, 2026. This is the single record of data processing, experimental settings, decisions and completed work. Read [findings.md](findings.md) for results and [plan.md](plan.md) for next steps.
 
-**November 30 direction and outcome:** EO, public LFR fitting checks and the approved30-model LFR-MLP grid are complete. Both full-reference refits passed gates; all30 MLPs completed without collapse, including10 accounted private releases. The SGD-to-DP accuracy loss is smaller under LFR, but mean absolute DP accuracy is slightly lower and fairness/group effects are mixed. All earlier results are unchanged. ACSIncome, new clipping norms and final-test evaluation remain unexecuted.
+**November 30 outcome:** EO, public LFR fitting checks, the 30-model LFR-MLP grid and the selected held-out evaluation are complete. The test comparison reused 60 saved checkpoints and evaluated 150 pipeline-seed outcomes on 60,528 people without retraining/refitting. EO improves targeted separation; LFR improves sex independence, with mixed other fairness/group effects and no higher mean absolute DP accuracy. The audit passed and earlier artifacts are unchanged. ACSIncome, new clipping norms, ten-seed extensions and broader LFR coverage remain pending.
 
 ## 1. Data and processing rules
 
@@ -243,7 +243,7 @@ DP claims apply per model to individual training records conditional on fixed pu
 
 The old three private pilot releases had basic-composition epsilon 12.99822154032934 and delta 1.9825535289452814e-6. Their cost does not disappear when old files are deleted. [historical_pilot_reference.json](configs/historical_pilot_reference.json) preserves the bounds and the seed 285 exclusion-baseline accuracy needed by active checks. Current aggregate composition includes separate v2-only and joint historical bounds.
 
-EO, all public LFR studies and the 30-model downstream grid are complete. All 10 new private releases are included in [updated composition](results/lfr_mlp/aggregate/privacy_composition.json), with prior costs retained. Public LFR fitting adds zero private releases. ACSIncome, a new clipping-norm sweep, ten-seed expansion and final-test evaluation remain unexecuted. Fitting LFR on private training records without DP would invalidate the fixed-public-preprocessing interpretation.
+EO, all public LFR studies, the 30-model downstream grid and the selected held-out evaluation are complete. All 10 new private releases are included in [updated composition](results/lfr_mlp/aggregate/privacy_composition.json), with prior costs retained. Public LFR fitting and final-test inference add zero private training releases. ACSIncome, a new clipping-norm sweep and ten-seed expansion remain unexecuted. Fitting LFR on private training records without DP would invalidate the fixed-public-preprocessing interpretation.
 
 ## 5. Decisions and changes
 
@@ -264,6 +264,24 @@ EO, all public LFR studies and the 30-model downstream grid are complete. All 10
 | Nov 30, approved warm starts, protocol `13f5606` | Completed six reference-only warm starts with zero collapses; K10 stable utility, sex independence improves while other sex criteria worsen; downstream grid awaits review |
 | Nov 30, approved downstream grid, protocol `1f960f8` | Both full-reference refits passed; completed/verified30 MLPs and 10 private releases; added paired group/fairness findings, figures and cumulative accounting; old artifacts unchanged |
 | Nov 30, plan clarification | User clarified that postponing ACSIncome/other work did not cancel it. Restored explicit unchecked ACSIncome pipeline/baselines/cross-task/intervention tasks, further Folktables/Adult options, clipping and score diagnostics, ten-seed follow-ups, broader LFR coverage and optional sensitivity checks. Only completed work is ticked; remaining dates are proposed windows. No new experiment ran. |
+| Nov 30, final evaluation, protocol `344492c` | User approved finishing held-out evaluation now. Froze/committed/pushed all selected source artifacts before test access. Evaluated 60 checkpoints/150 pipeline-seed outcomes on 60,528 test people with no fitting or new private releases. All counts/paired statistics passed; 1,268 old artifacts unchanged. Added final-test tables, three inspected figures and findings Section 9; deferred experiments remain unchecked. |
+
+### Final held-out evaluation record
+
+| Item | Completed setting/result |
+| --- | --- |
+| Protocol | `configs/final_test.json`; source hashes in `results/final_test/frozen_protocol.json`; committed/pushed before opening test outcomes |
+| Scope | Primary include_sensitive raw SGD/Poisson-unclipped/clipped/DP epsilon=1,4,8 with saved original/global/sex-EO/race-EO rules; LFR Az=0/10 with SGD/clipped/DP epsilon=1; five seeds |
+| Fixed choices | Original 60,528 test people; 87 inputs; saved final epochs; C=1; threshold=0.5; K=10/source=42; no training, refitting, calibration search or test-based selection |
+| Group rules | Fixed development-supported race codes 1,2,6,8,9; all nine races and 18 intersections audited; unsupported EO races retain original decisions; undefined rates stay missing; conditional denominators below 30 flagged |
+| EO metrics | Expected confusion counts; PPV/NPV ratios of expected counts; no hard threshold on EO decision probabilities |
+| Main accuracy | Raw SGD 77.08%, raw DP1 75.50%, sex-EO DP1 73.60%, race-EO DP1 72.97%, Az0/Az10 DP1 both 75.22% |
+| Main fairness | Raw DP1 -> sex EO: sex separation 6.05 -> 0.25 pp; raw DP1 -> race EO: race separation 26.21 -> 2.76 pp; raw DP1 -> Az10: sex independence 7.61 -> 1.22 pp, sex separation 6.05 -> 8.91 pp |
+| Accuracy-loss interpretation | Raw SGD-minus-DP1 1.58 +/- 0.67 pp; Az0 -0.014 +/- 0.028 pp; Az10 0.004 +/- 0.029 pp. Smaller extra loss accompanies a lower SGD baseline; mean absolute LFR DP accuracy is lower than raw |
+| Validation | 44 tests; 60 checkpoint reconstructions; 150 pipeline probabilities; 4,500 confusion matrices; 27,000 rate checks; 4,800 gaps; 78,975 paired statistics; 30,825 aggregate rows |
+| Preservation/accounting | All 1,268 older result/cache files unchanged; zero new private training releases, existing cumulative training bounds unchanged. Test metrics themselves are descriptive, not DP-protected |
+| Outputs | `results/final_test/aggregate/` has all per-seed/mean-SD/paired/group/dev-test summaries; `report_assets/` has three inspected PNGs; cache matrices, local hashes and individual predictions ignored |
+| Remaining scope | Secondary exclude_sensitive test comparison, ACSIncome, new C sweep, ten seeds and broader LFR remain deferred. Test outcomes are now seen; retain that history in later studies. Final report/Overleaf unchanged |
 
 Tracked history, including the original proposal, processing codebook, reports and V0 settings, is recoverable from `21d50cf` (for example `git show 21d50cf:V0/SETTINGS.txt`, or inspect that commit on GitHub). No history was rewritten. Eight ignored V0 checkpoints/prediction files, which Git cannot recover, were SHA-256 checked into the local backup `E:/UCSD/ece/285/output/privacy-fairness-local-backups/v0_ignored_2026-11-18.zip` before removing V0. Current data, 60-run results and checkpoints remain in place.
 
