@@ -9,6 +9,7 @@ import pandas as pd
 from src.baseline import ROOT
 from src.income_eo import evaluate_expected,fit_eo,rule_probabilities,validate_pmf
 from src.income_lfr import validate,quality_checks
+from src.income_final_evaluation import validate as validate_test,sources
 
 
 class IncomeFollowupTests(unittest.TestCase):
@@ -54,6 +55,19 @@ class IncomeFollowupTests(unittest.TestCase):
         self.assertFalse(all(checks.values()))
         self.assertFalse(checks['noncollapsed_decisions'])
         self.assertFalse(checks['control_gradient_tolerance'])
+
+    def test_test_grid_is_exactly_fifty_saved_models_and_no_training(self):
+        config=json.loads((ROOT/'configs/income_final_test.json').read_text())
+        validate_test(config)
+        records=list(sources(config))
+        self.assertEqual(len(records),50)
+        self.assertEqual(sum(4 if r['feature_policy']=='raw' else 1 for r in records),110)
+        self.assertTrue(all('income_' in r['folder'] for r in records))
+        self.assertFalse(any(r['method'] in ['dp_epsilon_4','dp_epsilon_8'] for r in records))
+        for key,value in [('test_evaluation_authorized',False),('training_authorized',True),
+                          ('expected_test_people',60528),('expected_checkpoints',60)]:
+            other=copy.deepcopy(config);other[key]=value
+            with self.assertRaises(ValueError):validate_test(other)
 
 
 if __name__=='__main__':unittest.main()

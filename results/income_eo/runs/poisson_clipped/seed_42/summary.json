@@ -1,0 +1,49 @@
+{
+  "completed": true,
+  "run_signature": "1b51cf79fb33cd952f3abf01d3809fbdeefb769093b7bd99f277f7a1eb1238a9",
+  "feature_policy": "include_sensitive",
+  "method": "poisson_clipped",
+  "model_seed": 42,
+  "variants": [
+    "original",
+    "global_threshold",
+    "eo_sex",
+    "eo_supported_race"
+  ],
+  "source_hashes": {
+    "summary.json": "66ce15c42a1625d2df7a77419350dc4d6e0e732ad34768bd48169280a4242022",
+    "model.pt": "6b0615f6749a99581fd58c00a0547e39fd67c0716f96a35361d9e840cb30a695",
+    "development_predictions.csv": "69c7950cf317f3ffd419134589bb6536219d13f18f43aa0689ae2074cbae99fd"
+  },
+  "signatures": {
+    "data_signature": "19ad4e34d726614f1412142352b7f8c7d87d6632f81051094dd625850922ba4e",
+    "feature_signature": "66974a0768e2b04ff7ac09e71e25fb3aacf243126ea1f8002df9c7004359fc8a",
+    "calibration_metadata_sha256": "5b74d1c86ed1f10af6af6b5618d150ff6405bbfb13129e5e800d0a97012fdf43",
+    "calibration_row_ids_sha256": "e82675a7ddec77b0d239a1b8bc1247ade4ced94d49c16048c27e9ceb6b9ee609",
+    "development_row_ids_sha256": "506dd56a40be7b26a1169fdcb6bdd0154a1006eeff07b21d8c6353e0bfefd3bf",
+    "reference_preprocessor_sha256": "2eb76cf68906f281c4238da2339b14dff77ae51f418d2c7073f7a8adf69129a3"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.0",
+    "fairlearn": "0.15.0"
+  },
+  "seconds": 0.603451200062409,
+  "base_model_epsilon": null,
+  "base_model_delta": null,
+  "new_training_executed": false,
+  "test_evaluated": false,
+  "new_private_training_releases": 0,
+  "calibration_fit_only": true,
+  "evaluation": "metrics of expected confusion counts",
+  "rules_support_checked": true,
+  "serialized_rules_checked_against_pmf": true,
+  "output_sha256": {
+    "metrics.csv": "c6d473e38f8adf5e0e3fb8b2faef18e7f155962aead17301bcc90cc0bde807fe",
+    "group_metrics.csv": "c39bb53691da16a505b880d663b983b3d5d855e4818d3b15522408bd603ef037",
+    "rules.json": "76c82c037e4b15b48e942014cefb6df57e64028e993d81c07178598f347ed2ec"
+  }
+}

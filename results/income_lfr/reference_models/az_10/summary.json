@@ -1,0 +1,60 @@
+{
+  "completed": true,
+  "run_signature": "2ee38011f226223fc1ee3baec2e76cf9107eab80aac89135040c1d56c83671c7",
+  "az": 10.0,
+  "k": 10,
+  "source_seed": 42,
+  "origin": {
+    "kind": "full_reference_Az0",
+    "source_parameters_sha256": "7080101eba7cad5fbae04b38bf0bb2b173d98abb45b7d02b2849b27a9e1cf7d3"
+  },
+  "initial_parameters_sha256": "82b6c97bedde72e07e48fe4c1d9a8b2b2998b9f374304b67973f3bce3ad64f00",
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "scipy": "1.18.0",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "sklearn": "1.9.0"
+  },
+  "reference_only": true,
+  "reference_people": 19622,
+  "original_true_Y_preserved": true,
+  "optimizer_success": true,
+  "optimizer_message": "CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH",
+  "iterations": 14,
+  "function_evaluations": 80,
+  "projected_gradient_inf": 0.002734794959381843,
+  "gradient_tolerance_met": false,
+  "iteration_cap_reached": false,
+  "function_cap_reached": false,
+  "initial_objective": 0.707759043366776,
+  "final_objective": 0.486819235943986,
+  "seconds": 32.766031599836424,
+  "code_sha256": {
+    "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+    "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "lfr_reference.py": "99dd366e9739627d5d00b78eba4eeec4a8c284298b38352e293f221cc33c1933",
+    "income_lfr.py": "4ef627bcdc82b0f30e627b6ab9a827eafee76428143ad3ee43633682a7d5ba2e",
+    "income_data.py": "5e2a1122e792f1a75ff4c051a5780911bd5c1a6ee2c3f189f064920fe293317d",
+    "income_training.py": "3d6e26fe5138fb95a61603c71d94b83f624e45df9331f33ec54b19905f582de6"
+  },
+  "output_sha256": {
+    "parameters.npz": "f262211396a882d7b735f13eadcac5f6a0fa18cccd0fceb3aedc8ddcb536ae48",
+    "metrics.csv": "a34382c337be7941b1b702907b41c51d5bfa6769493cc80fc2181ef3acfbe875",
+    "group_metrics.csv": "ff21cdb64ac5b765a55ed786125cb06f4dcec4b41269c67cd1b6b1b069431885",
+    "optimization_history.csv": "f4fe4014787a9a3e5d7717d18884460dcf431392c7669ee2cb29b65989acc179"
+  },
+  "quality_checks": {
+    "optimizer_success": true,
+    "no_optimizer_cap": true,
+    "noncollapsed_decisions": true,
+    "informative_scores": true,
+    "noncollapsed_features": true,
+    "auc_above_chance": true,
+    "bce_beats_constant": true
+  },
+  "quality_passed": true
+}

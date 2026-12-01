@@ -1,0 +1,110 @@
+{
+  "policies": {
+    "lfr_az0": {
+      "feature_policy": "lfr_az0",
+      "feature_signature": "21bdcbebbcaef3399c5ed43812b21b3e9a128f87b51381b8168e0a0b75a24e5e",
+      "data_signature": "19ad4e34d726614f1412142352b7f8c7d87d6632f81051094dd625850922ba4e",
+      "upstream_feature_signature": "66974a0768e2b04ff7ac09e71e25fb3aacf243126ea1f8002df9c7004359fc8a",
+      "encoded_dimension": 771,
+      "source_policy": "include_sensitive",
+      "public_parameters_sha256": "7080101eba7cad5fbae04b38bf0bb2b173d98abb45b7d02b2849b27a9e1cf7d3",
+      "original_data_identity": {
+        "task": "ACSIncome",
+        "target": "Y = 1 if PINCP > 50000, else 0",
+        "standard_filters": [
+          "AGEP > 16",
+          "PINCP > 100",
+          "WKHP > 0",
+          "PWGTP >= 1"
+        ],
+        "extra_age_restriction": [
+          17,
+          89
+        ],
+        "split_row_ids_sha256": {
+          "reference": "25786edac63e4ea7368d764832766d5010578568a430f403b466930772aa088c",
+          "train": "a6ea6344a70641d0ce4996aef9fe2c98348cff19bb63895052e57293f67e7aca",
+          "development": "506dd56a40be7b26a1169fdcb6bdd0154a1006eeff07b21d8c6353e0bfefd3bf",
+          "calibration": "e82675a7ddec77b0d239a1b8bc1247ade4ced94d49c16048c27e9ceb6b9ee609",
+          "test": "f1f7ef03e9e710d1313c00e73b1feb9aeec045b25086c6c80a21bd2a419ec643"
+        },
+        "person_roles_preserved_from_Employment": true
+      },
+      "preprocessing_fitted_on": "reference",
+      "lfr_fitted_on": "full_reference_only",
+      "target": "Y = 1 if PINCP > 50000, else 0",
+      "true_labels_preserved": true,
+      "code_sha256": {
+        "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+        "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+        "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+        "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+        "lfr_reference.py": "99dd366e9739627d5d00b78eba4eeec4a8c284298b38352e293f221cc33c1933",
+        "income_lfr.py": "4ef627bcdc82b0f30e627b6ab9a827eafee76428143ad3ee43633682a7d5ba2e",
+        "income_data.py": "5e2a1122e792f1a75ff4c051a5780911bd5c1a6ee2c3f189f064920fe293317d",
+        "income_training.py": "3d6e26fe5138fb95a61603c71d94b83f624e45df9331f33ec54b19905f582de6"
+      },
+      "n_train": 97789,
+      "n_development": 19594,
+      "calibration_or_test_loaded": false
+    },
+    "lfr_az10": {
+      "feature_policy": "lfr_az10",
+      "feature_signature": "17999cefd85436a8417bbfcce89a88893e77eb27f44ad564bc5e55a1168d2747",
+      "data_signature": "19ad4e34d726614f1412142352b7f8c7d87d6632f81051094dd625850922ba4e",
+      "upstream_feature_signature": "66974a0768e2b04ff7ac09e71e25fb3aacf243126ea1f8002df9c7004359fc8a",
+      "encoded_dimension": 771,
+      "source_policy": "include_sensitive",
+      "public_parameters_sha256": "f262211396a882d7b735f13eadcac5f6a0fa18cccd0fceb3aedc8ddcb536ae48",
+      "original_data_identity": {
+        "task": "ACSIncome",
+        "target": "Y = 1 if PINCP > 50000, else 0",
+        "standard_filters": [
+          "AGEP > 16",
+          "PINCP > 100",
+          "WKHP > 0",
+          "PWGTP >= 1"
+        ],
+        "extra_age_restriction": [
+          17,
+          89
+        ],
+        "split_row_ids_sha256": {
+          "reference": "25786edac63e4ea7368d764832766d5010578568a430f403b466930772aa088c",
+          "train": "a6ea6344a70641d0ce4996aef9fe2c98348cff19bb63895052e57293f67e7aca",
+          "development": "506dd56a40be7b26a1169fdcb6bdd0154a1006eeff07b21d8c6353e0bfefd3bf",
+          "calibration": "e82675a7ddec77b0d239a1b8bc1247ade4ced94d49c16048c27e9ceb6b9ee609",
+          "test": "f1f7ef03e9e710d1313c00e73b1feb9aeec045b25086c6c80a21bd2a419ec643"
+        },
+        "person_roles_preserved_from_Employment": true
+      },
+      "preprocessing_fitted_on": "reference",
+      "lfr_fitted_on": "full_reference_only",
+      "target": "Y = 1 if PINCP > 50000, else 0",
+      "true_labels_preserved": true,
+      "code_sha256": {
+        "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+        "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+        "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+        "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+        "lfr_reference.py": "99dd366e9739627d5d00b78eba4eeec4a8c284298b38352e293f221cc33c1933",
+        "income_lfr.py": "4ef627bcdc82b0f30e627b6ab9a827eafee76428143ad3ee43633682a7d5ba2e",
+        "income_data.py": "5e2a1122e792f1a75ff4c051a5780911bd5c1a6ee2c3f189f064920fe293317d",
+        "income_training.py": "3d6e26fe5138fb95a61603c71d94b83f624e45df9331f33ec54b19905f582de6"
+      },
+      "n_train": 97789,
+      "n_development": 19594,
+      "calibration_or_test_loaded": false
+    }
+  },
+  "reference_models_passed": true,
+  "reference_people": 19622,
+  "train_people": 97789,
+  "development_people": 19594,
+  "encoded_dimension": 771,
+  "original_Y_and_splits_preserved": true,
+  "new_scaling": false,
+  "calibration_or_test_used": false,
+  "approved_private_runs": 10,
+  "approved_total_MLP_runs": 30
+}
