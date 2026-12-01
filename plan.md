@@ -12,7 +12,7 @@ Updated November 30, 2026. Progress report deadline: November 18. Final deadline
 | --- | --- | --- |
 | 1. Data, repeated baselines and progress report | Nov 16-18 | Completed preparation/results; progress-report artifacts prepared |
 | 2. Employment fairness interventions | Nov 30 | EO and selected LFR comparisons completed |
-| 3. Clipping sensitivity and robustness | Nov30-Dec1 | Full five-seed clipping grid approved; preparation in progress |
+| 3. Clipping sensitivity and robustness | Nov30-Dec1 | Full five-seed clipping grid running; no test reopening |
 | 4. ACSIncome and cross-task checks | After clipping, Dec1-3 | Requested next; review task/preprocessing choices before preparation/training |
 | 5. Broader intervention/optional checks | After the core follow-ups, as time allows | Pending; retain in backlog if postponed |
 | 6. Freeze choices and evaluate final test | Nov30, moved forward from Dec3-4 | Selected evaluation/figures completed; final-report synthesis remains |
@@ -60,6 +60,7 @@ Completed LFR downstream coverage is **sex-targeted, epsilon1/C1 only**. Its pub
 This retains the instructor's encouragement to try more Folktables tasks. The user has now requested ACSIncome **after clipping**. Obtain/reuse the official raw data, then ask the team to define/approve the Income cohort, target, features, preprocessing and split/privacy assumptions before preparing task-specific data or starting Income training. This supersedes the earlier postponement; all unfinished extensions remain listed.
 
 - [ ] Define **ACSIncome** using the same state/year where applicable. Document its own target, cohort filters, inputs, missingness and sex/race/intersection support; do not automatically reuse Employment eligibility or labels.
+- [ ] After clipping, acquire/reuse the official CA2018 raw source and review the Income data proposal with the team before preparation. `configs/income.json` is a **draft**, and preparation/training flags remain false. Draft code has synthetic checks only; no Income cohort has been created.
 - [ ] Build a reproducible task-specific pipeline with its own saved splits, reference-fitted preprocessing and separate result paths; reserve its final test outcomes.
 - [ ] Run matched ACSIncome SGD, clipped/no-noise and DP baselines with five seeds, starting at epsilon1/C1 under reviewed settings.
 - [ ] Extend ACSIncome privacy-budget coverage to epsilon4/8 and selected clipping norms as planned, after reviewing runtime/privacy cost and initial results.
