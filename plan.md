@@ -1,6 +1,6 @@
 # Project plan
 
-Updated November 30, 2026. Progress report deadline: November 18. Final deadline: **December 7, 2026**.
+Updated December 1, 2026. Progress report deadline: November 18. Final deadline: **December 7, 2026**.
 
 **Tracking rule:** tick only completed work. Deferred work stays listed and unchecked; postponing an experiment does not remove it from the project. The remaining dates below are proposed work windows, not claims that experiments have run. Review settings with the team before starting another training stage.
 
@@ -80,10 +80,23 @@ A second task from the same state/year checks cross-task robustness; it does not
 ## Phase 5. Broader intervention coverage and optional sensitivity checks
 
 - [ ] Extend the selected Employment LFR downstream comparison to DP epsilon4/8, and selected C values if useful. Current LFR MLP results cover epsilon1/C1 only; EO/raw baseline coverage already includes epsilon1/4/8.
-- [ ] Revisit the originally listed supported binary race-targeted LFR comparison: define/review the race cohort and matched controls first. Current LFR targets sex and audits race; race-targeted LFR is not complete.
+- [ ] Complete race-targeted LFR after reviewing the two-group versus five-group definition and matched controls in the staged proposal below. Current completed LFR targets sex and audits race; race-targeted LFR is not complete.
 - [ ] Consider combined **LFR + EO** after the separate intervention comparisons; specify calibration/privacy assumptions and controls before running.
 - [ ] Consider additional split-seed or household-disjoint sensitivity studies in separate protocols. Household overlap has been audited; household-disjoint experiments have not run.
 - [ ] Retain the optional **ages18-64 cohort sensitivity**; keep its cohort/target interpretation separate from the unchanged primary ages17-89 Employment benchmark.
+
+### Race-targeted LFR: proposed staged follow-up, December 1
+
+The team requested race LFR for both Employment and Income. **Group definition and pilot size await review; no race-reference fit, private training or further test evaluation has started.** The current sex-targeted LFR studies remain complete and unchanged. This proposal adds an unchecked stage rather than replacing any deferred work.
+
+- [ ] Choose between the five supported original race groups (codes 1/2/6/8/9; recommended to match race EO) and the narrower White/Black two-group comparison. Keep all original race codes for auditing. A five-group objective is a documented extension of binary LFR, not the unchanged AIF360 method.
+- [ ] Freeze the chosen objective, reference-only split, source hashes, controls and failure rules before fitting. Proposed multi-group losses: reconstruction `Lx=(2/G)*sum_g MSE_g`, person-averaged prediction BCE `Ly`, and fairness `Lz=mean_{g<h,k}|mean(M_k|g)-mean(M_k|h)|`, with equal weight per group pair. For G=2 these recover the existing binary equations on the selected fitting groups. Fit these losses on the selected groups in reference data; retain the full original downstream populations and apply the fixed map pointwise to every group, including smaller groups outside the fairness objective. Preserve original true targets.
+- [ ] Run the approved public-only pilot size: proposed six fits = two datasets x weights {0,1,10} x source seed42, or 18 fits with source seeds {42,123,285}. Use K=10, Ax=0.01, Ay=1, an 80/20 original-reference split stratified by race/true label with split seed285, and the existing 2,000-iteration/10,000-evaluation optimizer limits. Warm-start weights 1 and 10 separately from the same matched weight-0 parameters. Do not infer which weight wins from downstream test results.
+- [ ] Verify independent objective/gradient calculations, the binary reduction, group/pair normalization, fixed pointwise transformations and source preservation. Report public fit/holdout accuracy/AUC/BCE, all group rates/fairness gaps, prototype memberships, score/feature/decision-collapse diagnostics, optimizer limits and projected-gradient status. Retain every attempted fit and stop for review after the public stage, including any failed/collapsed fits.
+- [ ] Review public results before approving full-reference refits or private MLP training. Race-balanced reconstruction changes the utility objective even at fairness weight0, so fit a matched race-study control; do not automatically reuse the sex-LFR weight0 control. Proposed later comparison: weight0 plus one reviewed positive weight per dataset, SGD/clipping-only/DP epsilon1, C=1 and existing five MLP seeds/settings, evaluated on development only. If selected, this would be 60 new MLPs including 20 private training releases across both datasets. It is not approved by this proposal.
+- [ ] Compare race-targeted LFR with its matched weight0 control, raw features and existing sex-LFR/race-EO results, using both protected attributes, five-race headline gaps, all original races/intersections, absolute group rates and paired mean/sample SD. Keep the two completed frozen test studies intact; any later additional test use requires its own frozen scope and explicit later-extension labeling.
+
+Public-reference race counts support the five-group proposal: Employment White/Black/Asian/Some Other/Two-or-More = 18,887/1,467/4,926/3,388/1,212; Income = 12,134/842/3,270/2,289/847. These counts were read from reference metadata only. The original two-group objective and utility scaling were checked against the [AIF360 helper](https://github.com/Trusted-AI/AIF360/blob/master/aif360/algorithms/preprocessing/lfr_helpers/helpers.py); its [LFR implementation](https://github.com/Trusted-AI/AIF360/blob/master/aif360/algorithms/preprocessing/lfr.py) supports one protected value on each side. The proposed mean-pairwise extension is our experimental choice and needs the team decision above.
 
 These are retained extensions, not automatically approved new grids. Decide their priority against ACSIncome, clipping sensitivity and the reporting deadline.
 
