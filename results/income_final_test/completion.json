@@ -1,0 +1,40 @@
+{
+  "test_evaluated": true,
+  "test_people": 39144,
+  "checkpoints": 50,
+  "pipeline_seed_results": 110,
+  "pipeline_settings": 22,
+  "seeds": [
+    42,
+    123,
+    285,
+    2026,
+    2027
+  ],
+  "new_training_runs": 0,
+  "new_private_training_releases": 0,
+  "calibration_rules_refitted": false,
+  "thresholds_tuned_on_test": false,
+  "source_protocol_sha256": "ce9606e0926e46019b1d49c674b84088661cc9cd418995f1779126caa232df35",
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "torch": "2.13.0+cpu"
+  },
+  "training_privacy_composition_unchanged": {
+    "new_private_attempts": 10,
+    "new_completed_private_models": 10,
+    "new_basic_composition_epsilon": 10.00020998153662,
+    "new_basic_composition_delta": 1.0226099049995399e-05,
+    "with_all_prior_training_epsilon": 182.95974194322702,
+    "with_all_prior_training_delta": 5.366851680126854e-05,
+    "prior_private_models": 63,
+    "includes_all_reserved_or_failed_attempts": true,
+    "whole_repository_private": false,
+    "public_auxiliary_assumption": true,
+    "private_rng_exported": false,
+    "note": "Conservative basic composition of model-training bounds; public LFR/EO add no private releases. Nonprivate models/audits are not DP releases."
+  },
+  "scope": "Primary include_sensitive Income, existing C1 methods, sex LFR epsilon1 only; deferred grids remain deferred"
+}

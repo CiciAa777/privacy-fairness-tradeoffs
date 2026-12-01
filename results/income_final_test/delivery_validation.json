@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "compact_pipeline_rows": 22,
+  "compact_group_rows": 638,
+  "cross_task_test_rows": 12,
+  "all_group_base_rates_preserved": true,
+  "all_29_audit_groups_per_pipeline": true,
+  "inspected_figures": 7,
+  "figure_sha256": {
+    "results/income_eo/report_assets/eo_accuracy_separation.png": "cfcd28f612aaf15331bfbd0d622536f61d1628e2918b45230d0f02ea11bdca89",
+    "results/income_eo/report_assets/eo_group_outcomes.png": "8a8e2f97b638fe70776933c11ebe72a57e90a0e3e5324c68896735bea41dcef2",
+    "results/income_lfr/report_assets/accuracy_and_privacy_cost.png": "949b2a4c992af6d24f549f9d5c70c802dc8195eb87a899c2b752749b59bcc310",
+    "results/income_lfr/report_assets/dp_fairness_gaps.png": "99b4a7ed564a9621c8b812a9782e7b5287856779278f79582f7c4e884579ea71",
+    "results/income_final_test/report_assets/test_accuracy.png": "f262fc2a466dd13bf7b107e805e1381b9421884051c2f99c40063f7734cc86a0",
+    "results/income_final_test/report_assets/test_fairness_gaps.png": "3732581d10bbc98e65dc987d44d07d01dcd87e27659752f896d2f4f1fe64779c",
+    "results/income_final_test/report_assets/test_race_outcomes.png": "45b7aa9b081d18a7a5e308805a73477804ae15a21e663365de68e8d64d908193"
+  },
+  "all_four_note_links_checked": true,
+  "private_training_attempts_added_by_test": 0
+}

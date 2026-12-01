@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "all_settings_reported": true,
+  "uncertainty": "Mean and sample SD ddof1 across five matched MLP seeds on one fixed test split; not confidence intervals",
+  "rates": "Fractions in seed/long aggregate tables; report_summary converts to percent/pp",
+  "difference_sign": "Target minus reference, pp; accuracy_loss_pp reverses the accuracy difference",
+  "race_scope": "RAC1P_n500 retains fixed development-selected codes1,2,6,8,9; not reselected on test",
+  "descriptive_test_metrics_not_DP": true,
+  "saved_models_not_refitted": true
+}

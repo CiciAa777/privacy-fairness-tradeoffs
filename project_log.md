@@ -2,7 +2,7 @@
 
 Updated November 30, 2026. This is the single record of data processing, experimental settings, decisions and completed work. Read [findings.md](findings.md) for results and [plan.md](plan.md) for next steps.
 
-**November 30 outcome:** Employment EO/LFR, held-out results and clipping sensitivity are complete. Income's approved pipeline and all 20 initial baseline models are also complete: 195,599 people, 771 reference-fitted inputs, four methods over five seeds. Development accuracy is 82.30% for SGD, 79.29% for clipping-only and 79.32% for DP at target epsilon=1/C=1. Income uses its own >$50,000 personal-income target, ages 17-89 and the approved work-hours/income filters. Income EO/LFR, its final test and other unfinished extensions remain on the plan. Findings Section 11 contains the new group comparisons.
+**November 30 outcome:** Employment EO/LFR, held-out results and clipping sensitivity are complete. Income's pipeline, 20 baselines, 40 EO fits, public LFR transforms, 30 downstream MLPs and frozen held-out evaluation are also complete and verified. Income test: 39,144 people, 50 checkpoints and 110 pipeline-seed outcomes, with original >$50,000 income labels/roles preserved. Sex EO improves separation with a modest accuracy cost; race EO has a larger cost; sex LFR improves independence with lower absolute DP accuracy. Findings Section 12 contains the tables, group interpretations and seven inspected figures. All unfinished extensions/final reporting remain on the plan; Overleaf files are unchanged.
 
 ## 1. Data and processing rules
 
@@ -78,7 +78,7 @@ Only ESP and GCL have blanks after cohort filtering. Other raw missingness occur
 | Calibration, 10% | 30,264 | Later EO decision rules |
 | Test, 20% | 60,528 | Final evaluation after choices are frozen |
 
-Do not regenerate prepared splits over existing study data. Household overlap exists under these fixed person-level splits; audit it without silently changing the cohort. The selected Employment test comparison was completed November 30; Income's separate test remains reserved.
+Do not regenerate prepared splits over existing study data. Household overlap exists under these fixed person-level splits; audit it without silently changing the cohort. The selected Employment and Income test comparisons were completed November 30 after their separate protocol freezes.
 
 ## 2. Completed experiments and exact settings
 
@@ -243,7 +243,7 @@ DP claims apply per model to individual training records conditional on fixed pu
 
 The old three private pilot releases had basic-composition epsilon 12.99822154032934 and delta 1.9825535289452814e-6. Their cost does not disappear when old files are deleted. [historical_pilot_reference.json](configs/historical_pilot_reference.json) preserves the bounds and the seed 285 exclusion-baseline accuracy needed by active checks. Current aggregate composition includes separate v2-only and joint historical bounds.
 
-EO, all public LFR studies, the 30-model downstream grid, selected Employment held-out evaluation, 30-model clipping sweep and 20 Income baselines are complete. The [latest training composition](results/income_baselines/aggregate/privacy_composition.json) adds five Income private models to all prior costs: epsilon=172.9595319616904/delta=4.3442417751273144e-5, covering 63 private models. Overlapping-person costs are conservatively composed; reused models are not charged again. Public LFR fitting and final-test inference add zero private training releases. Income EO/LFR and test evaluation, ten seeds and broader coverage remain pending. Fitting LFR on private training records without DP would invalidate the fixed-public-preprocessing interpretation.
+Employment and Income EO/LFR, selected held-out evaluations, the Employment clipping sweep and Income baselines are complete. The [latest training composition](results/income_lfr/aggregate/privacy_composition.json) adds ten Income LFR private models to all prior costs: epsilon=182.95974194322702/delta=5.366851680126854e-5, covering 73 private models. Overlapping-person costs are conservatively composed; reused models are not charged again. Public LFR fitting, EO and final-test inference add zero private training releases. Ten seeds and broader coverage remain pending. Fitting LFR on private training records without DP would invalidate the fixed-public-preprocessing interpretation.
 
 ## 5. Decisions and changes
 
@@ -261,6 +261,21 @@ Both full-reference LFR fits passed their prespecified gates on 19,622 reference
 
 The audit reproduced 30 checkpoints, four transformed matrices, 870 group confusion matrices, 5,220 rates, ten accountants, 8,343 aggregate rows and 21,870 paired statistics; all 1,820 older artifacts are unchanged. A resume check skipped all 30 fits, preserved all 210 run files and added no private attempt. New basic composition is epsilon=10.00020998153662/delta=1.0226099049995399e-5; including prior costs gives epsilon=182.95974194322702/delta=5.366851680126854e-5 across 73 private models. All 60 tests pass. Before Income test outcome access, the full 50-checkpoint/110-outcome scope was frozen and all 2,217 older artifacts snapshotted. No new fitting/selection/private training release is authorized by test evaluation. Record: `results/income_final_test/frozen_protocol.json`.
 
+**Income held-out completion:** protocol/results were committed and pushed at `4c3f429` before test access. All 50 saved checkpoints/110 declared pipeline-seed outcomes were evaluated on 39,144 original test people. Test labels/eligibility were independently checked against raw PINCP and declared filters; all three matrices were reconstructed with the frozen encoder/public transforms. No fitting, threshold search, LFR update or test-based selection occurred.
+
+| Test result | Five-seed finding |
+| --- | --- |
+| Raw SGD / clipped / DP accuracy | 82.31 +/- 0.08% / 79.37 +/- 0.03% / 79.38 +/- 0.05%; paired SGD-minus-DP loss 2.93 +/- 0.06 pp |
+| Sex EO | Accuracy 78.96 +/- 0.10%; sex separation 9.03 -> 0.23 pp; paired accuracy cost 0.42 +/- 0.09 pp; race separation rises |
+| Race EO | Accuracy 74.26 +/- 0.14%; race separation 52.62 -> 5.30 pp; paired cost 5.12 +/- 0.12 pp |
+| Sex LFR | Accuracy 77.24 +/- 0.02%; sex independence 15.57 -> 0.64 pp; sex separation 8.64 pp; sex binary sufficiency worsens to 13.25 pp |
+| Representation control | DP accuracy 78.53 +/- 0.01%; extra SGD-minus-DP loss 0.005 +/- 0.025 pp versus LFR's 0.046 +/- 0.050 pp. Lower extra loss accompanies lower nonprivate utility |
+| Specific group changes under race EO | Asian-alone TPR/FPR 81.59/26.81 -> 64.22/19.15%; Some Other Race-alone 28.97/3.68 -> 62.92/18.20%. Both lose accuracy; original race groups and base rates retained |
+| Independent audit | 50 checkpoints; 110 pipeline probabilities; 3,300 confusion matrices; 19,800 rates; 3,520 gaps; 58,480 paired statistics; 23,264 aggregate rows; all 2,217 old artifacts unchanged |
+| Outputs/accounting | Complete per-seed/mean-SD/paired/group/base-rate/dev-test tables and three inspected test figures, plus a cross-task held-out table. No new private training release; latest 73-model composition unchanged |
+
+Both test sets are now evaluated. Preserve their frozen histories and keep future choices independent of test outcomes. Both stages use one split, five MLP seeds and a fixed public LFR source; sample SD does not cover population or LFR-source uncertainty. Broader Income epsilon/C grids, ten seeds, other datasets and optional sensitivities remain unchecked in the plan. Only the four existing narrative notes were updated; no new Markdown logs or Overleaf changes were made.
+
 **Income approval and preparation, November 30:** the user accepted the recommended cohort: standard Income filters (AGEP>16, PINCP>100, WKHP>0, PWGTP>=1) plus ages 17-89. Target remains PINCP>$50,000; ESR is supplementary metadata for the shared runner and is not the target or an input. All 10 official predictors are retained, including sex/race. Scale age/hours and one-hot the other eight columns using reference data only; training/metrics are unweighted. Every overlapping person's original Employment role is preserved.
 
 | Prepared Income item | Verified result |
@@ -276,7 +291,7 @@ The audit reproduced 30 checkpoints, four transformed matrices, 870 group confus
 | Approved models | Five seeds42/123/285/2026/2027 x SGD/Poisson-unclipped/clipped-no-noise/DP epsilon1 =20 models,5 private releases. Existing64/32 ReLU network,20 epochs,lr0.05,momentum0,batch512,threshold0.5, C1; development only |
 | Per-DP bound, planned and verified | Achieved epsilon=1.000020998153662 at delta=1.0226099049995398e-6; sigma=1.654052734375; sample rate=1/191; 3,820 steps; expected gradient normalizer=511. Epsilon target=1, calibration tolerance=0.001 |
 
-The age cap intentionally differs from the unmodified ACSIncome benchmark; task filters/target are otherwise retained. Sparse encoded matrices/metadata and the encoder are local under `data/income/processed/`; public audit tables are in `results/income/data_audit/`. [Column meanings/values](results/income/data_audit/column_summary.csv), [all observed code counts](results/income/data_audit/visible_value_counts.csv), [missingness](results/income/data_audit/missingness.csv), [visible group/intersection support](results/income/data_audit/) and [validation](results/income/data_audit/validation.json) provide the processing record. The test outcomes are reserved. A fresh Income-sized privacy plan replaces the Employment calibration; prior model-release costs stay in cumulative composition.
+The age cap intentionally differs from the unmodified ACSIncome benchmark; task filters/target are otherwise retained. Sparse encoded matrices/metadata and the encoder are local under `data/income/processed/`; public audit tables are in `results/income/data_audit/`. [Column meanings/values](results/income/data_audit/column_summary.csv), [all observed code counts](results/income/data_audit/visible_value_counts.csv), [missingness](results/income/data_audit/missingness.csv), [visible group/intersection support](results/income/data_audit/) and [validation](results/income/data_audit/validation.json) provide the processing record. Test outcomes were reserved at this preparation checkpoint, preceding the frozen evaluation above. Income uses its own sample-size-dependent privacy calibration, with prior model-release costs retained in composition.
 
 ![Income missingness before and after the approved task filters](results/income/data_audit/missingness.png)
 
@@ -284,7 +299,7 @@ The sequential population counts are 378,817 raw -> 302,640 after Employment's a
 
 ### Income baseline completion, November 30
 
-The full approved grid finished after the preparation audit and pretraining protocol checkpoint `09354ef`. All frozen source/config/data fingerprints match. Two independent workers used four CPU threads each and disjoint seed lists. No additional real-data smoke fit, interrupted private attempt or retry occurred. Evaluation uses development only; all 39,144 Income test people remain reserved.
+The full approved baseline grid finished after the preparation audit and pretraining protocol checkpoint `09354ef`. All frozen source/config/data fingerprints match. Two independent workers used four CPU threads each and disjoint seed lists. No additional real-data smoke fit, interrupted private attempt or retry occurred. This baseline stage used development only; test outcomes were reserved until the later freeze/evaluation above.
 
 | Completed item | Record |
 | --- | --- |
@@ -302,7 +317,7 @@ The full approved grid finished after the preparation audit and pretraining prot
 
 All five new private attempts completed at their planned bounds. New basic composition is epsilon=5.00010499076831/delta=5.1130495249976994e-6; with 58 prior private models, cumulative conservative training composition is epsilon=172.9595319616904/delta=4.3442417751273144e-5. Shared people retain public/private roles across tasks, and overlapping training costs compose. Fresh private sampling/noise entropy stays unpublished; checkpoints contain no private RNG state. Data, encoders, model weights and row-level predictions remain Git-ignored. Nonprivate controls/descriptive audits are outside an end-to-end DP claim.
 
-The existing 55-test suite passed before this grid, followed by the real-data audits above. Four PNGs display accuracy, all fairness gaps, group changes and cross-task results. [Core validation](results/income_baselines/validation.json), [delivery validation](results/income_baselines/delivery_validation.json), [absolute group rates](results/income_baselines/report_assets/absolute_group_rates.csv) and [privacy composition](results/income_baselines/aggregate/privacy_composition.json) accompany the single [findings note](findings.md#11-five-seed-income-baselines-completed-november-30). Git attributes preserve Income audit, journal and table bytes across platforms so recorded SHA-256 hashes remain valid; no working data or experimental outcome changed. Final-report/Overleaf artifacts remain unchanged. Income EO/LFR, additional C/epsilon settings, ten seeds and Income test evaluation require a later reviewed stage.
+The existing 55-test suite passed before this grid, followed by the real-data audits above. Four PNGs display accuracy, all fairness gaps, group changes and cross-task results. [Core validation](results/income_baselines/validation.json), [delivery validation](results/income_baselines/delivery_validation.json), [absolute group rates](results/income_baselines/report_assets/absolute_group_rates.csv) and [privacy composition](results/income_baselines/aggregate/privacy_composition.json) accompany the single [findings note](findings.md#11-five-seed-income-baselines-completed-november-30). Git attributes preserve Income audit, journal and table bytes across platforms so recorded SHA-256 hashes remain valid; no working data or experimental outcome changed. Final-report/Overleaf artifacts remain unchanged. This baseline preceded the approved Income EO/LFR/test follow-up recorded above; additional C/epsilon settings and ten seeds remain pending.
 
 **Historical planning checkpoints below:** the earlier Income approval gates describe the state before the approved preparation/grid above. Their pending wording is retained as decision history and has been superseded by the completed stage.
 
@@ -348,6 +363,7 @@ Three additional synthetic checks cover training approval, Income-size-dependent
 | Nov 30, Income readiness/partial approval | Verified the cached CA2018 source. Team approved reference-only preprocessing, shared person roles and the 20-model initial grid. Cohort clarification remains pending; no Income cohort/model created. Other pending plan items were retained. |
 | Nov 30, Income approval and protocol `09354ef` | User accepted standard Income filters plus ages 17-89. Prepared/audited 195,599 people and 771 reference-fitted inputs while preserving shared person roles; froze and pushed protocol before training. |
 | Nov 30, Income baseline completion | Completed and independently verified all 20 models/five private attempts; added paired group/rate/fairness/cross-task tables, four inspected figures and findings Section 11. All 1,651 older artifacts unchanged; Income test remains reserved. Broader grids/interventions and all other unfinished plan items retained. |
+| Nov 30, Income follow-up, protocols `c52e060` / `4c3f429` | Completed 40 EO fits, two gated public transforms, 30 MLPs/10 private attempts and frozen held-out evaluation of 50 checkpoints/110 outcomes. All audits passed; 2,217 pretest artifacts unchanged; seven figures inspected. Added Income results and cross-task test comparison without changing either original cohort or the final-report/Overleaf files. |
 
 ### Final held-out evaluation record
 
@@ -364,7 +380,7 @@ Three additional synthetic checks cover training approval, Income-size-dependent
 | Validation | 44 tests; 60 checkpoint reconstructions; 150 pipeline probabilities; 4,500 confusion matrices; 27,000 rate checks; 4,800 gaps; 78,975 paired statistics; 30,825 aggregate rows |
 | Preservation/accounting | All 1,268 older result/cache files unchanged; zero new private training releases, existing cumulative training bounds unchanged. Test metrics themselves are descriptive, not DP-protected |
 | Outputs | `results/final_test/aggregate/` has all per-seed/mean-SD/paired/group/dev-test summaries; `report_assets/` has three inspected PNGs; cache matrices, local hashes and individual predictions ignored |
-| Remaining scope at this test checkpoint | Secondary exclude_sensitive test comparison, ACSIncome, new C sweep, ten seeds and broader LFR were pending then. The subsequent C sweep and initial Income baselines are now complete; Income EO/LFR/test, ten seeds and broader coverage remain pending. Employment test outcomes are seen; retain that history. Final report/Overleaf unchanged |
+| Remaining scope at this Employment test checkpoint | Secondary exclude_sensitive test comparison, ACSIncome, new C sweep, ten seeds and broader LFR were pending then. Subsequent Employment clipping and selected Income baseline/EO/LFR/test studies are now complete; ten seeds and broader coverage remain pending. Both tests are seen; retain their separate frozen histories. Final report/Overleaf unchanged |
 
 Tracked history, including the original proposal, processing codebook, reports and V0 settings, is recoverable from `21d50cf` (for example `git show 21d50cf:V0/SETTINGS.txt`, or inspect that commit on GitHub). No history was rewritten. Eight ignored V0 checkpoints/prediction files, which Git cannot recover, were SHA-256 checked into the local backup `E:/UCSD/ece/285/output/privacy-fairness-local-backups/v0_ignored_2026-11-18.zip` before removing V0. Current data, 60-run results and checkpoints remain in place.
 

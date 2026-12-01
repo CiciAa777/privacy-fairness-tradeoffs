@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Employment's held-out comparison, clipping sweep and the first 20 Income baselines are complete.** On Income development data, SGD accuracy is 82.30%, clipping-only 79.29% and DP-SGD 79.32% at target epsilon=1/C=1. Race separation increases from 32.81 to 49.04 pp. Read the [Income findings](findings.md#11-five-seed-income-baselines-completed-november-30), [Employment clipping findings](findings.md#10-clipping-norm-sensitivity-completed-november-30) and [frozen Employment test findings](findings.md#9-held-out-test-results-completed-november-30). Income's test set stays reserved. Other unfinished work remains in [plan.md](plan.md).
+A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Employment and Income baselines, selected EO/LFR comparisons and frozen held-out evaluations are complete; Employment clipping sensitivity is also complete.** Income test accuracy is 79.38% for raw DP, 78.96% for sex EO, 74.26% for race EO and 77.24% for sex LFR at target epsilon=1/C=1. EO improves its target separation; LFR improves sex independence, with accuracy and other fairness costs. Read the [Income intervention/test findings](findings.md#12-income-fairness-interventions-and-held-out-evaluation), [Employment clipping findings](findings.md#10-clipping-norm-sensitivity-completed-november-30) and [Employment test findings](findings.md#9-held-out-test-results-completed-november-30). Both selected test studies are now evaluated. Unfinished extensions remain in [plan.md](plan.md).
 
 Read only these four notes:
 
@@ -28,8 +28,8 @@ Read only these four notes:
 | `results/income/` | Source checks, approved cohort/feature definitions, missingness/support tables and independent data audit |
 | `results/income_baselines/` | Completed five-seed baseline records, paired/group/cross-task tables, privacy ledger and figures; local models/predictions remain ignored |
 | `results/income_eo/` | Completed 40 EO fits, 20 threshold controls and expected-count development comparisons |
-| `results/income_lfr/` | Both public transforms passed quality gates; approved 30-model downstream grid in progress |
-| `results/income_final_test/` | Reserved destination for the approved 50-checkpoint/110-outcome evaluation after a separate pretest freeze |
+| `results/income_lfr/` | Both public transforms and all 30 downstream MLPs verified; paired/group tables, privacy accounting and figures |
+| `results/income_final_test/` | Completed frozen 50-checkpoint/110-outcome evaluation, absolute group/base-rate tables, audit and three figures |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -150,7 +150,7 @@ The supplementary `scripts/diagnose_reference_clipping.py` uses only public-refe
 
 The team approved standard Income eligibility plus Employment ages 17-89: personal income >$100, usual weekly hours >0, PWGTP>=1. The target is personal income >$50,000. All 10 official predictors are retained, including sex/race. The cohort has 195,599 people; reference-only scaling/one-hot encoding produces 771 inputs, with no remaining predictor missingness. Shared people keep their original Employment split roles. The age cap is an explicit change from the unmodified Folktables Income task.
 
-The initial grid is complete: 20 models/five private releases, using SGD/Poisson-unclipped/clipped-no-noise/DP epsilon=1 across seeds 42/123/285/2026/2027, with the 771 -> 64 -> 32 -> 1 MLP, 20 epochs, learning rate 0.05, batch 512, threshold 0.5 and C=1. Evaluation uses 19,594 development people. Income test outcomes remain reserved; broader epsilon/C coverage and Income-specific EO/LFR follow baseline review. Protocol checkpoint: `09354ef`, committed/pushed before training.
+The initial grid is complete: 20 models/five private releases, using SGD/Poisson-unclipped/clipped-no-noise/DP epsilon=1 across seeds 42/123/285/2026/2027, with the 771 -> 64 -> 32 -> 1 MLP, 20 epochs, learning rate 0.05, batch 512, threshold 0.5 and C=1. Initial evaluation uses 19,594 development people. Subsequent Income EO/LFR and frozen test evaluation are completed below; broader epsilon/C coverage remains pending. Protocol checkpoint: `09354ef`, committed/pushed before training.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/prepare_income.py
@@ -165,11 +165,11 @@ Frozen matching models are skipped and interrupted private attempts block silent
 
 All 20 checkpoints, 580 group confusion matrices, five accountants and paired statistics passed the [independent audit](results/income_baselines/validation.json); 1,651 older artifacts remain unchanged. The [compact summary](results/income_baselines/aggregate/report_summary.csv), [absolute group rates](results/income_baselines/report_assets/absolute_group_rates.csv), [paired differences](results/income_baselines/aggregate/paired_changes_mean_std.csv), [cross-task comparison](results/income_baselines/report_assets/income_cross_task.png) and [four inspected figures](results/income_baselines/report_assets/) are readable from a fresh clone. Raw long-table rates are fractions; compact rates are percentages and gaps/differences are pp. Means/sample SD cover five training seeds on one fixed split, not confidence intervals.
 
-Each Income private model achieved epsilon=1.000021 (target 1; calibration tolerance 0.001), delta=1.02261e-6, using its own sample-size-dependent schedule. The [privacy composition](results/income_baselines/aggregate/privacy_composition.json) includes all five new attempts and prior overlapping-person costs; this is not an end-to-end DP claim for the repository. Income EO/LFR and final-test evaluation have not run.
+Each Income private model achieved epsilon=1.000021 (target 1; calibration tolerance 0.001), delta=1.02261e-6, using its own sample-size-dependent schedule. The [baseline-stage composition](results/income_baselines/aggregate/privacy_composition.json) includes its five attempts and prior costs; the [latest composition](results/income_lfr/aggregate/privacy_composition.json) also includes ten subsequent LFR private models. This is not an end-to-end DP claim for the repository.
 
-## Approved Income EO/LFR and final-test follow-up
+## Completed Income EO/LFR and final-test follow-up
 
-Protocol checkpoint `c52e060` was pushed before fitting. Income EO is complete and verified; both full-reference LFR transforms passed their quality gates. The approved 30 downstream MLPs are in progress. These adapters retain all baseline source/data/results and the original income labels/person roles. Configurations are `configs/income_eo.json`, `configs/income_lfr.json` and `configs/income_final_test.json`.
+Protocol checkpoint `c52e060` was pushed before fitting. Income's 40 EO fits/20 global controls, both public LFR transforms, all 30 downstream MLPs and frozen final-test evaluation are complete and independently verified. These adapters retain all baseline source/data/results and the original income labels/person roles. Configurations are `configs/income_eo.json`, `configs/income_lfr.json` and `configs/income_final_test.json`.
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/run_income_eo.py --stage summarize
@@ -177,11 +177,16 @@ Protocol checkpoint `c52e060` was pushed before fitting. Income EO is complete a
 .\.venv\Scripts\python.exe scripts/run_income_lfr.py --stage summarize
 .\.venv\Scripts\python.exe scripts/run_income_lfr.py --stage verify
 .\.venv\Scripts\python.exe scripts/build_income_lfr_assets.py
+.\.venv\Scripts\python.exe scripts/run_income_final_test.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_income_final_test.py --stage verify
+.\.venv\Scripts\python.exe scripts/build_income_final_assets.py
 ```
 
-EO fits only the calibration set. LFR fits only the reference set with K=10, source seed 42, weights 0/10 and a warm start, then uses unchanged SGD/clipping-only/DP training settings over five seeds. Its reconstructed inputs retain all 771 columns with no new scaling. The public quality gates have passed; any failed private attempt blocks silent retraining. Completed models are skipped. Do not start a duplicate training worker. Private matrices/checkpoints/predictions remain ignored.
+EO fits only the calibration set. LFR fits only the reference set with K=10, source seed 42, weights 0/10 and a warm start, then uses unchanged SGD/clipping-only/DP settings over five seeds. Reconstructed inputs retain all 771 columns with no new scaling. Both public gates passed. All ten private attempts completed without retries; the resume check skips all 30 models and preserves all 210 run files. Private matrices/checkpoints/predictions remain ignored; training/verification need those local files. Published tables/figures are readable from a fresh clone.
 
-After all downstream runs and audits complete, `scripts/run_income_final_test.py --stage freeze` records all 50 selected checkpoints and saved rules before Income test access. Commit/push that record before `--stage run`; then `--stage summarize`, `--stage verify` and `scripts/build_income_final_assets.py` produce held-out comparisons. This inference-only stage has no fitting path; source mismatch is rejected. No combined LFR+EO, new C values or epsilon4/8 are included in this stage.
+The separate test freeze was committed/pushed at **`4c3f429` before opening Income test outcomes**. All 50 checkpoints/110 pipeline-seed outcomes were evaluated on 39,144 people with no fitting or new private release. The [test audit](results/income_final_test/validation.json) passed and all 2,217 older artifacts are unchanged. The completed run stage skips matching inference; source mismatch is rejected. No combined LFR+EO, new C values or epsilon4/8 are included.
+
+Start with the [compact test summary](results/income_final_test/aggregate/report_summary.csv), [absolute group rates/base rates](results/income_final_test/aggregate/group_report_summary.csv), [paired changes](results/income_final_test/aggregate/paired_changes_mean_std.csv), [cross-task held-out table](results/income_final_test/report_assets/cross_task_test_comparison.csv) and [three test figures](results/income_final_test/report_assets/). Development results remain separate in the [EO](results/income_eo/aggregate/) and [LFR](results/income_lfr/aggregate/) folders. Seven EO/LFR/test figures were inspected. Both test sets are now evaluated; preserve their frozen histories. Latest conservative training composition, including all 73 private models, is epsilon=182.9597419432/delta=5.3668516801e-5 under the documented public-auxiliary assumptions.
 
 ## Overleaf workflow
 

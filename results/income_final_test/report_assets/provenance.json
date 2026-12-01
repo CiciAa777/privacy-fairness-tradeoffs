@@ -1,0 +1,33 @@
+{
+  "split": "final_test",
+  "builder_sha256": "37720fe448fb64d977a85f8b4db46cc2444f910384d191a5a7002931573e6acb",
+  "source_tables": {
+    "development_seed_metrics.csv": "08b31f15a43d28be04dab077d646743e7fccad914e18929f07af7ede4e547e2d",
+    "group_metrics_mean_std.csv": "67c40b7e7ed5c7971558749ded176753708f322556a92c37a98906ebbf4b1f56",
+    "group_paired_changes_mean_std.csv": "f433c556e6e70ef3fec295d6902b8c25f7aeba427b90c6fc340d218f857df3a9",
+    "group_paired_changes_seed.csv": "395881c0784c131938168ef68626cbf9879df04ec97858d8feb35139f607d2bc",
+    "group_privacy_loss_changes_mean_std.csv": "82e01b4046559d885d3ab736f0039cc62a28bbe393f049c8c989b932be69fd8e",
+    "group_privacy_loss_changes_seed.csv": "11b685d8e7ddd54817f0c331eb4acc2e6587dbbbd4162a26083587e82fcd6f91",
+    "group_report_summary.csv": "82782fc373dda8052cadeee752ac578be74a846769ebd7b031f53783a10ba6d1",
+    "group_seed_metrics.csv": "1d78920b2e825e8fc3a891e87c46bef73db5fcd64b08f9f5442dd9f592f73696",
+    "metrics_mean_std.csv": "a056938750a7e8d0828a90fde94d2adfaeefd4a5e10a620f218192d66bd1a429",
+    "paired_changes_mean_std.csv": "8dfbc8a7bddc2061256dc474829223d8d267b1b3994848090caab0c10ada5273",
+    "paired_changes_seed.csv": "c2fb60a0c586399346099c036dac47a77c2080e23a74c53dfd15d62d4802d6c6",
+    "privacy_loss_changes_mean_std.csv": "b8468c20b126545c0c76e2c60dc781eba95bfe4971444609deaad9ac0f956432",
+    "privacy_loss_changes_seed.csv": "6329cd0563864d747bcc5c2f408943aaba1680d39bc3d478f4d1b8c92b859e22",
+    "report_summary.csv": "f6860233cb8f383e9f1f49c8f56e7428e3ff6efa790675d5afaaf519a0df5cf9",
+    "seed_metrics.csv": "26b21918391490c4ade3576ccb1adad267ca737499033d5e2828bdb482cc4b6e",
+    "test_minus_development_mean_std.csv": "51fa20069cd5b903bf448819d7539b860ebaba34f83f512d0c67a5a6a53c8128",
+    "test_minus_development_seed.csv": "be10e1bbfdfd954eda6d39a4eed10ed0e9609040dbadf7f73ed5fcb6e6d9f553"
+  },
+  "cross_task_Employment_source_sha256": "fe00509cd466f5f65e970862b97884f2d6d08dc3a3049c173f3493f06ff4e176",
+  "cross_task_note": "Different cohorts, labels and input widths; descriptive cross-task robustness only",
+  "report_tables": {
+    "cross_task_test_comparison.csv": "93242668e47419a14dfdc3886b970fe45759ecc95e784cb865b7646ab31d03bf"
+  },
+  "figures": {
+    "test_accuracy.png": "f262fc2a466dd13bf7b107e805e1381b9421884051c2f99c40063f7734cc86a0",
+    "test_fairness_gaps.png": "3732581d10bbc98e65dc987d44d07d01dcd87e27659752f896d2f4f1fe64779c",
+    "test_race_outcomes.png": "45b7aa9b081d18a7a5e308805a73477804ae15a21e663365de68e8d64d908193"
+  }
+}

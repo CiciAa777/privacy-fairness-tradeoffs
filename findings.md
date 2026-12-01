@@ -1,6 +1,6 @@
 # Findings: privacy, group outcomes and clipping
 
-**November 30 update:** the [first five-seed Income baselines are complete](#11-five-seed-income-baselines-completed-november-30): 20 models, four methods, C=1/target epsilon=1. Income accuracy drops 2.98 pp from SGD to DP; clipping-only explains most of this gap. Race separation worsens, while group prediction shifts differ from Employment. The [Employment clipping sweep](#10-clipping-norm-sensitivity-completed-november-30) is also complete. **Sections 10-11 use development data; Section 9 is the frozen Employment held-out comparison.** Income test outcomes remain reserved. Sections 1-8 retain earlier development/reference findings.
+**November 30 update:** [Income EO/LFR and held-out evaluation are complete](#12-income-fairness-interventions-and-held-out-evaluation). On test data, sex EO reduces sex separation 9.03 -> 0.23 pp with a 0.42 pp accuracy cost; race EO reduces race separation 52.62 -> 5.30 pp with a 5.12 pp cost. Sex LFR reduces sex independence 15.57 -> 0.64 pp, while absolute DP accuracy falls 79.38 -> 77.24%. **Sections 10-11 use development data; Sections 9 and 12 contain the frozen Employment and Income test comparisons.** Both selected test studies are now evaluated. Sections 1-8 retain earlier development/reference findings.
 
 **Earlier baseline/EO evidence (Sections 1-4):** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values are sample SD across seeds. Sections 5-7 use reference-only evaluation: one initialization in the pilot, three in the stability/warm-start checks. Section 8 uses development data; Section 9 uses the final test. Rates are percent; differences/gaps are percentage points (pp). See [project_log.md](project_log.md) for definitions and [plan.md](plan.md) for remaining work.
 
@@ -455,7 +455,7 @@ The main trade-offs persist, while exact values change: raw DP race separation i
 
 **Verification:** 44 tests passed before test access. The [independent audit](results/final_test/validation.json) reproduced all 60 checkpoints/150 pipeline probabilities, 4,500 confusion matrices, 27,000 rate checks, 4,800 fairness gaps, 78,975 paired statistics and 30,825 aggregate rows. All 1,268 older result/cache files are unchanged. Three figures were visually inspected. No private training release was added, so the existing conservative training composition remains epsilon=152.9720329545425/delta=2.8416600581549035e-5. Descriptive test metrics and non-private baselines are not an end-to-end DP release.
 
-The frozen-test scope remains one task/state/year, one person split, five MLP seeds, a fixed public LFR source and epsilon=1/C=1 LFR coverage. Subsequent development-only studies are in Sections 10-11: Employment clipping and initial Income baselines. Ten-seed extensions and broader LFR coverage remain pending. The Employment test set is now evaluated; later studies must preserve this history. Income's separate test remains reserved. Final-report/Overleaf artifacts were not rewritten by this evaluation.
+This Employment frozen-test scope covers one task/state/year, one person split, five MLP seeds, a fixed public LFR source and epsilon=1/C=1 LFR coverage. Subsequent development studies are in Sections 10-11; the separate completed Income intervention/test comparison is in Section 12. Ten-seed extensions and broader LFR coverage remain pending. Both selected test sets are now evaluated; preserve their separate frozen histories. Final-report/Overleaf artifacts were not rewritten by this evaluation.
 
 Start with the [compact 30-setting summary](results/final_test/aggregate/report_summary.csv), [absolute group-rate summary](results/final_test/aggregate/group_report_summary.csv), [paired comparisons](results/final_test/aggregate/paired_changes_mean_std.csv) and [frozen protocol](results/final_test/frozen_protocol.json). Earlier experiment folders remain the original development/reference records.
 
@@ -513,7 +513,7 @@ All 15 new private attempts completed with no retries. Their basic composition i
 
 The study fixes 20 epochs and one learning rate, so the results can reflect both clipping-related reweighting and slower optimization at smaller C. It is one dataset/state/year, five seeds and development-only follow-up after the initial test evaluation. We did not select a new C using test outcomes or reopen the test set. Ten-seed expansion and dedicated score/ROC diagnosis remain unfinished.
 
-After this clipping checkpoint, the team approved Income-specific eligibility plus ages 17-89. Its 195,599-person cohort and 771-input encoder are prepared and independently audited. All 20 initial baseline models are complete in Section 11, with Income's test outcomes reserved. [Processing record](project_log.md) and [data audit](results/income/data_audit/validation.json).
+After this clipping checkpoint, the team approved Income-specific eligibility plus ages 17-89. Its 195,599-person cohort and 771-input encoder are prepared and independently audited. Initial baselines are in Section 11, followed by the completed intervention/frozen-test comparison in Section 12. [Processing record](project_log.md) and [data audit](results/income/data_audit/validation.json).
 
 Read the [compact clipping table](results/clipping_sensitivity/aggregate/report_summary.csv), [paired comparisons](results/clipping_sensitivity/aggregate/paired_changes_mean_std.csv), [validation](results/clipping_sensitivity/validation.json) and [privacy ledger](results/clipping_sensitivity/aggregate/privacy_composition.json).
 
@@ -521,7 +521,7 @@ Read the [compact clipping table](results/clipping_sensitivity/aggregate/report_
 
 **Income repeats the clipping-related accuracy loss, with different group effects.** The approved study trained all 20 models: SGD, Poisson-unclipped, Poisson clipped/no-noise and DP-SGD at target epsilon=1/C=1, each with seeds 42/123/285/2026/2027. The protocol was committed/pushed at `09354ef` before training. No Income fairness intervention has run yet.
 
-The target is **personal income >$50,000**, using California 2018 people aged 17-89 with personal income >$100, positive usual weekly work hours and PWGTP>=1. This retains the official task filters with an explicitly added upper-age cap. There are 195,599 eligible people, including 97,789 training and **19,594 development people**. All ten official predictors, including sex/race, produce 771 reference-fitted inputs. The MLP is 771 -> 64 -> 32 -> 1, with the same 20 epochs, lr=0.05, batch 512 and threshold 0.5. Overlapping people keep their original Employment split roles. Income's 39,144-person test remains reserved.
+The target is **personal income >$50,000**, using California 2018 people aged 17-89 with personal income >$100, positive usual weekly work hours and PWGTP>=1. This retains the official task filters with an explicitly added upper-age cap. There are 195,599 eligible people, including 97,789 training and **19,594 development people**. All ten official predictors, including sex/race, produce 771 reference-fitted inputs. The MLP is 771 -> 64 -> 32 -> 1, with the same 20 epochs, lr=0.05, batch 512 and threshold 0.5. Overlapping people keep their original Employment split roles. The 39,144-person test was reserved through this baseline stage and subsequently evaluated in Section 12.
 
 All +/- values below are sample SD over five matched training seeds on one fixed split. Accuracy/rates are percent; gaps and differences are percentage points (pp). Race headline gaps cover the same five development-supported codes 1/2/6/8/9; all nine races and 18 intersections remain in the audit tables.
 
@@ -607,7 +607,7 @@ This baseline stage fixes one state/year, one split, five training seeds, C=1 an
 
 ## 12. Income fairness interventions and held-out evaluation
 
-The user approved a matched follow-up after the Income baselines: separate sex/race EO, sex-targeted LFR with its weight-0 control, and a frozen final-test comparison. Cohort, target, split roles, training settings and metric definitions are unchanged from Section 11. All means/SD use the same five seeds. **Pretest checkpoint: EO, both public LFR fits and all 30 downstream MLPs are complete and verified; 50 checkpoints/110 pipeline outcomes are frozen before Income test access.**
+The user approved a matched follow-up after the Income baselines: separate sex/race EO, sex-targeted LFR with its weight-0 control, and a frozen final-test comparison. Cohort, target, split roles, training settings and metric definitions are unchanged from Section 11. All means/SD use the same five seeds. **Completed and verified: 40 EO fits, both public LFR transforms, 30 downstream MLPs and all 110 held-out pipeline/seed outcomes.** The development and test results are separated below.
 
 ### EO reduces its target separation, with unequal costs
 
@@ -681,4 +681,44 @@ The [MLP audit](results/income_lfr/validation.json) reproduced 30 checkpoints, f
 
 ### Frozen Income test scope
 
-Before any test outcome access, the existing 50 checkpoints and saved calibration rules were frozen for all 110 declared pipeline/seed outcomes on 39,144 people. No training, threshold tuning, LFR refitting or test-based model selection is included. All 2,217 older artifacts are snapshotted for preservation. The [frozen protocol](results/income_final_test/frozen_protocol.json) records this scope. Held-out results follow after execution and independent verification.
+Before any test outcome access, the existing 50 checkpoints and saved calibration rules were frozen for all 110 declared pipeline/seed outcomes on 39,144 people. The [frozen protocol](results/income_final_test/frozen_protocol.json) was committed/pushed at **`4c3f429`** before execution. No training, threshold tuning, LFR refitting or test-based model selection occurred. All 2,217 older artifacts remain unchanged.
+
+### Held-out Income results
+
+Accuracy is percent; gaps are pp, with smaller gaps indicating closer parity. Accuracy shows mean +/- sample SD; complete SDs for every criterion are in the [compact test table](results/income_final_test/aggregate/report_summary.csv).
+
+| DP target epsilon=1 pipeline | Accuracy (%) | Sex independence | Sex separation | Five-race separation |
+| --- | --- | ---: | ---: | ---: |
+| Raw, original threshold | 79.38 +/- 0.05 | 15.57 | 9.03 | 52.62 |
+| Raw, group-blind threshold | 79.34 +/- 0.06 | 15.60 | 10.28 | 53.18 |
+| Raw, sex EO | 78.96 +/- 0.10 | 7.22 | 0.23 | 54.81 |
+| Raw, supported-race EO | 74.26 +/- 0.14 | 14.18 | 9.24 | 5.30 |
+| Representation only, weight 0 | 78.53 +/- 0.01 | 18.06 | 12.44 | 49.05 |
+| Sex LFR, weight 10 | 77.24 +/- 0.02 | 0.64 | 8.64 | 52.48 |
+
+Raw SGD accuracy is 82.31 +/- 0.08%; the paired SGD-minus-DP loss is **2.93 +/- 0.06 pp**. Clipping-only is 79.37 +/- 0.03%, again close to DP's 79.38%. The main ablation pattern therefore persists on the held-out Income population.
+
+**EO:** sex EO reduces its target separation with a paired accuracy cost of **0.42 +/- 0.09 pp**; race EO costs **5.12 +/- 0.12 pp**. Sex EO increases race separation, and race EO leaves sex separation near its original level. Neither intervention guarantees improvement for the other protected attribute or fairness criterion.
+
+**LFR:** sex independence improves substantially, while sex binary sufficiency worsens from 4.13 to 13.25 pp. Mean absolute DP accuracy is 2.14 pp below raw DP and 1.29 pp below the representation-only control. The extra SGD-to-DP loss is 0.005 +/- 0.025 pp for weight 0 and 0.046 +/- 0.050 pp for weight 10. Thus both representations make training less sensitive to this DP/clipping setup, but lower absolute accuracy and the control comparison limit a claim that the fairness penalty improves predictive utility.
+
+![Income held-out accuracy across methods and interventions](results/income_final_test/report_assets/test_accuracy.png)
+
+![All four held-out Income fairness criteria](results/income_final_test/report_assets/test_fairness_gaps.png)
+
+Specific group outcomes preserve the development interpretation, with different numerical values:
+
+| Test group | n | True income >$50k (%) | Accuracy, raw DP -> race EO (%) | TPR, raw DP -> race EO (%) | FPR, raw DP -> race EO (%) |
+| --- | ---: | ---: | --- | --- | --- |
+| Asian-alone | 6,601 | 47.39 | 77.17 -> 72.97 | 81.59 -> 64.22 | 26.81 -> 19.15 |
+| Some Other Race-alone | 4,461 | 20.04 | 82.82 -> 78.01 | 28.97 -> 62.92 | 3.68 -> 18.20 |
+
+Some Other Race-alone's higher TPR comes with a large FPR increase and lower accuracy. Asian-alone has lower TPR/FPR and lower accuracy. Both groups' conditional rates move closer under race EO, through distinct changes. The [absolute group table](results/income_final_test/aggregate/group_report_summary.csv) includes base rates, n, accuracy, selection, TPR/FPR and PPV/NPV with SD for all races/sexes/intersections and declared pipelines.
+
+![Absolute Income test group accuracy, TPR and FPR](results/income_final_test/report_assets/test_race_outcomes.png)
+
+The [independent test audit](results/income_final_test/validation.json) passed: 50 checkpoints, 110 pipeline probabilities, 3,300 confusion matrices, 19,800 rate checks, 3,520 fairness gaps, 58,480 paired statistics and 23,264 aggregate rows. All 2,217 earlier artifacts are unchanged; no new training release was added. Three test figures were visually inspected, bringing this stage to seven inspected EO/LFR/test figures. The conservative training composition remains epsilon=182.9597419432/delta=5.3668516801e-5. Descriptive test metrics retain the existing public-data assumptions and are outside an end-to-end repository DP claim.
+
+Across both held-out tasks, EO reduces its target separation and LFR reduces sex independence, with accuracy and other fairness costs. The magnitudes and group effects differ: Employment raw DP race separation is 26.21 pp versus Income 52.62 pp; race EO brings them to 2.76/5.30 pp, and sex LFR independence to 1.22/0.64 pp. [Cross-task held-out table](results/income_final_test/report_assets/cross_task_test_comparison.csv). These tasks have different labels, cohorts, input widths and sample-size-dependent privacy schedules, so this is descriptive robustness evidence.
+
+Both studies use five training seeds on one fixed person split, one fixed LFR source seed and assumed-public reference/calibration data. LFR-fitting uncertainty, household-disjoint splits, ten seeds, Income epsilon4/8/C sweeps and combined LFR+EO remain unfinished. Both test sets are now evaluated; preserve these frozen comparisons and keep future choices independent of their test outcomes. Final-report/Overleaf files were preserved.
