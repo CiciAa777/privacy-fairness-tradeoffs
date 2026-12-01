@@ -81,8 +81,37 @@ def main():
     fig.suptitle('Absolute group outcomes across clipping norms',fontsize=14)
     fig.text(.5,.015,'Same development people and five initialization seeds at every C. Error bars: sample SD. See tables for all nine races and 18 intersections.',ha='center',fontsize=8)
     fig.tight_layout(rect=(0,.05,1,.95));fig.savefig(out/'clipping_group_outcomes.png',dpi=200);plt.close(fig)
+    # Compact absolute rates retain class prevalence and all audited groups.
+    seed_groups=pd.read_csv(source/'group_seed_metrics.csv',dtype={'group':str})
+    reference_groups=pd.read_csv(source/'reference_group_seed_metrics.csv',dtype={'group':str})
+    seed_groups['clipping_norm']=seed_groups.clipping_norm.map(lambda c:f'{c:g}')
+    reference_groups['clipping_norm']='unclipped'
+    all_groups=pd.concat([seed_groups,reference_groups],ignore_index=True)
+    compact=[]
+    for keys,part in all_groups.groupby(['clipping_norm','method','attribute','group'],sort=False):
+        assert len(part)==5 and part.n.nunique()==1
+        row=dict(zip(['clipping_norm','method','attribute','group'],keys));row['n']=int(part.n.iloc[0])
+        row['actual_positives']=int(part.actual_positives.iloc[0]);row['actual_negatives']=int(part.actual_negatives.iloc[0])
+        row['low_denominator_any_seed']=bool(part.low_denominator.any())
+        for metric in ['accuracy','balanced_accuracy','positive_rate','selection_rate','tpr','fpr','ppv','npv']:
+            rate_values=100*part[metric].dropna().to_numpy(dtype=float)
+            row[metric+'_mean_pct']=float(np.mean(rate_values)) if len(rate_values) else np.nan
+            row[metric+'_seed_sd_pp']=float(np.std(rate_values,ddof=1)) if len(rate_values)>1 else np.nan
+            row[metric+'_valid_seeds']=len(rate_values)
+        compact.append(row)
+    pd.DataFrame(compact).to_csv(out/'absolute_group_rates.csv',index=False)
+    cross=[]
+    for task,folder,n_train,n_dev in [('Employment','results/clipping_sensitivity',151320,30264),
+                                     ('Income','results/income_clipping',97789,19594)]:
+        task_table=pd.read_csv(ROOT/folder/'aggregate/report_summary.csv')
+        cross.append(task_table.loc[task_table.method.eq('dp_epsilon_1')].assign(
+            task=task,n_train=n_train,n_development=n_dev,target_epsilon=1.,seeds=5,evaluation='development'))
+    pd.concat(cross,ignore_index=True).to_csv(out/'cross_task_clipping_summary.csv',index=False)
     json_write(out/'provenance.json',dict(split='development',builder_sha256=sha(Path(__file__)),
-        source_tables={p.name:sha(p) for p in source.glob('*.csv')},figures={p.name:sha(p) for p in out.glob('*.png')}))
+        source_tables={p.name:sha(p) for p in source.glob('*.csv')},figures={p.name:sha(p) for p in out.glob('*.png')},
+        report_tables={p.name:sha(p) for p in out.glob('*.csv')},
+        Employment_clipping_source_sha256=sha(ROOT/'results/clipping_sensitivity/aggregate/report_summary.csv'),
+        cross_task_note='Different targets/cohorts/input dimensions; descriptive robustness comparison'))
     print('Built clipping accuracy, fairness and absolute group-outcome figures.',flush=True)
 
 

@@ -1,0 +1,30 @@
+{
+  "split": "development",
+  "builder_sha256": "e9388e93e88b16009ad03055717ec7cb5cc954d2eb34c5fcc7750932f887778f",
+  "source_tables": {
+    "group_metrics_mean_std.csv": "df197afa0c12500987de8dee17e4cbaba379f24e81f868bdfe3e479fd4d21db0",
+    "group_paired_changes_mean_std.csv": "850931bbb33afc5bfbbb683eb229c177bfd92942a801f799d3c33f295ec7de4e",
+    "group_paired_changes_seed.csv": "b5b7f9e5369a74c6e0360db55f2a349ed989fcb80fbc2881c55d88a2b280f06b",
+    "group_seed_metrics.csv": "ba524d067cb661ec8d15c273d6e63764508e95d9ccb27d57b59059e88159a0a2",
+    "metrics_mean_std.csv": "795e3e85a374ad78a6bfee4c2c8593d813e3723fc2322c7007776c8e29e88635",
+    "paired_changes_mean_std.csv": "54e122f299da6c2d7a5a79ed297b7d678e3276fd8ee0d7597f3f52ba20472a01",
+    "paired_changes_seed.csv": "b83c4ba9c6cb4112e419f3c36e187c6b4254a1806fe5f64332592aa980bba694",
+    "private_release_ledger.csv": "7c3d849c3f0c49cdad30dcce06b4a6efbb58f181d101491a92367dcfb2b5d98a",
+    "reference_group_seed_metrics.csv": "ff2e435b3ccef548626b531770f15f575451e0f99168676ac40342416ddb3849",
+    "reference_metrics_mean_std.csv": "5e88411a85b5746b6533d0cc8fe969c22ee895c841dcd90906f15a9a62ef45eb",
+    "reference_seed_metrics.csv": "5ee6c83639a7cb0f7cdbac8708e9ef1888f8cd019b6ffd12e9fc2919eeafeaca",
+    "report_summary.csv": "4f096bd9ad3b430fac0272c1409f17b405dd72af4637f3cb5f7ecfc7b6347b2b",
+    "seed_metrics.csv": "404f885a491364b6fd830c02d1c746429287202f2e942e97adf07c490a525e93"
+  },
+  "figures": {
+    "clipping_accuracy.png": "a60e6e39ff1153fbb7ba45550dfc6ee6206de690e0b590fa940fd9c85b7c1bb1",
+    "clipping_fairness.png": "f4a24f7bdd4e97521680c8369c5d273770d879e169adef330c876804ca5d6d3e",
+    "clipping_group_outcomes.png": "23c1576d5e3eefcfa5640f3f5d60dfea74f0c985346770a1c77231bb877d31a8"
+  },
+  "report_tables": {
+    "absolute_group_rates.csv": "7b4899a66a167176798977ce3cef7b8ea62eb48d9e4fb0ce85f7187fa2c03efe",
+    "cross_task_clipping_summary.csv": "08cc4a79e0b6c1b9f2144d89658110fe59801a1567e24cf77d915e7605a2baf4"
+  },
+  "Employment_clipping_source_sha256": "964fcbe5a3e94a310846f9af3ea77175c5bd011ba98c406a06f0e8ab6abe589a",
+  "cross_task_note": "Different targets/cohorts/input dimensions; descriptive robustness comparison"
+}

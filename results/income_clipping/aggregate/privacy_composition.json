@@ -1,0 +1,14 @@
+{
+  "new_private_attempts": 10,
+  "completed_new_private_models": 10,
+  "new_basic_composition_epsilon": 10.00020998153662,
+  "new_basic_composition_delta": 1.0226099049995399e-05,
+  "with_all_prior_training_epsilon": 192.95995192476363,
+  "with_all_prior_training_delta": 6.389461585126394e-05,
+  "prior_private_models": 73,
+  "all_reserved_or_failed_attempts_included": true,
+  "reused_C1_models_not_charged_again": true,
+  "whole_repository_private": false,
+  "final_test_not_reopened": true,
+  "private_rng_exported": false
+}

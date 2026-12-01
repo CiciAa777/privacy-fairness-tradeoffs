@@ -1,6 +1,6 @@
 # Findings: privacy, group outcomes and clipping
 
-**November 30 update:** [Income EO/LFR and held-out evaluation are complete](#12-income-fairness-interventions-and-held-out-evaluation). On test data, sex EO reduces sex separation 9.03 -> 0.23 pp with a 0.42 pp accuracy cost; race EO reduces race separation 52.62 -> 5.30 pp with a 5.12 pp cost. Sex LFR reduces sex independence 15.57 -> 0.64 pp, while absolute DP accuracy falls 79.38 -> 77.24%. **Sections 10-11 use development data; Sections 9 and 12 contain the frozen Employment and Income test comparisons.** Both selected test studies are now evaluated. Sections 1-8 retain earlier development/reference findings.
+**November 30 follow-up:** [Employment C=5 EO](#13-employment-eo-at-c5-development-follow-up) and [Income clipping sensitivity](#14-income-clipping-sensitivity-development-follow-up) are complete. Employment race EO becomes cheaper at C=5, while sex EO becomes more expensive relative to its improved baseline. Income DP accuracy rises 79.32 -> 81.59% and race separation falls 49.04 -> 39.75 pp when C changes from 1 to 5 at fixed target epsilon=1. **These are development-only follow-ups. Sections 9 and 12 remain the original frozen Employment and Income test comparisons.** Both test studies are preserved; Sections 1-8 retain earlier development/reference findings.
 
 **Earlier baseline/EO evidence (Sections 1-4):** California ACS Employment 2018; primary setting includes sex/race predictors; five initialization-matched seeds; development evaluation only. All +/- values are sample SD across seeds. Sections 5-7 use reference-only evaluation: one initialization in the pilot, three in the stability/warm-start checks. Section 8 uses development data; Section 9 uses the final test. Rates are percent; differences/gaps are percentage points (pp). See [project_log.md](project_log.md) for definitions and [plan.md](plan.md) for remaining work.
 
@@ -721,7 +721,7 @@ The [independent test audit](results/income_final_test/validation.json) passed: 
 
 Across both held-out tasks, EO reduces its target separation and LFR reduces sex independence, with accuracy and other fairness costs. The magnitudes and group effects differ: Employment raw DP race separation is 26.21 pp versus Income 52.62 pp; race EO brings them to 2.76/5.30 pp, and sex LFR independence to 1.22/0.64 pp. [Cross-task held-out table](results/income_final_test/report_assets/cross_task_test_comparison.csv). These tasks have different labels, cohorts, input widths and sample-size-dependent privacy schedules, so this is descriptive robustness evidence.
 
-Both studies use five training seeds on one fixed person split, one fixed LFR source seed and assumed-public reference/calibration data. LFR-fitting uncertainty, household-disjoint splits, ten seeds, Income epsilon4/8/C sweeps and combined LFR+EO remain unfinished. Both test sets are now evaluated; preserve these frozen comparisons and keep future choices independent of their test outcomes. Final-report/Overleaf files were preserved.
+Both studies use five training seeds on one fixed person split, one fixed LFR source seed and assumed-public reference/calibration data. Subsequent development-only Employment C5 EO and Income clipping results are in Sections 13-14. LFR-fitting uncertainty, household-disjoint splits, ten seeds, Income epsilon4/8, further C/LFR coverage and combined LFR+EO remain unfinished. Both test sets are now evaluated; preserve these frozen comparisons and keep future choices independent of their test outcomes. Final-report/Overleaf files were preserved.
 
 ## 13. Employment EO at C=5: development follow-up
 
@@ -761,4 +761,79 @@ At C=5, race EO raises Black-alone FPR by 6.24 pp and lowers Some Other Race-alo
 
 ![Employment EO accuracy costs and specific race FPR changes](results/employment_c5_eo/report_assets/C1_C5_EO_cost_group_FPR.png)
 
-The [core audit](results/employment_c5_eo/validation.json) reproduced 20 source models including reused controls, 4,640 group confusion matrices, 40 calibration equalities including reused rules, paired group effects and sample SDs. The [C1 comparison audit](results/employment_c5_eo/C1_comparison_validation.json) checked 19,620 paired values and 11,700 mean/SD rows. All 380 unsupported-race development people per model keep original decisions. All 2,299 older artifacts remain unchanged; two figures were inspected. No private training release or test access was added. The reused C=5 DP models retain epsilon=0.9991596011/delta=6.6085e-7 under assumed-public calibration. The separate Income C=2/5 training grid is in progress.
+The [core audit](results/employment_c5_eo/validation.json) reproduced 20 source models including reused controls, 4,640 group confusion matrices, 40 calibration equalities including reused rules, paired group effects and sample SDs. The [C1 comparison audit](results/employment_c5_eo/C1_comparison_validation.json) checked 19,620 paired values and 11,700 mean/SD rows. All 380 unsupported-race development people per model keep original decisions. All 2,299 older artifacts remain unchanged; two figures were inspected. No private training release or test access was added. The reused C=5 DP models retain epsilon=0.9991596011/delta=6.6085e-7 under assumed-public calibration. A resume check skipped all ten completed source-model EO records. The separate completed Income clipping grid follows.
+
+## 14. Income clipping sensitivity: development follow-up
+
+**All 20 approved new models completed and passed verification.** We added C={2,5} x clipping-only/DP target epsilon=1 x the same five seeds, reusing ten C=1 models and ten SGD/unclipped references. The original Income cohort, 97,789 training/19,594 development people, 771 inputs, 64/32 MLP, 20 epochs, lr=0.05, batch 512 and threshold 0.5 are unchanged. Protocol `6619c81` was committed/pushed before training. Neither earlier test study was reopened.
+
+### Higher C recovers accuracy and reduces separation at fixed privacy
+
+Accuracy is percent; gaps are pp, smaller meaning closer parity. All +/- values are sample SD over five matched seeds. Pairing precedes averaging.
+
+| C | Clipping-only accuracy (%) | DP accuracy (%) | DP sex separation (pp) | DP five-race separation (pp) |
+| --- | --- | --- | --- | --- |
+| 1 | 79.29 +/- 0.04 | 79.32 +/- 0.04 | 8.82 +/- 0.25 | 49.04 +/- 1.15 |
+| 2 | 80.57 +/- 0.11 | 80.55 +/- 0.08 | 8.13 +/- 0.55 | 45.64 +/- 0.91 |
+| 5 | 81.79 +/- 0.12 | 81.59 +/- 0.09 | 7.55 +/- 0.50 | 39.75 +/- 2.17 |
+
+C=5 minus C=1 changes DP accuracy by **+2.27 +/- 0.10 pp**, sex separation by **-1.27 +/- 0.33 pp** and race separation by **-9.29 +/- 2.19 pp**. The paired SGD-minus-DP accuracy loss shrinks from 2.98 +/- 0.04 to **0.71 +/- 0.11 pp**. Raw SGD remains higher at 82.30%, with smaller mean race separation of 32.81 pp.
+
+Clipping-only follows the same accuracy trajectory. At C=5, the private counterpart is **0.20 +/- 0.16 pp** below clipping-only, compared with a +0.03 +/- 0.05 pp difference at C=1. The additional noise/sampling effect is modest relative to the C=1-to-5 change, while remaining visible. This supports clipping sensitivity under the fixed optimization schedule; it does not establish that noise has no cost.
+
+![Income clipping accuracy and paired SGD losses](results/income_clipping/report_assets/clipping_accuracy.png)
+
+### Fairness criteria favor different settings
+
+All values below are DP gap means in pp; complete SDs are in the [compact table](results/income_clipping/aggregate/report_summary.csv).
+
+| Attribute / criterion | C=1 | C=2 | C=5 |
+| --- | ---: | ---: | ---: |
+| Sex accuracy parity | 1.34 | 1.45 | 1.40 |
+| Sex independence | 14.16 | 13.85 | 13.57 |
+| Sex separation | 8.82 | 8.13 | 7.55 |
+| Sex binary sufficiency | 3.98 | 3.42 | 3.28 |
+| Five-race accuracy parity | 7.71 | 6.47 | 5.10 |
+| Five-race independence | 44.01 | 41.45 | 38.76 |
+| Five-race separation | 49.04 | 45.64 | 39.75 |
+| Five-race binary sufficiency | 12.11 | 10.78 | 11.96 |
+
+C=5 has the best accuracy and separation means among these tested norms. Race binary sufficiency instead has its smallest mean gap at C=2, and sex accuracy parity is slightly wider at C=5 than C=1. No setting minimizes every criterion.
+
+![Income clipping sensitivity across all four fairness criteria](results/income_clipping/report_assets/clipping_fairness.png)
+
+### Group rates explain how the gains occur
+
+The same development groups have fixed label base rates: Asian-alone n=3,281, 48.64% earning >$50,000; Some Other Race-alone n=2,235, 18.48% earning >$50,000.
+
+| Group | C | DP accuracy (%) | TPR (%) | FPR (%) |
+| --- | --- | ---: | ---: | ---: |
+| Asian-alone | 1 | 76.32 | 80.13 | 27.29 |
+| Asian-alone | 2 | 78.26 | 80.03 | 23.41 |
+| Asian-alone | 5 | 80.33 | 81.44 | 20.72 |
+| Some Other Race-alone | 1 | 84.03 | 31.09 | 3.97 |
+| Some Other Race-alone | 2 | 84.73 | 34.38 | 3.85 |
+| Some Other Race-alone | 5 | 85.43 | 41.69 | 4.65 |
+
+Asian-alone gains about 4.01 pp accuracy as FPR falls substantially and TPR rises slightly. Some Other Race-alone recovers 10.61 pp TPR, with a smaller 0.68 pp FPR increase and 1.40 pp accuracy gain. These changes differ from race EO's large FPR increase for Some Other Race-alone in Section 12. At C=5, the Asian/Some Other Race mean TPR difference remains about 39.75 pp, so the disparity is reduced rather than eliminated.
+
+The [232-row absolute-rate table](results/income_clipping/report_assets/absolute_group_rates.csv) retains all nine races, both sexes and 18 intersections for every C/method plus references. It includes n, positive/negative label counts, base rates, accuracy, selection, TPR/FPR, PPV/NPV, mean/sample SD, valid counts and small-denominator flags.
+
+![Income clipping effects on group accuracy, TPR and FPR](results/income_clipping/report_assets/clipping_group_outcomes.png)
+
+### Cross-task interpretation, accounting and checks
+
+| Development task | DP accuracy, C=1 -> 5 (%) | Five-race separation, C=1 -> 5 (pp) |
+| --- | --- | --- |
+| Employment | 75.52 -> 77.33 | 31.24 -> 21.13 |
+| Income | 79.32 -> 81.59 | 49.04 -> 39.75 |
+
+The sensitivity repeats across the two tasks: a less aggressive clipping norm recovers accuracy and reduces race separation at the same per-task privacy target. Magnitudes and other fairness effects differ. The [cross-task clipping table](results/income_clipping/report_assets/cross_task_clipping_summary.csv) retains all tested norms, means/SD and cohort sizes. Targets, populations, encodings and sample-size-dependent privacy schedules differ between tasks.
+
+All Income DP models retain achieved **epsilon=1.0000209982**, delta=1.0226099050e-6, sigma=1.654052734375, q=1/191, 3,820 steps and expected normalizer 511. Absolute Gaussian SD on the clipped sum is 1.654/3.308/8.270 for C=1/2/5. Scaling both sensitivity and noise keeps the per-model privacy bound fixed. The epsilon calibration tolerance is 0.001.
+
+All ten new private attempts completed without retries. Their basic composition is epsilon=10.0002099815/delta=1.0226099050e-5; including all prior costs gives **epsilon=192.9599519248/delta=6.3894615851e-5 across 83 private models**. Reused C=1 models are not charged again. The [ledger/composition](results/income_clipping/aggregate/privacy_composition.json) retains all prior costs and the existing public-auxiliary assumptions; nonprivate controls/audits keep the repository outside an end-to-end DP guarantee.
+
+The [model audit](results/income_clipping/validation.json) passed: 40 checkpoints including references, 1,160 group confusion matrices, 6,960 rates, 15 accountants including C=1, ten new attempt journals, 7,611 aggregate rows and 23,085 paired statistics. All **2,299 earlier artifacts are unchanged**. Both original frozen source records also match without test evaluation. A [delivery audit](results/income_clipping/delivery_validation.json) reproduced 232 group rows, 1,856 rate mean/SD checks and seven cross-task rows, while preserving all completed Employment C=5 EO artifacts. Three Income figures were inspected, for five new figures across the two follow-ups. A plotting-only variable-name conflict was corrected without changing training or numeric outputs. Resume skipped all 20 models, preserved all 170 run/lookup files and added no private attempt.
+
+This is a development-only extension after the original held-out studies, with one split and five seeds. Fixed epochs/learning rate mean the C effects may include optimization speed. Dedicated ROC diagnosis, ten seeds, broader epsilon/LFR/C coverage and other optional studies remain unfinished; the completed frozen test results and Overleaf files are preserved.

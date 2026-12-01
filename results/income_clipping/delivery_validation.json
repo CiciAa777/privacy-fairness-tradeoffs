@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "compact_group_rows": 232,
+  "independent_group_rate_mean_SD_values": 1856,
+  "cross_task_rows": 7,
+  "new_private_attempts": 10,
+  "completed_Employment_EO_artifacts_preserved": true,
+  "original_frozen_input_records_still_match": true,
+  "test_evaluation_performed": false,
+  "inspected_figures": 5,
+  "figure_sha256": {
+    "results/income_clipping/report_assets/clipping_accuracy.png": "a60e6e39ff1153fbb7ba45550dfc6ee6206de690e0b590fa940fd9c85b7c1bb1",
+    "results/income_clipping/report_assets/clipping_fairness.png": "f4a24f7bdd4e97521680c8369c5d273770d879e169adef330c876804ca5d6d3e",
+    "results/income_clipping/report_assets/clipping_group_outcomes.png": "23c1576d5e3eefcfa5640f3f5d60dfea74f0c985346770a1c77231bb877d31a8",
+    "results/employment_c5_eo/report_assets/C1_C5_accuracy_separation.png": "25ed47981a9dd2aa567b30669579b3a686e8726b98fa81f3b93be3448b06d544",
+    "results/employment_c5_eo/report_assets/C1_C5_EO_cost_group_FPR.png": "10d16bcfb9ffb06171a471042cc322118961c499e3d2d9dcb7dfe54692a3b8fe"
+  }
+}
