@@ -1,0 +1,26 @@
+{
+  "partition": "public_reference_only",
+  "people": 30264,
+  "model_method": "saved_final_epoch_raw_SGD",
+  "model_seeds": [
+    42,
+    123,
+    285,
+    2026,
+    2027
+  ],
+  "clipping_norms": [
+    0.5,
+    1.0,
+    2.0,
+    5.0
+  ],
+  "cpu_threads": 1,
+  "algorithm": "Float32 functional per-example BCE gradients; joint L2 norm over all MLP parameters",
+  "private_training_data_loaded": false,
+  "new_training_runs": 0,
+  "new_private_releases": 0,
+  "row_level_gradients_saved": false,
+  "script_sha256": "ffab8d317f95979557d780af53cab8a42c7433011bc2406b422c3ba8138e022e",
+  "limitation": "Fixed final-model public diagnostic; not per-step private clipping frequencies or causal proof"
+}

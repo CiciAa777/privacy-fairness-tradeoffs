@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "public_reference_people": 30264,
+  "models": 5,
+  "private_gradients_accessed": false,
+  "per_example_norms_exported": false,
+  "source_model_hashes": {
+    "42": "6095d20cbfbc2ba51e1c1165ed81a49ba252026e79a5eebef7aea65760f9af54",
+    "123": "7b315702ef3aa577b87953c7e8221817634c808ddac0f044ff5003e085f1f65f",
+    "285": "01a17c9a45ae88c4eb9c3edc5e11588ef348ed0f894adca3e4c675ff90e3042a",
+    "2026": "76bafb436503b1b49a232b3b4653ecddfc9ad5f2dec635d68db4bbbab7b030bc",
+    "2027": "4ecf2dbb30f441ae2e3f16ca81142bfd7198191cc09a166845889615d2e9c7d3"
+  },
+  "output_sha256": {
+    "mean_std.csv": "ff2658e4075e0d4c199ca65b0f0e86530dfc79127e2ab16f0cd4ed4e0669c1f2",
+    "seed_metrics.csv": "8ab2812f57e29c1933a2f1e7b67bc7b121e544fad8e84b9856e9d7029357f83d"
+  }
+}
