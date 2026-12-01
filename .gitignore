@@ -37,3 +37,7 @@ results/income_lfr/**/*_predictions.csv
 results/income_lfr/**/.running
 results/income_final_test/cache/
 results/income_final_test/**/*_predictions.csv
+results/employment_c5_eo/**/*_predictions.csv
+results/employment_c5_eo/**/.running
+results/income_clipping/c_*/runs/include_sensitive/sgd/
+results/income_clipping/**/.running

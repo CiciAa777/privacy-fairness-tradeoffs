@@ -1,0 +1,43 @@
+{
+  "status": "approved_Income_clipping_sensitivity",
+  "approved_date": "2026-11-30",
+  "output_dir": "results/income_clipping",
+  "base_config": "configs/income.json",
+  "base_results": "results/income_baselines",
+  "feature_policy": "include_sensitive",
+  "clipping_norms": [
+    1.0,
+    2.0,
+    5.0
+  ],
+  "reuse_clipping_norm": 1.0,
+  "methods": [
+    "poisson_clipped",
+    "dp_epsilon_1"
+  ],
+  "seeds": [
+    42,
+    123,
+    285,
+    2026,
+    2027
+  ],
+  "epsilon": 1.0,
+  "expected_new_models": 20,
+  "expected_new_private_releases": 10,
+  "evaluation_split": "development",
+  "test_access_authorized": false,
+  "training_settings": "Unchanged approved Income protocol except C; retain original income labels and person roles",
+  "noise_rule": "Calibrate the same dimensionless sigma at fixed epsilon/delta/sampling/steps; absolute noise SD is sigma*C",
+  "failure_policy": "Journal each private attempt before training; interrupted attempts block automatic retry",
+  "private_rng_exported": false,
+  "headline_race_groups": [
+    1,
+    2,
+    6,
+    8,
+    9
+  ],
+  "uncertainty": "Same five public initialization seeds; fresh private sampling/noise; sample SD, not confidence intervals",
+  "interpretation": "Approved after both original test evaluations; development-only follow-up preserving their frozen results"
+}

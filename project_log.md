@@ -247,6 +247,14 @@ Employment and Income EO/LFR, selected held-out evaluations, the Employment clip
 
 ## 5. Decisions and changes
 
+### Approved Employment C=5 EO and Income clipping follow-ups, November 30
+
+The user selected recommendations 2 and 3 after the completed Income held-out study. Employment: reuse ten C=5 clipping-only/DP epsilon=1 checkpoints, fit separate sex/five-supported-race EO plus global calibration thresholds (20 new EO fits/10 global controls), and reuse the original SGD/unclipped EO records. Fit on calibration and evaluate development only, with paired C=5-minus-C=1 effects and EO accuracy costs. There is no new Employment training/private release.
+
+Income: compare C={1,2,5} using the existing 97,789 training/19,594 development people, 771 inputs, original income labels/roles and seeds 42/123/285/2026/2027. Reuse C=1/SGD/unclipped references. Add clipping-only and DP target epsilon=1 at C=2/5: 20 new models/10 private attempts, unchanged 64/32 MLP, 20 epochs, lr=0.05, momentum=0, nominal batch 512 and threshold 0.5. Each schedule retains sigma=1.654052734375, q=1/191, 3,820 steps and delta=1.0226099050e-6; absolute Gaussian SD is sigma*C. All attempts are journaled before training, with interrupted attempts blocking silent retries. New costs compose with all 73 prior private models.
+
+Both follow-ups are specified after the original test evaluations, use separate output folders and preserve all earlier artifacts, including both test studies. Neither test is reopened. No LFR change, additional privacy budget or new cohort is included. New source adapters leave every frozen source file untouched. Configurations: `configs/employment_c5_eo.json` and `configs/income_clipping.json`. Status: protocols prepared before fitting/training; completion records follow below.
+
 ### Approved Income intervention/test follow-up, November 30
 
 After reviewing the initial baselines, the user approved the full staged comparison: 40 EO fits (separate sex and five-supported-race targets) plus 20 group-blind calibration controls across all four raw methods and five seeds; two full-reference sex-targeted LFR fits at K=10/source seed 42, Ax=0.01/Ay=1/Az={0,10}, with Az10 initialized from Az0; then 30 MLPs/10 private releases if both public gates pass. Downstream settings remain 771 -> 64 -> 32 -> 1, 20 epochs, lr=0.05, batch 512, threshold 0.5 and C=1. LFR inputs are reconstructed 771-column features with no additional scaling and original income labels. Both reference fits retain maxiter=2000/maxfun=10000 and the Employment quality gates; any failure stops the dependent stages for review.

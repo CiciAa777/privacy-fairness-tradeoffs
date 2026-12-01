@@ -30,6 +30,8 @@ Read only these four notes:
 | `results/income_eo/` | Completed 40 EO fits, 20 threshold controls and expected-count development comparisons |
 | `results/income_lfr/` | Both public transforms and all 30 downstream MLPs verified; paired/group tables, privacy accounting and figures |
 | `results/income_final_test/` | Completed frozen 50-checkpoint/110-outcome evaluation, absolute group/base-rate tables, audit and three figures |
+| `results/employment_c5_eo/` | Approved development-only EO follow-up using saved C=5 models; existing SGD/unclipped EO controls reused |
+| `results/income_clipping/` | Approved development-only C={1,2,5} sweep; C=1/SGD/unclipped references reused |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -187,6 +189,10 @@ EO fits only the calibration set. LFR fits only the reference set with K=10, sou
 The separate test freeze was committed/pushed at **`4c3f429` before opening Income test outcomes**. All 50 checkpoints/110 pipeline-seed outcomes were evaluated on 39,144 people with no fitting or new private release. The [test audit](results/income_final_test/validation.json) passed and all 2,217 older artifacts are unchanged. The completed run stage skips matching inference; source mismatch is rejected. No combined LFR+EO, new C values or epsilon4/8 are included.
 
 Start with the [compact test summary](results/income_final_test/aggregate/report_summary.csv), [absolute group rates/base rates](results/income_final_test/aggregate/group_report_summary.csv), [paired changes](results/income_final_test/aggregate/paired_changes_mean_std.csv), [cross-task held-out table](results/income_final_test/report_assets/cross_task_test_comparison.csv) and [three test figures](results/income_final_test/report_assets/). Development results remain separate in the [EO](results/income_eo/aggregate/) and [LFR](results/income_lfr/aggregate/) folders. Seven EO/LFR/test figures were inspected. Both test sets are now evaluated; preserve their frozen histories. Latest conservative training composition, including all 73 private models, is epsilon=182.9597419432/delta=5.3668516801e-5 under the documented public-auxiliary assumptions.
+
+## Approved clipping follow-ups
+
+The newly approved follow-ups use `scripts/run_employment_c5_eo.py` (`freeze/run/summarize/verify`) and `scripts/run_income_clipping.py` (`prepare/train/summarize/verify`; optional `--norm 2` or `--norm 5`). Protocols are frozen before fitting/training. Both are development-only and preserve the completed test comparisons. Matching completed runs are skipped; an interrupted private attempt blocks silent retraining. Do not launch duplicate training workers. See the plan/log for the approved counts and settings.
 
 ## Overleaf workflow
 
