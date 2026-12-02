@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "public_fits": 18,
+  "confusion_matrices": 2088,
+  "group_values": 31320,
+  "membership_values": 25920,
+  "objective_gradient_checks": 18,
+  "aggregate_checks": 74168,
+  "paired_checks": 13920,
+  "preserved_prior_artifacts": 2652,
+  "original_pilot_unchanged": true,
+  "exact_same_seed_control_warm_starts": true,
+  "only_original_reference_used": true,
+  "sample_SD_independently_verified": true,
+  "no_private_training_or_downstream_evaluation": true,
+  "private_composition_unchanged": true
+}

@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "fairness_gaps": 1152,
+  "pair_values": 1440,
+  "report_values": 198,
+  "group_report_values": 3654,
+  "paired_report_values": 132,
+  "quality_check_values": 186,
+  "new_public_fits": 12,
+  "reused_public_fits": 6,
+  "public_initializations": [
+    42,
+    123,
+    285
+  ],
+  "new_private_releases": 0,
+  "no_downstream_or_individual_predictions": true,
+  "prior_privacy_composition_unchanged": true
+}

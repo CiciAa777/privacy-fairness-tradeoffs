@@ -1,0 +1,25 @@
+{
+  "public_source_seeds": [
+    42,
+    123,
+    285
+  ],
+  "supported_holdout_people": {
+    "employment": 5976,
+    "income": 3878
+  },
+  "uncertainty": "sample_SD_of_three_LFR_initializations_on_fixed_reference_holdout; not_MLP_SD_or_CI",
+  "units": "compact accuracy/rates percent; gaps and SD percentage_points; ROC_AUC unit_interval",
+  "all_numerical_fits_retained": true,
+  "quality_flagged_fits": [
+    {
+      "task": "employment",
+      "source_seed": 285,
+      "az": 0.0,
+      "failed_checks": [
+        "control_gradient_tolerance"
+      ]
+    }
+  ],
+  "downstream_or_private_training": false
+}

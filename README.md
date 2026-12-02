@@ -4,7 +4,7 @@ A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Both
 
 **December 1 follow-up:** the five-group race-LFR public pilot is complete and verified, with six reference-only fits at K=10/source seed42/weights0,1,10. All six pass quality checks without collapse/caps; all 70 preflight tests pass, 2,587 earlier artifacts are unchanged and two figures inspected. These are internal prototype-head results; private/downstream training and further test evaluation await review. See [findings Section 15](findings.md#15-race-targeted-lfr-public-pilot-completed-december-1) and the [staged plan](plan.md#race-targeted-lfr-public-pilot-and-staged-follow-up-december-1).
 
-The December 2 follow-up is an approved public race-LFR initialization check: 12 new fits at source seeds123/285, combined with the six completed seed42 fits. Its objective/split/settings are unchanged; all 76 tests pass and the new protocol is frozen before fitting. Downstream training remains pending.
+The December 2 public race-LFR initialization check is complete: 12 new fits at source seeds123/285 plus six reused seed42 fits, with source-paired mean/sample SD and group costs. 17/18 pass all quality checks; one Employment control narrowly misses gradient tolerance. No collapse/caps; all 76 tests and independent numeric audits pass. All 2,652 earlier artifacts and both test studies are unchanged. See [findings Section 16](findings.md#16-race-lfr-public-initialization-stability-completed-december-2). Downstream training remains pending.
 
 Read only these four notes:
 
@@ -37,7 +37,7 @@ Read only these four notes:
 | `results/employment_c5_eo/` | Completed development-only C5 EO; paired C1 comparisons, accuracy costs, group rates, audits and two figures |
 | `results/income_clipping/` | Completed development-only C={1,2,5} sweep; C1/SGD/unclipped references, complete group/base-rate tables, privacy ledger, audits and three figures |
 | `results/race_lfr_reference_pilot/` | Completed six-fit public race-LFR pilot, matched controls, group/pair/optimization tables, audits and two figures; no private or downstream MLPs |
-| `results/race_lfr_reference_stability/` | Separate 12-new/6-reused public source-initialization check; frozen protocol/preservation snapshot and fitting/aggregation records as completed |
+| `results/race_lfr_reference_stability/` | Completed 12-new/6-reused public initialization check; all quality flags, source-paired means/SDs, group rates, audits and two figures |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -223,6 +223,19 @@ Protocol `5ee96a3` was pushed before fitting. This stage covers six reference-on
 ```
 
 Use `--dataset employment` or `--dataset income` with the run stage to execute the two tasks separately. The run stage skips verified completed fits; a changed protocol or an existing failed attempt requires review instead of silent reuse/retry. All six pass public quality checks; positive-weight fits stop on relative loss reduction rather than gradient tolerance. All 70 tests passed before fitting. The [audit](results/race_lfr_reference_pilot/validation.json) verifies 2,587 earlier artifacts unchanged; resume skips six fits and preserves 64 pilot files. Individual predictions are not exported. Read the [six-row public summary](results/race_lfr_reference_pilot/report_assets/public_pilot_summary.csv), [all group rates](results/race_lfr_reference_pilot/aggregate/all_group_holdout_rates.csv), [paired group changes](results/race_lfr_reference_pilot/report_assets/group_weight_changes.csv) and [figures](results/race_lfr_reference_pilot/report_assets/). Public pilot values have one source initialization, not five downstream training seeds; review them before authorizing any later stage. This stage adds no private release or test evaluation.
+
+## Completed public race-LFR initialization stability
+
+Protocol `430c684` was committed/pushed before execution. The stage adds 12 public fits at source seeds123/285 and reuses the six seed42 fits unchanged. All original pilot mathematics, encodings, reference split, weights, limits and quality rules are retained. Positive weights use their own task/source's control. Source-initialization SD measures LFR-fitting variability on one fixed public holdout; it is not the earlier MLP seed SD or a confidence interval. No downstream/private training or later split evaluation is included.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_race_lfr_stability.py --stage run
+.\.venv\Scripts\python.exe scripts/run_race_lfr_stability.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_race_lfr_stability.py --stage verify
+.\.venv\Scripts\python.exe scripts/build_race_lfr_stability_assets.py
+```
+
+For individual cells, add `--dataset employment` / `--dataset income` and `--seed 123` / `--seed 285` to the run stage. Seed42 is reused only. All 76 tests passed before fitting. The [audit](results/race_lfr_reference_stability/validation.json) reproduces all 18 fits and verifies 2,652 earlier artifacts unchanged. 17/18 pass quality checks, with no collapse/caps; the flagged control remains in the summaries. Resume skips 12 and preserves 111 files without refitting seed42. Read the [six-setting table](results/race_lfr_reference_stability/report_assets/report_summary.csv), [174 group rows](results/race_lfr_reference_stability/report_assets/group_report_summary.csv), [paired public costs](results/race_lfr_reference_stability/report_assets/paired_control_changes.csv), [quality/scope metadata](results/race_lfr_reference_stability/report_assets/summary_scope.json) and [two figures](results/race_lfr_reference_stability/report_assets/). Means/SDs are over public LFR initializations; no private model or later split was evaluated. Review weights and full-reference gates before a downstream stage.
 
 ## Overleaf workflow
 

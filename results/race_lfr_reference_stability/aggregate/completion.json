@@ -1,0 +1,16 @@
+{
+  "completed_new_reference_fits": 12,
+  "reused_reference_fits": 6,
+  "completed_combined_fits": 18,
+  "initialization_seeds": [
+    42,
+    123,
+    285
+  ],
+  "quality_passes": 17,
+  "new_private_training_releases": 0,
+  "downstream_MLP_runs": 0,
+  "development_calibration_or_test_evaluated": false,
+  "additional_stage_requires_review": true,
+  "standard_deviation": "sample across public LFR source seeds on one split; not MLP variation or CI"
+}

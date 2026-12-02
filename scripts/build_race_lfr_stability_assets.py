@@ -42,6 +42,15 @@ if __name__ == '__main__':
         rows.append(row)
     report = pd.DataFrame(rows)
     report.to_csv(out/'report_summary.csv', index=False)
+    flagged = [dict(task=s['task'], source_seed=s['source_seed'], az=s['az'],
+                    failed_checks=[name for name, passed in s['quality_checks'].items() if not passed])
+               for s in states if not s['quality_passed']]
+    (out/'summary_scope.json').write_text(json.dumps(dict(
+        public_source_seeds=[42, 123, 285], supported_holdout_people={'employment': 5976, 'income': 3878},
+        uncertainty='sample_SD_of_three_LFR_initializations_on_fixed_reference_holdout; not_MLP_SD_or_CI',
+        units='compact accuracy/rates percent; gaps and SD percentage_points; ROC_AUC unit_interval',
+        all_numerical_fits_retained=True, quality_flagged_fits=flagged,
+        downstream_or_private_training=False), indent=2)+'\n', encoding='utf-8')
     group_rows = []
     for keys, part in groups.loc[groups.split.eq('reference_holdout_all')].groupby(['task', 'az', 'attribute', 'group']):
         assert set(part.initialization_seed) == {42, 123, 285} and part.n.nunique() == 1
@@ -88,7 +97,8 @@ if __name__ == '__main__':
                 ax.text(k, value+sd[k]+top*.025, f'{value:.2f}', ha='center', fontsize=9)
             ax.grid(axis='y', alpha=.2)
             ax.set_axisbelow(True)
-    fig.suptitle('Race LFR public initialization stability\nMean +/- sample SD over source seeds 42/123/285; fixed reference holdout; internal prototype head')
+    fig.suptitle('Race LFR public initialization stability\nMean +/- source-seed SD (42/123/285); fixed reference holdout; internal prototype head\n'
+                 f'All fits retained; {len(flagged)} quality-flagged fit(s)', fontsize=12)
     for extension in ['png', 'pdf']:
         fig.savefig(out/f'public_stability_accuracy_fairness.{extension}', dpi=170)
     plt.close(fig)
@@ -112,7 +122,8 @@ if __name__ == '__main__':
             ax.grid(axis='y', alpha=.2)
             ax.set_axisbelow(True)
     axes[0, 1].legend(loc='upper right', fontsize=9)
-    fig.suptitle('Race LFR public holdout: group accuracy and false-positive rates\nMean +/- source-seed SD; no downstream MLP/private training')
+    fig.suptitle('Race LFR public holdout: group accuracy and false-positive rates\nMean +/- source-seed SD; no downstream MLP/private training\n'
+                 f'All fits retained; {len(flagged)} quality-flagged fit(s)', fontsize=12)
     for extension in ['png', 'pdf']:
         fig.savefig(out/f'public_stability_group_outcomes.{extension}', dpi=170)
     plt.close(fig)

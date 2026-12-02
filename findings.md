@@ -1,5 +1,7 @@
 # Findings: privacy, group outcomes and clipping
 
+**December 2 public race-LFR stability:** twelve new fits plus six reused pilot fits now give three-source initialization summaries; [Section 16](#16-race-lfr-public-initialization-stability-completed-december-2) retains all quality flags, group costs and variability. These are reference-only internal-head results; downstream/private race-LFR training remains pending.
+
 **December 1 public race-LFR pilot:** all six approved reference-only fits are complete; [Section 15](#15-race-targeted-lfr-public-pilot-completed-december-1) reports both tasks, matched controls, group rates and optimization checks. These are internal prototype-head results. Race-targeted downstream SGD/DP-SGD and further test evaluation have not run.
 
 <!-- BEGIN CROSS-TASK RESEARCH SYNTHESIS -->
@@ -1145,3 +1147,78 @@ All 70 tests passed before fitting. The independent audit reconstructs all six p
 This stage adds zero private training releases and makes no claim about downstream private accuracy. One public initialization, one reference split, two nonzero weights and fixed K limit inference; stronger/unstable fits must remain in the records. Full-reference refits, additional public source seeds, downstream MLPs and any further test use require separate review. In particular, race-targeted LFR with DP-SGD is still unfinished, and both earlier frozen test studies remain intact.
 
 Supporting records: [frozen protocol](results/race_lfr_reference_pilot/protocol.json), [six-row public summary](results/race_lfr_reference_pilot/report_assets/public_pilot_summary.csv), [all reference metrics](results/race_lfr_reference_pilot/aggregate/metrics.csv), [all group holdout rates](results/race_lfr_reference_pilot/aggregate/all_group_holdout_rates.csv), [group changes versus weight0](results/race_lfr_reference_pilot/report_assets/group_weight_changes.csv), [optimization records](results/race_lfr_reference_pilot/aggregate/optimization.csv), [core audit](results/race_lfr_reference_pilot/validation.json) and [delivery audit](results/race_lfr_reference_pilot/delivery_validation.json).
+
+## 16. Race-LFR public initialization stability: completed December 2
+
+**The approved 12 new public fits are complete; six seed42 pilot fits are reused, for 18 total.** Protocol `430c684` was committed/pushed before fitting. Source initializations are 42/123/285, with K=10, weights0/1/10 and the same five race groups on both tasks. The original multi-group objective, reference encoding, 80/20 race-label-stratified split (seed285), limits and quality gates are imported unchanged from the frozen pilot. Every positive weight starts from its own task/source's weight0 parameters. Seed42 was not refitted and its original files remain unchanged.
+
+These are **internal prototype-head reference-holdout results**, not downstream MLP or DP-SGD results. Supported holdout n remains 5,976 (Employment) and 3,878 (Income). No full-reference refit, private training or development/calibration/test evaluation ran. Mean +/- values below are **sample SD across three public LFR initializations**, not five MLP seeds, a new data split, confidence intervals or population uncertainty. All fits are retained, including numerical fits with a quality flag; valid-source counts for undefined rates are recorded separately.
+
+### Accuracy-fairness trade-offs across all three initializations
+
+| Task | Weight | Accuracy (%) | Race independence (pp) | Race separation (pp) | Race sufficiency (pp) | Sex independence (pp) | Quality passes |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Employment | 0 | 75.36 +/- 0.03 | 19.08 +/- 0.62 | 21.01 +/- 0.78 | 11.14 +/- 0.04 | 10.31 +/- 0.05 | 2/3 |
+| Employment | 1 | 74.57 +/- 0.02 | 5.09 +/- 0.24 | 4.79 +/- 0.52 | 12.50 +/- 0.36 | 11.89 +/- 0.14 | 3/3 |
+| Employment | 10 | 74.19 +/- 0.17 | 5.61 +/- 0.74 | 4.09 +/- 0.95 | 12.54 +/- 0.36 | 11.56 +/- 0.33 | 3/3 |
+| Income | 0 | 77.92 +/- 0.15 | 44.40 +/- 0.06 | 52.63 +/- 0.87 | 20.64 +/- 0.74 | 18.09 +/- 0.57 | 3/3 |
+| Income | 1 | 77.47 +/- 0.25 | 24.95 +/- 0.75 | 28.19 +/- 0.66 | 27.86 +/- 0.77 | 19.61 +/- 0.24 | 3/3 |
+| Income | 10 | 75.73 +/- 0.20 | 8.40 +/- 0.37 | 21.53 +/- 1.18 | 38.60 +/- 0.45 | 21.96 +/- 0.04 | 3/3 |
+
+Changes are formed within the same public initialization before averaging. Positive accuracy cost means lower accuracy than weight0; negative gap change means closer parity.
+
+| Task | Weight | Paired accuracy cost (pp) | Race independence change (pp) | Race separation change (pp) |
+| --- | --- | --- | --- | --- |
+| Employment | 1 | 0.79 +/- 0.02 | -13.99 +/- 0.86 | -16.22 +/- 1.22 |
+| Employment | 10 | 1.17 +/- 0.20 | -13.47 +/- 1.36 | -16.92 +/- 1.73 |
+| Income | 1 | 0.45 +/- 0.10 | -19.45 +/- 0.69 | -24.44 +/- 0.26 |
+| Income | 10 | 2.18 +/- 0.13 | -36.00 +/- 0.41 | -31.10 +/- 2.02 |
+
+Employment weight1 changes mean accuracy 75.36% -> 74.57% and race independence 19.08 -> 5.09 pp. Weight10 gives 74.19% accuracy and 5.61 pp independence. These comparisons quantify initialization variability on one fixed holdout, rather than showing a guarantee for later neural networks.
+
+Income weight1 changes mean accuracy 77.92% -> 77.47% and race independence 44.40 -> 24.95 pp. Weight10 gives 75.73% accuracy and 8.40 pp independence. These comparisons quantify initialization variability on one fixed holdout, rather than showing a guarantee for later neural networks.
+
+Both positive weights reduce race independence/separation and lower accuracy in all 12 source-matched comparisons (two tasks x three initializations x two weights). Employment weight1 has higher mean accuracy and closer independence than weight10; weight10 has a slightly smaller mean separation gap. Income weight1 preserves more accuracy, while weight10 gives much closer independence. Race sufficiency and sex independence worsen in their mean comparisons with the controls, so these are criterion-specific improvements.
+
+![Three-initialization public accuracy and fairness](results/race_lfr_reference_stability/report_assets/public_stability_accuracy_fairness.png)
+
+### Group-level rates and unequal costs
+
+The selected groups below have fixed holdout people/base rates across all sources and weights. Accuracy includes public-source sample SD; TPR/FPR are source means. Full nine-race, sex and intersection tables include predictive values, selection rates and low-denominator flags.
+
+| Task | Group | Weight | True Y=1 (%) | Accuracy (%) | TPR (%) | FPR (%) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Employment | Black alone (n=293) | 0 | 49.49 | 77.70 +/- 0.20 | 85.06 | 29.50 |
+| Employment | Black alone (n=293) | 1 | 49.49 | 72.01 +/- 0.00 | 91.03 | 46.62 |
+| Employment | Black alone (n=293) | 10 | 49.49 | 71.67 +/- 0.34 | 89.89 | 46.17 |
+| Employment | Some Other Race alone (n=678) | 0 | 60.18 | 74.93 +/- 0.00 | 90.93 | 49.26 |
+| Employment | Some Other Race alone (n=678) | 1 | 60.18 | 74.29 +/- 0.09 | 88.15 | 46.67 |
+| Employment | Some Other Race alone (n=678) | 10 | 60.18 | 72.76 +/- 0.17 | 86.60 | 48.15 |
+| Income | Asian alone (n=654) | 0 | 48.62 | 74.77 +/- 0.15 | 79.14 | 29.37 |
+| Income | Asian alone (n=654) | 1 | 48.62 | 72.53 +/- 0.09 | 67.61 | 22.82 |
+| Income | Asian alone (n=654) | 10 | 48.62 | 71.87 +/- 0.46 | 62.68 | 19.44 |
+| Income | Some Other Race alone (n=458) | 0 | 19.21 | 81.80 +/- 0.13 | 26.52 | 5.05 |
+| Income | Some Other Race alone (n=458) | 1 | 19.21 | 80.64 +/- 0.25 | 50.76 | 12.25 |
+| Income | Some Other Race alone (n=458) | 10 | 19.21 | 73.07 +/- 0.33 | 77.27 | 27.93 |
+
+Group parity can improve partly by increasing errors for one group; the smaller overall gap does not establish a benefit to every group. Race independence, separation and sufficiency can move differently, and sex outcomes are audited rather than jointly optimized by this race-only penalty.
+
+For example, Employment Black-alone mean accuracy falls 77.70% -> 72.01% under weight1 while FPR rises 29.50% -> 46.62%. Income Some Other Race-alone under weight10 loses 8.73 pp accuracy (81.80% -> 73.07%): TPR rises 26.52% -> 77.27%, but FPR also rises 5.05% -> 27.93% in a group with only 19.21% actual positives. These are persistent public-head group costs across initializations, not new held-out DP results.
+
+![Three-initialization public group accuracy and false-positive rates](results/race_lfr_reference_stability/report_assets/public_stability_group_outcomes.png)
+
+### Quality flags are retained rather than filtered away
+
+17/18 combined fits pass the prespecified quality checks; 0/18 hit an iteration/function cap and 0/18 show supported-holdout decision collapse. Both successful and flagged fits remain in the means/SDs and paired statistics. A passing positive-weight fit may stop on relative loss reduction without meeting gradient tolerance; neither optimizer success nor low source variability proves a global optimum.
+
+| Task | Source seed | Weight | Failed quality checks | Projected-gradient max | Stop reason |
+| --- | --- | --- | --- | --- | --- |
+| Employment | 285 | 0 | control_gradient_tolerance | 1.1735174e-05 | CONVERGENCE: RELATIVE REDUCTION OF F <= FACTR*EPSMCH |
+
+The flagged numerical fits are not silently retried or relabeled as passing. Their effect is visible in quality counts and all-source variability. Review these optimization diagnostics and apply the full-reference quality gates before authorizing downstream training.
+
+All 76 tests passed before fitting. The [core audit](results/race_lfr_reference_stability/validation.json) independently verifies all 18 source fits, exact warm starts and objectives/gradients, 2,088 group confusion matrices, 31,320 group values, 74,168 aggregate checks and 13,920 paired values. The [delivery audit](results/race_lfr_reference_stability/delivery_validation.json) checks 1,152 fairness gaps, 1,440 pair-membership values, compact reports, paired changes and quality flags. All 2,652 earlier artifacts, both frozen test studies and the 83-model privacy composition are unchanged. This stage adds zero private releases. Two figures were inspected. The [resume audit](results/race_lfr_reference_stability/resume_validation.json) skips all 12 completed new fits, preserves all 111 completed files and confirms seed42 was not refitted.
+
+Public initialization stability is only one uncertainty source: one state/year, one reference split, fixed K/weights and the shared original encoder remain limitations. Race-balanced reconstruction changes the control relative to sex LFR, so retain the matched weight0 comparison. The main privacy/fairness claims in the earlier synthesis still use the frozen SGD/DP-SGD tests; race-targeted downstream results remain unfinished.
+
+Records: [frozen protocol](results/race_lfr_reference_stability/protocol.json), [six-setting mean/SD table](results/race_lfr_reference_stability/report_assets/report_summary.csv), [174 group rows](results/race_lfr_reference_stability/report_assets/group_report_summary.csv), [paired public accuracy/gap changes](results/race_lfr_reference_stability/report_assets/paired_control_changes.csv), [all source metrics](results/race_lfr_reference_stability/aggregate/seed_metrics.csv), [optimization/quality flags](results/race_lfr_reference_stability/aggregate/optimization.csv), and [all aggregate/paired records](results/race_lfr_reference_stability/aggregate/).
