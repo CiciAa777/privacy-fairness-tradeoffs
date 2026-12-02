@@ -242,6 +242,21 @@ Protocol `430c684` was committed/pushed before execution. The stage adds 12 publ
 
 For individual cells, add `--dataset employment` / `--dataset income` and `--seed 123` / `--seed 285` to the run stage. Seed42 is reused only. All 76 tests passed before fitting. The [audit](results/race_lfr_reference_stability/validation.json) reproduces all 18 fits and verifies 2,652 earlier artifacts unchanged. 17/18 pass quality checks, with no collapse/caps; the flagged control remains in the summaries. Resume skips 12 and preserves 111 files without refitting seed42. Read the [six-setting table](results/race_lfr_reference_stability/report_assets/report_summary.csv), [174 group rows](results/race_lfr_reference_stability/report_assets/group_report_summary.csv), [paired public costs](results/race_lfr_reference_stability/report_assets/paired_control_changes.csv), [quality/scope metadata](results/race_lfr_reference_stability/report_assets/summary_scope.json) and [two figures](results/race_lfr_reference_stability/report_assets/). Means/SDs are over public LFR initializations; no private model or later split was evaluated. Review weights and full-reference gates before a downstream stage.
 
+## Race-LFR downstream comparison
+
+The separate frozen protocol is `configs/race_lfr_mlp.json`: Employment weights0/1 and Income weights0/10, each with K=10/source42; three training methods and five MLP seeds per representation. All four full-reference gates and independent transformed-input checks passed before private training. The stage adds 60 MLPs, including 20 private models, and uses development only. Both original test studies are preserved.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_race_lfr_mlp.py --stage verify-reference
+.\.venv\Scripts\python.exe scripts/run_race_lfr_mlp.py --stage privacy
+.\.venv\Scripts\python.exe scripts/analyze_race_lfr_mlp.py --stage summarize
+.\.venv\Scripts\python.exe scripts/analyze_race_lfr_mlp.py --stage verify
+.\.venv\Scripts\python.exe scripts/build_race_lfr_mlp_assets.py
+.\.venv\Scripts\python.exe scripts/verify_race_lfr_mlp_delivery.py
+```
+
+Summarize/verify/report commands require the full grid to be complete. Training uses `scripts/run_race_lfr_mlp.py --stage train --dataset employment --policy race_lfr_az1` (or the other approved task/policy cells); matching completed runs are skipped, and interrupted private attempts require review. Local ignored matrices/checkpoints/predictions are required for training and numerical verification. Public report tables/figures are readable without them. Compact rates are percentages, gaps/changes are pp; raw long-table rates are fractions. SD covers five MLP seeds with a fixed public transform, not five LFR fits or a confidence interval. Race LFR has its own matched weight0 control because its reconstruction objective differs from sex LFR.
+
 ## Overleaf workflow
 
 After downloading a ZIP, replace `reports/progress_report/ECE285_progress_report_overleaf.zip`, then:

@@ -2,6 +2,8 @@
 
 Updated December 2, 2026. Progress report deadline: November 18. Final deadline: **December 7, 2026**.
 
+**Active December 2 stage:** all four race-LFR reference gates/input checks passed; all 30 Employment MLPs finished without a private retry. The approved 30 Income models are running. Keep the 60-model completion/verification bullets unchecked until the whole stage passes.
+
 **Tracking rule:** tick only completed work. Deferred work stays listed and unchecked; postponing an experiment does not remove it from the project. The remaining dates below are proposed work windows, not claims that experiments have run. Review settings with the team before starting another training stage.
 
 **Current status:** Both selected baseline/sex-LFR/EO/test studies and clipping follow-ups are complete. **The public race-LFR pilot and three-initialization stability check are complete and verified** as of December 2: 12 new/6 reused fits, 17/18 quality passes, no collapse/caps. One Employment control narrowly misses gradient tolerance and remains flagged. Means/SDs and group costs are in findings Section16; these are internal reference-head results, not downstream SGD/DP results. All 2,652 earlier artifacts and both frozen test studies are preserved. Race-LFR full-reference refits/downstream training, broader grids, ten seeds, ROC diagnosis and final reporting remain unfinished.

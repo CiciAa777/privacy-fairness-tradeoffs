@@ -1,0 +1,20 @@
+{
+  "status": "completed",
+  "task": "employment",
+  "feature_policy": "race_lfr_az1",
+  "model_seed": 2026,
+  "planned_full_schedule_bound": {
+    "epsilon": 0.9991596010919738,
+    "delta": 6.608511763150938e-07,
+    "noise_multiplier": 1.4111328125,
+    "sample_rate": 0.0033783783783783786,
+    "steps": 5920,
+    "expected_batch_normalizer": 511,
+    "clipping_norm": 1.0
+  },
+  "private_rng_exported": false,
+  "actual_epsilon": 0.9991596010919738,
+  "actual_delta": 6.608511763150938e-07,
+  "completed_steps": 5920,
+  "summary_sha256": "b49afeac3d072686510ffcc0d6196159b718332ad9faf3c54f62ebf299dea3df"
+}

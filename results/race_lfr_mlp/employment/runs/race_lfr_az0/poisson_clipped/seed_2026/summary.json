@@ -1,0 +1,131 @@
+{
+  "completed": true,
+  "feature_policy": "race_lfr_az0",
+  "method": "poisson_clipped",
+  "model_seed": 2026,
+  "is_smoke": false,
+  "training_population": "fixed original training partition",
+  "run_signature": "405884f06c2c618262340e223a3cc9dc4091dcfca742e94dce1578e7b489ad85",
+  "code_sha256": {
+    "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390"
+  },
+  "protocol": {
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "epochs": 20,
+    "batch_size": 512,
+    "learning_rate": 0.05,
+    "momentum": 0.0,
+    "threshold": 0.5,
+    "max_grad_norm": 1.0,
+    "accountant": "rdp",
+    "delta_rule": "1 / (10 * n_train)",
+    "secure_mode": false,
+    "cpu_threads": 4
+  },
+  "initialization_sha256": "98ded71d2cf753e6cba7a7b1dc511b8c80811a7dcc4baaad12c4da1b3850aad7",
+  "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+  "feature_signature": "3423ff962e5938134f432e197dd68254bbd06c66563a11f8b981722b438bb63d",
+  "input_dimension": 87,
+  "n_train": 151320,
+  "n_development": 30264,
+  "target_epsilon": null,
+  "epsilon": null,
+  "delta": null,
+  "noise_multiplier": 0.0,
+  "clipping_norm": 1.0,
+  "private_training_mechanism": false,
+  "secure_mode": null,
+  "privacy_scope": "Per-run individual training records conditional on fixed public auxiliary data; releases compose",
+  "non_private_control": true,
+  "epochs": 20,
+  "steps": 5920,
+  "accounted_steps": 5920,
+  "sampling": "Poisson",
+  "sample_rate": 0.0033783783783783786,
+  "expected_batch_normalizer": 511,
+  "gradient_normalization": "clipped/unclipped gradient sum divided by expected batch normalizer",
+  "private_sampling_noise_rng_exported": false,
+  "nonprivate_sampler_seed": 102026,
+  "selection": "fixed final epoch",
+  "test_evaluated": false,
+  "overall": {
+    "n": 30264,
+    "tp": 15075,
+    "tn": 7756,
+    "fp": 5256,
+    "fn": 2177,
+    "accuracy": 0.7543946603224954,
+    "balanced_accuracy": 0.7349384512924239,
+    "positive_rate": 0.5700502246893999,
+    "selection_rate": 0.6717882632831086,
+    "tpr": 0.8738117319731046,
+    "fpr": 0.403934829388257,
+    "ppv": 0.7414785303231518,
+    "npv": 0.780831571529246,
+    "min_conditional_count": 9933,
+    "bce": 0.6900161504745483,
+    "roc_auc": 0.815154908996593
+  },
+  "gaps": {
+    "RAC1P": {
+      "accuracy_gap": 0.3267326732673267,
+      "independence": 0.7499242194604425,
+      "tpr_gap": null,
+      "fpr_gap": 0.5169811320754717,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": 0.28125,
+      "sufficiency": null
+    },
+    "RAC1P_SEX": {
+      "accuracy_gap": 0.33078281341965865,
+      "independence": 0.809375,
+      "tpr_gap": null,
+      "fpr_gap": 0.525990099009901,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": 0.3157894736842105,
+      "sufficiency": null
+    },
+    "SEX": {
+      "accuracy_gap": 0.055976467848391165,
+      "independence": 0.10763947160818577,
+      "tpr_gap": 0.08545564911438897,
+      "fpr_gap": 0.04082125406833992,
+      "separation": 0.08545564911438897,
+      "ppv_gap": 0.06936670792320321,
+      "npv_gap": 0.043379779916014494,
+      "sufficiency": 0.06936670792320321
+    }
+  },
+  "headline_race_groups": [
+    "1",
+    "2",
+    "6",
+    "8",
+    "9"
+  ],
+  "headline_race_min_n": 500,
+  "headline_race_gaps": {
+    "accuracy_gap": 0.02209416955465049,
+    "independence": 0.19325755279377588,
+    "tpr_gap": 0.09757177447250087,
+    "fpr_gap": 0.20979158959181154,
+    "separation": 0.20979158959181154,
+    "ppv_gap": 0.03180375439442118,
+    "npv_gap": 0.03860922146636425,
+    "sufficiency": 0.03860922146636425
+  },
+  "seconds": 62.851045300019905,
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "opacus": "1.6.0"
+  }
+}

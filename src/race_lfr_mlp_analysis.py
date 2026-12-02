@@ -134,7 +134,7 @@ def verify(config):
     records, frame, groups = collect(config)
     root = ROOT/config['output_dir']
     torch.set_num_threads(config['cpu_threads'])
-    counts = dict(transformed_splits=0, models_reconstructed=0, independent_group_confusions=0,
+    counts = dict(transformed_splits=0, models_reconstructed=0, independent_overall_values=0, independent_group_confusions=0,
         group_rate_values=0, accountant_checks=0, aggregate_checks=0, paired_checks=0)
     cached = {}
     for task in study.WEIGHTS:
@@ -164,6 +164,19 @@ def verify(config):
             logits = model(torch.from_numpy(x).float()).squeeze(1)
             score = logits.sigmoid().numpy()
         prediction = score >= .5
+        y = meta.Y.to_numpy()
+        tp, tn = int(((y == 1) & prediction).sum()), int(((y == 0) & ~prediction).sum())
+        fp, fn = int(((y == 0) & prediction).sum()), int(((y == 1) & ~prediction).sum())
+        expected_overall = dict(n=len(y), tp=tp, tn=tn, fp=fp, fn=fn,
+            accuracy=(tp+tn)/len(y), balanced_accuracy=(tp/(tp+fn)+tn/(tn+fp))/2,
+            positive_rate=(tp+fn)/len(y), selection_rate=(tp+fp)/len(y),
+            tpr=tp/(tp+fn), fpr=fp/(fp+tn), ppv=tp/(tp+fp) if tp+fp else np.nan,
+            npv=tn/(tn+fn) if tn+fn else np.nan,
+            min_conditional_count=min(tp+fn, fp+tn, tp+fp, tn+fn))
+        for name, expected in expected_overall.items():
+            actual = state['overall'][name]
+            np.testing.assert_allclose(np.nan if actual is None else actual, expected, atol=1e-12, equal_nan=True)
+            counts['independent_overall_values'] += 1
         saved = pd.read_csv(folder/'development_predictions.csv', float_precision='round_trip')
         np.testing.assert_array_equal(saved[['row_id', 'Y', 'SEX', 'RAC1P', 'ESR']], meta[['row_id', 'Y', 'SEX', 'RAC1P', 'ESR']])
         np.testing.assert_allclose(saved.score.to_numpy(dtype=np.float32), score, atol=1e-7, rtol=1e-6)
@@ -190,6 +203,8 @@ def verify(config):
                 out=np.full(len(g), np.nan), where=denominator.to_numpy() > 0)
             np.testing.assert_allclose(g[name], expected, atol=1e-12, equal_nan=True)
             counts['group_rate_values'] += len(g)
+        np.testing.assert_allclose(g.balanced_accuracy, (g.tpr+1-g.fpr)/2, atol=1e-12, equal_nan=True)
+        counts['group_rate_values'] += len(g)
         for attr in ['SEX', 'RAC1P', 'RAC1P_SEX']:
             for name, value in gaps_from_frame(g.loc[g.attribute.eq(attr)]).items():
                 np.testing.assert_allclose(np.nan if value is None else value,

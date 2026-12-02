@@ -1,0 +1,131 @@
+{
+  "completed": true,
+  "feature_policy": "race_lfr_az0",
+  "method": "sgd",
+  "model_seed": 123,
+  "is_smoke": false,
+  "training_population": "fixed original training partition",
+  "run_signature": "1921a6a3fb8732c7bdd1bfc113eac6153a68d6ec0803809d4f06682d5cfe6e52",
+  "code_sha256": {
+    "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390"
+  },
+  "protocol": {
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "epochs": 20,
+    "batch_size": 512,
+    "learning_rate": 0.05,
+    "momentum": 0.0,
+    "threshold": 0.5,
+    "max_grad_norm": 1.0,
+    "accountant": "rdp",
+    "delta_rule": "1 / (10 * n_train)",
+    "secure_mode": false,
+    "cpu_threads": 4
+  },
+  "initialization_sha256": "0ec1c6702369be2c7a76da7799d6923110dc62b7b915138a99347f9233d8c6ff",
+  "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+  "feature_signature": "3423ff962e5938134f432e197dd68254bbd06c66563a11f8b981722b438bb63d",
+  "input_dimension": 87,
+  "n_train": 151320,
+  "n_development": 30264,
+  "target_epsilon": null,
+  "epsilon": null,
+  "delta": null,
+  "noise_multiplier": 0.0,
+  "clipping_norm": null,
+  "private_training_mechanism": false,
+  "secure_mode": null,
+  "privacy_scope": "Per-run individual training records conditional on fixed public auxiliary data; releases compose",
+  "non_private_control": true,
+  "epochs": 20,
+  "steps": 5920,
+  "accounted_steps": 0,
+  "sampling": "shuffled without replacement",
+  "sample_rate": null,
+  "expected_batch_normalizer": null,
+  "gradient_normalization": "actual-batch mean",
+  "private_sampling_noise_rng_exported": false,
+  "nonprivate_sampler_seed": 123,
+  "selection": "fixed final epoch",
+  "test_evaluated": false,
+  "overall": {
+    "n": 30264,
+    "tp": 14713,
+    "tn": 8209,
+    "fp": 4803,
+    "fn": 2539,
+    "accuracy": 0.757401533174729,
+    "balanced_accuracy": 0.7418539229941948,
+    "positive_rate": 0.5700502246893999,
+    "selection_rate": 0.6448585778482686,
+    "tpr": 0.852828657546951,
+    "fpr": 0.3691208115585613,
+    "ppv": 0.7538942406230785,
+    "npv": 0.7637700037216226,
+    "min_conditional_count": 10748,
+    "bce": 0.510186493396759,
+    "roc_auc": 0.8184538644668292
+  },
+  "gaps": {
+    "RAC1P": {
+      "accuracy_gap": 0.3366336633663366,
+      "independence": 0.6982260314929241,
+      "tpr_gap": null,
+      "fpr_gap": 0.4375,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": 0.34285714285714286,
+      "sufficiency": null
+    },
+    "RAC1P_SEX": {
+      "accuracy_gap": 0.3465346534653465,
+      "independence": 0.805,
+      "tpr_gap": null,
+      "fpr_gap": 0.5067650676506765,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": 0.40909090909090906,
+      "sufficiency": null
+    },
+    "SEX": {
+      "accuracy_gap": 0.05312308095844687,
+      "independence": 0.14548993745245087,
+      "tpr_gap": 0.11952458601870297,
+      "fpr_gap": 0.08156319260143918,
+      "separation": 0.11952458601870297,
+      "ppv_gap": 0.05328134425168318,
+      "npv_gap": 0.06072037200114744,
+      "sufficiency": 0.06072037200114744
+    }
+  },
+  "headline_race_groups": [
+    "1",
+    "2",
+    "6",
+    "8",
+    "9"
+  ],
+  "headline_race_min_n": 500,
+  "headline_race_gaps": {
+    "accuracy_gap": 0.015743688261196098,
+    "independence": 0.15689269815959073,
+    "tpr_gap": 0.08609247088665972,
+    "fpr_gap": 0.1360254987336008,
+    "separation": 0.1360254987336008,
+    "ppv_gap": 0.03307656956881977,
+    "npv_gap": 0.05386547080202453,
+    "sufficiency": 0.05386547080202453
+  },
+  "seconds": 20.337496099993587,
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "opacus": "1.6.0"
+  }
+}

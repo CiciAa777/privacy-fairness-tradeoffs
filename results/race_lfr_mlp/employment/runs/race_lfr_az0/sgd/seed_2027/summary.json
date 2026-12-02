@@ -1,0 +1,131 @@
+{
+  "completed": true,
+  "feature_policy": "race_lfr_az0",
+  "method": "sgd",
+  "model_seed": 2027,
+  "is_smoke": false,
+  "training_population": "fixed original training partition",
+  "run_signature": "b684bcd09288c4f2d250724f36b86df21ac2e902f2c95ac6379b17167f66bd1c",
+  "code_sha256": {
+    "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390"
+  },
+  "protocol": {
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "epochs": 20,
+    "batch_size": 512,
+    "learning_rate": 0.05,
+    "momentum": 0.0,
+    "threshold": 0.5,
+    "max_grad_norm": 1.0,
+    "accountant": "rdp",
+    "delta_rule": "1 / (10 * n_train)",
+    "secure_mode": false,
+    "cpu_threads": 4
+  },
+  "initialization_sha256": "5203dfd5d8084f085a3a99ed1deb5700bd736bfce3e1d34ba1bb23f1885ddf89",
+  "data_signature": "b5904e237a276cea4bd56aed73d5288b10f5507ab0659b3339a3b09de0559a88",
+  "feature_signature": "3423ff962e5938134f432e197dd68254bbd06c66563a11f8b981722b438bb63d",
+  "input_dimension": 87,
+  "n_train": 151320,
+  "n_development": 30264,
+  "target_epsilon": null,
+  "epsilon": null,
+  "delta": null,
+  "noise_multiplier": 0.0,
+  "clipping_norm": null,
+  "private_training_mechanism": false,
+  "secure_mode": null,
+  "privacy_scope": "Per-run individual training records conditional on fixed public auxiliary data; releases compose",
+  "non_private_control": true,
+  "epochs": 20,
+  "steps": 5920,
+  "accounted_steps": 0,
+  "sampling": "shuffled without replacement",
+  "sample_rate": null,
+  "expected_batch_normalizer": null,
+  "gradient_normalization": "actual-batch mean",
+  "private_sampling_noise_rng_exported": false,
+  "nonprivate_sampler_seed": 2027,
+  "selection": "fixed final epoch",
+  "test_evaluated": false,
+  "overall": {
+    "n": 30264,
+    "tp": 14419,
+    "tn": 8452,
+    "fp": 4560,
+    "fn": 2833,
+    "accuracy": 0.7557163626751255,
+    "balanced_accuracy": 0.7426707063604061,
+    "positive_rate": 0.5700502246893999,
+    "selection_rate": 0.6271147237642083,
+    "tpr": 0.8357871551124507,
+    "fpr": 0.3504457423916385,
+    "ppv": 0.7597344433321039,
+    "npv": 0.7489587948604342,
+    "min_conditional_count": 11285,
+    "bce": 0.5107476115226746,
+    "roc_auc": 0.8186213114270948
+  },
+  "gaps": {
+    "RAC1P": {
+      "accuracy_gap": 0.3366336633663366,
+      "independence": 0.6774965118596771,
+      "tpr_gap": null,
+      "fpr_gap": 0.42857142857142855,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": 0.3846153846153846,
+      "sufficiency": null
+    },
+    "RAC1P_SEX": {
+      "accuracy_gap": 0.36170212765957444,
+      "independence": 0.795,
+      "tpr_gap": null,
+      "fpr_gap": 0.4870848708487085,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": 0.48,
+      "sufficiency": null
+    },
+    "SEX": {
+      "accuracy_gap": 0.059732225333495426,
+      "independence": 0.15449049628626388,
+      "tpr_gap": 0.13592207926140976,
+      "fpr_gap": 0.08046597037255271,
+      "separation": 0.13592207926140976,
+      "ppv_gap": 0.05508976514129127,
+      "npv_gap": 0.06747888583446493,
+      "sufficiency": 0.06747888583446493
+    }
+  },
+  "headline_race_groups": [
+    "1",
+    "2",
+    "6",
+    "8",
+    "9"
+  ],
+  "headline_race_min_n": 500,
+  "headline_race_gaps": {
+    "accuracy_gap": 0.019635925719168168,
+    "independence": 0.15482984519301046,
+    "tpr_gap": 0.08241900149890458,
+    "fpr_gap": 0.14416090944184873,
+    "separation": 0.14416090944184873,
+    "ppv_gap": 0.02901351156298293,
+    "npv_gap": 0.06991544617242951,
+    "sufficiency": 0.06991544617242951
+  },
+  "seconds": 21.010616400046274,
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "opacus": "1.6.0"
+  }
+}
