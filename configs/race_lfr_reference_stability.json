@@ -1,0 +1,21 @@
+{
+  "status": "approved_twelve_additional_public_race_LFR_stability_fits",
+  "approved_date": "2026-12-02",
+  "output_dir": "results/race_lfr_reference_stability",
+  "preserved_pilot": "results/race_lfr_reference_pilot",
+  "preserved_pilot_config": "configs/race_lfr_reference_pilot.json",
+  "datasets": ["employment", "income"],
+  "initialization_seeds": [42, 123, 285],
+  "new_initialization_seeds": [123, 285],
+  "reused_initialization_seed": 42,
+  "fairness_weights": [0.0, 1.0, 10.0],
+  "expected_new_reference_fits": 12,
+  "expected_combined_reference_fits": 18,
+  "unchanged_settings": "reuse_frozen_pilot_objective_features_reference_split_optimizer_quality_gates_and_pointwise_map",
+  "warm_start_rule": "positive_weights_each_start_from_the_same_task_and_source_seed_weight0_parameters",
+  "private_training_authorized": false,
+  "development_calibration_or_test_authorized": false,
+  "full_reference_refits_authorized": false,
+  "failure_policy": "retain_all_public_fits_and_failed_quality_checks; no_silent_retries; stop_for_review_before_later_stages",
+  "uncertainty": "sample_SD_across_three_LFR_initializations_on_one_fixed_public_reference_split; not_MLP_seed_SD_or_CI"
+}

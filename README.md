@@ -4,6 +4,8 @@ A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Both
 
 **December 1 follow-up:** the five-group race-LFR public pilot is complete and verified, with six reference-only fits at K=10/source seed42/weights0,1,10. All six pass quality checks without collapse/caps; all 70 preflight tests pass, 2,587 earlier artifacts are unchanged and two figures inspected. These are internal prototype-head results; private/downstream training and further test evaluation await review. See [findings Section 15](findings.md#15-race-targeted-lfr-public-pilot-completed-december-1) and the [staged plan](plan.md#race-targeted-lfr-public-pilot-and-staged-follow-up-december-1).
 
+The December 2 follow-up is an approved public race-LFR initialization check: 12 new fits at source seeds123/285, combined with the six completed seed42 fits. Its objective/split/settings are unchanged; all 76 tests pass and the new protocol is frozen before fitting. Downstream training remains pending.
+
 Read only these four notes:
 
 - [project_log.md](project_log.md): data processing, feature/label definitions, settings, metrics and decision history.
@@ -35,6 +37,7 @@ Read only these four notes:
 | `results/employment_c5_eo/` | Completed development-only C5 EO; paired C1 comparisons, accuracy costs, group rates, audits and two figures |
 | `results/income_clipping/` | Completed development-only C={1,2,5} sweep; C1/SGD/unclipped references, complete group/base-rate tables, privacy ledger, audits and three figures |
 | `results/race_lfr_reference_pilot/` | Completed six-fit public race-LFR pilot, matched controls, group/pair/optimization tables, audits and two figures; no private or downstream MLPs |
+| `results/race_lfr_reference_stability/` | Separate 12-new/6-reused public source-initialization check; frozen protocol/preservation snapshot and fitting/aggregation records as completed |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
