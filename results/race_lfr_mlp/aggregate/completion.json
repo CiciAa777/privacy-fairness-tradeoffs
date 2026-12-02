@@ -1,0 +1,23 @@
+{
+  "new_MLP_runs": 60,
+  "reused_raw_models": 30,
+  "new_private_models": 20,
+  "seeds": [
+    42,
+    123,
+    285,
+    2026,
+    2027
+  ],
+  "fair_weights": {
+    "employment": 1,
+    "income": 10
+  },
+  "clipping_norm": 1,
+  "public_source_seed": 42,
+  "final_epoch_selection": true,
+  "calibration_or_test_used": false,
+  "decision_collapses": 0,
+  "uncertainty": "sample_SD_over_five_MLP_initializations; public_transform_fixed; DP_sampling_noise_fresh",
+  "original_Y_and_population_preserved": true
+}

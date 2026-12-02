@@ -1,0 +1,31 @@
+{
+  "source_sha256": {
+    "results/race_lfr_mlp/aggregate/seed_metrics.csv": "2bc73f6b45c479d9a30b7f80ecc35b797ed317b7af1841b9611c25926016825e",
+    "results/race_lfr_mlp/aggregate/group_seed_metrics.csv": "f9a5e309cfa6272dc170dd95610ace740646016b835a825d370b51b50cbd0f87",
+    "results/lfr_mlp/aggregate/seed_metrics.csv": "ec91e143d5d09838d8dea2e579d183bde715d9c4340a53003fd38d1d0b493f72",
+    "results/fairness_interventions/aggregate/seed_metrics.csv": "42a5a7a75270107e5e8d7f942c59727f22c7e84b1b5049dd204c4366158a3f9e",
+    "results/income_lfr/aggregate/seed_metrics.csv": "25ebb7024b8c7aedb917cd51b440e55c692d645c2992213f2782969ddf71fb7f",
+    "results/income_eo/aggregate/seed_metrics.csv": "d2b388b5454e78a4d5c6385db5373a984b268c3d317523a30dcf095079baa2f5",
+    "results/race_lfr_mlp/aggregate/method_changes_seed.csv": "07f320273dcfedd442b6225fa30ccde838180f9bf804c4e25bccd6b1d6c481a2",
+    "results/race_lfr_mlp/aggregate/group_policy_changes_seed.csv": "2a1ffc0d363619decc6dcddb230ac742f4f6bba21385e3a7bb840cf53300755b"
+  },
+  "builder_sha256": "88f63c295c7fe943c24b168e36758c78b9981002fad086f1af5af31fdad2799f",
+  "development_only": true,
+  "private_models_fitted": false,
+  "test_accessed": false,
+  "seed_count": 5,
+  "uncertainty": "sample SD ddof1 over matched MLP seeds; fixed public source42",
+  "comparison_note": "Existing EO uses calibration and expected counts; sex/race LFR objectives and controls differ.",
+  "tables": [
+    "pipeline_summary.csv",
+    "dp_group_rates.csv",
+    "intervention_comparison_seed.csv",
+    "intervention_comparison.csv"
+  ],
+  "figures": [
+    "accuracy_and_privacy_cost",
+    "dp_fairness_gaps",
+    "dp_group_changes",
+    "cross_intervention_tradeoffs"
+  ]
+}

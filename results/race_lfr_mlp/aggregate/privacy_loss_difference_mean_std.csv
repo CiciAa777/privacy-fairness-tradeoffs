@@ -1,0 +1,13 @@
+task,feature_policy,metric,mean,std,valid_seeds,completed_seeds
+employment,race_lfr_az0,change_in_privacy_accuracy_loss_pp,-1.6805445413692888,0.741684377607072,5,5
+employment,race_lfr_az0,raw_accuracy_loss_pp,1.9052339413164199,0.7129371405958193,5,5
+employment,race_lfr_az0,transformed_accuracy_loss_pp,0.2246893999471311,0.1022986094396819,5,5
+employment,race_lfr_az1,change_in_privacy_accuracy_loss_pp,-1.9455458630716405,0.6888061986932472,5,5
+employment,race_lfr_az1,raw_accuracy_loss_pp,1.9052339413164199,0.7129371405958193,5,5
+employment,race_lfr_az1,transformed_accuracy_loss_pp,-0.04031192175522058,0.1336774686095102,5,5
+income,race_lfr_az0,change_in_privacy_accuracy_loss_pp,-2.7732979483515408,0.05958333723668804,5,5
+income,race_lfr_az0,raw_accuracy_loss_pp,2.9794835153618493,0.040250574978319735,5,5
+income,race_lfr_az0,transformed_accuracy_loss_pp,0.20618556701030855,0.02900535314561854,5,5
+income,race_lfr_az10,change_in_privacy_accuracy_loss_pp,-2.696743901194245,0.029005353145621793,5,5
+income,race_lfr_az10,raw_accuracy_loss_pp,2.9794835153618493,0.040250574978319735,5,5
+income,race_lfr_az10,transformed_accuracy_loss_pp,0.2827396141676042,0.013308568756153773,5,5

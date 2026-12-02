@@ -1,0 +1,18 @@
+{
+  "passed": true,
+  "transformed_splits": 8,
+  "models_reconstructed": 60,
+  "independent_overall_values": 840,
+  "independent_group_confusions": 1740,
+  "group_rate_values": 12180,
+  "accountant_checks": 20,
+  "aggregate_checks": 16686,
+  "paired_checks": 43740,
+  "prior_artifacts_unchanged": 2764,
+  "new_private_models": 20,
+  "total_private_models": 103,
+  "original_targets_and_people_preserved": true,
+  "both_test_studies_unchanged": true,
+  "private_rng_exported": false,
+  "aggregate_variability": "five_MLP_seeds_not_public_initializations"
+}

@@ -1,0 +1,131 @@
+{
+  "completed": true,
+  "feature_policy": "race_lfr_az10",
+  "method": "sgd",
+  "model_seed": 2027,
+  "is_smoke": false,
+  "training_population": "fixed original training partition",
+  "run_signature": "1cd3f577b9269096a88ea06a6ab0fd4d05a640cd6b6fa86e1e186d463b93b605",
+  "code_sha256": {
+    "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390"
+  },
+  "protocol": {
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "epochs": 20,
+    "batch_size": 512,
+    "learning_rate": 0.05,
+    "momentum": 0.0,
+    "threshold": 0.5,
+    "max_grad_norm": 1.0,
+    "accountant": "rdp",
+    "delta_rule": "1 / (10 * n_train)",
+    "secure_mode": false,
+    "cpu_threads": 4
+  },
+  "initialization_sha256": "c08d44a50dba4f5a47241b4f6134596cdb85c62d2a3177d68dce08d384d58463",
+  "data_signature": "19ad4e34d726614f1412142352b7f8c7d87d6632f81051094dd625850922ba4e",
+  "feature_signature": "ce46514e78d77cc2cc2a802124c82a8d8893b520e57413b43e679476aa3d5c13",
+  "input_dimension": 771,
+  "n_train": 97789,
+  "n_development": 19594,
+  "target_epsilon": null,
+  "epsilon": null,
+  "delta": null,
+  "noise_multiplier": 0.0,
+  "clipping_norm": null,
+  "private_training_mechanism": false,
+  "secure_mode": null,
+  "privacy_scope": "Per-run individual training records conditional on fixed public auxiliary data; releases compose",
+  "non_private_control": true,
+  "epochs": 20,
+  "steps": 3820,
+  "accounted_steps": 0,
+  "sampling": "shuffled without replacement",
+  "sample_rate": null,
+  "expected_batch_normalizer": null,
+  "gradient_normalization": "actual-batch mean",
+  "private_sampling_noise_rng_exported": false,
+  "nonprivate_sampler_seed": 2027,
+  "selection": "fixed final epoch",
+  "test_evaluated": false,
+  "overall": {
+    "n": 19594,
+    "tp": 5697,
+    "tn": 9297,
+    "fp": 2234,
+    "fn": 2366,
+    "accuracy": 0.7652342553843013,
+    "balanced_accuracy": 0.7564111078986395,
+    "positive_rate": 0.41150352148616925,
+    "selection_rate": 0.40476676533632744,
+    "tpr": 0.7065608334366861,
+    "fpr": 0.1937386176394068,
+    "ppv": 0.7183205144370193,
+    "npv": 0.7971362428191717,
+    "min_conditional_count": 7931,
+    "bce": 0.4776137173175812,
+    "roc_auc": 0.8445343260045854
+  },
+  "gaps": {
+    "RAC1P": {
+      "accuracy_gap": null,
+      "independence": null,
+      "tpr_gap": null,
+      "fpr_gap": null,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": null,
+      "sufficiency": null
+    },
+    "RAC1P_SEX": {
+      "accuracy_gap": null,
+      "independence": null,
+      "tpr_gap": null,
+      "fpr_gap": null,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": null,
+      "sufficiency": null
+    },
+    "SEX": {
+      "accuracy_gap": 0.0172664711325069,
+      "independence": 0.20803921561869437,
+      "tpr_gap": 0.18012186825183518,
+      "fpr_gap": 0.13162480960838355,
+      "separation": 0.18012186825183518,
+      "ppv_gap": 0.009200258659502247,
+      "npv_gap": 0.007241973874765217,
+      "sufficiency": 0.009200258659502247
+    }
+  },
+  "headline_race_groups": [
+    "1",
+    "2",
+    "6",
+    "8",
+    "9"
+  ],
+  "headline_race_min_n": 500,
+  "headline_race_gaps": {
+    "accuracy_gap": 0.09196813444644514,
+    "independence": 0.005895727951119312,
+    "tpr_gap": 0.1582216410591697,
+    "fpr_gap": 0.1570289754316292,
+    "separation": 0.1582216410591697,
+    "ppv_gap": 0.41795012680102966,
+    "npv_gap": 0.22558986337559506,
+    "sufficiency": 0.41795012680102966
+  },
+  "seconds": 19.252273599850014,
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "opacus": "1.6.0"
+  }
+}

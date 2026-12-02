@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "skipped_completed_models": 60,
+  "all_result_files_unchanged": 514,
+  "private_attempts_before": 20,
+  "private_attempts_after": 20,
+  "additional_training_or_private_release": false,
+  "caches_and_public_parameters_unchanged": true
+}

@@ -75,7 +75,7 @@ def main():
         for suffix in ['png', 'pdf']:
             assert (out/(name+'.'+suffix)).stat().st_size > 10000
     json_write(root/'delivery_validation.json', dict(passed=True, compact_table_numeric_checks=checks,
-        cross_intervention_seed_rows_reproduced=len(expected), figures_generated=3,
+        cross_intervention_seed_rows_reproduced=len(expected), figures_generated=len(provenance['figures']),
         source_hashes_unchanged=True, development_only=True, no_model_fitting=True,
         table_sha256={name: sha(out/name) for name in provenance['tables']},
         figure_sha256={name+'.'+suffix: sha(out/(name+'.'+suffix)) for name in provenance['figures'] for suffix in ['png', 'pdf']}))

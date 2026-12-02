@@ -115,9 +115,10 @@ def main():
         paired = frame.set_index('model_seed').accuracy-original.accuracy
         row.update(accuracy_change_vs_raw_mean_pp=100*paired.mean(), accuracy_change_vs_raw_sd_pp=100*paired.std(ddof=1))
         rows.append(row)
-    pd.DataFrame(rows).to_csv(out/'intervention_comparison.csv', index=False)
+    comparison_stats = pd.DataFrame(rows)
+    comparison_stats.to_csv(out/'intervention_comparison.csv', index=False)
 
-    plt.rcParams.update({'font.size': 10, 'axes.titlesize': 12, 'axes.spines.top': False,
+    plt.rcParams.update({'font.size': 10, 'pdf.fonttype': 42, 'ps.fonttype': 42, 'axes.titlesize': 12, 'axes.spines.top': False,
         'axes.spines.right': False, 'figure.facecolor': 'white', 'savefig.facecolor': 'white'})
     fig, axes = plt.subplots(2, 2, figsize=(12, 8.5))
     method_pairs = read(aggregate/'method_changes_seed.csv')
@@ -193,13 +194,39 @@ def main():
     fig.tight_layout(rect=(0, .08, 1, .87))
     save(fig, 'dp_group_changes', out)
 
+    fig, axes = plt.subplots(2, 2, figsize=(12, 8.5))
+    points = [('raw', 'Raw', '#526677', 'o'),
+        ('race_lfr_az0', 'Race representation only', '#62a6ae', 's'),
+        ('race_fair', 'Race LFR + fairness', '#b35b39', 'D'),
+        ('sex_lfr_az0', 'Sex representation only', '#9a91b3', 'v'),
+        ('sex_lfr_az10', 'Sex LFR + fairness', '#6f5094', '^'),
+        ('sex_eo', 'Sex EO', '#ba8d29', 'P'), ('race_eo', 'Race EO', '#39783b', 'X')]
+    for i, task in enumerate(TASKS):
+        for j, gap in enumerate(['independence', 'separation']):
+            ax = axes[i, j]
+            for pipeline, label, color, marker in points:
+                actual = FAIR[task] if pipeline == 'race_fair' else pipeline
+                row = subset(comparison_stats, task=task, pipeline=actual).iloc[0]
+                x, dx = row['RAC1P_n500_'+gap+'_mean_pp'], row['RAC1P_n500_'+gap+'_sd_pp']
+                ax.errorbar(x, row.accuracy_mean_pp, xerr=dx, yerr=row.accuracy_sd_pp,
+                    marker=marker, color=color, markersize=8, capsize=3, linestyle='none', label=label)
+            ax.set(title=task.title()+': race '+gap, xlabel='Race '+gap+' gap (pp; smaller = closer parity)', ylabel='Accuracy (%)')
+            ax.grid(alpha=.2)
+    fig.legend(*axes[0, 0].get_legend_handles_labels(), loc='upper center', bbox_to_anchor=(.5, .94), ncol=3, frameon=False, fontsize=9)
+    fig.suptitle(r'Existing EO/sex-LFR and new race-LFR: DP development trade-offs', fontsize=14)
+    fig.text(.5, .015, 'All points: DP epsilon approximately 1, C=1, five MLP seeds; sample SD on both axes.\n'
+        'EO uses calibration/group-specific rules. LFR uses public-reference transforms. Controls have different reconstruction objectives.',
+        ha='center', fontsize=9)
+    fig.tight_layout(rect=(0, .08, 1, .82))
+    save(fig, 'cross_intervention_tradeoffs', out)
+
     json_write(out/'provenance.json', dict(source_sha256={str(p.relative_to(ROOT)).replace('\\', '/'): sha(p) for p in inputs},
         builder_sha256=sha(Path(__file__)), development_only=True, private_models_fitted=False, test_accessed=False,
         seed_count=5, uncertainty='sample SD ddof1 over matched MLP seeds; fixed public source42',
         comparison_note='Existing EO uses calibration and expected counts; sex/race LFR objectives and controls differ.',
         tables=['pipeline_summary.csv', 'dp_group_rates.csv', 'intervention_comparison_seed.csv', 'intervention_comparison.csv'],
-        figures=['accuracy_and_privacy_cost', 'dp_fairness_gaps', 'dp_group_changes']))
-    print('Built four compact tables and three scientific figures from saved development data.', flush=True)
+        figures=['accuracy_and_privacy_cost', 'dp_fairness_gaps', 'dp_group_changes', 'cross_intervention_tradeoffs']))
+    print('Built four compact tables and four scientific figures from saved development data.', flush=True)
 
 
 if __name__ == '__main__':

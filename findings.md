@@ -1,8 +1,8 @@
 # Findings: privacy, group outcomes and clipping
 
-**December 2 public race-LFR stability:** twelve new fits plus six reused pilot fits now give three-source initialization summaries; [Section 16](#16-race-lfr-public-initialization-stability-completed-december-2) retains all quality flags, group costs and variability. These are reference-only internal-head results; downstream/private race-LFR training remains pending.
+**December 2 race-LFR downstream results:** all 60 approved Employment/Income MLPs have completed. [Section 17](#17-race-lfr-downstream-development-comparison-december-2) contains the five-seed accuracy/fairness tables, individual group costs and comparison with sex LFR/EO. Race independence improves strongly, with lower accuracy, worse race sufficiency and worse sex independence/separation. These new results use development only; both earlier test studies remain unchanged.
 
-**December 1 public race-LFR pilot:** all six approved reference-only fits are complete; [Section 15](#15-race-targeted-lfr-public-pilot-completed-december-1) reports both tasks, matched controls, group rates and optimization checks. These are internal prototype-head results. Race-targeted downstream SGD/DP-SGD and further test evaluation have not run.
+The earlier [public pilot](#15-race-targeted-lfr-public-pilot-completed-december-1) and [three-initialization study](#16-race-lfr-public-initialization-stability-completed-december-2) remain separate records of reference-head behavior. Their source-initialization SDs differ from the downstream MLP SDs in Section 17. Further race-LFR test evaluation remains unrun.
 
 <!-- BEGIN CROSS-TASK RESEARCH SYNTHESIS -->
 ## Research-question synthesis: both completed tasks
@@ -207,7 +207,7 @@ At C=5, race EO's relative accuracy cost is 0.60 +/- 0.19 pp smaller, but sex EO
 | Original question | Supported answer | Scope still missing |
 | --- | --- | --- |
 | Does DP-SGD deteriorate fairness? | It reduces accuracy unevenly and worsens race separation on both tasks; other fairness effects depend on the attribute, task and criterion. | One state/year, fixed split, five seeds; no universal claim about all groups or definitions. |
-| Can EO/LFR mitigate disparities? | EO greatly reduces targeted separation with unequal group costs. LFR greatly reduces sex independence with mixed other gaps and lower absolute DP accuracy. | No combined LFR+EO or race-targeted LFR downstream; broad intervention hyperparameter/epsilon/C grids remain unrun. |
+| Can EO/LFR mitigate disparities? | Frozen tests show EO reducing targeted separation and sex LFR reducing sex independence, with unequal costs. Later development-only race LFR reduces race independence/separation on both tasks (Section17). | No combined LFR+EO or race-LFR held-out extension; broad intervention hyperparameter/epsilon/C grids remain unrun. |
 | How does epsilon affect the trade-off? | At Employment C=1, epsilon1/4/8 have similar outcomes; clipping sweeps show much larger changes at fixed epsilon1. | Income/LFR epsilon4/8 unrun; C-sweep and C5 EO findings are development-only. |
 
 This extends the proposal in two useful ways: ACSIncome responds to the instructor's request for another Folktables task, and sampling/clipping/noise controls help interpret the weak trend from varying epsilon alone. The contribution is a controlled comparison of privacy-associated accuracy losses and different fairness interventions, with replicated and task-dependent outcomes. It is not evidence that all fairness definitions can be optimized together or that DP noise is always negligible.
@@ -216,7 +216,7 @@ This extends the proposal in two useful ways: ACSIncome responds to the instruct
 
 Five seeds quantify training variation on one fixed person-level split; they do not give population confidence intervals or account for LFR-source uncertainty. Mean gap directions are descriptive, not significance tests. The data are one state/year, unweighted and not household-disjoint. The Employment target is specifically ESR=1, and Income requires positive reported work hours and personal income >$100 through its task filters; task differences are not a clean experiment that isolates target alone. Public-reference/development/calibration/test assumptions are part of the privacy interpretation. EO needs group membership at inference and uses expected randomized confusion counts. Neither closer parity nor smaller additional SGD-to-DP loss guarantees better absolute outcomes.
 
-Per-model epsilon1 is approximately 0.99916 at delta=6.6085e-7 for Employment and 1.00002 at delta=1.0226e-6 for Income. These are not identical delta settings across tasks. All historical private training costs are retained: the latest conservative basic-composition bound is epsilon=192.95995192476363, delta=6.389461585126394e-5 across 83 private models. Reusing checkpoints, public LFR fitting, EO and test inference do not add private training releases under the fixed-public-auxiliary assumptions. Non-private controls and descriptive audits mean the repository is not an end-to-end DP release; guarantees are person-level, not household-level. See the [latest composition record](results/income_clipping/aggregate/privacy_composition.json).
+Per-model epsilon1 is approximately 0.99916 at delta=6.6085e-7 for Employment and 1.00002 at delta=1.0226e-6 for Income. These are not identical delta settings across tasks. The November 30 synthesis checkpoint retained 83 private models, with conservative basic composition epsilon=192.95995192476363/delta=6.389461585126394e-5. The December 2 race-LFR extension retains these costs and adds 20 models, giving 103 total and epsilon=212.95175791722/delta=8.0729226664e-5 in the [latest composition record](results/race_lfr_mlp/aggregate/privacy_composition.json). Reusing checkpoints, public LFR fitting, EO and test inference do not add private training releases under the fixed-public-auxiliary assumptions. Non-private controls and descriptive audits mean the repository is not an end-to-end DP release; guarantees are person-level, not household-level.
 
 Complete tables retain all declared outcomes, four fairness notions, group support/base rates, selection/TPR/FPR/PPV/NPV and paired seed SDs:
 
@@ -1144,7 +1144,7 @@ For Employment Black-alone, weight1 raises FPR 29.05% -> 46.62% and reduces accu
 
 All 70 tests passed before fitting. The independent audit reconstructs all six public fits, verifies exact warm starts, NumPy/Torch objective agreement, projected gradients, 696 group confusion matrices and 10,440 group values. A separate delivery audit checks 384 fairness gaps, 480 pair-membership values, 928 weight-control changes and 812 exported group-change values. All 2,587 earlier artifacts and the 83-model privacy composition remain unchanged. Two figures were inspected. Resume skips all six fits, preserves all 64 completed pilot files and adds no fit; see the [resume audit](results/race_lfr_reference_pilot/resume_validation.json). The plotting helper uses a workspace-local font cache; this affects no model or numerical result.
 
-This stage adds zero private training releases and makes no claim about downstream private accuracy. One public initialization, one reference split, two nonzero weights and fixed K limit inference; stronger/unstable fits must remain in the records. Full-reference refits, additional public source seeds, downstream MLPs and any further test use require separate review. In particular, race-targeted LFR with DP-SGD is still unfinished, and both earlier frozen test studies remain intact.
+This public-pilot stage adds zero private training releases and makes no claim about downstream private accuracy. One public initialization, one reference split, two nonzero weights and fixed K limit inference; stronger/unstable fits remain in the records. At this pilot checkpoint, full-reference refits, further public sources, downstream MLPs and further test use required review. The later approved stability and development comparisons are documented in Sections16-17; both earlier frozen test studies remain intact.
 
 Supporting records: [frozen protocol](results/race_lfr_reference_pilot/protocol.json), [six-row public summary](results/race_lfr_reference_pilot/report_assets/public_pilot_summary.csv), [all reference metrics](results/race_lfr_reference_pilot/aggregate/metrics.csv), [all group holdout rates](results/race_lfr_reference_pilot/aggregate/all_group_holdout_rates.csv), [group changes versus weight0](results/race_lfr_reference_pilot/report_assets/group_weight_changes.csv), [optimization records](results/race_lfr_reference_pilot/aggregate/optimization.csv), [core audit](results/race_lfr_reference_pilot/validation.json) and [delivery audit](results/race_lfr_reference_pilot/delivery_validation.json).
 
@@ -1219,6 +1219,127 @@ The flagged numerical fits are not silently retried or relabeled as passing. The
 
 All 76 tests passed before fitting. The [core audit](results/race_lfr_reference_stability/validation.json) independently verifies all 18 source fits, exact warm starts and objectives/gradients, 2,088 group confusion matrices, 31,320 group values, 74,168 aggregate checks and 13,920 paired values. The [delivery audit](results/race_lfr_reference_stability/delivery_validation.json) checks 1,152 fairness gaps, 1,440 pair-membership values, compact reports, paired changes and quality flags. All 2,652 earlier artifacts, both frozen test studies and the 83-model privacy composition are unchanged. This stage adds zero private releases. Two figures were inspected. The [resume audit](results/race_lfr_reference_stability/resume_validation.json) skips all 12 completed new fits, preserves all 111 completed files and confirms seed42 was not refitted.
 
-Public initialization stability is only one uncertainty source: one state/year, one reference split, fixed K/weights and the shared original encoder remain limitations. Race-balanced reconstruction changes the control relative to sex LFR, so retain the matched weight0 comparison. The main privacy/fairness claims in the earlier synthesis still use the frozen SGD/DP-SGD tests; race-targeted downstream results remain unfinished.
+Public initialization stability is only one uncertainty source: one state/year, one reference split, fixed K/weights and the shared original encoder remain limitations. Race-balanced reconstruction changes the control relative to sex LFR, so retain the matched weight0 comparison. The earlier synthesis uses frozen SGD/DP-SGD tests; the subsequent race-LFR development comparison is recorded in Section 17.
 
 Records: [frozen protocol](results/race_lfr_reference_stability/protocol.json), [six-setting mean/SD table](results/race_lfr_reference_stability/report_assets/report_summary.csv), [174 group rows](results/race_lfr_reference_stability/report_assets/group_report_summary.csv), [paired public accuracy/gap changes](results/race_lfr_reference_stability/report_assets/paired_control_changes.csv), [all source metrics](results/race_lfr_reference_stability/aggregate/seed_metrics.csv), [optimization/quality flags](results/race_lfr_reference_stability/aggregate/optimization.csv), and [all aggregate/paired records](results/race_lfr_reference_stability/aggregate/).
+
+## 17. Race-LFR downstream development comparison: December 2
+
+**The approved 60-model stage is complete.** These are newly trained downstream MLP results, using the original true labels, rather than predictions from the internal public LFR head. The fairness penalty reduces race independence and separation gaps in both tasks, but introduces accuracy costs, larger race sufficiency gaps and worse sex independence/separation. Nearly equal positive-prediction rates do not imply uniformly better outcomes for individual groups.
+
+### Frozen setup and controls
+
+| Item | Setting |
+| --- | --- |
+| Scope | Original CA2018 Employment and Income cohorts/splits; development only; no calibration fitting or new test evaluation |
+| Public transforms | Full supported reference: Employment 29,880 / Income 19,382; K=10, source 42; matched weight 0 plus Employment weight 1 / Income weight 10 |
+| Race objective | Original groups 1/2/6/8/9; equal mean over 10 pairwise prototype-membership differences; unchanged balanced reconstruction and true-label BCE |
+| Gates | All four pass; controls meet strict gradient tolerance, positive weights stop on allowed relative loss reduction; independently verified before private access |
+| Inputs / people | Employment 87 inputs, train 151,320/dev 30,264; Income 771 inputs, train 97,789/dev 19,594; original labels, people, roles and dimensions preserved |
+| Downstream training | Input ->64->32->1 ReLU MLP,20 epochs, SGD lr0.05/momentum 0, batch 512, threshold 0.5, fixed final epoch; C=1 for clipped methods |
+| Grid | Two representations x SGD/clipped Poisson no-noise/DP epsilon approximately 1 x seeds 42/123/285/2026/2027 x two tasks =60 new MLPs, including 20 private models |
+| Comparisons / uncertainty | Reuse 30 matching raw models; within-task/seed pairing; sample SD over five MLP initializations and fresh DP randomness; one fixed public transform per pipeline |
+
+The race-study weight 0 control uses the same five-group reconstruction objective as its fair counterpart. It differs from the earlier sex-study weight 0 control. All nine original races and 18 intersections receive the shared pointwise transform and remain audited; smaller races are not merged or dropped. All eight transformed matrices were independently reconstructed before training (597,934 rows), including checks of original targets and cross-task split roles. Protocol `838871e` was pushed before fitting; gate/input checkpoint `7e2052c` preceded private training; Employment midpoint `1ec6c2f` preserved its 30 completed runs.
+
+### Accuracy: compression cost versus additional DP cost
+
+Values are mean +/- sample SD. Accuracy is percent; SGD-minus-DP loss is pp. A negative loss means the DP mean is slightly higher than the corresponding SGD mean, not a general benefit from privacy.
+
+| Task | Inputs | SGD accuracy | Clipped/no-noise accuracy | DP accuracy | Paired SGD-minus-DP loss |
+| --- | --- | --- | --- | --- | --- |
+| Employment | Raw | 77.42 +/-0.55 | 75.51 +/-0.35 | 75.52 +/-0.34 | 1.91 +/-0.71 |
+| Employment | Race weight 0 | 75.64 +/-0.10 | 75.40 +/-0.03 | 75.42 +/-0.02 | 0.22 +/-0.10 |
+| Employment | Race weight 1 | 74.81 +/-0.13 | 74.81 +/-0.07 | 74.85 +/-0.05 | -0.04 +/-0.13 |
+| Income | Raw | 82.30 +/-0.05 | 79.29 +/-0.04 | 79.32 +/-0.04 | 2.98 +/-0.04 |
+| Income | Race weight 0 | 78.36 +/-0.02 | 78.14 +/-0.01 | 78.15 +/-0.01 | 0.21 +/-0.03 |
+| Income | Race weight 10 | 76.52 +/-0.02 | 76.24 +/-0.02 | 76.24 +/-0.01 | 0.28 +/-0.01 |
+
+Representation-only preprocessing already removes much of the additional SGD-to-DP accuracy loss, while lowering absolute SGD accuracy. Adding the race penalty costs a further **0.57 +/-0.04 pp** (Employment) and **1.91 +/-0.01 pp** (Income) in paired DP comparisons with weight 0. Absolute DP accuracy also remains below raw features. Clipped/no-noise and DP means are close; the new representation grid has no separate unclipped-Poisson control, so its SGD-to-clipped comparison changes both sampling and clipping. The earlier raw-feature controls remain the evidence isolating sampling from clipping.
+
+![Accuracy and additional DP cost](results/race_lfr_mlp/report_assets/accuracy_and_privacy_cost.png)
+
+The left panels show actual accuracy; the right panels show the additional loss within each pipeline. A smaller bar on the right does not establish higher predictive utility on the left.
+
+### All four fairness criteria under DP
+
+All entries are gaps in pp, mean +/- sample SD; **smaller means closer parity**. Race uses the fixed five supported groups; sex uses both original categories. Independence compares selection rates; separation takes the larger TPR/FPR range; binary sufficiency takes the larger PPV/NPV range. These are per-seed gaps averaged afterward.
+
+| Task | Inputs | Attribute | Accuracy parity | Independence | Separation | Binary sufficiency |
+| --- | --- | --- | --- | --- | --- | --- |
+| Employment | Raw | Sex | 6.17 +/-0.48 | 6.45 +/-1.26 | 5.03 +/-0.71 | 8.72 +/-0.76 |
+| Employment | Raw | Race | 4.91 +/-0.48 | 25.26 +/-1.07 | 31.24 +/-1.44 | 4.28 +/-0.43 |
+| Employment | Race weight 0 | Sex | 5.69 +/-0.08 | 11.05 +/-0.21 | 8.92 +/-0.20 | 6.92 +/-0.11 |
+| Employment | Race weight 0 | Race | 2.12 +/-0.16 | 19.34 +/-0.39 | 20.91 +/-0.68 | 3.70 +/-0.26 |
+| Employment | Race weight 1 | Sex | 5.97 +/-0.19 | 13.08 +/-0.20 | 11.07 +/-0.37 | 6.51 +/-0.11 |
+| Employment | Race weight 1 | Race | 3.46 +/-0.28 | 4.96 +/-0.43 | 8.14 +/-0.39 | 14.66 +/-0.50 |
+| Income | Raw | Sex | 1.34 +/-0.05 | 14.16 +/-0.28 | 8.82 +/-0.25 | 3.98 +/-0.23 |
+| Income | Raw | Race | 7.71 +/-0.17 | 44.01 +/-0.45 | 49.04 +/-1.15 | 12.11 +/-0.59 |
+| Income | Race weight 0 | Sex | 1.47 +/-0.01 | 16.95 +/-0.05 | 12.52 +/-0.06 | 2.76 +/-0.05 |
+| Income | Race weight 0 | Race | 9.04 +/-0.13 | 43.39 +/-0.09 | 47.24 +/-0.10 | 17.83 +/-0.72 |
+| Income | Race weight 10 | Sex | 1.88 +/-0.05 | 22.05 +/-0.03 | 18.89 +/-0.08 | 0.67 +/-0.10 |
+| Income | Race weight 10 | Race | 9.53 +/-0.09 | 0.83 +/-0.02 | 16.55 +/-0.20 | 41.06 +/-0.07 |
+
+Relative to its matched weight 0, the fairness penalty changes race independence by **-14.38 +/-0.66 pp** on Employment and **-42.56 +/-0.10 pp** on Income. Separation changes by -12.77 +/-0.80 and -30.69 +/-0.25 pp. Race sufficiency moves the other way: +10.96 +/-0.61 and +23.23 +/-0.75 pp. Race accuracy parity also worsens relative to weight 0 in both tasks. Sex independence/separation worsen, while sex sufficiency improves. Thus neither protected-attribute target nor fairness definition is interchangeable with the others.
+
+![All four DP fairness gaps](results/race_lfr_mlp/report_assets/dp_fairness_gaps.png)
+
+The race independence and separation curves fall under the fairness penalty, while race sufficiency rises. The sex curves show effects on the untargeted attribute rather than an additional sex-fairness constraint.
+
+### Which groups bear the costs?
+
+Each arrow is **race weight 0 -> selected race fairness weight**, using five-seed DP means. Base rate means the actual positive-label percentage in this fixed development group; it is not a White-reference comparison. Employment predicts ESR 1; Income predicts income above$50,000. All rates below are percentages; n/base rates stay fixed across pipelines.
+
+| Task | Original race | n | Base rate | Accuracy | Selection rate | TPR | FPR |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Employment | White alone | 18,889 | 56.70 | 75.81 ->75.51 | 64.70 ->66.09 | 85.72 ->86.68 | 37.17 ->39.12 |
+| Employment | Black alone | 1,500 | 49.00 | 75.47 ->73.24 | 55.13 ->65.73 | 81.22 ->89.77 | 30.07 ->42.64 |
+| Employment | Asian alone | 5,017 | 58.80 | 75.53 ->75.08 | 72.79 ->66.75 | 91.09 ->85.57 | 46.68 ->39.89 |
+| Employment | Some Other Race alone | 3,299 | 59.84 | 73.70 ->72.89 | 74.48 ->70.69 | 90.25 ->86.42 | 50.97 ->47.26 |
+| Employment | Two or More Races | 1,179 | 58.35 | 74.33 ->72.04 | 71.09 ->66.94 | 88.92 ->83.40 | 46.11 ->43.87 |
+| Income | White alone | 12,175 | 44.62 | 78.16 ->78.03 | 45.90 ->42.01 | 76.95 ->72.46 | 20.87 ->17.48 |
+| Income | Black alone | 860 | 33.95 | 78.81 ->76.98 | 33.88 ->42.23 | 68.70 ->78.29 | 15.99 ->23.70 |
+| Income | Asian alone | 3,281 | 48.64 | 74.00 ->73.73 | 53.23 ->42.51 | 77.99 ->66.69 | 29.78 ->19.61 |
+| Income | Some Other Race alone | 2,235 | 18.48 | 83.04 ->69.44 | 9.84 ->42.85 | 30.75 ->83.24 | 5.10 ->33.69 |
+| Income | Two or More Races | 820 | 33.66 | 81.61 ->78.98 | 29.85 ->42.54 | 67.03 ->81.96 | 10.99 ->22.54 |
+
+Employment Black-alone gains TPR but also 12.57 pp in FPR and loses 2.23 pp in accuracy. Income Some Other Race-alone gains 52.49 pp in TPR and 28.59 pp in FPR while losing 13.60 pp in accuracy. Meanwhile, Asian-alone TPR/FPR both fall in both tasks. Bringing selection rates closer together changes which errors occur; a lower aggregate gap does not mean all groups benefit. The [174-row group table](results/race_lfr_mlp/report_assets/dp_group_rates.csv) includes PPV/NPV, all original races/sex/intersections, sample SDs, valid-seed counts, class/prediction denominators and flags below 30. The [paired group records](results/race_lfr_mlp/aggregate/group_policy_changes_mean_std.csv) retain changes versus both raw and weight 0, and [group method changes](results/race_lfr_mlp/aggregate/group_method_changes_mean_std.csv) retain SGD-to-DP losses.
+
+![Group accuracy and FPR changes](results/race_lfr_mlp/report_assets/dp_group_changes.png)
+
+Bars compare the fair pipeline with raw inputs and its matched representation-only control. Positive accuracy change is a gain; positive FPR change is more false positives. The Income Some Other Race-alone cost is much larger than the overall accuracy change.
+
+### Comparison with existing sex LFR and EO
+
+These are saved development results at epsilon approximately 1/C=1, not new EO fits or test outcomes. Accuracy includes sample SD; gap columns show means in pp, with all SDs available in the linked CSV. EO uses calibration and group-specific randomized rules; LFR uses a shared public-reference transform. The fairness objectives and their extra data/inference requirements differ.
+
+| Task | Pipeline | DP accuracy (%) | Race independence | Race separation | Sex independence | Sex separation |
+| --- | --- | --- | --- | --- | --- | --- |
+| Employment | Raw | 75.52 +/-0.34 | 25.26 | 31.24 | 6.45 | 5.03 |
+| Employment | Sex LFR 10 | 75.27 +/-0.03 | 20.66 | 22.68 | 0.15 | 9.14 |
+| Employment | Race LFR 1 | 74.85 +/-0.05 | 4.96 | 8.14 | 13.08 | 11.07 |
+| Employment | Race EO | 73.02 +/-0.33 | 6.37 | 3.49 | 6.43 | 5.26 |
+| Employment | Sex EO | 73.63 +/-0.21 | 23.43 | 29.88 | 3.25 | 0.78 |
+| Income | Raw | 79.32 +/-0.04 | 44.01 | 49.04 | 14.16 | 8.82 |
+| Income | Sex LFR 10 | 77.23 +/-0.04 | 44.48 | 48.78 | 0.36 | 8.35 |
+| Income | Race LFR 10 | 76.24 +/-0.01 | 0.83 | 16.55 | 22.05 | 18.89 |
+| Income | Race EO | 74.01 +/-0.17 | 13.48 | 4.36 | 12.95 | 8.91 |
+| Income | Sex EO | 78.99 +/-0.13 | 43.62 | 52.17 | 5.95 | 0.64 |
+
+Race LFR has closer race independence and higher accuracy than race EO in these means; race EO achieves closer separation. Sex LFR produces much closer sex independence than race LFR, while sex EO produces closer sex separation. There is no single intervention improving every target and metric. The [full seven-pipeline comparison](results/race_lfr_mlp/report_assets/intervention_comparison.csv) includes both sex/race representation-only controls and all four fairness criteria.
+
+![Cross-intervention DP trade-offs](results/race_lfr_mlp/report_assets/cross_intervention_tradeoffs.png)
+
+Points farther left have smaller race gaps; points higher up have better accuracy. This compares achievable trade-offs under the specified protocols rather than establishing one universally best intervention.
+
+### Research questions, privacy and limits
+
+For **RQ1**, group-specific SGD-to-DP losses and fairness changes remain distinct quantities: reducing the extra DP loss can accompany worse absolute accuracy. For **RQ2**, the experiment now extends LFR to the five supported race groups on both tasks. It supports criterion-specific mitigation of race independence/separation with measurable group and cross-attribute costs. For **RQ3**, this new grid covers epsilon approximately 1 and C=1 only; it adds no intervention-by-epsilon curve and does not replace the earlier privacy-budget/clipping analyses.
+
+The 20 new private models completed without retries. Each Employment model achieves epsilon 0.9991596011/delta 6.6085117632e-7; each Income model epsilon 1.0000209982/delta 1.0226099050e-6. Gaussian multipliers are 1.4111328125 and 1.654052734375, respectively. The [conservative composition](results/race_lfr_mlp/aggregate/privacy_composition.json) retains all 83 prior private models and all 20 new attempts: **103 total**, summed epsilon 212.95175791722/delta 8.0729226664e-5. Reused raw/EO/sex-LFR records are not charged again. These are per-training-release guarantees conditional on fixed public auxiliary data; nonprivate controls and descriptive releases prevent an end-to-end repository privacy claim. Private sampling/noise state is not exported.
+
+These results concern one state/year, one fixed person-level split and one public transform per selected weight. Five MLP seeds do not establish uncertainty over populations, households, public fitting sources or hyperparameters. The two cohorts overlap and are not independent datasets. Positive-weight reference fits pass the allowed relative-loss criterion, which is not a proof of a stationary/global optimum. The two earlier test studies are preserved; **new race-LFR held-out evaluation remains a separate later-stage decision**.
+
+All 86 tests pass. Independent verification reconstructs 60 checkpoints,8 transformed matrices,840 overall values,1,740 group confusion matrices,12,180 group rates,20 accountants,16,686 aggregate rows and 43,740 paired values. The report audit reproduces 6,340 compact-table checks and 70 existing/new cross-intervention seed rows. All 2,764 prior artifacts and both test studies are unchanged. Resume skips 60 models, preserves 514 files and adds no private attempt.
+
+Records: [protocol](results/race_lfr_mlp/protocol.json), [reference gates](results/race_lfr_mlp/reference_validation.json), [independent input audit](results/race_lfr_mlp/downstream_inputs_validation.json), [compact pipeline table](results/race_lfr_mlp/report_assets/pipeline_summary.csv), [all paired/aggregate statistics](results/race_lfr_mlp/aggregate/), [model/accountant audit](results/race_lfr_mlp/validation.json), [report-table audit](results/race_lfr_mlp/delivery_validation.json) and [resume audit](results/race_lfr_mlp/resume_validation.json). Four scientific figures were visually inspected and are supplied as PNG and embedded-font PDF. Checkpoints, row-level scores and transformed private matrices remain local and ignored by Git.

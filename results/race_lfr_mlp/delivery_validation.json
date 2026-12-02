@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "compact_table_numeric_checks": 6340,
+  "cross_intervention_seed_rows_reproduced": 70,
+  "figures_generated": 4,
+  "source_hashes_unchanged": true,
+  "development_only": true,
+  "no_model_fitting": true,
+  "table_sha256": {
+    "pipeline_summary.csv": "dd9292c605bd09eff9c6b4b79dfab6cf685d20a0c28bac5541aa63a38214e516",
+    "dp_group_rates.csv": "00adc7a18945715d3ddc11e289106624653e52a20d2052590a982e161e26e982",
+    "intervention_comparison_seed.csv": "776c93e9ca04d0cf10c8d1411f5f5db785f614756be793aebd0f5e141c3291b4",
+    "intervention_comparison.csv": "be8a52f70d892dd606139825fffc6fbed765b8b5198466d5fb7f7d92719312f2"
+  },
+  "figure_sha256": {
+    "accuracy_and_privacy_cost.png": "393ee04888b95c22087cca978962bfe040f294c4737cde9785712915b3cb9bf1",
+    "accuracy_and_privacy_cost.pdf": "c970481a48b39e10386ca3c98dda34b130013282f826a0625e95b0e2c3dd7880",
+    "dp_fairness_gaps.png": "244ff709d68e5453791d23cca5f20ef6a3a7d8699ba36a3cea657f839c674196",
+    "dp_fairness_gaps.pdf": "d2d0b016c06ffa8f8786d3b62729c35eec11fefbf176005f70b65dd85a174552",
+    "dp_group_changes.png": "4a58618aeb9c9dc35afc1deeb2da3a699075bee2eca5752904b09a7c6f006995",
+    "dp_group_changes.pdf": "0a89676aa9401bfa7ceea2629892664831950465b23a31bd166369bd52877fff",
+    "cross_intervention_tradeoffs.png": "85721f9258f063f91dfda1747869aaf94f3840ded30d18ff80512aead0a67c2b",
+    "cross_intervention_tradeoffs.pdf": "912e1ff32ad8549c976967611403a6d13bb06f2c6aa5aa64bcea7d16be55d0f3"
+  }
+}
