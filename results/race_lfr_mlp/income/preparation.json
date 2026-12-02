@@ -1,0 +1,68 @@
+{
+  "policies": {
+    "race_lfr_az0": {
+      "feature_policy": "race_lfr_az0",
+      "feature_signature": "2c2f30343b3ed21da88d1ed5b4a7cbc8df850aff0595eafc9cd720eeeb566696",
+      "data_signature": "19ad4e34d726614f1412142352b7f8c7d87d6632f81051094dd625850922ba4e",
+      "encoded_dimension": 771,
+      "upstream_feature_signature": "66974a0768e2b04ff7ac09e71e25fb3aacf243126ea1f8002df9c7004359fc8a",
+      "task": "income",
+      "public_parameters_sha256": "f3fca3049249b163ca103c002831f832f2e69e8cd227880cd360d659573118c0",
+      "preprocessing_fitted_on": "reference",
+      "lfr_fitted_on": "all_supported_original_reference_people_only",
+      "true_labels_preserved": true,
+      "n_train": 97789,
+      "n_development": 19594,
+      "calibration_or_test_loaded": false,
+      "code_sha256": {
+        "src/race_lfr_reference.py": "911e517a14066773f331292f1fbea3dd05ecc37781e27a35c3dc4360d3ea516e",
+        "src/lfr_reference.py": "99dd366e9739627d5d00b78eba4eeec4a8c284298b38352e293f221cc33c1933",
+        "src/controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+        "src/controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+        "src/baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+        "src/metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+        "scripts/run_race_lfr_pilot.py": "a3a2aabe3bb4e7b6cb9088dabe11ffcaf9f0bfed31e33a71a61d2745faef42b0",
+        "src/race_lfr_mlp.py": "ddef94cc610ff1894d72ae2cce9be9e2b9d78516a48ea6649f9af9834bbf24d9",
+        "src/race_lfr_stability.py": "66e20f5c3d2cc85a720599f2400dd487f08971f3ac765c11ee5602d1f9782d1f",
+        "src/lfr_stability.py": "9ace656c2a2d6a09a5bf99a1500d7dc3b20f612b107c86561a27b21b2b37f45e",
+        "src/lfr_mlp.py": "41239e39273764a0866c83709881deb4ae3cd6e3e2fb1b417bef655998233e37",
+        "src/lfr_warm_start.py": "64f4375879a6523c97d2c586c8838f6822bd40ceaf0e86a98ff274692be41ce7",
+        "scripts/run_race_lfr_mlp.py": "00bdbf10ede847d37b9aa73838f744f7a93161cf96e9ef2694b65cd7cb5074b3"
+      }
+    },
+    "race_lfr_az10": {
+      "feature_policy": "race_lfr_az10",
+      "feature_signature": "ce46514e78d77cc2cc2a802124c82a8d8893b520e57413b43e679476aa3d5c13",
+      "data_signature": "19ad4e34d726614f1412142352b7f8c7d87d6632f81051094dd625850922ba4e",
+      "encoded_dimension": 771,
+      "upstream_feature_signature": "66974a0768e2b04ff7ac09e71e25fb3aacf243126ea1f8002df9c7004359fc8a",
+      "task": "income",
+      "public_parameters_sha256": "d1840cdcb35b91d85de4761aa83f28f7798cf1cf6ac59b6e2b177fcc1513e5e0",
+      "preprocessing_fitted_on": "reference",
+      "lfr_fitted_on": "all_supported_original_reference_people_only",
+      "true_labels_preserved": true,
+      "n_train": 97789,
+      "n_development": 19594,
+      "calibration_or_test_loaded": false,
+      "code_sha256": {
+        "src/race_lfr_reference.py": "911e517a14066773f331292f1fbea3dd05ecc37781e27a35c3dc4360d3ea516e",
+        "src/lfr_reference.py": "99dd366e9739627d5d00b78eba4eeec4a8c284298b38352e293f221cc33c1933",
+        "src/controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+        "src/controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+        "src/baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+        "src/metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+        "scripts/run_race_lfr_pilot.py": "a3a2aabe3bb4e7b6cb9088dabe11ffcaf9f0bfed31e33a71a61d2745faef42b0",
+        "src/race_lfr_mlp.py": "ddef94cc610ff1894d72ae2cce9be9e2b9d78516a48ea6649f9af9834bbf24d9",
+        "src/race_lfr_stability.py": "66e20f5c3d2cc85a720599f2400dd487f08971f3ac765c11ee5602d1f9782d1f",
+        "src/lfr_stability.py": "9ace656c2a2d6a09a5bf99a1500d7dc3b20f612b107c86561a27b21b2b37f45e",
+        "src/lfr_mlp.py": "41239e39273764a0866c83709881deb4ae3cd6e3e2fb1b417bef655998233e37",
+        "src/lfr_warm_start.py": "64f4375879a6523c97d2c586c8838f6822bd40ceaf0e86a98ff274692be41ce7",
+        "scripts/run_race_lfr_mlp.py": "00bdbf10ede847d37b9aa73838f744f7a93161cf96e9ef2694b65cd7cb5074b3"
+      }
+    }
+  },
+  "all_four_reference_gates_passed": true,
+  "original_targets_and_splits_preserved": true,
+  "no_added_scaling": true,
+  "calibration_or_test_used": false
+}

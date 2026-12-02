@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "public_models": 4,
+  "files": {
+    "employment/az_0": {
+      "summary_sha256": "5ab45a2e1ceb7cc8a50be17614ab72259360c0f6a7df9550e6457ef14663802a",
+      "parameters_sha256": "0308452924694cd6f63640cd22f46c0c7786aa610716b91d6c8d40c6e5f4fe19"
+    },
+    "employment/az_1": {
+      "summary_sha256": "70801d2be0a522661627092082631eee7c926b57362b4649b002e7b126a71ea4",
+      "parameters_sha256": "19ae68a5932e74a11bda2654865d7309307f3d889fb0770f61986d0c56cdbc07"
+    },
+    "income/az_0": {
+      "summary_sha256": "88cd3fe80b4b24b4486001b3205612dc3ca8d499ecbff0fc2720bd6722eb522b",
+      "parameters_sha256": "f3fca3049249b163ca103c002831f832f2e69e8cd227880cd360d659573118c0"
+    },
+    "income/az_10": {
+      "summary_sha256": "198ad98b969f307cbd191430300cc5348c462d2745f8b22357ab1b0e55f05464",
+      "parameters_sha256": "d1840cdcb35b91d85de4761aa83f28f7798cf1cf6ac59b6e2b177fcc1513e5e0"
+    }
+  },
+  "fixed_pointwise_maps": true,
+  "original_Y_preserved": true,
+  "private_data_loaded": false
+}

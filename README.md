@@ -10,6 +10,8 @@ The approved next stage is full-reference race-LFR weights0/1 (Employment) and0/
 
 Read only these four notes:
 
+The four full-reference gates have now passed, as have independent checks of all eight transformed train/development matrices. The approved 60-model comparison is ready to run; no new test evaluation is included.
+
 - [project_log.md](project_log.md): data processing, feature/label definitions, settings, metrics and decision history.
 - [findings.md](findings.md#research-question-synthesis-both-completed-tasks): cross-task answers to our three research questions, with summary tables, group losses, all fairness criteria, ablations and links to complete results.
 - [plan.md](plan.md): completed progress and the next experiments through December 7.

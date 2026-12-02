@@ -1,0 +1,69 @@
+{
+  "completed": true,
+  "task": "income",
+  "az": 0.0,
+  "k": 10,
+  "public_source_seed": 42,
+  "run_signature": "dd4f76ac80d38d2eb18cec0717e99137f982a143934cf15b66ff6a08a8cc57ae",
+  "origin": {
+    "kind": "uniform_seed42_full_reference"
+  },
+  "identity": {
+    "source_sha256": {
+      "data/income/processed/X_reference.npz": "e32c122c19b63fc94634a212c76476deaaf6a98ce5a525c37282ee7ecd1a659d",
+      "data/income/processed/metadata_reference.csv": "84d9047d6e4e4a2ddc710eb99df15d3df0eb2f89126aa33850091e525de71338",
+      "data/income/processed/manifest.json": "d2f96aac100535767b4f2cd79ab83a67d240fccf5fc2527a0e0968af41dffb5f"
+    },
+    "feature_signature": "66974a0768e2b04ff7ac09e71e25fb3aacf243126ea1f8002df9c7004359fc8a",
+    "full_supported_row_ids_sha256": "282bfdbcaf43036c0eb45ea5508fe7208d9ef1e5e749fb3a14e11c8dd4145a13",
+    "full_reference_row_ids_sha256": "25786edac63e4ea7368d764832766d5010578568a430f403b466930772aa088c",
+    "fitted_people": 19382,
+    "all_reference_people": 19622
+  },
+  "initialization_sha256": "96375514dea3968b9c1ea0df6b1432962aee7d2c32cf04f43b1916ddd4f1c051",
+  "initial_objective": 0.6994571553508735,
+  "final_objective": 0.4718465936186872,
+  "final_components": {
+    "objective": 0.47184659361868725,
+    "reconstruction_loss": 0.10454296461941799,
+    "prediction_bce": 0.47080116397249305,
+    "fairness_loss": 0.023025875927066376,
+    "mean_pair_membership_tv": 0.11512937963533187,
+    "max_pair_membership_tv": 0.2366565919253058
+  },
+  "optimizer_success": true,
+  "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+  "iterations": 339,
+  "function_evaluations": 366,
+  "projected_gradient_inf": 8.939915094415805e-06,
+  "gradient_tolerance_met": true,
+  "iteration_cap_reached": false,
+  "function_cap_reached": false,
+  "constant_reference_bce": 0.6767716724998389,
+  "original_Y_preserved": true,
+  "only_reference_used": true,
+  "seconds": 495.491784399841,
+  "new_private_releases": 0,
+  "quality_checks": {
+    "optimizer_success": true,
+    "no_optimizer_cap": true,
+    "auc_above_chance": true,
+    "bce_beats_reference_constant": true,
+    "supported_noncollapsed_decisions": true,
+    "supported_informative_scores": true,
+    "supported_noncollapsed_features": true,
+    "all_reference_noncollapsed_decisions": true,
+    "all_reference_informative_scores": true,
+    "all_reference_noncollapsed_features": true,
+    "control_gradient_tolerance": true
+  },
+  "quality_passed": true,
+  "output_sha256": {
+    "parameters.npz": "f3fca3049249b163ca103c002831f832f2e69e8cd227880cd360d659573118c0",
+    "metrics.csv": "8ab5562f10959b19ccb6568346e490a6e2a672e8c019fe816234e3f2ee85788e",
+    "group_metrics.csv": "e6ba69d553cfcdac84fee3483463bfc8166cae6cd6d5315279bcaeacdd49f1bf",
+    "membership.csv": "a1515fed6289da139cc746fb13a5eccd6237537c5396af1f4cd4c1b72dd953c9",
+    "pair_membership.csv": "8ce09ccfbae5ffa6f579229d6efdf9f54bfe269196d1ec7aa7bcf7745bcd2736",
+    "optimization_history.csv": "bbfb6b7299d7ff7d0f7e9144c485a881316c72fe1a430b8921204e6f2be1fa0d"
+  }
+}

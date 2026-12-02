@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "transformed_matrices": 8,
+  "matrix_rows_reconstructed": 597934,
+  "independent_cdist_softmax_reconstruction": true,
+  "original_Y_and_all_metadata_unchanged": true,
+  "original_cohort_sizes_and_dimensions": true,
+  "overlapping_person_roles_preserved": true,
+  "pointwise_fixed_map_without_new_scaling": true,
+  "private_attempts_before_input_check": 0
+}

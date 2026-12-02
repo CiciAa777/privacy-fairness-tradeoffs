@@ -1,0 +1,41 @@
+{
+  "numerical_audit_passed": true,
+  "completed_reference_fits": 4,
+  "expected_reference_fits": 4,
+  "all_reference_gates_passed": true,
+  "records": [
+    {
+      "task": "employment",
+      "az": 0.0,
+      "projected_gradient_inf": 8.804667628455726e-06,
+      "quality_passed": true,
+      "failed_checks": []
+    },
+    {
+      "task": "employment",
+      "az": 1.0,
+      "projected_gradient_inf": 0.0014758554690432195,
+      "quality_passed": true,
+      "failed_checks": []
+    },
+    {
+      "task": "income",
+      "az": 0.0,
+      "projected_gradient_inf": 8.939915094415805e-06,
+      "quality_passed": true,
+      "failed_checks": []
+    },
+    {
+      "task": "income",
+      "az": 10.0,
+      "projected_gradient_inf": 0.008446668508050434,
+      "quality_passed": true,
+      "failed_checks": []
+    }
+  ],
+  "prior_artifacts_unchanged": 2764,
+  "private_attempts": 0,
+  "downstream_models": 0,
+  "private_cache_created": false,
+  "partial_or_failed_reference_cannot_unlock_private_access": true
+}
