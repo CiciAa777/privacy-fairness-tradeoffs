@@ -43,3 +43,6 @@ results/income_clipping/c_*/runs/include_sensitive/sgd/
 results/income_clipping/**/.running
 results/race_lfr_reference_pilot/**/.running
 results/race_lfr_reference_stability/**/.running
+results/race_lfr_mlp/**/.running
+results/race_lfr_mlp/*/cache/
+results/race_lfr_mlp/**/*_predictions.csv

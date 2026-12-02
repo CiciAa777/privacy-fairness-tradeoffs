@@ -6,6 +6,8 @@ A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Both
 
 The December 2 public race-LFR initialization check is complete: 12 new fits at source seeds123/285 plus six reused seed42 fits, with source-paired mean/sample SD and group costs. 17/18 pass all quality checks; one Employment control narrowly misses gradient tolerance. No collapse/caps; all 76 tests and independent numeric audits pass. All 2,652 earlier artifacts and both test studies are unchanged. See [findings Section 16](findings.md#16-race-lfr-public-initialization-stability-completed-december-2). Downstream training remains pending.
 
+The approved next stage is full-reference race-LFR weights0/1 (Employment) and0/10 (Income), then a 60-MLP/20-DP comparison at C=1 on development only. All four reference gates must pass first; any failed gate stops the stage for review. The separate protocol/config is frozen before fitting, with 83 preflight tests passing. Existing public pilots/test studies remain unchanged.
+
 Read only these four notes:
 
 - [project_log.md](project_log.md): data processing, feature/label definitions, settings, metrics and decision history.
@@ -38,6 +40,7 @@ Read only these four notes:
 | `results/income_clipping/` | Completed development-only C={1,2,5} sweep; C1/SGD/unclipped references, complete group/base-rate tables, privacy ledger, audits and three figures |
 | `results/race_lfr_reference_pilot/` | Completed six-fit public race-LFR pilot, matched controls, group/pair/optimization tables, audits and two figures; no private or downstream MLPs |
 | `results/race_lfr_reference_stability/` | Completed 12-new/6-reused public initialization check; all quality flags, source-paired means/SDs, group rates, audits and two figures |
+| `results/race_lfr_mlp/` | Approved four-refit/60-MLP race-LFR stage; globally gated reference fitting, separate preservation/accounting records and ignored private caches/checkpoints |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 

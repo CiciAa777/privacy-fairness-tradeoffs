@@ -1,0 +1,206 @@
+{
+  "config": {
+    "status": "approved_race_LFR_full_reference_and_60_MLP_runs",
+    "approved_date": "2026-12-02",
+    "output_dir": "results/race_lfr_mlp",
+    "datasets": [
+      "employment",
+      "income"
+    ],
+    "fairness_weights": {
+      "employment": [
+        0.0,
+        1.0
+      ],
+      "income": [
+        0.0,
+        10.0
+      ]
+    },
+    "protected_groups": [
+      1,
+      2,
+      6,
+      8,
+      9
+    ],
+    "prototype_count": 10,
+    "public_source_seed": 42,
+    "public_fit_population": "all_supported_people_in_original_reference_only",
+    "reference_gate": "all_four_fits_must_pass_and_be_independently_verified_before_any_train_or_development_features_are_loaded",
+    "warm_start": "each_fair_weight_from_its_own_dataset_full_reference_weight0_parameters",
+    "seeds": [
+      42,
+      123,
+      285,
+      2026,
+      2027
+    ],
+    "methods": [
+      "sgd",
+      "poisson_clipped",
+      "dp_epsilon_1"
+    ],
+    "target_epsilons": [
+      1.0
+    ],
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "epochs": 20,
+    "batch_size": 512,
+    "learning_rate": 0.05,
+    "momentum": 0.0,
+    "threshold": 0.5,
+    "max_grad_norm": 1.0,
+    "accountant": "rdp",
+    "delta_rule": "1 / (10 * n_train)",
+    "secure_mode": false,
+    "cpu_threads": 4,
+    "minimum_headline_race_n": 500,
+    "minimum_conditional_n": 30,
+    "transform_batch_size": 4096,
+    "downstream_features": "original_width_reconstructed_features_cast_float32_no_added_scaling",
+    "downstream_population": "all_original_train_and_development_people_including_smaller_race_groups",
+    "original_Y_preserved": true,
+    "expected_reference_fits": 4,
+    "expected_new_MLP_runs": 60,
+    "expected_new_DP_models": 20,
+    "reference_fitting_authorized": true,
+    "private_training_authorized": true,
+    "development_evaluation_authorized": true,
+    "calibration_or_test_authorized": false,
+    "reference_failure_policy": "stop_for_review_on_any_failed_gate; retain_all_public_attempts; no_automatic_retry_or_limit_change",
+    "private_failure_policy": "reserve_full_budget_before_attempt; retain_all_failed_or_interrupted_attempts; no_silent_retry",
+    "prior_composition": "results/income_clipping/aggregate/privacy_composition.json"
+  },
+  "config_sha256": "16e1800f14fd58b43b91dd6f69b93bf67eec20342cd77743679e913e09613b4f",
+  "code_sha256": {
+    "src/race_lfr_reference.py": "911e517a14066773f331292f1fbea3dd05ecc37781e27a35c3dc4360d3ea516e",
+    "src/lfr_reference.py": "99dd366e9739627d5d00b78eba4eeec4a8c284298b38352e293f221cc33c1933",
+    "src/controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "src/controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "src/baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+    "src/metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "scripts/run_race_lfr_pilot.py": "a3a2aabe3bb4e7b6cb9088dabe11ffcaf9f0bfed31e33a71a61d2745faef42b0",
+    "src/race_lfr_mlp.py": "ddef94cc610ff1894d72ae2cce9be9e2b9d78516a48ea6649f9af9834bbf24d9",
+    "src/race_lfr_stability.py": "66e20f5c3d2cc85a720599f2400dd487f08971f3ac765c11ee5602d1f9782d1f",
+    "src/lfr_stability.py": "9ace656c2a2d6a09a5bf99a1500d7dc3b20f612b107c86561a27b21b2b37f45e",
+    "src/lfr_mlp.py": "41239e39273764a0866c83709881deb4ae3cd6e3e2fb1b417bef655998233e37",
+    "src/lfr_warm_start.py": "64f4375879a6523c97d2c586c8838f6822bd40ceaf0e86a98ff274692be41ce7",
+    "scripts/run_race_lfr_mlp.py": "00bdbf10ede847d37b9aa73838f744f7a93161cf96e9ef2694b65cd7cb5074b3"
+  },
+  "public_settings": {
+    "status": "approved_six_public_race_LFR_pilot_fits",
+    "approved_date": "2026-12-01",
+    "output_dir": "results/race_lfr_reference_pilot",
+    "datasets": [
+      "employment",
+      "income"
+    ],
+    "protected_attribute": "RAC1P",
+    "protected_groups": [
+      1,
+      2,
+      6,
+      8,
+      9
+    ],
+    "prototype_count": 10,
+    "source_seed": 42,
+    "fairness_weights": [
+      0.0,
+      1.0,
+      10.0
+    ],
+    "reconstruction_weight": 0.01,
+    "prediction_weight": 1.0,
+    "reconstruction_loss": "2_times_equal_group_mean_MSE_on_selected_reference_groups",
+    "prediction_loss": "person_mean_BCE_on_selected_reference_groups_original_Y",
+    "fairness_loss": "equal_mean_over_all_10_unordered_group_pairs_and_10_prototypes_of_absolute_mean_membership_difference",
+    "reference_holdout_fraction": 0.2,
+    "reference_split_seed": 285,
+    "stratify_on": [
+      "RAC1P",
+      "Y"
+    ],
+    "fit_population": "supported_groups_in_original_reference_fit_only",
+    "audit_populations": [
+      "supported_groups",
+      "all_original_reference_people"
+    ],
+    "input_encoding": "reuse_existing_reference_fitted_features_without_rescaling",
+    "initialization": "weight0_uniform_seed42; weights1_and10_each_from_the_same_weight0_parameters; fresh_LBFGS_memory",
+    "optimization": {
+      "method": "L-BFGS-B",
+      "gradient": "checked_torch_autograd_float64",
+      "maxiter": 2000,
+      "maxfun": 10000,
+      "maxls": 50,
+      "maxcor": 10,
+      "ftol": 2.220446049250313e-09,
+      "gtol": 1e-05
+    },
+    "cpu_threads": 4,
+    "prediction_threshold": 0.5,
+    "minimum_conditional_n": 30,
+    "quality_gate": {
+      "require_optimizer_success": true,
+      "require_no_optimizer_cap": true,
+      "require_control_gtol": true,
+      "min_selection_rate": 0.01,
+      "max_selection_rate": 0.99,
+      "min_score_std": 0.0001,
+      "min_variance_ratio": 0.01,
+      "require_holdout_auc_above_chance": true,
+      "require_holdout_bce_better_than_fit_constant": true
+    },
+    "expected_reference_fits": 6,
+    "private_training_authorized": false,
+    "development_calibration_or_test_authorized": false,
+    "full_reference_refits_authorized": false,
+    "predictor": "LFR_internal_prototype_head; not_downstream_MLP",
+    "original_Y_preserved": true,
+    "failure_policy": "retain_every_fit_and_failure; no_silent_retries; review_all_public_results_before_any_later_stage",
+    "method_note": "Our_mean_pairwise_multigroup_extension; binary_reduction_matches_the_existing_AIF360_equations_on_two_selected_groups"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "torch": "2.13.0+cpu"
+  },
+  "reference_sources": {
+    "employment": {
+      "results/controlled_v2/cache/include_sensitive/X_reference.npy": "64a11bddc2fbc5d82df7eb2616f7c19e338addf8f3b7c9bbc36015a18aca3630",
+      "results/controlled_v2/cache/include_sensitive/metadata_reference.csv": "e997303672f530dde2e4b3eefa07810df3203378429fa52cd608c83abecc9abd",
+      "results/controlled_v2/cache/include_sensitive/manifest.json": "7e1b01845e03fff8f1b584237631c1a028d52233fd063e3e0202d3b9e98b0ea0"
+    },
+    "income": {
+      "data/income/processed/X_reference.npz": "e32c122c19b63fc94634a212c76476deaaf6a98ce5a525c37282ee7ecd1a659d",
+      "data/income/processed/metadata_reference.csv": "84d9047d6e4e4a2ddc710eb99df15d3df0eb2f89126aa33850091e525de71338",
+      "data/income/processed/manifest.json": "d2f96aac100535767b4f2cd79ab83a67d240fccf5fc2527a0e0968af41dffb5f"
+    }
+  },
+  "prior_composition": {
+    "new_private_attempts": 10,
+    "completed_new_private_models": 10,
+    "new_basic_composition_epsilon": 10.00020998153662,
+    "new_basic_composition_delta": 1.0226099049995399e-05,
+    "with_all_prior_training_epsilon": 192.95995192476363,
+    "with_all_prior_training_delta": 6.389461585126394e-05,
+    "prior_private_models": 73,
+    "all_reserved_or_failed_attempts_included": true,
+    "reused_C1_models_not_charged_again": true,
+    "whole_repository_private": false,
+    "final_test_not_reopened": true,
+    "private_rng_exported": false
+  },
+  "prior_composition_sha256": "0ac8ca16d7efec2122d048b9d1f24fbd2e005c157beaeb2f0e6cc65544713494",
+  "parent_stability_protocol_sha256": "e855eb6cee0f0a3f1477afa2abcc61ec3cea138e2a7b9595d318c5a48173d2f7",
+  "parent_stability_validation_sha256": "2ea546a99d44e48faab49ceca5e21eab2275927751b32f26bd504e0046e8dc70",
+  "evaluation": "development_only; both_original_tests_preserved"
+}

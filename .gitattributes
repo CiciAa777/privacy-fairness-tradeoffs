@@ -4,6 +4,7 @@ configs/income*.json text eol=lf
 configs/employment_c5_eo.json text eol=lf
 configs/race_lfr_reference_pilot.json text eol=lf
 configs/race_lfr_reference_stability.json text eol=lf
+configs/race_lfr_mlp.json text eol=lf
 # Preserve verified table bytes and their SHA-256 provenance on every platform.
 results/final_test/aggregate/*.csv -text whitespace=cr-at-eol
 results/clipping_sensitivity/aggregate/*.csv -text whitespace=cr-at-eol
@@ -29,3 +30,5 @@ results/race_lfr_reference_pilot/**/*.json -text whitespace=cr-at-eol
 results/race_lfr_reference_pilot/**/*.csv -text whitespace=cr-at-eol
 results/race_lfr_reference_stability/**/*.json -text whitespace=cr-at-eol
 results/race_lfr_reference_stability/**/*.csv -text whitespace=cr-at-eol
+results/race_lfr_mlp/**/*.json -text whitespace=cr-at-eol
+results/race_lfr_mlp/**/*.csv -text whitespace=cr-at-eol
