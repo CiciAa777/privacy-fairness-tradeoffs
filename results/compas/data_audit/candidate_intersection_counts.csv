@@ -1,0 +1,29 @@
+candidate,race,sex,n,positive,negative,positive_rate
+raw_original,African-American,Female,652,247,405,0.37883435582822084
+raw_original,African-American,Male,3044,1654,1390,0.5433639947437582
+raw_original,Asian,Female,2,1,1,0.5
+raw_original,Asian,Male,30,8,22,0.26666666666666666
+raw_original,Caucasian,Female,567,199,368,0.3509700176366843
+raw_original,Caucasian,Male,1887,767,1120,0.40646528881823
+raw_original,Hispanic,Female,103,33,70,0.32038834951456313
+raw_original,Hispanic,Male,534,199,335,0.37265917602996257
+raw_original,Native American,Female,4,3,1,0.75
+raw_original,Native American,Male,14,7,7,0.5
+raw_original,Other,Female,67,15,52,0.22388059701492538
+raw_original,Other,Male,310,118,192,0.38064516129032255
+standard_filter_candidate,African-American,Female,549,203,346,0.3697632058287796
+standard_filter_candidate,African-American,Male,2626,1458,1168,0.5552170601675552
+standard_filter_candidate,Asian,Female,2,1,1,0.5
+standard_filter_candidate,Asian,Male,29,7,22,0.2413793103448276
+standard_filter_candidate,Caucasian,Female,482,170,312,0.35269709543568467
+standard_filter_candidate,Caucasian,Male,1621,652,969,0.4022208513263418
+standard_filter_candidate,Hispanic,Female,82,26,56,0.3170731707317073
+standard_filter_candidate,Hispanic,Male,427,163,264,0.38173302107728335
+standard_filter_candidate,Native American,Female,2,2,0,1.0
+standard_filter_candidate,Native American,Male,9,3,6,0.3333333333333333
+standard_filter_candidate,Other,Female,58,11,47,0.1896551724137931
+standard_filter_candidate,Other,Male,285,113,172,0.39649122807017545
+standard_Black_White_only_candidate,African-American,Female,549,203,346,0.3697632058287796
+standard_Black_White_only_candidate,African-American,Male,2626,1458,1168,0.5552170601675552
+standard_Black_White_only_candidate,Caucasian,Female,482,170,312,0.35269709543568467
+standard_Black_White_only_candidate,Caucasian,Male,1621,652,969,0.4022208513263418

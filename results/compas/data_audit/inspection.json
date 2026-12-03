@@ -1,0 +1,69 @@
+{
+  "raw_rows": 7214,
+  "raw_columns": 53,
+  "raw_id_unique": true,
+  "exact_duplicate_rows": 0,
+  "duplicate_id_rows": 0,
+  "duplicate_name_dob_rows": 0,
+  "candidate_cohorts": [
+    {
+      "candidate": "raw_original",
+      "rows": 7214,
+      "positive": 3251,
+      "negative": 3963,
+      "positive_rate": 0.45065151095092876,
+      "age_min": 18,
+      "age_max": 96
+    },
+    {
+      "candidate": "standard_filter_candidate",
+      "rows": 6172,
+      "positive": 2809,
+      "negative": 3363,
+      "positive_rate": 0.4551198963058976,
+      "age_min": 18,
+      "age_max": 96
+    },
+    {
+      "candidate": "standard_Black_White_only_candidate",
+      "rows": 5278,
+      "positive": 2483,
+      "negative": 2795,
+      "positive_rate": 0.47044334975369456,
+      "age_min": 18,
+      "age_max": 80
+    }
+  ],
+  "compact_predictors": [
+    "age",
+    "sex",
+    "race",
+    "juv_fel_count",
+    "juv_misd_count",
+    "juv_other_count",
+    "priors_count",
+    "c_charge_degree"
+  ],
+  "benchmark_predictors": [
+    "sex",
+    "age",
+    "age_cat",
+    "race",
+    "juv_fel_count",
+    "juv_misd_count",
+    "juv_other_count",
+    "priors_count",
+    "c_charge_degree",
+    "c_charge_desc"
+  ],
+  "raw_sha256": "c451db85908b2f7fef1d83203bedf6b71ecda0d5af468d82ae62178f91d0cc7d",
+  "source_commit": "bafff5da3f2e45eca6c2d5055faad269defd135a",
+  "inspection_only": true,
+  "candidate_filtering_in_memory_only": true,
+  "no_person_level_rows_exported": true,
+  "preprocessing_approval_pending": true,
+  "processed_dataset_created": false,
+  "splits_assigned": false,
+  "encoder_or_scaler_fitted": false,
+  "model_training_started": false
+}

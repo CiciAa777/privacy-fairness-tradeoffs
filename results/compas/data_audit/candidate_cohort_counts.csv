@@ -1,0 +1,4 @@
+candidate,rows,positive,negative,positive_rate,age_min,age_max
+raw_original,7214,3251,3963,0.45065151095092876,18,96
+standard_filter_candidate,6172,2809,3363,0.4551198963058976,18,96
+standard_Black_White_only_candidate,5278,2483,2795,0.47044334975369456,18,80

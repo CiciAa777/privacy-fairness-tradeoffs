@@ -1,0 +1,6 @@
+step,rows,removed_this_step
+original two-year file,7214,0
+screening within 30 days of arrest,6172,1042
+is_recid is not -1,6172,0
+charge degree is not O,6172,0
+score_text is available,6172,0

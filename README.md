@@ -1,5 +1,7 @@
 # Privacy-Fairness Tradeoffs
 
+**December 3: COMPAS selected as a third benchmark.** The original ProPublica two-year CSV has been downloaded and inspected. Raw data has 7,214 rows/53 columns; the standard-filter candidate has 6,172 people, with no missing compact predictors. Cohort/features/groups/splits are awaiting team approval; no processed COMPAS data or model is created yet. See the [plan](plan.md#third-benchmark-compas-december-3), [project log](project_log.md) and [inspection](results/compas/data_audit/inspection.json).
+
 A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Both selected baseline/EO/LFR/test studies and clipping follow-ups are complete.** The latest development-only studies show different Employment EO costs at C=5, and Income accuracy improving 79.32 -> 81.59% with race separation 49.04 -> 39.75 pp when C changes from 1 to 5 at fixed target epsilon=1. Read the [Employment C5 EO findings](findings.md#13-employment-eo-at-c5-development-follow-up), [Income clipping findings](findings.md#14-income-clipping-sensitivity-development-follow-up) and [original Income held-out findings](findings.md#12-income-fairness-interventions-and-held-out-evaluation). Both frozen test studies are preserved. Unfinished extensions remain in [plan.md](plan.md).
 
 **December 2 race-LFR downstream comparison is complete:** four passed full-reference transforms and 60 verified MLPs across Employment/Income, including 20 DP models. Five-seed DP race independence falls from 19.34 to 4.96 pp (Employment) and 43.39 to 0.83 pp (Income) versus matched weight 0, with lower accuracy and larger sufficiency gaps. Read [findings Section 17](findings.md#17-race-lfr-downstream-development-comparison-december-2) for all four metrics, individual group costs and comparison with sex LFR/EO. Development only; both original test studies remain unchanged.
@@ -41,6 +43,7 @@ Read only these four notes:
 | `results/race_lfr_reference_pilot/` | Completed six-fit public race-LFR pilot, matched controls, group/pair/optimization tables, audits and two figures; no private or downstream MLPs |
 | `results/race_lfr_reference_stability/` | Completed 12-new/6-reused public initialization check; all quality flags, source-paired means/SDs, group rates, audits and two figures |
 | `results/race_lfr_mlp/` | Completed four-reference/60-MLP development comparison; paired/group tables, seven-pipeline comparison, 20-attempt ledger, independent audits and four PNG/PDF figures; private caches/checkpoints ignored |
+| `results/compas/` | Pinned source receipt and aggregate raw/candidate-cohort audits; preprocessing decisions pending; original rows remain ignored in `data/compas/raw/` |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -239,6 +242,15 @@ Protocol `430c684` was committed/pushed before execution. The stage adds 12 publ
 ```
 
 For individual cells, add `--dataset employment` / `--dataset income` and `--seed 123` / `--seed 285` to the run stage. Seed42 is reused only. All 76 tests passed before fitting. The [audit](results/race_lfr_reference_stability/validation.json) reproduces all 18 fits and verifies 2,652 earlier artifacts unchanged. 17/18 pass quality checks, with no collapse/caps; the flagged control remains in the summaries. Resume skips 12 and preserves 111 files without refitting seed42. Read the [six-setting table](results/race_lfr_reference_stability/report_assets/report_summary.csv), [174 group rows](results/race_lfr_reference_stability/report_assets/group_report_summary.csv), [paired public costs](results/race_lfr_reference_stability/report_assets/paired_control_changes.csv), [quality/scope metadata](results/race_lfr_reference_stability/report_assets/summary_scope.json) and [two figures](results/race_lfr_reference_stability/report_assets/). Means/SDs are over public LFR initializations; no private model or later split was evaluated. Review weights and full-reference gates before a downstream stage.
+
+## COMPAS download and inspection
+
+```powershell
+.\.venv\Scripts\python.exe scripts/acquire_compas.py
+.\.venv\Scripts\python.exe scripts/inspect_compas.py
+```
+
+Acquisition restores the pinned original on a fresh clone, verifies its checksum and reuses an unchanged local download. It refuses to overwrite an unreceipted or modified source. Inspection exports aggregate counts/missingness/ranges only; it does not save a filtered cohort, assign roles, fit preprocessing or train a model. `configs/compas.json` is a recommendation draft with preparation/training authorization false until the team approves choices. No additional dependency beyond the existing environment is needed. [All 53-column missingness](results/compas/data_audit/column_missingness.csv), [candidate filter counts](results/compas/data_audit/candidate_filter_flow.csv), [group counts](results/compas/data_audit/candidate_group_counts.csv), [intersection counts](results/compas/data_audit/candidate_intersection_counts.csv) and [numeric ranges](results/compas/data_audit/numeric_ranges.csv) are readable without raw data.
 
 ## Race-LFR downstream comparison
 

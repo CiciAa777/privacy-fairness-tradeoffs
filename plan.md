@@ -1,6 +1,8 @@
 # Project plan
 
-Updated December 2, 2026. Progress report deadline: November 18. Final deadline: **December 7, 2026**.
+Updated December 3, 2026. Progress report deadline: November 18. Final deadline: **December 7, 2026**.
+
+**December 3 COMPAS preparation:** the team selected COMPAS as the third benchmark. The original pinned ProPublica CSV is downloaded and inspected: 7,214 rows/53 columns, no duplicate IDs or name/date-of-birth pairs. The standard-filter candidate has 6,172 people and no missing compact predictors. Cohort, race coverage, features and split/encoding choices await explicit approval. No processed cohort, fitted preprocessing, split assignment or new model exists yet. Earlier experiments and test studies remain unchanged.
 
 **Completed December 2 stage:** all four race-LFR reference gates/input checks and all 60 Employment/Income MLPs passed verification. All 20 private attempts completed without retry; 86 tests pass. Four figures and compact/group/paired tables are in [findings Section 17](findings.md#17-race-lfr-downstream-development-comparison-december-2). Both earlier test studies remain unchanged; new race-LFR held-out evaluation is still unchecked below.
 
@@ -16,6 +18,7 @@ Updated December 2, 2026. Progress report deadline: November 18. Final deadline:
 | 2. Employment fairness interventions | Nov 30 | EO and selected LFR comparisons completed |
 | 3. Clipping sensitivity and robustness | Nov 30 | Employment sweep/public diagnostics/C5 EO and Income sweep complete; ROC/ten-seed checks pending |
 | 4. ACSIncome and cross-task checks | Nov 30-Dec 1 | Data, baselines, EO/LFR, selected test, clipping and cross-task tables complete; broader extensions pending |
+| 4b. Independent COMPAS benchmark | Dec 3 onward, subject to scope review | Source download and aggregate inspection complete; preprocessing approval pending |
 | 5. Broader intervention/optional checks | Dec 1 onward, as time allows | Race-LFR public studies, four full-reference refits and 60 development MLPs complete; broader checks pending |
 | 6. Freeze choices and evaluate final test | Nov 30, moved forward from Dec 3-4 | Selected Employment and Income evaluations/figures complete; final-report synthesis remains |
 | 7. Final report and submission | Dec 4-7 | Pending |
@@ -78,6 +81,14 @@ This retains the instructor's encouragement to try more Folktables tasks. The re
 - [ ] Retain UCI Adult as an optional debugging/generalization check from the original proposal.
 
 A second task from the same state/year checks cross-task robustness; it does not establish generalization across states/years. Income's C=1 baseline/EO/LFR/test comparison and development-only C=2/5 sweep are complete. Each private model achieved epsilon=1.0000209982/delta=1.0226099050e-6 (target epsilon=1, tolerance 0.001), sigma=1.654052734375, q=1/191 and 3,820 steps; absolute noise scales with C. Original test results remain unchanged. Epsilon4/8 and broader grids remain separate follow-ups.
+
+### Third benchmark: COMPAS, December 3
+
+- [x] Select COMPAS; acquire the original `compas-scores-two-years.csv` from a pinned ProPublica commit, preserve exact bytes/SHA-256 and keep individual records in ignored `data/compas/raw/`.
+- [x] Inspect all 53 columns, missingness, numeric ranges, duplicate IDs and race/sex/label/intersection support. Publish aggregate-only previews of raw (7,214), standard-filter (6,172) and standard Black/White-only (5,278) candidates. Candidate filtering is in memory only; no population decision has been executed.
+- [ ] Approve the exact cohort/target, race population/headline groups, predictor set, missingness treatment, reference-only encoding and split rules. `configs/compas.json` contains recommendations only and keeps preparation/training authorization false until answers arrive.
+- [ ] After approval, build and independently verify the cohort, original labels, disjoint fixed roles, reference-only scaler/encoder and subgroup class counts. Retain original race labels; choose small-group support rules appropriate to COMPAS rather than copying the Folktables n>=500 threshold.
+- [ ] Review a separate model/DP/sampling/batch-size/grid proposal after preparation. No COMPAS training, EO/LFR fitting or test evaluation is authorized by the download/preparation request.
 
 ## Phase 5. Broader intervention coverage and optional sensitivity checks
 

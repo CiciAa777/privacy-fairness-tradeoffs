@@ -1,0 +1,16 @@
+{
+  "dataset": "ProPublica COMPAS two-year recidivism",
+  "source_repository": "https://github.com/propublica/compas-analysis",
+  "source_commit": "bafff5da3f2e45eca6c2d5055faad269defd135a",
+  "source_url": "https://raw.githubusercontent.com/propublica/compas-analysis/bafff5da3f2e45eca6c2d5055faad269defd135a/compas-scores-two-years.csv",
+  "source_branch_at_acquisition": "master",
+  "downloaded_utc": "2026-12-03T20:52:15.228987+00:00",
+  "raw_path": "data/compas/raw/compas-scores-two-years.csv",
+  "bytes": 2546489,
+  "sha256": "c451db85908b2f7fef1d83203bedf6b71ecda0d5af468d82ae62178f91d0cc7d",
+  "original_bytes_preserved": true,
+  "preprocessing_authorized": false,
+  "processed_dataset_created": false,
+  "splits_assigned": false,
+  "training_started": false
+}

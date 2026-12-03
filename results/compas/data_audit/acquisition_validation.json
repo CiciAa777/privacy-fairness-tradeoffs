@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "original_source_hash_verified": true,
+  "pinned_download_restoration_checked": true,
+  "reuse_without_redownload_checked": true,
+  "independent_standard_filter_rows": 6172,
+  "all_group_counts_verified": true,
+  "raw_id_and_name_dob_unique": true,
+  "processed_data_exists": false,
+  "splits_assigned": false,
+  "scaler_or_encoder_fitted": false,
+  "model_training_started": false,
+  "validation_scope": "acquisition_and_aggregate_inspection_only; preprocessing_approval_pending"
+}
