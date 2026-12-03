@@ -61,9 +61,10 @@
   "inspection_only": true,
   "candidate_filtering_in_memory_only": true,
   "no_person_level_rows_exported": true,
-  "preprocessing_approval_pending": true,
-  "processed_dataset_created": false,
-  "splits_assigned": false,
-  "encoder_or_scaler_fitted": false,
-  "model_training_started": false
+  "preprocessing_approval_pending": false,
+  "processed_dataset_created": true,
+  "splits_assigned": true,
+  "encoder_or_scaler_fitted": true,
+  "model_training_started": false,
+  "state_note": "Local data existence at inspection time; this inspection command itself never prepares data or trains models."
 }

@@ -1,0 +1,9 @@
+feature,missing_in_approved_cohort,encoding
+age,0,reference_z_score
+sex,0,reference_one_hot
+race,0,reference_one_hot
+juv_fel_count,0,reference_z_score
+juv_misd_count,0,reference_z_score
+juv_other_count,0,reference_z_score
+priors_count,0,reference_z_score
+c_charge_degree,0,reference_one_hot

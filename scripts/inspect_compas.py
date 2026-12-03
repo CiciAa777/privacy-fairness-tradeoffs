@@ -1,4 +1,4 @@
-"""Aggregate raw COMPAS inspection and unapproved cohort previews; no split/fitting."""
+"""Aggregate raw COMPAS inspection and candidate previews; no split/fitting."""
 import hashlib
 import json
 from pathlib import Path
@@ -72,14 +72,18 @@ def main():
     pd.DataFrame(cross).to_csv(OUT/'candidate_intersection_counts.csv', index=False)
     pd.DataFrame(numeric).to_csv(OUT/'numeric_ranges.csv', index=False)
     ids = ['id', 'name', 'dob']
+    config_path = ROOT/'configs/compas.json'
+    approved = config_path.exists() and json.loads(config_path.read_text(encoding='utf-8')).get('preparation_authorized') is True
+    prepared = (ROOT/'data/compas/processed/manifest.json').exists()
     summary = dict(raw_rows=len(raw), raw_columns=len(raw.columns), raw_id_unique=bool(raw.id.is_unique),
         exact_duplicate_rows=int(raw.duplicated().sum()), duplicate_id_rows=int(raw.duplicated('id', keep=False).sum()),
         duplicate_name_dob_rows=int(raw.duplicated(['name', 'dob'], keep=False).sum()) if set(ids).issubset(raw) else None,
         candidate_cohorts=sizes, compact_predictors=COMPACT, benchmark_predictors=BENCHMARK,
         raw_sha256=receipt['sha256'], source_commit=receipt['source_commit'],
         inspection_only=True, candidate_filtering_in_memory_only=True, no_person_level_rows_exported=True,
-        preprocessing_approval_pending=True, processed_dataset_created=False, splits_assigned=False,
-        encoder_or_scaler_fitted=False, model_training_started=False)
+        preprocessing_approval_pending=not approved, processed_dataset_created=prepared, splits_assigned=prepared,
+        encoder_or_scaler_fitted=prepared, model_training_started=False,
+        state_note='Local data existence at inspection time; this inspection command itself never prepares data or trains models.')
     (OUT/'inspection.json').write_text(json.dumps(summary, indent=2)+'\n', encoding='utf-8')
     print(json.dumps(summary, indent=2))
     print('\nSTANDARD CANDIDATE GROUP COUNTS\n'+pd.DataFrame(rates).query("candidate == 'standard_filter_candidate'").to_string(index=False))

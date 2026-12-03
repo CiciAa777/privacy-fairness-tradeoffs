@@ -1,0 +1,39 @@
+{
+  "passed": true,
+  "raw_source_hash_verified": true,
+  "cohort_rows": 6172,
+  "source_exclusions": 1042,
+  "original_Y_and_protected_labels_preserved": true,
+  "all_six_races_retained": true,
+  "disjoint_complete_person_roles": true,
+  "split_seed": 285,
+  "label_stratification_reproduced": true,
+  "split_counts": {
+    "reference": 617,
+    "train": 3086,
+    "development": 617,
+    "calibration": 617,
+    "test": 1235
+  },
+  "split_positive_counts": {
+    "reference": 281,
+    "train": 1404,
+    "development": 281,
+    "calibration": 281,
+    "test": 562
+  },
+  "reference_only_numeric_means_and_scales_verified": true,
+  "reference_only_categorical_vocabularies_verified": true,
+  "independent_encoded_matrices": 5,
+  "independent_encoded_values": 92580,
+  "encoded_dimension": 15,
+  "predictor_target_id_and_risk_score_leakage": false,
+  "group_support_rows_verified": 100,
+  "prior_result_files_unchanged": 3279,
+  "prior_snapshot_sha256": "767db5ddf8bb11d4a41cd2ebb1ffdc4c0aade408932113f2989ab33f0b1dedb7",
+  "data_stratification_and_validation_only": true,
+  "model_training_started": false,
+  "calibration_rule_fitted": false,
+  "test_model_evaluation": false,
+  "new_private_training_releases": 0
+}

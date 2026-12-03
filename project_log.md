@@ -2,7 +2,11 @@
 
 Updated December 3, 2026. This is the single record of data processing, experimental settings, decisions and completed work. Read [findings.md](findings.md) for results and [plan.md](plan.md) for next steps.
 
-**December 3 COMPAS source acquired; preprocessing choices pending:** the team selected COMPAS and authorized download/inspection, with explicit review before preprocessing decisions. The unmodified ProPublica two-year CSV is local at `data/compas/raw/compas-scores-two-years.csv` (ignored by Git), pinned to commit `bafff5da3f2e45eca6c2d5055faad269defd135a`; SHA-256 `c451db85908b2f7fef1d83203bedf6b71ecda0d5af468d82ae62178f91d0cc7d`, 2,546,489 bytes, 7,214 rows/53 columns. The [acquisition receipt](results/compas/data_acquisition.json) and [aggregate inspection](results/compas/data_audit/inspection.json) record provenance/readiness. No duplicate rows, IDs or name/date-of-birth pairs were found. Target values `two_year_recid` are all binary; 45.07% of original records are positive. It describes recorded two-year recidivism, with label 0 the favorable outcome. No processed dataset, split assignment, fitted encoder/scaler or training exists at this checkpoint.
+**December 3 COMPAS preparation complete:** the user approved all four recommended options. The standard filtered cohort retains 6,172 people, all six original races and eight predictors including sex/race; Y preserves `two_year_recid` (1=recorded recidivism, 0=no recorded recidivism). Label-stratified seed 285 roles are reference 617/train 3,086/development 617/calibration 617/test 1,235, with positive-label rates within 45.50-45.54%. Numeric standardization and categorical one-hot encoding fit only the 617 reference people and produce 15 float32 model inputs. No input imputation or further row removal was needed. Original risk scores, names/identifiers and follow-up outcomes are excluded from predictors. [The detailed processing record](#compas-data-preparation-completed-december-3) explains every input and output.
+
+The [independent audit](results/compas/data_audit/preparation_validation.json) reconstructs all five matrices/92,580 values, the exact seeded split order, original labels/protected categories and 100 group/class-support rows. All 3,279 earlier result files are unchanged. Both sexes and Black/White headline groups have at least 30 actual positives and negatives in development/calibration; other races/intersections remain in the audit with explicit low-support flags. [Resume validation](results/compas/data_audit/preparation_resume_validation.json) skips regeneration and preserves all 14 processed files. The raw source is unchanged; no model, EO/LFR rule or test prediction was fitted/evaluated and no private training release was added. `configs/compas.json` authorizes data preparation only. Model settings and the training grid require a separate review.
+
+**December 3 COMPAS source acquisition checkpoint (before approval):** the team selected COMPAS and authorized download/inspection, with explicit review before preprocessing decisions. The unmodified ProPublica two-year CSV is local at `data/compas/raw/compas-scores-two-years.csv` (ignored by Git), pinned to commit `bafff5da3f2e45eca6c2d5055faad269defd135a`; SHA-256 `c451db85908b2f7fef1d83203bedf6b71ecda0d5af468d82ae62178f91d0cc7d`, 2,546,489 bytes, 7,214 rows/53 columns. The [acquisition receipt](results/compas/data_acquisition.json) and [aggregate inspection](results/compas/data_audit/inspection.json) record provenance/readiness. No duplicate rows, IDs or name/date-of-birth pairs were found. Target values `two_year_recid` are all binary; 45.07% of original records are positive. It describes recorded two-year recidivism, with label 0 the favorable outcome. No processed dataset, split assignment, fitted encoder/scaler or training exists at this checkpoint.
 
 For review only, the original ProPublica/AIF360 filters (screening within +/-30 days of arrest, is_recid not -1, charge degree not O, assessment score available) retain 6,172 people, ages 18–96; 45.51% have target 1. In this file all 1,042 exclusions arise at the screening-date condition; subsequent conditions remove zero additional rows. Restricting that candidate to African-American/Caucasian would retain 5,278. All candidates are temporary in-memory previews, not approved cohorts. The [column audit](results/compas/data_audit/column_missingness.csv) covers every field: all eight proposed compact predictors are complete; adding charge description introduces five missing descriptions after standard filtering. Counts include African-American 3,175/Caucasian 2,103/Hispanic 509/Other 343/Asian 31/Native American 11; Female 1,175/Male 4,997. Small-group metrics therefore need different support handling from Folktables.
 
@@ -101,6 +105,33 @@ Only ESP and GCL have blanks after cohort filtering. Other raw missingness occur
 | Test, 20% | 60,528 | Final evaluation after choices are frozen |
 
 Do not regenerate prepared splits over existing study data. Household overlap exists under these fixed person-level splits; audit it without silently changing the cohort. The selected Employment and Income test comparisons were completed November 30 after their separate protocol freezes.
+
+### COMPAS data preparation completed December 3
+
+The approved source/filter/cohort details are above; the original ProPublica file remains untouched. All 1,042 exclusions arise from the +/-30-day screening/arrest rule in this source version. No extra age restriction is imposed: eligible ages remain 18-96. All 6,172 original target values and race labels are preserved, with no race merging. Headline race comparisons are African-American versus Caucasian; both original sex categories remain protected. Label 0 is favorable; a future positive prediction would flag recorded-recidivism risk.
+
+| Predictor(s) | Meaning | Encoding fitted on reference only |
+| --- | --- | --- |
+| `age` | Age in years | Numeric z-score |
+| `sex` | Recorded Female/Male category | Two indicators |
+| `race` | Six original dataset categories | Six indicators |
+| `juv_fel_count`, `juv_misd_count`, `juv_other_count` | Recorded juvenile felony, misdemeanor and other counts | Three numeric z-scores |
+| `priors_count` | Recorded prior-offense count | Numeric z-score |
+| `c_charge_degree` | Current charge degree, F/M | Two indicators |
+
+The eight raw predictors therefore yield **5 numeric + 2 sex + 6 race + 2 charge = 15 inputs**. All are complete in the approved cohort; no numeric imputation was performed. Missing categorical values would be represented as UNKNOWN, and a reference-unseen category would use an all-zero block. Neither situation occurs in these five prepared matrices. Age category and charge description are omitted; the five missing charge descriptions do not remove people because that field is not used. Identifiers, target fields and COMPAS risk scores never enter the feature transformer.
+
+| Role | People | Y=1 | Y=0 | Y=1 rate (%) |
+| --- | ---: | ---: | ---: | ---: |
+| Reference | 617 | 281 | 336 | 45.54 |
+| Training | 3,086 | 1,404 | 1,682 | 45.50 |
+| Development | 617 | 281 | 336 | 45.54 |
+| Calibration | 617 | 281 | 336 | 45.54 |
+| Test | 1,235 | 562 | 673 | 45.51 |
+
+The implementation floors the first four role sizes and assigns remaining rows to test. Positive-label quotas use proportional allocation with largest remainders; ties follow the listed role order. NumPy `default_rng(285)` shuffles label-0 rows and then label-1 rows, assigns quotas to the five roles and shuffles within each role. Protected attributes are not used to stratify or rebalance. Roles/row order are fixed for every future seed or model variant. Test labels are used only for approved stratification and data-validation counts here; no model performance or threshold choice has been evaluated.
+
+Start inspection with the single readable `data/compas/processed/cohort.csv`: it contains the eight raw predictors, original `row_id`, `split`, `Y` and `two_year_recid`. Encoded arrays `X_<role>.npy`, aligned `metadata_<role>.csv`, `preprocessor.joblib`, the manifest and local checksums support later training. All individual records remain ignored by Git. Tracked records are [split totals](results/compas/data_audit/split_counts.csv), [100 sex/race/intersection support rows](results/compas/data_audit/split_group_support.csv), [predictor rules](results/compas/data_audit/approved_predictors.csv), [reference-unseen categories](results/compas/data_audit/reference_unseen_categories.csv), [preparation manifest](results/compas/data_audit/preparation.json) and the independent/resume audits linked above. Group counts below 30 are flagged rather than dropped; future predicted-class denominator checks belong to model evaluation.
 
 ## 2. Completed experiments and exact settings
 

@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-**December 3: COMPAS selected as a third benchmark.** The original ProPublica two-year CSV has been downloaded and inspected. Raw data has 7,214 rows/53 columns; the standard-filter candidate has 6,172 people, with no missing compact predictors. Cohort/features/groups/splits are awaiting team approval; no processed COMPAS data or model is created yet. See the [plan](plan.md#third-benchmark-compas-december-3), [project log](project_log.md) and [inspection](results/compas/data_audit/inspection.json).
+**December 3: approved COMPAS preparation is complete and verified.** The cohort retains 6,172 people/all six races and eight complete predictors including sex/race. Reference-only encoding produces 15 float32 inputs; fixed label-stratified roles are 617/3,086/617/617/1,235. All five matrices, original labels/roles and 100 group-support rows pass independent checks; all 3,279 earlier result files are unchanged. Start with the readable local `data/compas/processed/cohort.csv`. COMPAS model training still needs a separate settings/grid review. See the [plan](plan.md#third-benchmark-compas-december-3), [processing log](project_log.md#compas-data-preparation-completed-december-3) and [audit](results/compas/data_audit/preparation_validation.json).
 
 A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Both selected baseline/EO/LFR/test studies and clipping follow-ups are complete.** The latest development-only studies show different Employment EO costs at C=5, and Income accuracy improving 79.32 -> 81.59% with race separation 49.04 -> 39.75 pp when C changes from 1 to 5 at fixed target epsilon=1. Read the [Employment C5 EO findings](findings.md#13-employment-eo-at-c5-development-follow-up), [Income clipping findings](findings.md#14-income-clipping-sensitivity-development-follow-up) and [original Income held-out findings](findings.md#12-income-fairness-interventions-and-held-out-evaluation). Both frozen test studies are preserved. Unfinished extensions remain in [plan.md](plan.md).
 
@@ -43,7 +43,7 @@ Read only these four notes:
 | `results/race_lfr_reference_pilot/` | Completed six-fit public race-LFR pilot, matched controls, group/pair/optimization tables, audits and two figures; no private or downstream MLPs |
 | `results/race_lfr_reference_stability/` | Completed 12-new/6-reused public initialization check; all quality flags, source-paired means/SDs, group rates, audits and two figures |
 | `results/race_lfr_mlp/` | Completed four-reference/60-MLP development comparison; paired/group tables, seven-pipeline comparison, 20-attempt ledger, independent audits and four PNG/PDF figures; private caches/checkpoints ignored |
-| `results/compas/` | Pinned source receipt and aggregate raw/candidate-cohort audits; preprocessing decisions pending; original rows remain ignored in `data/compas/raw/` |
+| `results/compas/` | Pinned source receipt, raw/candidate audits, approved preparation manifest, split/group support and independent/resume checks; raw/processed individual records remain ignored in `data/compas/` |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -243,14 +243,28 @@ Protocol `430c684` was committed/pushed before execution. The stage adds 12 publ
 
 For individual cells, add `--dataset employment` / `--dataset income` and `--seed 123` / `--seed 285` to the run stage. Seed42 is reused only. All 76 tests passed before fitting. The [audit](results/race_lfr_reference_stability/validation.json) reproduces all 18 fits and verifies 2,652 earlier artifacts unchanged. 17/18 pass quality checks, with no collapse/caps; the flagged control remains in the summaries. Resume skips 12 and preserves 111 files without refitting seed42. Read the [six-setting table](results/race_lfr_reference_stability/report_assets/report_summary.csv), [174 group rows](results/race_lfr_reference_stability/report_assets/group_report_summary.csv), [paired public costs](results/race_lfr_reference_stability/report_assets/paired_control_changes.csv), [quality/scope metadata](results/race_lfr_reference_stability/report_assets/summary_scope.json) and [two figures](results/race_lfr_reference_stability/report_assets/). Means/SDs are over public LFR initializations; no private model or later split was evaluated. Review weights and full-reference gates before a downstream stage.
 
-## COMPAS download and inspection
+## COMPAS download and preparation
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/acquire_compas.py
 .\.venv\Scripts\python.exe scripts/inspect_compas.py
+.\.venv\Scripts\python.exe scripts/prepare_compas.py
+.\.venv\Scripts\python.exe scripts/verify_compas_preparation.py
 ```
 
-Acquisition restores the pinned original on a fresh clone, verifies its checksum and reuses an unchanged local download. It refuses to overwrite an unreceipted or modified source. Inspection exports aggregate counts/missingness/ranges only; it does not save a filtered cohort, assign roles, fit preprocessing or train a model. `configs/compas.json` is a recommendation draft with preparation/training authorization false until the team approves choices. No additional dependency beyond the existing environment is needed. [All 53-column missingness](results/compas/data_audit/column_missingness.csv), [candidate filter counts](results/compas/data_audit/candidate_filter_flow.csv), [group counts](results/compas/data_audit/candidate_group_counts.csv), [intersection counts](results/compas/data_audit/candidate_intersection_counts.csv) and [numeric ranges](results/compas/data_audit/numeric_ranges.csv) are readable without raw data.
+Acquisition restores the pinned original on a fresh clone, verifies its checksum and reuses an unchanged local download. It refuses to overwrite an unreceipted or modified source. Inspection exports aggregate counts/missingness/ranges only. Preparation follows the four approved choices in `configs/compas.json`; it fits scaling/encoding on reference only, creates the fixed label-stratified roles and saves the clean cohort, encoded arrays and aligned metadata. A matching completed preparation is skipped with all 14 processed files unchanged; changed definitions or damaged data cause a stop instead of overwriting saved roles. Model training, EO/LFR fitting and test performance evaluation remain outside this data-only approval. No extra dependency is needed.
+
+For notebook inspection, start with one DataFrame:
+
+```python
+import pandas as pd
+df = pd.read_csv("data/compas/processed/cohort.csv")
+df.groupby("split")["Y"].agg(["size", "mean"])
+```
+
+`Y` preserves recorded two-year recidivism (1=yes, 0=no); label 0 is favorable. `row_id`, `split`, `Y` and `two_year_recid` are bookkeeping/target fields, not model predictors. Eight approved inputs encode to 15 columns: five standardized numeric features, two sex indicators, six race indicators and two charge-degree indicators. Encoded training data lives in `X_<role>.npy`; original group labels remain in `metadata_<role>.csv`. Split support flags true-label denominators below 30; smaller races are retained separately rather than merged. Black/White headline groups and both sexes have at least 30 actual positives/negatives in development/calibration.
+
+Read [all-column missingness](results/compas/data_audit/column_missingness.csv), [filter counts](results/compas/data_audit/candidate_filter_flow.csv), [approved predictor rules](results/compas/data_audit/approved_predictors.csv), [split totals](results/compas/data_audit/split_counts.csv), [all group/intersection support](results/compas/data_audit/split_group_support.csv), [reference-only feature manifest](results/compas/data_audit/preparation.json), [independent audit](results/compas/data_audit/preparation_validation.json) and [resume check](results/compas/data_audit/preparation_resume_validation.json). The initial audit also verified all 3,279 earlier result files using a local pre-preparation checksum snapshot; generic verification on a fresh clone reconstructs COMPAS data without requiring earlier ignored Folktables caches/checkpoints. No MLP predictions or privacy release are added by these commands.
 
 ## Race-LFR downstream comparison
 

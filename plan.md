@@ -2,7 +2,7 @@
 
 Updated December 3, 2026. Progress report deadline: November 18. Final deadline: **December 7, 2026**.
 
-**December 3 COMPAS preparation:** the team selected COMPAS as the third benchmark. The original pinned ProPublica CSV is downloaded and inspected: 7,214 rows/53 columns, no duplicate IDs or name/date-of-birth pairs. The standard-filter candidate has 6,172 people and no missing compact predictors. Cohort, race coverage, features and split/encoding choices await explicit approval. No processed cohort, fitted preprocessing, split assignment or new model exists yet. Earlier experiments and test studies remain unchanged.
+**December 3 COMPAS preparation complete:** the team approved all four recommended choices. The standard cohort retains 6,172 people/all six races, with eight complete predictors, sex/race included and Black/White headline comparisons. Label-stratified seed 285 roles are reference 617/train 3,086/development 617/calibration 617/test 1,235. Reference-only encoding gives 15 float32 inputs. Independent verification reproduces all five matrices, 92,580 values, original labels/roles and 100 support rows; all 3,279 earlier result files are unchanged. Resume preserves all 14 processed files. COMPAS model training, EO/LFR fitting and test evaluation remain unapproved and unrun.
 
 **Completed December 2 stage:** all four race-LFR reference gates/input checks and all 60 Employment/Income MLPs passed verification. All 20 private attempts completed without retry; 86 tests pass. Four figures and compact/group/paired tables are in [findings Section 17](findings.md#17-race-lfr-downstream-development-comparison-december-2). Both earlier test studies remain unchanged; new race-LFR held-out evaluation is still unchecked below.
 
@@ -18,7 +18,7 @@ Updated December 3, 2026. Progress report deadline: November 18. Final deadline:
 | 2. Employment fairness interventions | Nov 30 | EO and selected LFR comparisons completed |
 | 3. Clipping sensitivity and robustness | Nov 30 | Employment sweep/public diagnostics/C5 EO and Income sweep complete; ROC/ten-seed checks pending |
 | 4. ACSIncome and cross-task checks | Nov 30-Dec 1 | Data, baselines, EO/LFR, selected test, clipping and cross-task tables complete; broader extensions pending |
-| 4b. Independent COMPAS benchmark | Dec 3 onward, subject to scope review | Source download and aggregate inspection complete; preprocessing approval pending |
+| 4b. Independent COMPAS benchmark | Dec 3 onward, subject to scope review | Approved data preparation and independent verification complete; model settings/grid review next |
 | 5. Broader intervention/optional checks | Dec 1 onward, as time allows | Race-LFR public studies, four full-reference refits and 60 development MLPs complete; broader checks pending |
 | 6. Freeze choices and evaluate final test | Nov 30, moved forward from Dec 3-4 | Selected Employment and Income evaluations/figures complete; final-report synthesis remains |
 | 7. Final report and submission | Dec 4-7 | Pending |
@@ -86,8 +86,8 @@ A second task from the same state/year checks cross-task robustness; it does not
 
 - [x] Select COMPAS; acquire the original `compas-scores-two-years.csv` from a pinned ProPublica commit, preserve exact bytes/SHA-256 and keep individual records in ignored `data/compas/raw/`.
 - [x] Inspect all 53 columns, missingness, numeric ranges, duplicate IDs and race/sex/label/intersection support. Publish aggregate-only previews of raw (7,214), standard-filter (6,172) and standard Black/White-only (5,278) candidates. Candidate filtering is in memory only; no population decision has been executed.
-- [ ] Approve the exact cohort/target, race population/headline groups, predictor set, missingness treatment, reference-only encoding and split rules. `configs/compas.json` contains recommendations only and keeps preparation/training authorization false until answers arrive.
-- [ ] After approval, build and independently verify the cohort, original labels, disjoint fixed roles, reference-only scaler/encoder and subgroup class counts. Retain original race labels; choose small-group support rules appropriate to COMPAS rather than copying the Folktables n>=500 threshold.
+- [x] Approve the exact cohort/target, race population/headline groups, predictors and reference-only encoding/splits. User selected all four recommended options on December 3: standard 6,172-person cohort, all six races retained, compact eight including sex/race, label-stratified seed 285 roles at 10/50/10/10/20%. Preparation-only authorization is recorded in `configs/compas.json`; all model/EO/test flags remain false.
+- [x] Build and independently verify the approved cohort, original labels, disjoint fixed roles and reference-only scaler/encoder. All five dense float32 matrices (15 inputs/92,580 values) and 100 sex/race/intersection support rows pass; all 3,279 prior results unchanged. Both sexes and both headline race groups have at least 30 actual positives/negatives in development and calibration; other groups remain audited with low-support flags. No reference-unseen categorical levels occur. Resume skips regeneration and preserves 14 processed files. `results/compas/data_audit/preparation_validation.json` records the checks.
 - [ ] Review a separate model/DP/sampling/batch-size/grid proposal after preparation. No COMPAS training, EO/LFR fitting or test evaluation is authorized by the download/preparation request.
 
 ## Phase 5. Broader intervention coverage and optional sensitivity checks
