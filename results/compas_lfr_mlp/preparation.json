@@ -1,0 +1,16 @@
+{
+  "policies": [
+    "sex_weight0",
+    "sex_weight1",
+    "race_weight0",
+    "race_weight1"
+  ],
+  "cached_matrices": 8,
+  "input_dimension": 15,
+  "n_train": 3086,
+  "n_development": 617,
+  "all_reference_gates_passed_first": true,
+  "original_Y_people_roles_preserved": true,
+  "added_scaling": false,
+  "calibration_or_test_loaded": false
+}

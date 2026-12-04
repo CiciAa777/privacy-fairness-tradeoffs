@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "matrices": 8,
+  "reconstructed_values": 222180,
+  "identical_metadata_files": 8,
+  "n_train": 3086,
+  "n_development": 617,
+  "input_dimension": 15,
+  "original_Y_and_all_people_preserved": true,
+  "full_reference_gates_checked_first": true,
+  "no_added_scaling": true,
+  "calibration_or_test_loaded": false,
+  "protocol_sha256": "3326be9a942e2a5c9475eed56674b5a0f4462b2d70390eef4960ab11a26b75d8",
+  "unchanged_training_core": true,
+  "training_core_sha256": "c0f4e44f7a98f15fd02b864fea2b320bf04dafa7bdafd9aaa73be681b8b7a901"
+}

@@ -56,3 +56,6 @@ results/compas_lfr_stability/**/.running
 results/compas_lfr_stability/**/*_predictions.csv
 results/compas_lfr_reference/**/.running
 results/compas_lfr_reference/**/*_predictions.csv
+results/compas_lfr_mlp/cache/
+results/compas_lfr_mlp/**/.running
+results/compas_lfr_mlp/**/*_predictions.csv
