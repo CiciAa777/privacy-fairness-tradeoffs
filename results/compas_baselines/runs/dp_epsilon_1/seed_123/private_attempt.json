@@ -1,0 +1,21 @@
+{
+  "status": "completed",
+  "method": "dp_epsilon_1",
+  "model_seed": 123,
+  "planned_full_schedule_bound": {
+    "target_epsilon": 1.0,
+    "epsilon": 0.9999148773521089,
+    "delta": 3.2404406999351915e-05,
+    "noise_multiplier": 3.5302734375,
+    "sample_rate": 0.04,
+    "steps": 500,
+    "expected_batch_normalizer": 123,
+    "clipping_norm": 1.0,
+    "noise_std_on_clipped_sum": 3.5302734375
+  },
+  "private_rng_exported": false,
+  "actual_epsilon": 0.9999148773521089,
+  "actual_delta": 3.2404406999351915e-05,
+  "completed_steps": 500,
+  "summary_sha256": "eb5e66713c9fa1865e6caeb37e30dfbcf1117b7c06f64683ad0c83cc1ad3737e"
+}

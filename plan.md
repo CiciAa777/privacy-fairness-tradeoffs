@@ -4,14 +4,16 @@ Updated December 3, 2026. Progress report: November 18. **Final deadline: Decemb
 
 Use the same phases below for every dataset. Tick only completed work; postponement does not cancel a task. Exact settings/history belong in [project_log.md](project_log.md), numerical conclusions in [findings.md](findings.md), and commands in [README.md](README.md).
 
-**Active work: COMPAS Phase 1 only.** Run 20 matched baselines and audit development results. Diabetes 130 training stays deferred. Existing Employment/Income results and test studies remain frozen.
+**Latest completed work: COMPAS Phase 1.** All 20 models, five private attempts, independent results audits, compact tables and two inspected plots are complete. All 3,312 earlier artifacts remain unchanged. Diabetes130 training stays deferred; COMPAS clipping/EO/LFR/test stages need review. Existing Employment/Income test studies remain frozen.
+
+**Timing:** Dec 3 COMPAS baselines/audits complete; Dec 4 review the next COMPAS stage against the reporting deadline. Dec 4-6 prioritize the report alongside any separately approved extension; Dec 7 submit. Diabetes130 remains a later task rather than a canceled task.
 
 | Dataset | Phase 0: data | Phase 1: baselines | Phase 2: clipping | Phase 3: EO / LFR | Phase 4: test |
 | --- | --- | --- | --- | --- | --- |
 | ACS Employment | Complete | Complete | C=0.5/1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
 | ACS Income | Complete | Complete | C=1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
-| COMPAS | Complete | In progress: 20 models | Pending review | Pending review | Reserved |
-| Diabetes 130 | Complete | Deferred | Deferred | Deferred | Reserved |
+| COMPAS | Complete | Complete: 20 models, audited | Pending review | Pending review | Reserved |
+| Diabetes130 | Complete | Deferred | Deferred | Deferred | Reserved |
 
 ## Phase 0. Prepare and audit data
 
@@ -20,21 +22,21 @@ Agree on cohort, target, predictors/protected attributes and group-support rules
 - [x] Employment: CA 2018, ages 17-89, ESR==1 target; drop ESP, retain GCL missingness; reference-only encoding gives 87 primary inputs. Sensitive-feature exclusion remains a separate secondary policy.
 - [x] Income: same state/year and age range plus Income-specific filters; PINCP>$50,000; ten predictors/771 inputs. Preserve overlapping Employment people in their existing roles.
 - [x] COMPAS: standard 6,172-person cohort, all six races, eight predictors/15 inputs, original recidivism target. Headline African-American/Caucasian; audit every race and both sexes. Seed 285 label-stratified role sizes 617/3,086/617/617/1,235.
-- [x] Diabetes 130: first source record per patient, then exclude death/hospice and invalid gender;69,970 patients, recorded 30-day target,20 predictors/88 inputs. Preserve Unknown race, unmeasured labs and original age bands; label-stratified patient roles. Preparation only.
+- [x] Diabetes130: first source record per patient, then exclude death/hospice and invalid gender; 69,970 patients, recorded 30-day target, 20 predictors/88 inputs. Preserve Unknown race, unmeasured labs and original age bands; label-stratified patient roles. Preparation only.
 
 <a id="third-benchmark-compas-december-3"></a>
-<a id="fourth-benchmark-diabetes 130-december-3"></a>
+<a id="fourth-benchmark-diabetes130-december-3"></a>
 
 ## Phase 1. Train controlled baselines and audit results
 
-Freeze the grid/code before training. Compare ordinary SGD, Poisson-unclipped, Poisson-clipped/no-noise and DP-SGD using matched seeds 42/123/285/2026/2027 and final-epoch selection. Shared defaults:64→32 hidden layers,20 epochs,lr 0.05,momentum 0,C=1,threshold 0.5; batch size/privacy calibration depend on dataset. Journal every private attempt; never silently retry one.
+Freeze the grid/code before training. Compare ordinary SGD, Poisson-unclipped, Poisson-clipped/no-noise and DP-SGD using matched seeds 42/123/285/2026/2027 and final-epoch selection. Shared defaults: 64→32 hidden layers, 20 epochs, lr 0.05, momentum 0, C=1, threshold 0.5; batch size/privacy calibration depend on dataset. Journal every private attempt; never silently retry one.
 
 For every dataset, report overall/group accuracy and paired losses; label prevalence, selection/TPR/FPR/PPV/NPV; accuracy parity, independence, separation and binary sufficiency. Show absolute rates and named group comparisons alongside gaps. Average per-seed gaps/paired changes and report sample SD, valid counts and denominator warnings. Verify checkpoint predictions, labels, confusion counts, accountants and aggregation; preserve older artifacts and check resume behavior.
 
-- [x] Employment:40 main runs at epsilon 1/4/8 and two feature policies, plus 20 Poisson controls; five-seed analysis/audits complete.
-- [x] Income:20 initial models at epsilon 1/C=1, five private releases, development analysis/audits complete.
-- [ ] COMPAS **active now**:20 models = four methods × five seeds, batch 128, epsilon 1/C=1; native group labels and Black–White headline gaps. Independently audit and produce readable tables/plots. Calibration/test and Diabetes 130 remain outside this stage.
-- [ ] Diabetes 130 **later**: review baseline grid and class-imbalance metrics first (8.97% positives; always-negative accuracy 91.03%). Include balanced accuracy, positive recall and PR-AUC alongside the common metrics before approving training.
+- [x] Employment: 40 main runs at epsilon 1/4/8 and two feature policies, plus 20 Poisson controls; five-seed analysis/audits complete.
+- [x] Income: 20 initial models at epsilon 1/C=1, five private releases, development analysis/audits complete.
+- [x] COMPAS: 20 models = four methods × five seeds, batch 128, epsilon 1/C=1. Independent audit verifies 20 checkpoints, 400 group confusions, 12,340 scores, five accountants and 3,210 paired values; all 3,312 prior artifacts unchanged. Two plots/compact tables verified; resume skips 20 and preserves 105 files without new attempts. Calibration/test and Diabetes130 remain outside this stage. [Findings Section 18](findings.md#18-compas-phase-1-baselines-completed-december-3).
+- [ ] Diabetes130 **later**: review baseline grid and class-imbalance metrics first (8.97% positives; always-negative accuracy 91.03%). Include balanced accuracy, positive recall and PR-AUC alongside the common metrics before approving training.
 
 ## Phase 2. Diagnose privacy/clipping effects and robustness
 
@@ -43,18 +45,18 @@ At fixed target epsilon, vary C with matched clipping-only controls and scale ab
 - [x] Employment: C={0.5,1,2,5} at epsilon 1,30 new models/15 private releases; public-reference gradient audit complete. Development only.
 - [x] Income: C={1,2,5} at epsilon 1,20 new models/10 private releases. Development only.
 - [ ] COMPAS: review Phase 1 evidence before choosing a clipping or epsilon sweep.
-- [ ] Diabetes 130: run the same phase after baselines are reviewed and scope is approved.
+- [ ] Diabetes130: run the same phase after baselines are reviewed and scope is approved.
 - [ ] Retained robustness work: selected **ten-seed** expansions, development score/ROC/threshold diagnosis, Income epsilon 4/8 and useful broader C/epsilon coverage. Prespecify new seeds/settings; five-seed results do not complete a ten-seed study.
 
 ## Phase 3. Fairness interventions with matched controls
 
 Fit separate sex/race EO on calibration only, with group-blind threshold controls and declared fallback for unsupported groups. Fit LFR on reference only, with a matched weight 0 control, public quality/stability checks and warm starts before downstream MLPs. Document any multi-group extension, original target preservation and privacy/public-auxiliary assumptions. Review settings before a new fitting stage.
 
-- [x] Employment:60 EO fits/30 global controls; sex-LFR pilot/stability/warm starts and 30 downstream MLPs; C=5 EO follow-up complete.
-- [x] Income:40 EO fits/20 global controls, both sex-LFR transforms and 30 downstream MLPs complete.
-- [x] Employment + Income: six-fit race-LFR pilot,18-fit public stability study, four gated full-reference transforms and 60 downstream MLPs complete. Retain the historical 17/18 stability flag; all four selected full-reference fits passed. Development comparison uses Employment weights 0/1 and Income 0/10.
+- [x] Employment: 60 EO fits/30 global controls; sex-LFR pilot/stability/warm starts and 30 downstream MLPs; C=5 EO follow-up complete.
+- [x] Income: 40 EO fits/20 global controls, both sex-LFR transforms and 30 downstream MLPs complete.
+- [x] Employment + Income: six-fit race-LFR pilot, 18-fit public stability study, four gated full-reference transforms and 60 downstream MLPs complete. Retain the historical 17/18 stability flag; all four selected full-reference fits passed. Development comparison uses Employment weights 0/1 and Income 0/10.
 - [ ] COMPAS: choose EO targets/support rules and public LFR setup after Phase 1 review.
-- [ ] Diabetes 130: repeat the same phase later, with its own rare-group support and imbalance considerations.
+- [ ] Diabetes130: repeat the same phase later, with its own rare-group support and imbalance considerations.
 - [ ] Retained extensions: selected LFR epsilon 4/8/C coverage and combined LFR+EO, each with its own scope review and controls.
 
 ## Phase 4. Freeze, evaluate test and synthesize across datasets
@@ -65,7 +67,7 @@ Freeze checkpoints/interventions/group rules before test evaluation. Report five
 - [x] Income: original 50-checkpoint/110-pipeline test study and cross-task comparison complete.
 - [x] Existing Employment/Income research-question synthesis complete in findings.md; preserve the separate frozen histories.
 - [ ] Employment + Income race LFR: review development trade-offs and freeze any later test extension before evaluation; both original test sets have already been seen.
-- [ ] COMPAS and Diabetes 130: run the same freeze/evaluation process only after development review and separate approval.
+- [ ] COMPAS and Diabetes130: run the same freeze/evaluation process only after development review and separate approval.
 - [ ] Extend cross-dataset synthesis when new verified results exist; account for sample size, class/base rates, target meaning, features and dataset-specific privacy schedules.
 
 ## Phase 5. Final report and delivery

@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "skipped_completed_models": 20,
+  "run_files_unchanged": 105,
+  "private_attempts_before": 5,
+  "private_attempts_after": 5,
+  "new_private_attempts": 0,
+  "new_training_steps": 0,
+  "test_evaluated": false
+}

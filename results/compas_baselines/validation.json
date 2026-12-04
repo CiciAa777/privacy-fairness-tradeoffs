@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "task": "COMPAS",
+  "checkpoint_reconstructions": 20,
+  "native_group_confusions_verified": 400,
+  "probability_values_verified": 12340,
+  "RDP_accountants_verified": 5,
+  "paired_statistic_values_verified": 3210,
+  "exact_train_development_labels_and_native_groups_verified": true,
+  "five_seed_means_sample_SD_and_valid_counts_verified": true,
+  "race_headline": "African-American versus Caucasian, prespecified; all six races/intersections retained",
+  "undefined_rates_preserved": true,
+  "new_private_attempts": 5,
+  "prior_private_models": 103,
+  "total_private_models_or_attempts": 108,
+  "prior_result_files_unchanged": 3312,
+  "report_tables_and_figures_verified": false,
+  "evaluation": "development_only",
+  "test_performance_evaluated": false,
+  "diabetes130_models_trained": 0
+}

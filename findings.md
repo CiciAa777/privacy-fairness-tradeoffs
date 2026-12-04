@@ -1343,3 +1343,82 @@ These results concern one state/year, one fixed person-level split and one publi
 All 86 tests pass. Independent verification reconstructs 60 checkpoints,8 transformed matrices,840 overall values,1,740 group confusion matrices,12,180 group rates,20 accountants,16,686 aggregate rows and 43,740 paired values. The report audit reproduces 6,340 compact-table checks and 70 existing/new cross-intervention seed rows. All 2,764 prior artifacts and both test studies are unchanged. Resume skips 60 models, preserves 514 files and adds no private attempt.
 
 Records: [protocol](results/race_lfr_mlp/protocol.json), [reference gates](results/race_lfr_mlp/reference_validation.json), [independent input audit](results/race_lfr_mlp/downstream_inputs_validation.json), [compact pipeline table](results/race_lfr_mlp/report_assets/pipeline_summary.csv), [all paired/aggregate statistics](results/race_lfr_mlp/aggregate/), [model/accountant audit](results/race_lfr_mlp/validation.json), [report-table audit](results/race_lfr_mlp/delivery_validation.json) and [resume audit](results/race_lfr_mlp/resume_validation.json). Four scientific figures were visually inspected and are supplied as PNG and embedded-font PDF. Checkpoints, row-level scores and transformed private matrices remain local and ignored by Git.
+
+## 18. COMPAS Phase 1 baselines completed December 3
+
+**The new dataset supports unequal DP accuracy losses, but does not show uniformly worse fairness.** With the fixed threshold, DP predicts recorded recidivism less frequently; both TPR and FPR decrease. Sex and Black–White independence/separation gaps become smaller, while accuracy parity and sufficiency have mixed changes. Most of the mean accuracy change relative to Poisson-SGD is already present in the clipping-only control.
+
+### Frozen setting and overall performance
+
+Protocol checkpoint `349a948` was committed/pushed before fitting. All 20 approved models completed: SGD, Poisson-unclipped, Poisson-clipped/no-noise and DP-SGD epsilon approximately 1, each with seeds 42/123/285/2026/2027. The approved 6,172-person cohort and reference-fitted 15 inputs remain unchanged. Training uses 3,086 people, development 617; architecture 15→64→32→1, 20 epochs, lr=0.05, batch=128, momentum=0, C=1, unweighted BCE and threshold=0.5. Checkpoints use the final epoch, with no early stopping or settings search. No EO/LFR, calibration fitting or test performance evaluation ran; Diabetes130 training remains deferred.
+
+| Method | Accuracy (%) | Balanced accuracy (%) | Overall TPR (%) | Overall FPR (%) |
+| --- | ---: | ---: | ---: | ---: |
+| SGD | 68.10 ± 0.59 | 67.13 ± 0.45 | 56.16 | 21.90 |
+| Poisson-SGD | 68.53 ± 0.27 | 67.34 ± 0.38 | 54.02 | 19.35 |
+| Poisson + clipping, no noise | 67.33 ± 0.39 | 65.56 ± 0.48 | 45.69 | 14.58 |
+| DP-SGD, epsilon≈1 | 67.13 ± 0.50 | 65.39 ± 0.67 | 45.84 | 15.06 |
+
+Values are five-seed means; ± is sample SD, not a confidence interval. The **paired SGD-minus-DP accuracy loss is 0.97 ± 1.02 pp**; one seed has higher DP accuracy than SGD. Relative to Poisson-unclipped, clipping lowers mean accuracy by 1.20 pp. DP is a further 0.19 ± 0.80 pp lower than clipping-only. This is consistent with clipping being an important contributor under C=1; it is not a causal per-step gradient analysis. DP sampling/noise have fresh unpublished randomness, so the DP-versus-control comparison also includes sampling variation.
+
+Overall selection falls 37.50→29.08%, TPR 56.16→45.84% and FPR 21.90→15.06%. ROC-AUC remains similar, 73.43→73.54%, and average precision changes 68.29→68.76%. Ranking performance and accuracy at threshold 0.5 are different quantities; this result motivates later score/threshold diagnostics rather than choosing a new threshold from test data.
+
+![COMPAS controlled baseline comparison](results/compas_baselines/report_assets/baseline_comparison.png)
+
+### Named groups: accuracy losses and absolute rates
+
+| Group | Development n | Actual positive rate (%) | SGD accuracy (%) | DP accuracy (%) | Paired accuracy loss (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Female | 122 | 37.70 | 71.31 | 69.18 | 2.13 ± 2.82 |
+| Male | 495 | 47.47 | 67.31 | 66.63 | 0.69 ± 0.78 |
+| African-American | 318 | 53.77 | 68.18 | 65.97 | 2.20 ± 1.09 |
+| Caucasian | 209 | 36.36 | 67.27 | 67.18 | 0.10 ± 1.74 |
+
+| Group | Selection, SGD→DP (%) | TPR, SGD→DP (%) | FPR, SGD→DP (%) |
+| --- | ---: | ---: | ---: |
+| Female | 20.16→16.39 | 38.70→30.87 | 8.95→7.63 |
+| Male | 41.78→32.20 | 59.57→48.77 | 25.69→17.23 |
+| African-American | 52.52→41.51 | 69.24→56.96 | 33.06→23.54 |
+| Caucasian | 21.05→14.26 | 33.95→24.47 | 13.68→8.42 |
+
+Lower FPR partly offsets lower TPR in accuracy; the groups' different base rates and TPR/FPR changes affect that balance. African-American people have a higher positive-label prevalence and larger TPR decline than Caucasian people here. The African-American group is also larger in this cohort, so these outcomes do not support a rule that the smallest group must lose most. Female participants are underrepresented and have a larger mean accuracy loss, consistent with that aspect of the motivating paper, but with substantial seed variation.
+
+Positive predictions flag recorded recidivism risk. More positive predictions or a higher TPR should not automatically be described as a benefit; reductions in false flags coexist with more missed recorded-positive cases. These are model predictions of recorded outcomes, not an assessment of an individual's worth or a claim that the source labels are free of bias.
+
+All six races remain separate: development n is African-American 318, Caucasian 209, Hispanic 54, Other 28, Asian 5 and Native American 3. Both last groups have only one actual positive; their zero mean accuracy/FPR changes across these methods are not strong evidence of robustness or parity. All 12 race–sex intersections remain audited, including absent combinations and undefined rates. Conditional denominators below 30 are flagged, not silently dropped. [Per-seed group records](results/compas_baselines/aggregate/group_seed_metrics.csv) include all confusion counts, class/prediction denominators and flags; [absolute mean/SD rates](results/compas_baselines/report_assets/absolute_group_rates.csv) include PPV/NPV and valid-seed counts.
+
+![COMPAS paired group changes](results/compas_baselines/report_assets/group_dp_changes.png)
+
+The plot shows DP minus SGD, so a negative accuracy change is a loss and a negative FPR change is fewer false positives. Error bars are paired-seed sample SD. Tiny-race bars retain their support limitations.
+
+### All four fairness notions
+
+Smaller gaps indicate closer parity. Race headlines use the **prespecified African-American/Caucasian comparison**, not the largest gap selected after seeing outcomes. Sex uses both recorded groups. Gaps are calculated within each seed before averaging.
+
+| Attribute | Criterion / desired equality | SGD gap (pp) | DP gap (pp) |
+| --- | --- | ---: | ---: |
+| Sex | Accuracy parity: equal group accuracy | 4.00 ± 0.93 | 2.55 ± 2.56 |
+| Sex | Independence: equal positive-prediction rates | 21.61 ± 2.98 | 15.81 ± 2.11 |
+| Sex | Separation: equal TPR and FPR; report the larger gap | 20.88 ± 3.15 | 18.09 ± 4.88 |
+| Sex | Binary sufficiency: equal PPV and NPV; report the larger gap | 5.83 ± 1.59 | 6.21 ± 1.69 |
+| Black–White | Accuracy parity | 0.91 ± 0.86 | 1.52 ± 0.73 |
+| Black–White | Independence | 31.46 ± 3.93 | 27.25 ± 3.84 |
+| Black–White | Separation | 35.29 ± 4.61 | 32.49 ± 5.10 |
+| Black–White | Binary sufficiency | 11.72 ± 3.52 | 11.67 ± 2.56 |
+
+Closer independence/separation occurs alongside reduced detection rates and uneven accuracy losses. Race accuracy parity worsens, while race sufficiency is almost unchanged in the mean (paired change −0.04 ± 5.51 pp). This is not evidence that every fairness criterion improves or that the differences are statistically established population effects. Full-six-race/intersection conditional gaps remain undefined where a required rate is undefined; the two-group headline is reported separately.
+
+### Relation to our questions and previous datasets
+
+- **RQ1 / Bagdasaryan extension:** unequal group accuracy costs appear again, including larger female than male loss. Fairness deterioration is criterion- and dataset-dependent: the separation gaps shrink here. Sample frequency alone does not explain every group loss.
+- **RQ2 / interventions:** COMPAS EO/LFR has not run. These baselines establish the controls and group support needed to review that stage. A reduced baseline gap does not remove the remaining absolute Black–White TPR/FPR differences.
+- **RQ3 / parameters:** this COMPAS study uses epsilon≈1/C=1 only, so it establishes no COMPAS epsilon trend or clipping-norm optimum. Its clipping-only control motivates a separately reviewed norm sweep.
+- **Across datasets:** clipping-only tracks DP fairly closely again. In contrast to the original Employment pattern, COMPAS DP lowers rather than raises positive-prediction rates. Target meaning, class/group base rates, features, sample size and optimization differ. COMPAS has 3,086 training people rather than the much larger Census cohorts, batch 128 and its own noise/delta schedule; equal nominal epsilon does not make these otherwise identical experiments. These are possible explanations, not isolated causal findings.
+
+### Audit, accounting and remaining scope
+
+All 91 tests passed before fitting. Independent verification reconstructs **20 checkpoints, 12,340 scores, 400 group confusion matrices, five RDP accountants and 3,210 paired values**, plus aggregate mean/sample-SD/valid-count and report tables. All **3,312 prior result/cache/model artifacts** are unchanged. Both figures were inspected. Resume skips all 20 completed models and preserves 105 run files, retaining exactly five private attempts and adding zero training steps.
+
+Each private model achieves epsilon **0.9999148774** at delta **1/30,860≈3.24044e-5**, sigma **3.5302734375**, q **0.04**, **500 steps**, expected-batch normalizer **123**, C **1**. Clipped/no-noise controls are non-private. The five COMPAS releases have conservative basic composition epsilon **4.9995743868**, delta **1.6202203500e-4**. The cumulative ledger retains 103 prior private models, giving 108 total attempts/models and summed bounds epsilon 217.9513323040/delta 2.4275126166e-4. This joint-release sum is conservative across different populations, not a statement that every prior person incurs every dataset's cost. Fixed public auxiliary assumptions and nonprivate descriptive/control releases prevent an end-to-end repository privacy claim. No private RNG state is exported.
+
+Records: [frozen protocol](results/compas_baselines/protocol.json), [compact method/fairness table](results/compas_baselines/report_assets/report_summary.csv), [all seed/paired/group tables](results/compas_baselines/aggregate/), [core audit](results/compas_baselines/validation.json), [report audit](results/compas_baselines/delivery_validation.json), [resume audit](results/compas_baselines/resume_validation.json) and [privacy composition](results/compas_baselines/aggregate/privacy_composition.json). COMPAS calibration/test performance, interventions and clipping sweeps remain unrun. Diabetes130 is prepared but untrained. Review the next setting before starting another stage.

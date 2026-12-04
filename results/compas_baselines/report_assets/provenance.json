@@ -1,0 +1,27 @@
+{
+  "evaluation": "development_only",
+  "source_tables": {
+    "group_metrics_mean_std.csv": "444e247d83ee5d576d0aa2cb0acf5ce61dd4ddb37ccfda349a0c6c8eeaead92c",
+    "group_paired_vs_sgd_mean_std.csv": "38adfc9ea42e85c13841ee9b99de8d69af99035c02d7c00dd0f6633a22ccb16d",
+    "group_paired_vs_sgd_seed.csv": "f843ea7d5c842245f3e59eb55014e0ddf55e5885d3586cbbab6c23d7afe80881",
+    "group_seed_metrics.csv": "32372ee85f2e7029469d617c6347bf6c0f55e8e74cee404f478c380521cac737",
+    "metrics_mean_std.csv": "690917270c5b7b9cad0997bda2a1e7b3a7f854796fdc4ea40f41284e9031b19b",
+    "paired_vs_poisson_clipped_mean_std.csv": "1c9acaf7b0bcf29396853815de07ee4cceb6837f220b93c6007bcaca755c6d9f",
+    "paired_vs_poisson_clipped_seed.csv": "43179d82e479e99ee0727a438c2377b651118394941aeffda0ccff433b83223e",
+    "paired_vs_poisson_unclipped_mean_std.csv": "076e7da625d07a875ff0871ee59d4293fce57a36e670138a9dd849790ab3949a",
+    "paired_vs_poisson_unclipped_seed.csv": "a0e360b50f3f8433da6b854e61bc17268908e44dabfcde9960a8a1453f6a36dd",
+    "paired_vs_sgd_mean_std.csv": "e138fcde5ee4ed0d528502edf6d49940509478758e8d1f2dcaf11e87621ac48e",
+    "paired_vs_sgd_seed.csv": "437a39b1edad60abfd475cd67a147c76d252602a29b04ede660964d36c144d2d",
+    "seed_metrics.csv": "fe1d57906b7d29712c6560408ea653b8f3893150bc34e2b70fbcf2c18f939efc"
+  },
+  "report_tables": {
+    "absolute_group_rates.csv": "b1493c58de7b4eaf81efef956cd527f5b57b28432117b74e3eac02070eb8439b",
+    "report_summary.csv": "fe7cf2e5804d7d1ec984ed25fcac76a2c69247431ac038cde79750d0da5c1149"
+  },
+  "figures": {
+    "baseline_comparison.png": "afdf4785b6a88e12011903d71c1a854c0653549fc09501e53c4a9ed93284f4ca",
+    "group_dp_changes.png": "4483d9df43bc1b5b0f33d28e53a4507c57fc474f7adf1560c97bc53fd85983ec"
+  },
+  "units": "report_summary uses percent/pp; absolute_group_rates uses fractions; pair files use pp",
+  "uncertainty": "sample SD over five model seeds, not population or split confidence intervals"
+}

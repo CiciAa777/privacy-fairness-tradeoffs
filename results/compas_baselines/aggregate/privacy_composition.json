@@ -1,0 +1,17 @@
+{
+  "new_private_attempts": 5,
+  "new_completed_private_models": 5,
+  "prior_private_models": 103,
+  "new_basic_composition_epsilon": 4.999574386760544,
+  "new_basic_composition_delta": 0.00016202203499675956,
+  "with_all_prior_training_epsilon": 217.95133230398054,
+  "with_all_prior_training_delta": 0.00024275126166116984,
+  "total_private_models_or_attempts": 108,
+  "all_reserved_or_failed_attempts_included": true,
+  "interpretation": "Conservative joint-release bound; COMPAS is a separate population, not every prior person incurs this sum",
+  "whole_repository_private": false,
+  "public_auxiliary_assumption": true,
+  "private_rng_exported": false,
+  "test_model_evaluation": false,
+  "diabetes130_models_trained": 0
+}
