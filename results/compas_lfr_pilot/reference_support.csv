@@ -1,0 +1,17 @@
+split,attribute,group,n,positives,negatives,low_actual_class_support
+reference_fit,sex,Female,105,35,70,False
+reference_fit,sex,Male,388,189,199,False
+reference_fit,race,African-American,252,136,116,False
+reference_fit,race,Asian,2,1,1,True
+reference_fit,race,Caucasian,170,60,110,False
+reference_fit,race,Hispanic,47,19,28,True
+reference_fit,race,Native American,0,0,0,True
+reference_fit,race,Other,22,8,14,True
+reference_holdout,sex,Female,26,9,17,True
+reference_holdout,sex,Male,98,48,50,False
+reference_holdout,race,African-American,60,38,22,True
+reference_holdout,race,Asian,1,1,0,True
+reference_holdout,race,Caucasian,46,14,32,True
+reference_holdout,race,Hispanic,11,3,8,True
+reference_holdout,race,Native American,1,0,1,True
+reference_holdout,race,Other,5,1,4,True

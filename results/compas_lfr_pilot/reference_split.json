@@ -1,0 +1,12 @@
+{
+  "source_sha256": {
+    "data/compas/processed/X_reference.npy": "2a531cfbbd1fce89b9706b31f1710c72dd539da14f66d5392d9f7bf8269d5ad8",
+    "data/compas/processed/metadata_reference.csv": "7e9c686ccba3b0ac81e5d26110ebd0962bde04977590d4c8180512469811e7bd",
+    "data/compas/processed/manifest.json": "9ec6b5bb231c58bc7cafab2b4106f32f2b9bee084b25013280e642c85495ecb3"
+  },
+  "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e",
+  "fit_n": 493,
+  "holdout_n": 124,
+  "fit_row_ids_sha256": "d50c8f398fb8263c6f36282768426056e60b1108b9ace93d7726219e427fd4c6",
+  "holdout_row_ids_sha256": "3dc8ba01b0e2368e3839326b386195e22e009c63e953d0619562d288ac744944"
+}

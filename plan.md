@@ -6,13 +6,13 @@ Use the same phases below for every dataset. Tick only completed work; postponem
 
 **Latest completed work: COMPAS EO, Phase 3 postprocessing.** All 60 EO fits/30 threshold controls on 30 existing C=1/C=2 checkpoints are complete and audited. Targeted separation improves with unequal accuracy/FPR costs and worse targeted sufficiency; calibration equality does not fully transfer to development. All 101 tests pass, 3,627 older artifacts are unchanged, three plots inspected and resume performs no refit. See [findings Section 20](findings.md#20-compas-equalized-odds-comparison-completed-december-4). Review these outcomes before choosing LFR pilot settings, as approved. LFR, COMPAS test and Diabetes130 training remain deferred.
 
-**Timing:** Dec 3 COMPAS baselines/clipping/audits complete; Dec 4 review intervention settings against the reporting deadline. Dec 4-6 prioritize the report alongside separately approved extensions; Dec 7 submit. Diabetes130 remains a later task rather than a canceled task.
+**Timing:** Dec 3 COMPAS baselines/clipping/audits complete; Dec 4 EO reviewed and the 12-fit reference-only LFR pilot approved. Dec 4-6 prioritize the report alongside separately approved extensions; Dec 7 submit. Diabetes130 remains a later task rather than a canceled task.
 
 | Dataset | Phase 0: data | Phase 1: baselines | Phase 2: clipping | Phase 3: EO / LFR | Phase 4: test |
 | --- | --- | --- | --- | --- | --- |
 | ACS Employment | Complete | Complete | C=0.5/1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
 | ACS Income | Complete | Complete | C=1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
-| COMPAS | Complete | Complete: 20 models, audited | C=0.5/1/2/5 complete, audited | EO complete; LFR pilot pending review | Reserved |
+| COMPAS | Complete | Complete: 20 models, audited | C=0.5/1/2/5 complete, audited | EO complete; approved LFR pilot in progress | Reserved |
 | Diabetes130 | Complete | Deferred | Deferred | Deferred | Reserved |
 
 ## Phase 0. Prepare and audit data
@@ -56,7 +56,9 @@ Fit separate sex/race EO on calibration only, with group-blind threshold control
 - [x] Income: 40 EO fits/20 global controls, both sex-LFR transforms and 30 downstream MLPs complete.
 - [x] Employment + Income: six-fit race-LFR pilot, 18-fit public stability study, four gated full-reference transforms and 60 downstream MLPs complete. Retain the historical 17/18 stability flag; all four selected full-reference fits passed. Development comparison uses Employment weights 0/1 and Income 0/10.
 - [x] COMPAS EO:60 sex/race fits and 30 global controls over 30 frozen checkpoints (C=1/C=2, five seeds), protocol `ec130d0` pushed before fitting. All models/rules/counts/paired/report checks pass; 3,627 prior artifacts and 123-model privacy ledger unchanged. Three inspected plots; resume skips 30 tasks/preserves 180 files without refitting. At DP C=2, sex/race separation falls 18.40→5.07/32.66→9.83 pp, with accuracy/FPR/sufficiency costs. All other races retained/audited; no new MLP/private release/test evaluation.
-- [ ] COMPAS LFR: review EO outcomes first, then select reference-only sex/race pilot settings and quality/stability gates. Full-reference refits and downstream MLPs need a separate reviewed scope; they are not part of the current EO approval.
+- [x] COMPAS LFR scope review: approved separate sex and African-American/Caucasian race targets, K=5/10, weights 0/1/10, source seed 42 and shared seed-285 80/20 reference split. Fairness weights warm-start from matched weight 0; 2,000-iteration/10,000-evaluation caps. All 106 prefit tests pass.
+- [ ] COMPAS LFR pilot: complete/audit the approved 12 public-reference fits, retain every failure/quality flag and audit all groups. Review convergence, collapse, predictive utility and all four fairness notions before selecting any next fitting stage.
+- [ ] COMPAS LFR later stages: public initialization-stability checks if warranted, separately reviewed full-reference refits and downstream five-seed MLP grid. Pilot approval does not authorize these stages or test evaluation.
 - [ ] Diabetes130: repeat the same phase later, with its own rare-group support and imbalance considerations.
 - [ ] Retained extensions: selected LFR epsilon 4/8/C coverage and combined LFR+EO, each with its own scope review and controls.
 

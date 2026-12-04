@@ -1,0 +1,143 @@
+{
+  "task": "COMPAS_reference_only_LFR_pilot",
+  "config": {
+    "status": "approved_COMPAS_reference_only_LFR_pilot",
+    "approved_date": "2026-12-04",
+    "output_dir": "results/compas_lfr_pilot",
+    "targets": {
+      "sex": [
+        "Female",
+        "Male"
+      ],
+      "race": [
+        "African-American",
+        "Caucasian"
+      ]
+    },
+    "prototype_counts": [
+      5,
+      10
+    ],
+    "fairness_weights": [
+      0.0,
+      1.0,
+      10.0
+    ],
+    "source_seed": 42,
+    "reference_split_seed": 285,
+    "reference_holdout_fraction": 0.2,
+    "reference_split": "one_common_sex_by_Y_stratified_split_of_the_original_617_reference_people",
+    "fit_population": "target_groups_within_reference_fit_only",
+    "audit_populations": [
+      "all_reference_people",
+      "target_groups"
+    ],
+    "outside_race_target": "excluded_from_race_objective_but_receive_the_same_group_blind_transform_and_remain_in_every_audit",
+    "input_encoding": "unchanged_15_reference_fitted_inputs_including_sex_and_race;no_additional_scaling",
+    "original_Y_preserved": true,
+    "objective": "binary_LFR:Lx=sum_two_group_MSE;Ly=person_mean_BCE;Lz=mean_absolute_group_membership_difference",
+    "reconstruction_weight": 0.01,
+    "prediction_weight": 1.0,
+    "initialization": "weight0_uniform_seed42;weights1_and10_each_from_matched_weight0;fresh_optimizer_memory",
+    "optimization": {
+      "method": "L-BFGS-B",
+      "maxiter": 2000,
+      "maxfun": 10000,
+      "maxls": 50,
+      "maxcor": 10,
+      "ftol": 2.220446049250313e-09,
+      "gtol": 1e-05
+    },
+    "quality_gate": {
+      "require_optimizer_success": true,
+      "require_no_optimizer_cap": true,
+      "require_control_gtol": true,
+      "min_selection_rate": 0.01,
+      "max_selection_rate": 0.99,
+      "min_score_std": 0.0001,
+      "min_variance_ratio": 0.01,
+      "require_holdout_auc_above_chance": true,
+      "require_holdout_bce_better_than_fit_constant": true
+    },
+    "quality_gate_population": "target_groups;report_all_population_diagnostics_separately",
+    "cpu_threads": 4,
+    "prediction_threshold": 0.5,
+    "minimum_conditional_n": 30,
+    "expected_reference_fits": 12,
+    "reference_pilot_authorized": true,
+    "full_reference_refits_authorized": false,
+    "private_training_authorized": false,
+    "development_calibration_or_test_authorized": false,
+    "diabetes130_training_authorized": false,
+    "predictor": "LFR_internal_prototype_head;not_downstream_MLP",
+    "public_reference_assumption": true,
+    "prior_privacy_ledger": "results/compas_clipping/aggregate/privacy_composition.json",
+    "expected_new_private_training_releases": 0,
+    "failure_policy": "retain_all_outcomes_and_flags;complete_the_fixed_public_pilot_without_retries;review_before_any_later_stage"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "torch": "2.13.0+cpu"
+  },
+  "source_sha256": {
+    "configs/compas_lfr_pilot.json": "69183aa8041553df576c79bf48a91795867e42fae9b903ba3f3e7559872c39c3",
+    "src/compas_lfr_pilot.py": "16c03fbb84262ea38bd7f808fc786b6d0e1ededc54b119f498cc3e00c6ff66c9",
+    "src/compas_lfr_pilot_analysis.py": "83a068a077e9ba1213906544a94eafe2faa248a7665f7949765b7aba59ea8b2d",
+    "scripts/run_compas_lfr_pilot.py": "a1a70dc8bf7da6837997c4310d1f907c378644f86a43c46cd57aaf7e5047b90a",
+    "scripts/verify_compas_lfr_pilot.py": "eae56ce667ff252feff29171760676f2231c2e80bfc3301bc3624fc905647dd0",
+    "scripts/restore_compas_protocol_config.py": "c599986e906777d838450e39b7b841127ecea0f1ab8dfbcd56a641c6f7e5bdc4",
+    "src/lfr_reference.py": "99dd366e9739627d5d00b78eba4eeec4a8c284298b38352e293f221cc33c1933",
+    "src/race_lfr_reference.py": "911e517a14066773f331292f1fbea3dd05ecc37781e27a35c3dc4360d3ea516e",
+    "src/compas_baselines.py": "3fa1a363d81f570698c47a71cfeab2bccbebda101a321b965405a24742ec4f2f",
+    "src/baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+    "src/controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "src/controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "src/metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "tests/test_compas_lfr_pilot.py": "699215b5f1f4fee6df30e367fbc01752b55f1a7cfa28299a335d21ca76bbf60e"
+  },
+  "reference_identity": {
+    "source_sha256": {
+      "data/compas/processed/X_reference.npy": "2a531cfbbd1fce89b9706b31f1710c72dd539da14f66d5392d9f7bf8269d5ad8",
+      "data/compas/processed/metadata_reference.csv": "7e9c686ccba3b0ac81e5d26110ebd0962bde04977590d4c8180512469811e7bd",
+      "data/compas/processed/manifest.json": "9ec6b5bb231c58bc7cafab2b4106f32f2b9bee084b25013280e642c85495ecb3"
+    },
+    "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e",
+    "fit_n": 493,
+    "holdout_n": 124,
+    "fit_row_ids_sha256": "d50c8f398fb8263c6f36282768426056e60b1108b9ace93d7726219e427fd4c6",
+    "holdout_row_ids_sha256": "3dc8ba01b0e2368e3839326b386195e22e009c63e953d0619562d288ac744944"
+  },
+  "upstream_EO_protocol_sha256": "9cb6f5be740e68ffb8410826ee91acbe9e458fd85f87c590976b7cf8b8969edd",
+  "prior_privacy_ledger_sha256": "28ac924dda841cb5c7bd8cdf4f721af101d515b8ac5dc7f02510d9c75c85348f",
+  "prior_privacy_composition": {
+    "new_private_attempts": 15,
+    "new_completed_private_models": 15,
+    "prior_private_models": 108,
+    "total_private_models_or_attempts": 123,
+    "new_basic_composition_epsilon": 14.998723160281633,
+    "new_basic_composition_delta": 0.00048606610499027874,
+    "with_all_prior_training_epsilon": 232.95005546426216,
+    "with_all_prior_training_delta": 0.0007288173666514486,
+    "reused_private_models_not_charged_again": true,
+    "all_reserved_or_failed_attempts_included": true,
+    "whole_repository_private": false,
+    "public_auxiliary_assumption": true,
+    "private_rng_exported": false,
+    "interpretation": "Conservative joint-release sum across populations; not every person incurs every dataset cost",
+    "test_evaluated": false,
+    "diabetes130_training": false
+  },
+  "shared_reference_fit_n": 493,
+  "shared_reference_holdout_n": 124,
+  "expected_fits": 12,
+  "new_private_training_releases": 0,
+  "MLP_training": false,
+  "development_calibration_test_records_loaded": false,
+  "full_reference_refitting": false,
+  "original_Y_native_sex_and_race_preserved": true,
+  "uncertainty": "single_initialization_and_fixed_reference_holdout;no_seed_SD_or_population_CI"
+}
