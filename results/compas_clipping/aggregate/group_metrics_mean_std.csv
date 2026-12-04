@@ -1,0 +1,1601 @@
+condition,method,norm,attribute,group,metric,mean,std,count
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,African-American,accuracy,0.5427672955974843,0.03498913470616633,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,African-American,balanced_accuracy,0.5712256832557584,0.030470399383713636,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,African-American,fpr,0.051700680272108834,0.033534034132969355,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,African-American,npv,0.5039831805027513,0.019196732642851058,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,African-American,positive_rate,0.5377358490566038,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,African-American,ppv,0.8477054413072892,0.08996252299982652,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,African-American,selection_rate,0.12830188679245283,0.06407690881484292,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,African-American,tpr,0.19415204678362571,0.0915723000283667,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Asian,accuracy,0.8,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Asian,balanced_accuracy,0.5,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Asian,fpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Asian,npv,0.8,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Asian,positive_rate,0.2,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Asian,ppv,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Asian,selection_rate,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Asian,tpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Caucasian,accuracy,0.6440191387559808,0.012009474065082437,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Caucasian,balanced_accuracy,0.5116541353383458,0.018991009979985856,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Caucasian,fpr,0.003007518796992481,0.006725016473683577,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Caucasian,npv,0.6419729767719717,0.009249678162141346,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Caucasian,positive_rate,0.36363636363636365,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Caucasian,ppv,0.9333333333333332,0.11547005383792512,3
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Caucasian,selection_rate,0.011483253588516745,0.020468181470054962,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Caucasian,tpr,0.02631578947368421,0.04462059199424519,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Hispanic,accuracy,0.6518518518518519,0.03042903097250923,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Hispanic,balanced_accuracy,0.5172932330827068,0.04324125453988155,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Hispanic,fpr,0.02857142857142857,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Hispanic,npv,0.6569177453274488,0.021562285961663475,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Hispanic,positive_rate,0.35185185185185186,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Hispanic,ppv,0.36,0.3507135583350037,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Hispanic,selection_rate,0.04074074074074074,0.03042903097250923,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Hispanic,tpr,0.06315789473684211,0.08648250907976307,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Native American,accuracy,0.6666666666666666,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Native American,balanced_accuracy,0.5,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Native American,fpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Native American,npv,0.6666666666666666,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Native American,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Native American,ppv,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Native American,selection_rate,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Native American,tpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Other,accuracy,0.5714285714285714,0.025253813613805257,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Other,balanced_accuracy,0.5384615384615384,0.027196414661021042,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Other,fpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Other,npv,0.5558608058608059,0.014575502303190836,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Other,positive_rate,0.4642857142857143,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Other,ppv,1.0,0.0,4
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Other,selection_rate,0.03571428571428571,0.025253813613805267,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race,Other,tpr,0.07692307692307693,0.05439282932204212,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Female,accuracy,0.6229508196721312,0.011591914445681119,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Female,balanced_accuracy,0.5252252252252252,0.015267213810884972,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Female,fpr,0.016216216216216217,0.014803312365004491,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Female,npv,0.6191489973268437,0.007569429472948995,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Female,positive_rate,0.39344262295081966,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Female,ppv,0.75,0.16666666666666669,4
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Female,selection_rate,0.036065573770491806,0.02137443411541852,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Female,tpr,0.06666666666666667,0.03726779962499649,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Male,accuracy,0.5237354085603113,0.04141730456259974,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Male,balanced_accuracy,0.5756648113790972,0.031669590649184357,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Male,fpr,0.06363636363636363,0.04116084153698826,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Male,npv,0.47301754394951673,0.02073918895121516,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Male,positive_rate,0.5719844357976653,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Male,ppv,0.8513200599512626,0.08771513211326937,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Male,selection_rate,0.15019455252918287,0.07457226613798851,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,African-American | Male,tpr,0.21496598639455783,0.10085478532379182,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Female,accuracy,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Female,balanced_accuracy,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Female,fpr,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Female,npv,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Female,positive_rate,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Female,ppv,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Female,selection_rate,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Female,tpr,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Male,accuracy,0.8,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Male,balanced_accuracy,0.5,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Male,fpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Male,npv,0.8,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Male,positive_rate,0.2,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Male,ppv,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Male,selection_rate,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Asian | Male,tpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Female,accuracy,0.625531914893617,0.019030365765955626,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Female,balanced_accuracy,0.5111111111111111,0.024845199749997673,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Female,fpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Female,npv,0.6225059101654846,0.012264013493615875,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Female,positive_rate,0.3829787234042553,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Female,ppv,1.0,,1
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Female,selection_rate,0.00851063829787234,0.019030365765955657,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Female,tpr,0.02222222222222222,0.049690399499995326,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Male,accuracy,0.6493827160493827,0.010143010324169744,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Male,balanced_accuracy,0.511870026525199,0.017444856244142687,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Male,fpr,0.0038461538461538464,0.008600261451922268,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Male,npv,0.6476427490920245,0.008453182041220728,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Male,positive_rate,0.35802469135802467,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Male,ppv,0.9166666666666666,0.14433756729740646,3
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Male,selection_rate,0.012345679012345678,0.02093311723186811,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Caucasian | Male,tpr,0.027586206896551724,0.04327551861383149,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Female,accuracy,0.5777777777777777,0.04969039949999529,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Female,balanced_accuracy,0.45,0.07453559924999295,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Female,fpr,0.16666666666666666,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Female,npv,0.6428571428571429,0.03992978531249625,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Female,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Female,ppv,0.1,0.223606797749979,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Female,selection_rate,0.13333333333333333,0.049690399499995326,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Female,tpr,0.06666666666666667,0.14907119849998596,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Male,accuracy,0.6666666666666667,0.02721655269759085,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Male,balanced_accuracy,0.53125,0.038273277230987154,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Male,fpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Male,npv,0.6595093795093796,0.018796263946978205,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Male,positive_rate,0.35555555555555557,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Male,ppv,1.0,0.0,3
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Male,selection_rate,0.02222222222222222,0.027216552697590865,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Hispanic | Male,tpr,0.0625,0.07654655446197431,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Female,accuracy,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Female,balanced_accuracy,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Female,fpr,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Female,npv,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Female,positive_rate,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Female,ppv,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Female,selection_rate,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Female,tpr,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Male,accuracy,0.6666666666666666,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Male,balanced_accuracy,0.5,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Male,fpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Male,npv,0.6666666666666666,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Male,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Male,ppv,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Male,selection_rate,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Native American | Male,tpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Female,accuracy,0.8,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Female,balanced_accuracy,0.5,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Female,fpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Female,npv,0.8,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Female,positive_rate,0.2,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Female,ppv,,,0
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Female,selection_rate,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Female,tpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Male,accuracy,0.5217391304347826,0.03074377309506726,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Male,balanced_accuracy,0.5416666666666666,0.029462782549439504,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Male,fpr,0.0,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Male,npv,0.5004140786749482,0.016113859797946748,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Male,positive_rate,0.5217391304347826,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Male,ppv,1.0,0.0,4
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Male,selection_rate,0.043478260869565216,0.030743773095067282,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,race_sex,Other | Male,tpr,0.08333333333333333,0.05892556509887896,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Female,accuracy,0.6278688524590164,0.012430943350904191,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Female,balanced_accuracy,0.5133867276887871,0.017471240402785488,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Female,fpr,0.021052631578947368,0.007206875756646922,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Female,npv,0.6295604721178593,0.008670332703883437,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Female,positive_rate,0.3770491803278688,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Female,ppv,0.47619047619047616,0.28322326793738856,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Female,selection_rate,0.03114754098360656,0.017770068351376067,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Female,tpr,0.04782608695652174,0.03888813873912677,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Male,accuracy,0.5814141414141414,0.027381004663563444,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Male,balanced_accuracy,0.5606628477905073,0.029777826813483576,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Male,fpr,0.02846153846153846,0.019345809753783527,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Male,npv,0.5590663184499679,0.01764938340507687,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Male,positive_rate,0.47474747474747475,0.0,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Male,ppv,0.8582938071890321,0.08403512672113449,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Male,selection_rate,0.08606060606060606,0.046653109229235996,5
+dp_epsilon_1_C0.5,dp_epsilon_1,0.5,sex,Male,tpr,0.14978723404255317,0.0776756031258188,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,African-American,accuracy,0.6597484276729559,0.007830125533326208,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,African-American,balanced_accuracy,0.6671082468074949,0.006389135728768527,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,African-American,fpr,0.23537414965986395,0.02949589576690992,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,African-American,npv,0.60477085350092,0.01171797273701133,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,African-American,positive_rate,0.5377358490566038,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,African-American,ppv,0.7385909983564743,0.013012960047655134,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,African-American,selection_rate,0.41509433962264153,0.032223115616225144,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,African-American,tpr,0.5695906432748539,0.03547544067392535,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Asian,accuracy,0.8,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Asian,balanced_accuracy,0.5,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Asian,fpr,0.0,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Asian,npv,0.8,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Asian,positive_rate,0.2,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Asian,ppv,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Asian,selection_rate,0.0,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Asian,tpr,0.0,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Caucasian,accuracy,0.6717703349282297,0.008006316043388265,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Caucasian,balanced_accuracy,0.5802631578947368,0.013318037281141637,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Caucasian,fpr,0.08421052631578947,0.00980331188752278,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Caucasian,npv,0.6798140184633887,0.008051376129567158,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Caucasian,positive_rate,0.36363636363636365,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Caucasian,ppv,0.6235496957403651,0.016730614571847394,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Caucasian,selection_rate,0.14258373205741626,0.018030089647288756,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Caucasian,tpr,0.24473684210526314,0.03431159160632972,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Hispanic,accuracy,0.737037037037037,0.00828173324999922,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Hispanic,balanced_accuracy,0.662406015037594,0.007250865233829282,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Hispanic,fpr,0.08571428571428572,0.020203050891044214,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Hispanic,npv,0.740797342192691,0.00493616110174665,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Hispanic,positive_rate,0.35185185185185186,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Hispanic,ppv,0.7252525252525253,0.039380987251753416,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Hispanic,selection_rate,0.2,0.020286020648339488,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Hispanic,tpr,0.41052631578947363,0.023537557657892526,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Native American,accuracy,0.39999999999999997,0.14907119849998596,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Native American,balanced_accuracy,0.35,0.22360679774997896,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Native American,fpr,0.5,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Native American,npv,0.6,0.22360679774997896,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Native American,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Native American,ppv,0.1,0.22360679774997896,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Native American,selection_rate,0.39999999999999997,0.14907119849998596,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Native American,tpr,0.2,0.4472135954999579,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Other,accuracy,0.6785714285714286,0.0437408882639853,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Other,balanced_accuracy,0.6579487179487179,0.047161367758049515,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Other,fpr,0.05333333333333333,0.029814239699997195,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Other,npv,0.6357509881422925,0.03777524658190346,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Other,positive_rate,0.4642857142857143,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Other,ppv,0.8616666666666667,0.08324995829161448,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Other,selection_rate,0.2,0.05416339602893965,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race,Other,tpr,0.36923076923076925,0.10029542161850226,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Female,accuracy,0.6885245901639344,0.038446030818224876,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Female,balanced_accuracy,0.6334459459459459,0.05214340947202803,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Female,fpr,0.10810810810810811,0.019110994086122907,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Female,npv,0.6896488035052242,0.03882730656377755,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Female,positive_rate,0.39344262295081966,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Female,ppv,0.6856565656565656,0.04657102447204129,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Female,selection_rate,0.21311475409836067,0.055592868714141534,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Female,tpr,0.375,0.11785113019775789,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Male,accuracy,0.6529182879377432,0.004262432354125791,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Male,balanced_accuracy,0.6615893630179344,0.0075763065695341235,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Male,fpr,0.2781818181818182,0.036702962251247924,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Male,npv,0.575440230696302,0.0038333587244808575,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Male,positive_rate,0.5719844357976653,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Male,ppv,0.7437073100198902,0.01733832217890551,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Male,selection_rate,0.4630350194552529,0.028856803451734095,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,African-American | Male,tpr,0.6013605442176871,0.023368114336486633,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Female,accuracy,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Female,balanced_accuracy,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Female,fpr,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Female,npv,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Female,positive_rate,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Female,ppv,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Female,selection_rate,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Female,tpr,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Male,accuracy,0.8,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Male,balanced_accuracy,0.5,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Male,fpr,0.0,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Male,npv,0.8,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Male,positive_rate,0.2,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Male,ppv,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Male,selection_rate,0.0,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Asian | Male,tpr,0.0,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Female,accuracy,0.6851063829787234,0.023307342872560293,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Female,balanced_accuracy,0.5973180076628353,0.026167137840677354,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Female,fpr,0.027586206896551724,0.015421158465515792,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Female,npv,0.668327796234773,0.014084271696541362,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Female,positive_rate,0.3829787234042553,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Female,ppv,0.8300000000000001,0.09746794344808966,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Female,selection_rate,0.10212765957446808,0.009515182882977827,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Female,tpr,0.22222222222222224,0.03928371006591932,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Male,accuracy,0.6679012345679013,0.005164568065025101,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Male,balanced_accuracy,0.5758620689655173,0.010571542872154558,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Male,fpr,0.1,0.01458245277702221,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Male,npv,0.683333217460701,0.006695116767093369,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Male,positive_rate,0.35802469135802467,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Male,ppv,0.58442656449553,0.015085072902976789,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Male,selection_rate,0.15432098765432098,0.020933117231868106,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Caucasian | Male,tpr,0.2517241379310345,0.033609635671755046,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Female,accuracy,0.6666666666666666,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Female,balanced_accuracy,0.5833333333333333,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Female,fpr,0.16666666666666666,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Female,npv,0.7142857142857143,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Female,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Female,ppv,0.5,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Female,selection_rate,0.22222222222222224,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Female,tpr,0.3333333333333333,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Male,accuracy,0.7511111111111111,0.009938079899999073,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Male,balanced_accuracy,0.6780172413793103,0.00863414897586647,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Male,fpr,0.06896551724137931,0.024382992454708534,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Male,npv,0.7459398496240601,0.005952446906375162,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Male,positive_rate,0.35555555555555557,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Male,ppv,0.7780952380952381,0.055560090517854877,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Male,selection_rate,0.19555555555555557,0.024343224778007377,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Hispanic | Male,tpr,0.425,0.027950849718747367,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Female,accuracy,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Female,balanced_accuracy,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Female,fpr,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Female,npv,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Female,positive_rate,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Female,ppv,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Female,selection_rate,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Female,tpr,,,0
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Male,accuracy,0.39999999999999997,0.14907119849998596,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Male,balanced_accuracy,0.35,0.22360679774997896,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Male,fpr,0.5,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Male,npv,0.6,0.22360679774997896,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Male,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Male,ppv,0.1,0.22360679774997896,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Male,selection_rate,0.39999999999999997,0.14907119849998596,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Native American | Male,tpr,0.2,0.4472135954999579,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Female,accuracy,0.8400000000000001,0.08944271909999156,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Female,balanced_accuracy,0.6,0.22360679774997896,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Female,fpr,0.0,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Female,npv,0.8400000000000001,0.08944271909999156,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Female,positive_rate,0.2,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Female,ppv,1.0,,1
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Female,selection_rate,0.04,0.08944271909999159,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Female,tpr,0.2,0.4472135954999579,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Male,accuracy,0.6434782608695653,0.03637652289278586,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Male,balanced_accuracy,0.6553030303030303,0.03512734278596857,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Male,fpr,0.07272727272727272,0.040655781409087086,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Male,npv,0.5806587547299622,0.028665397441292213,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Male,positive_rate,0.5217391304347826,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Male,ppv,0.858095238095238,0.08291732898925298,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Male,selection_rate,0.23478260869565215,0.04957284456952775,5
+dp_epsilon_1_C1,dp_epsilon_1,1,race_sex,Other | Male,tpr,0.3833333333333333,0.074535599249993,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Female,accuracy,0.6918032786885246,0.024996640462257275,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Female,balanced_accuracy,0.6161899313501145,0.032777250146754866,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Female,fpr,0.0763157894736842,0.011008684559658888,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Female,npv,0.6887195344338202,0.020566238382597118,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Female,positive_rate,0.3770491803278688,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Female,ppv,0.7060315430520034,0.0473512612878577,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Female,selection_rate,0.1639344262295082,0.02656041269839287,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Female,tpr,0.30869565217391304,0.0659380473395787,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Male,accuracy,0.6662626262626262,0.0026340211738192262,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Male,balanced_accuracy,0.6576759410801964,0.0026511575233989725,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Male,fpr,0.17230769230769233,0.019873862588867412,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Male,npv,0.641334710853191,0.0043873873941742015,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Male,positive_rate,0.47474747474747475,0.0,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Male,ppv,0.7196210693737246,0.013964877541698034,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Male,selection_rate,0.322020202020202,0.02023230053907763,5
+dp_epsilon_1_C1,dp_epsilon_1,1,sex,Male,tpr,0.48765957446808506,0.020976608585304212,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,African-American,accuracy,0.6761006289308176,0.011974486015509283,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,African-American,balanced_accuracy,0.6773481322353503,0.010200155022420887,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,African-American,fpr,0.30612244897959184,0.05113366115092827,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,African-American,npv,0.6392736232021946,0.02290510410104856,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,African-American,positive_rate,0.5377358490566038,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,African-American,ppv,0.7165874940314307,0.01851380220489153,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,African-American,selection_rate,0.4968553459119497,0.05332020426985269,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,African-American,tpr,0.6608187134502923,0.05684860261761284,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Asian,accuracy,0.8,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Asian,balanced_accuracy,0.5,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Asian,fpr,0.0,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Asian,npv,0.8,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Asian,positive_rate,0.2,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Asian,ppv,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Asian,selection_rate,0.0,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Asian,tpr,0.0,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Caucasian,accuracy,0.6784688995215311,0.006238471201150865,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Caucasian,balanced_accuracy,0.6046992481203007,0.012372505438920278,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Caucasian,fpr,0.12481203007518796,0.011402820216618873,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Caucasian,npv,0.6971752557556268,0.008584788444745183,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Caucasian,positive_rate,0.36363636363636365,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Caucasian,ppv,0.6044379536599216,0.007416314029497373,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Caucasian,selection_rate,0.20095693779904308,0.020015790108470714,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Caucasian,tpr,0.33421052631578946,0.035550673910806053,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Hispanic,accuracy,0.725925925925926,0.01549370419507543,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Hispanic,balanced_accuracy,0.6562406015037594,0.011952286093343966,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Hispanic,fpr,0.10857142857142857,0.02390457218668787,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Hispanic,npv,0.7392539772573805,0.005203077144466705,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Hispanic,positive_rate,0.35185185185185186,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Hispanic,ppv,0.6806526806526806,0.04742888100087605,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Hispanic,selection_rate,0.2185185185185185,0.01549370419507547,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Hispanic,tpr,0.42105263157894735,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Native American,accuracy,0.6,0.14907119849998596,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Native American,balanced_accuracy,0.65,0.22360679774997896,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Native American,fpr,0.5,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Native American,npv,0.9,0.22360679774997896,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Native American,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Native American,ppv,0.4,0.22360679774997896,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Native American,selection_rate,0.6,0.14907119849998596,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Native American,tpr,0.8,0.4472135954999579,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Other,accuracy,0.7142857142857143,0.043740888263985304,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Other,balanced_accuracy,0.6974358974358974,0.04710557197659955,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Other,fpr,0.06666666666666667,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Other,npv,0.6684057971014493,0.037308637974989546,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Other,positive_rate,0.4642857142857143,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Other,ppv,0.8528571428571429,0.030867557766188398,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Other,selection_rate,0.25,0.04374088826398532,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race,Other,tpr,0.4615384615384615,0.09421114395319914,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Female,accuracy,0.701639344262295,0.021374434115418558,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Female,balanced_accuracy,0.6632882882882882,0.023798991222306394,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Female,fpr,0.15675675675675677,0.05538892305924108,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Female,npv,0.7166141696762057,0.021071077663873415,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Female,positive_rate,0.39344262295081966,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Female,ppv,0.6735774029891677,0.05423030379258467,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Female,selection_rate,0.28524590163934427,0.059785516487903194,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Female,tpr,0.4833333333333333,0.07569125885243734,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Male,accuracy,0.6700389105058366,0.013021945938273573,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Male,balanced_accuracy,0.6667161410018553,0.008649186025170405,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Male,fpr,0.3563636363636363,0.05037052791707297,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Male,npv,0.6103907727492632,0.02467070821698844,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Male,positive_rate,0.5719844357976653,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Male,ppv,0.7221332490987739,0.013923512013919805,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Male,selection_rate,0.5470817120622569,0.052608385310990075,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,African-American | Male,tpr,0.689795918367347,0.05539102853284975,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Female,accuracy,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Female,balanced_accuracy,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Female,fpr,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Female,npv,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Female,positive_rate,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Female,ppv,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Female,selection_rate,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Female,tpr,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Male,accuracy,0.8,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Male,balanced_accuracy,0.5,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Male,fpr,0.0,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Male,npv,0.8,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Male,positive_rate,0.2,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Male,ppv,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Male,selection_rate,0.0,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Asian | Male,tpr,0.0,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Female,accuracy,0.6936170212765957,0.011653671436280145,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Female,balanced_accuracy,0.6105363984674329,0.01521451548625456,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Female,fpr,0.034482758620689655,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Female,npv,0.6764227642276424,0.00890605784561251,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Female,positive_rate,0.3829787234042553,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Female,ppv,0.8200000000000001,0.01825741858350554,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Female,selection_rate,0.11914893617021276,0.011653671436280122,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Female,tpr,0.25555555555555554,0.030429030972509243,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Male,accuracy,0.674074074074074,0.008048398031114417,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Male,balanced_accuracy,0.6043103448275862,0.015764773253268853,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Male,fpr,0.15,0.014582452777022217,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Male,npv,0.7040988732712044,0.011163448178244256,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Male,positive_rate,0.35802469135802467,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Male,ppv,0.5707692307692308,0.011822970293520698,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Male,selection_rate,0.22469135802469134,0.02492176449158809,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Caucasian | Male,tpr,0.3586206896551724,0.044628203812223384,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Female,accuracy,0.6666666666666666,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Female,balanced_accuracy,0.5833333333333333,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Female,fpr,0.16666666666666666,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Female,npv,0.7142857142857143,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Female,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Female,ppv,0.5,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Female,selection_rate,0.22222222222222224,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Female,tpr,0.3333333333333333,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Male,accuracy,0.7377777777777778,0.018592445034090573,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Male,balanced_accuracy,0.6704741379310345,0.01442517287127718,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Male,fpr,0.09655172413793103,0.028850345742554323,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Male,npv,0.7442016806722689,0.006127831120661217,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Male,positive_rate,0.35555555555555557,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Male,ppv,0.7183838383838383,0.060121802701563296,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Male,selection_rate,0.21777777777777776,0.018592445034090566,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Hispanic | Male,tpr,0.4375,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Female,accuracy,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Female,balanced_accuracy,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Female,fpr,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Female,npv,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Female,positive_rate,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Female,ppv,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Female,selection_rate,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Female,tpr,,,0
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Male,accuracy,0.6,0.14907119849998596,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Male,balanced_accuracy,0.65,0.22360679774997896,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Male,fpr,0.5,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Male,npv,0.9,0.22360679774997896,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Male,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Male,ppv,0.4,0.22360679774997896,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Male,selection_rate,0.6,0.14907119849998596,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Native American | Male,tpr,0.8,0.4472135954999579,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Female,accuracy,0.96,0.08944271909999156,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Female,balanced_accuracy,0.9,0.22360679774997896,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Female,fpr,0.0,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Female,npv,0.96,0.08944271909999156,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Female,positive_rate,0.2,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Female,ppv,1.0,0.0,4
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Female,selection_rate,0.16,0.0894427190999916,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Female,tpr,0.8,0.4472135954999579,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Male,accuracy,0.6608695652173913,0.036376522892785874,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Male,balanced_accuracy,0.6712121212121213,0.03486083443891983,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Male,fpr,0.09090909090909091,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Male,npv,0.5964052287581699,0.02931515542158358,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Male,positive_rate,0.5217391304347826,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Male,ppv,0.8361904761904763,0.0234738238930785,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Male,selection_rate,0.26956521739130435,0.0363765228927859,5
+dp_epsilon_1_C2,dp_epsilon_1,2,race_sex,Other | Male,tpr,0.4333333333333333,0.06972166887783963,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Female,accuracy,0.7065573770491803,0.00897905831975685,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Female,balanced_accuracy,0.6443363844393593,0.014157738654672982,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Female,fpr,0.10263157894736841,0.026965659910419996,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Female,npv,0.7092864729633062,0.011488047743448571,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Female,positive_rate,0.3770491803278688,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Female,ppv,0.7012015835400272,0.03408610994579599,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Female,selection_rate,0.21147540983606555,0.03399416615299626,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Female,tpr,0.391304347826087,0.04861017342390847,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Male,accuracy,0.677979797979798,0.004865290738905962,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Male,balanced_accuracy,0.6730441898527004,0.0055462956726958215,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Male,fpr,0.2292307692307692,0.022360679774997894,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Male,npv,0.6678416732483152,0.009350521632680818,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Male,positive_rate,0.47474747474747475,0.0,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Male,ppv,0.6945453123806306,0.011176575154758785,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Male,selection_rate,0.3935353535353535,0.025167533741248384,5
+dp_epsilon_1_C2,dp_epsilon_1,2,sex,Male,tpr,0.5753191489361702,0.02907974393748065,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,African-American,accuracy,0.6679245283018868,0.007893019118245987,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,African-American,balanced_accuracy,0.6688865019692087,0.0036340313207682585,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,African-American,fpr,0.3183673469387755,0.05343493030382444,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,African-American,npv,0.6320371447020932,0.020212296056131344,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,African-American,positive_rate,0.5377358490566038,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,African-American,ppv,0.70735752991222,0.01855420738557544,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,African-American,selection_rate,0.5,0.057255161811424926,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,African-American,tpr,0.656140350877193,0.06054820634173,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Asian,accuracy,0.76,0.08944271909999163,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Asian,balanced_accuracy,0.475,0.05590169943749474,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Asian,fpr,0.05,0.1118033988749895,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Asian,npv,0.79,0.022360679774997918,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Asian,positive_rate,0.2,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Asian,ppv,0.0,,1
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Asian,selection_rate,0.04,0.0894427190999916,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Asian,tpr,0.0,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Caucasian,accuracy,0.6880382775119618,0.010372958559176425,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Caucasian,balanced_accuracy,0.618984962406015,0.017515025086859513,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Caucasian,fpr,0.12781954887218044,0.011888261880332252,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Caucasian,npv,0.7067400353099026,0.012450800153745735,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Caucasian,positive_rate,0.36363636363636365,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Caucasian,ppv,0.6198814520703346,0.013833420336270566,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Caucasian,selection_rate,0.21435406698564594,0.023293131951460457,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Caucasian,tpr,0.36578947368421055,0.04500692467496596,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Hispanic,accuracy,0.6851851851851851,0.03207501495497923,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Hispanic,balanced_accuracy,0.629624060150376,0.023583147546728217,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Hispanic,fpr,0.18285714285714288,0.06259686371487612,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Hispanic,npv,0.7295881250532413,0.013049603742827981,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Hispanic,positive_rate,0.35185185185185186,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Hispanic,ppv,0.5783367509683299,0.08512702804454184,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Hispanic,selection_rate,0.2740740740740741,0.05302896690102353,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Hispanic,tpr,0.44210526315789467,0.04707511531578505,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Native American,accuracy,0.5333333333333333,0.18257418583505536,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Native American,balanced_accuracy,0.55,0.27386127875258304,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Native American,fpr,0.5,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Native American,npv,0.8,0.27386127875258304,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Native American,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Native American,ppv,0.3,0.27386127875258304,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Native American,selection_rate,0.5333333333333333,0.18257418583505536,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Native American,tpr,0.6,0.5477225575051661,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Other,accuracy,0.7071428571428571,0.029880715233359827,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Other,balanced_accuracy,0.6897435897435897,0.032179231789772125,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Other,fpr,0.06666666666666667,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Other,npv,0.6612121212121211,0.02645230647611539,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Other,positive_rate,0.4642857142857143,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Other,ppv,0.8511904761904763,0.017857142857142835,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Other,selection_rate,0.24285714285714283,0.029880715233359847,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race,Other,tpr,0.4461538461538462,0.06435846357954426,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Female,accuracy,0.6754098360655737,0.02693717495927049,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Female,balanced_accuracy,0.634346846846847,0.052188383224236565,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Female,fpr,0.17297297297297298,0.10571679576004296,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Female,npv,0.7044850852647695,0.06116794583479706,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Female,positive_rate,0.39344262295081966,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Female,ppv,0.6377489177489177,0.05594507475722642,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Female,selection_rate,0.2786885245901639,0.14054449343837908,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Female,tpr,0.4416666666666667,0.19895560643855537,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Male,accuracy,0.6661478599221791,0.00928975594265632,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Male,balanced_accuracy,0.6619418676561534,0.006615653304169918,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Male,fpr,0.3672727272727273,0.06760360888210257,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Male,npv,0.6077368787482923,0.023105932764089506,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Male,positive_rate,0.5719844357976653,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Male,ppv,0.7174169466218738,0.021236863125615138,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Male,selection_rate,0.5525291828793775,0.06458440728676199,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,African-American | Male,tpr,0.6911564625850339,0.0628285708245922,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Female,accuracy,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Female,balanced_accuracy,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Female,fpr,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Female,npv,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Female,positive_rate,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Female,ppv,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Female,selection_rate,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Female,tpr,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Male,accuracy,0.76,0.08944271909999163,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Male,balanced_accuracy,0.475,0.05590169943749474,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Male,fpr,0.05,0.1118033988749895,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Male,npv,0.79,0.022360679774997918,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Male,positive_rate,0.2,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Male,ppv,0.0,,1
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Male,selection_rate,0.04,0.0894427190999916,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Asian | Male,tpr,0.0,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Female,accuracy,0.6936170212765957,0.028545548648933525,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Female,balanced_accuracy,0.6168582375478927,0.03158015617209683,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Female,fpr,0.05517241379310345,0.05770069148510866,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Female,npv,0.6821538182064498,0.019360408839604184,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Female,positive_rate,0.3829787234042553,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Female,ppv,0.8184126984126984,0.17758492941534978,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Female,selection_rate,0.1446808510638298,0.0609268981416015,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Female,tpr,0.28888888888888886,0.08240220541217404,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Male,accuracy,0.6864197530864198,0.008048398031114375,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Male,balanced_accuracy,0.620789124668435,0.013825007576431462,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Male,fpr,0.14807692307692308,0.027701654405553718,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Male,npv,0.7148681068035907,0.01112596287375848,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Male,positive_rate,0.35802469135802467,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Male,ppv,0.5966295820852945,0.024312096787412456,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Male,selection_rate,0.2345679012345679,0.03464497580346244,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Caucasian | Male,tpr,0.3896551724137931,0.04967193203754458,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Female,accuracy,0.6666666666666666,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Female,balanced_accuracy,0.5833333333333333,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Female,fpr,0.16666666666666666,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Female,npv,0.7142857142857143,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Female,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Female,ppv,0.5,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Female,selection_rate,0.22222222222222224,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Female,tpr,0.3333333333333333,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Male,accuracy,0.6888888888888889,0.038490017945975015,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Male,balanced_accuracy,0.6381465517241379,0.028412333616684524,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Male,fpr,0.18620689655172412,0.0755479389662298,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Male,npv,0.7329545454545455,0.015944562727729858,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Male,positive_rate,0.35555555555555557,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Male,ppv,0.5934891905480141,0.10515158856356084,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Male,selection_rate,0.2844444444444444,0.06363476028122823,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Hispanic | Male,tpr,0.4625,0.05590169943749474,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Female,accuracy,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Female,balanced_accuracy,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Female,fpr,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Female,npv,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Female,positive_rate,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Female,ppv,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Female,selection_rate,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Female,tpr,,,0
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Male,accuracy,0.5333333333333333,0.18257418583505536,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Male,balanced_accuracy,0.55,0.27386127875258304,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Male,fpr,0.5,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Male,npv,0.8,0.27386127875258304,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Male,positive_rate,0.3333333333333333,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Male,ppv,0.3,0.27386127875258304,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Male,selection_rate,0.5333333333333333,0.18257418583505536,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Native American | Male,tpr,0.6,0.5477225575051661,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Female,accuracy,0.96,0.08944271909999156,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Female,balanced_accuracy,0.9,0.22360679774997896,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Female,fpr,0.0,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Female,npv,0.96,0.08944271909999156,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Female,positive_rate,0.2,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Female,ppv,1.0,0.0,4
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Female,selection_rate,0.16,0.0894427190999916,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Female,tpr,0.8,0.4472135954999579,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Male,accuracy,0.6521739130434783,0.030743773095067255,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Male,balanced_accuracy,0.6628787878787878,0.02946278254943952,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Male,fpr,0.09090909090909091,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Male,npv,0.5890522875816994,0.024577792412567554,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Male,positive_rate,0.5217391304347826,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Male,ppv,0.8314285714285715,0.020370713939245135,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Male,selection_rate,0.2608695652173913,0.030743773095067293,5
+dp_epsilon_1_C5,dp_epsilon_1,5,race_sex,Other | Male,tpr,0.4166666666666667,0.05892556509887896,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Female,accuracy,0.6934426229508197,0.016997083076498155,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Female,balanced_accuracy,0.6320938215102975,0.030186088184497858,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Female,fpr,0.11842105263157894,0.0714656611263172,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Female,npv,0.7046058685192721,0.02753597112679856,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Female,positive_rate,0.3770491803278688,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Female,ppv,0.6810866352951874,0.07351805531918099,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Female,selection_rate,0.2180327868852459,0.08839547353798632,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Female,tpr,0.3826086956521739,0.12064727761314438,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Male,accuracy,0.6743434343434342,0.007477476979119946,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Male,balanced_accuracy,0.6699918166939444,0.007641023722667424,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Male,fpr,0.24384615384615388,0.032703617953048165,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Male,npv,0.6682159979231346,0.011278818783255018,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Male,positive_rate,0.47474747474747475,0.0,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Male,ppv,0.6849435727900476,0.01746031570542399,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Male,selection_rate,0.40525252525252525,0.03333639410496032,5
+dp_epsilon_1_C5,dp_epsilon_1,5,sex,Male,tpr,0.5838297872340426,0.03578012427162198,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,African-American,accuracy,0.5415094339622641,0.03389814585713677,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,African-American,balanced_accuracy,0.5697696622508652,0.02916857112093963,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,African-American,fpr,0.055782312925170066,0.03448650845071177,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,African-American,npv,0.5032783645841169,0.018508958315300188,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,African-American,positive_rate,0.5377358490566038,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,African-American,ppv,0.8378972180988509,0.09168975636323005,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,African-American,selection_rate,0.13081761006289308,0.06534527635722152,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,African-American,tpr,0.1953216374269006,0.09214934432013071,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Asian,accuracy,0.8,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Asian,balanced_accuracy,0.5,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Asian,fpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Asian,npv,0.8,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Asian,positive_rate,0.2,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Asian,ppv,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Asian,selection_rate,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Asian,tpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Caucasian,accuracy,0.6440191387559808,0.01200947406508245,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Caucasian,balanced_accuracy,0.5116541353383458,0.018991009979985873,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Caucasian,fpr,0.003007518796992481,0.006725016473683577,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Caucasian,npv,0.6419729767719717,0.009249678162141358,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Caucasian,positive_rate,0.36363636363636365,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Caucasian,ppv,0.9333333333333332,0.11547005383792512,3
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Caucasian,selection_rate,0.011483253588516745,0.020468181470054966,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Caucasian,tpr,0.02631578947368421,0.04462059199424519,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Hispanic,accuracy,0.6518518518518519,0.03042903097250923,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Hispanic,balanced_accuracy,0.5172932330827068,0.04324125453988155,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Hispanic,fpr,0.02857142857142857,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Hispanic,npv,0.6569177453274488,0.021562285961663475,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Hispanic,positive_rate,0.35185185185185186,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Hispanic,ppv,0.36,0.3507135583350037,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Hispanic,selection_rate,0.04074074074074074,0.03042903097250923,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Hispanic,tpr,0.06315789473684211,0.08648250907976307,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Native American,accuracy,0.6666666666666666,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Native American,balanced_accuracy,0.5,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Native American,fpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Native American,npv,0.6666666666666666,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Native American,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Native American,ppv,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Native American,selection_rate,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Native American,tpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Other,accuracy,0.5714285714285714,0.025253813613805257,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Other,balanced_accuracy,0.5384615384615384,0.027196414661021042,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Other,fpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Other,npv,0.5558608058608059,0.014575502303190836,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Other,positive_rate,0.4642857142857143,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Other,ppv,1.0,0.0,4
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Other,selection_rate,0.03571428571428571,0.025253813613805267,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race,Other,tpr,0.07692307692307693,0.05439282932204212,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Female,accuracy,0.6131147540983607,0.008979058319756867,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Female,balanced_accuracy,0.5156531531531531,0.012529892833964966,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Female,fpr,0.02702702702702703,0.019110994086122907,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Female,npv,0.614428253327746,0.006297869298379628,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Female,positive_rate,0.39344262295081966,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Female,ppv,0.5833333333333333,0.09622504486493758,4
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Female,selection_rate,0.039344262295081964,0.024861886701808365,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Female,tpr,0.05833333333333333,0.03726779962499649,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Male,accuracy,0.5245136186770428,0.04121575930541744,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Male,balanced_accuracy,0.5761162646876933,0.031092489284085572,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Male,fpr,0.06545454545454546,0.03983436781855753,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Male,npv,0.473435406416007,0.020439318518674178,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Male,positive_rate,0.5719844357976653,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Male,ppv,0.8483784517352108,0.08537757173606977,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Male,selection_rate,0.15252918287937742,0.07506803729093654,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,African-American | Male,tpr,0.21768707482993194,0.10158628927257196,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Female,accuracy,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Female,balanced_accuracy,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Female,fpr,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Female,npv,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Female,positive_rate,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Female,ppv,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Female,selection_rate,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Female,tpr,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Male,accuracy,0.8,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Male,balanced_accuracy,0.5,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Male,fpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Male,npv,0.8,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Male,positive_rate,0.2,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Male,ppv,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Male,selection_rate,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Asian | Male,tpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Female,accuracy,0.625531914893617,0.011653671436280145,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Female,balanced_accuracy,0.5111111111111111,0.015214515486254623,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Female,fpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Female,npv,0.6223866790009251,0.007346879818524455,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Female,positive_rate,0.3829787234042553,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Female,ppv,1.0,0.0,2
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Female,selection_rate,0.00851063829787234,0.01165367143628013,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Female,tpr,0.02222222222222222,0.03042903097250923,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Male,accuracy,0.6493827160493827,0.01338239715350544,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Male,balanced_accuracy,0.511870026525199,0.02204146674858593,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Male,fpr,0.0038461538461538464,0.008600261451922268,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Male,npv,0.6477110651023694,0.010736249375430884,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Male,positive_rate,0.35802469135802467,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Male,ppv,0.8888888888888888,0.1571348402636772,2
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Male,selection_rate,0.012345679012345678,0.024302493438308054,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Caucasian | Male,tpr,0.027586206896551724,0.05257914028267899,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Female,accuracy,0.5777777777777777,0.04969039949999529,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Female,balanced_accuracy,0.45,0.07453559924999295,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Female,fpr,0.16666666666666666,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Female,npv,0.6428571428571429,0.03992978531249625,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Female,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Female,ppv,0.1,0.223606797749979,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Female,selection_rate,0.13333333333333333,0.049690399499995326,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Female,tpr,0.06666666666666667,0.14907119849998596,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Male,accuracy,0.6666666666666667,0.02721655269759085,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Male,balanced_accuracy,0.53125,0.038273277230987154,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Male,fpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Male,npv,0.6595093795093796,0.018796263946978205,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Male,positive_rate,0.35555555555555557,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Male,ppv,1.0,0.0,3
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Male,selection_rate,0.02222222222222222,0.027216552697590865,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Hispanic | Male,tpr,0.0625,0.07654655446197431,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Female,accuracy,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Female,balanced_accuracy,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Female,fpr,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Female,npv,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Female,positive_rate,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Female,ppv,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Female,selection_rate,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Female,tpr,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Male,accuracy,0.6666666666666666,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Male,balanced_accuracy,0.5,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Male,fpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Male,npv,0.6666666666666666,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Male,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Male,ppv,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Male,selection_rate,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Native American | Male,tpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Female,accuracy,0.8,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Female,balanced_accuracy,0.5,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Female,fpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Female,npv,0.8,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Female,positive_rate,0.2,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Female,ppv,,,0
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Female,selection_rate,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Female,tpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Male,accuracy,0.5217391304347826,0.03074377309506726,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Male,balanced_accuracy,0.5416666666666666,0.029462782549439504,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Male,fpr,0.0,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Male,npv,0.5004140786749482,0.016113859797946748,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Male,positive_rate,0.5217391304347826,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Male,ppv,1.0,0.0,4
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Male,selection_rate,0.043478260869565216,0.030743773095067282,5
+poisson_clipped_C0.5,poisson_clipped,0.5,race_sex,Other | Male,tpr,0.08333333333333333,0.05892556509887896,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Female,accuracy,0.6229508196721312,0.008196721311475414,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Female,balanced_accuracy,0.5085812356979404,0.013190500343442574,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Female,fpr,0.02631578947368421,0.009304036594559835,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Female,npv,0.6272126670963363,0.006485545597677383,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Female,positive_rate,0.3770491803278688,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Female,ppv,0.40095238095238095,0.24689454449171866,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Female,selection_rate,0.03278688524590164,0.018328426045080243,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Female,tpr,0.043478260869565216,0.03437258326269977,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Male,accuracy,0.5818181818181818,0.02755188221613302,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Male,balanced_accuracy,0.5611292962356792,0.030030168863526618,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Male,fpr,0.029230769230769234,0.019153691689213433,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Male,npv,0.5593989227601869,0.01788059168452291,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Male,positive_rate,0.47474747474747475,0.0,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Male,ppv,0.8556093714037154,0.08119121319297434,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Male,selection_rate,0.08727272727272728,0.04760137850512531,5
+poisson_clipped_C0.5,poisson_clipped,0.5,sex,Male,tpr,0.15148936170212765,0.07913063160563628,5
+poisson_clipped_C1,poisson_clipped,1,race,African-American,accuracy,0.6591194968553459,0.0047691040528626055,5
+poisson_clipped_C1,poisson_clipped,1,race,African-American,balanced_accuracy,0.6669053586346819,0.004559227470442837,5
+poisson_clipped_C1,poisson_clipped,1,race,African-American,fpr,0.22993197278911565,0.013085295280048518,5
+poisson_clipped_C1,poisson_clipped,1,race,African-American,npv,0.6028315047975126,0.005168559759330637,5
+poisson_clipped_C1,poisson_clipped,1,race,African-American,positive_rate,0.5377358490566038,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,African-American,ppv,0.7405393891854317,0.007935868808250562,5
+poisson_clipped_C1,poisson_clipped,1,race,African-American,selection_rate,0.40943396226415096,0.012850828139435553,5
+poisson_clipped_C1,poisson_clipped,1,race,African-American,tpr,0.5637426900584795,0.014083736349464644,5
+poisson_clipped_C1,poisson_clipped,1,race,Asian,accuracy,0.8,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Asian,balanced_accuracy,0.5,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Asian,fpr,0.0,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Asian,npv,0.8,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Asian,positive_rate,0.2,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Asian,ppv,,,0
+poisson_clipped_C1,poisson_clipped,1,race,Asian,selection_rate,0.0,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Asian,tpr,0.0,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Caucasian,accuracy,0.6775119617224881,0.0064193339066979755,5
+poisson_clipped_C1,poisson_clipped,1,race,Caucasian,balanced_accuracy,0.5859022556390977,0.012982177932204499,5
+poisson_clipped_C1,poisson_clipped,1,race,Caucasian,fpr,0.07819548872180451,0.018107661020740292,5
+poisson_clipped_C1,poisson_clipped,1,race,Caucasian,npv,0.6828149711956601,0.008316172641453137,5
+poisson_clipped_C1,poisson_clipped,1,race,Caucasian,positive_rate,0.36363636363636365,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Caucasian,ppv,0.6487412900719353,0.02528812856805878,5
+poisson_clipped_C1,poisson_clipped,1,race,Caucasian,selection_rate,0.14066985645933014,0.026119318782691258,5
+poisson_clipped_C1,poisson_clipped,1,race,Caucasian,tpr,0.25,0.04160891658116289,5
+poisson_clipped_C1,poisson_clipped,1,race,Hispanic,accuracy,0.7333333333333333,0.010143010324169751,5
+poisson_clipped_C1,poisson_clipped,1,race,Hispanic,balanced_accuracy,0.6571428571428571,0.011037532523235503,5
+poisson_clipped_C1,poisson_clipped,1,race,Hispanic,fpr,0.08571428571428572,0.020203050891044214,5
+poisson_clipped_C1,poisson_clipped,1,race,Hispanic,npv,0.7374146783449109,0.007274657447713946,5
+poisson_clipped_C1,poisson_clipped,1,race,Hispanic,positive_rate,0.35185185185185186,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Hispanic,ppv,0.7197979797979798,0.04089100485601798,5
+poisson_clipped_C1,poisson_clipped,1,race,Hispanic,selection_rate,0.19629629629629627,0.02111435972405811,5
+poisson_clipped_C1,poisson_clipped,1,race,Hispanic,tpr,0.4,0.028827503026587677,5
+poisson_clipped_C1,poisson_clipped,1,race,Native American,accuracy,0.39999999999999997,0.14907119849998596,5
+poisson_clipped_C1,poisson_clipped,1,race,Native American,balanced_accuracy,0.35,0.22360679774997896,5
+poisson_clipped_C1,poisson_clipped,1,race,Native American,fpr,0.5,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Native American,npv,0.6,0.22360679774997896,5
+poisson_clipped_C1,poisson_clipped,1,race,Native American,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Native American,ppv,0.1,0.22360679774997896,5
+poisson_clipped_C1,poisson_clipped,1,race,Native American,selection_rate,0.39999999999999997,0.14907119849998596,5
+poisson_clipped_C1,poisson_clipped,1,race,Native American,tpr,0.2,0.4472135954999579,5
+poisson_clipped_C1,poisson_clipped,1,race,Other,accuracy,0.6928571428571428,0.05416339602893962,5
+poisson_clipped_C1,poisson_clipped,1,race,Other,balanced_accuracy,0.6733333333333333,0.05871179007003734,5
+poisson_clipped_C1,poisson_clipped,1,race,Other,fpr,0.05333333333333333,0.029814239699997195,5
+poisson_clipped_C1,poisson_clipped,1,race,Other,npv,0.6484782608695652,0.04750136800338293,5
+poisson_clipped_C1,poisson_clipped,1,race,Other,positive_rate,0.4642857142857143,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race,Other,ppv,0.8699999999999999,0.08177713616898062,5
+poisson_clipped_C1,poisson_clipped,1,race,Other,selection_rate,0.21428571428571427,0.06681531047810611,5
+poisson_clipped_C1,poisson_clipped,1,race,Other,tpr,0.4,0.12639751327042292,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Female,accuracy,0.6819672131147541,0.027431476279805782,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Female,balanced_accuracy,0.6265765765765765,0.03753650524106106,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Female,fpr,0.1135135135135135,0.012086853932431297,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Female,npv,0.6844545454545454,0.027604328771809516,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Female,positive_rate,0.39344262295081966,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Female,ppv,0.6726450020567667,0.03358064644530528,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Female,selection_rate,0.21311475409836067,0.04015556955382258,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Female,tpr,0.3666666666666667,0.08539125638299665,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Male,accuracy,0.6536964980544747,0.0072794890793267085,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Male,balanced_accuracy,0.6634137291280149,0.007559155384905409,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Male,fpr,0.26909090909090905,0.017721444263289025,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Male,npv,0.5751566514885113,0.0069823247929784215,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Male,positive_rate,0.5719844357976653,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Male,ppv,0.7476058196096085,0.010576915554147387,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Male,selection_rate,0.45603112840466925,0.013866560063194902,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,African-American | Male,tpr,0.5959183673469388,0.014106422689338606,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Female,accuracy,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Female,balanced_accuracy,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Female,fpr,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Female,npv,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Female,positive_rate,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Female,ppv,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Female,selection_rate,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Female,tpr,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Male,accuracy,0.8,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Male,balanced_accuracy,0.5,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Male,fpr,0.0,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Male,npv,0.8,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Male,positive_rate,0.2,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Male,ppv,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Male,selection_rate,0.0,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Asian | Male,tpr,0.0,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Female,accuracy,0.6893617021276596,0.011653671436280159,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Female,balanced_accuracy,0.5986590038314177,0.017148001714528835,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Female,fpr,0.013793103448275862,0.01888698474155745,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Female,npv,0.6684387837535881,0.010290379502128381,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Female,positive_rate,0.3829787234042553,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Female,ppv,0.9266666666666665,0.10110500592068733,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Female,selection_rate,0.08936170212765956,0.02774128683064957,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Female,tpr,0.2111111111111111,0.04648111258522643,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Male,accuracy,0.674074074074074,0.008048398031114403,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Male,balanced_accuracy,0.5829575596816976,0.015526395682153407,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Male,fpr,0.09615384615384616,0.020397310995765795,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Male,npv,0.6873853635992649,0.009962783819545396,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Male,positive_rate,0.35802469135802467,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Male,ppv,0.60444089017943,0.023456199470635458,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Male,selection_rate,0.15555555555555553,0.02941019567795455,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Caucasian | Male,tpr,0.26206896551724135,0.04784288595004004,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Female,accuracy,0.6666666666666666,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Female,balanced_accuracy,0.5833333333333333,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Female,fpr,0.16666666666666666,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Female,npv,0.7142857142857143,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Female,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Female,ppv,0.5,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Female,selection_rate,0.22222222222222224,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Female,tpr,0.3333333333333333,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Male,accuracy,0.7466666666666667,0.012171612389003678,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Male,balanced_accuracy,0.6717672413793103,0.013122681834802483,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Male,fpr,0.06896551724137931,0.024382992454708534,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Male,npv,0.741885795570006,0.008744039273130947,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Male,positive_rate,0.35555555555555557,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Male,ppv,0.7725396825396825,0.05697063995675657,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Male,selection_rate,0.19111111111111112,0.02533723166886972,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Hispanic | Male,tpr,0.4125,0.034232659844072894,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Female,accuracy,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Female,balanced_accuracy,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Female,fpr,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Female,npv,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Female,positive_rate,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Female,ppv,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Female,selection_rate,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Female,tpr,,,0
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Male,accuracy,0.39999999999999997,0.14907119849998596,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Male,balanced_accuracy,0.35,0.22360679774997896,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Male,fpr,0.5,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Male,npv,0.6,0.22360679774997896,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Male,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Male,ppv,0.1,0.22360679774997896,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Male,selection_rate,0.39999999999999997,0.14907119849998596,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Native American | Male,tpr,0.2,0.4472135954999579,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Female,accuracy,0.8800000000000001,0.10954451150103317,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Female,balanced_accuracy,0.7,0.2738612787525831,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Female,fpr,0.0,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Female,npv,0.8800000000000001,0.10954451150103317,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Female,positive_rate,0.2,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Female,ppv,1.0,0.0,2
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Female,selection_rate,0.08,0.10954451150103323,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Female,tpr,0.4,0.5477225575051662,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Male,accuracy,0.6521739130434783,0.04347826086956519,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Male,balanced_accuracy,0.6636363636363637,0.04170108771067542,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Male,fpr,0.07272727272727272,0.040655781409087086,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Male,npv,0.5880116959064328,0.035090003580615016,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Male,positive_rate,0.5217391304347826,0.0,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Male,ppv,0.8628571428571428,0.08181612036157913,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Male,selection_rate,0.24347826086956523,0.05833220810869018,5
+poisson_clipped_C1,poisson_clipped,1,race_sex,Other | Male,tpr,0.4,0.09128709291752769,5
+poisson_clipped_C1,poisson_clipped,1,sex,Female,accuracy,0.6918032786885246,0.010997055627048172,5
+poisson_clipped_C1,poisson_clipped,1,sex,Female,balanced_accuracy,0.6153318077803204,0.015389707180382154,5
+poisson_clipped_C1,poisson_clipped,1,sex,Female,fpr,0.07368421052631578,0.007206875756646924,5
+poisson_clipped_C1,poisson_clipped,1,sex,Female,npv,0.6876383643912242,0.009754699595190089,5
+poisson_clipped_C1,poisson_clipped,1,sex,Female,positive_rate,0.3770491803278688,0.0,5
+poisson_clipped_C1,poisson_clipped,1,sex,Female,ppv,0.7136986852157131,0.02031541088632092,5
+poisson_clipped_C1,poisson_clipped,1,sex,Female,selection_rate,0.16065573770491803,0.015978351384932737,5
+poisson_clipped_C1,poisson_clipped,1,sex,Female,tpr,0.30434782608695654,0.03437258326269979,5
+poisson_clipped_C1,poisson_clipped,1,sex,Male,accuracy,0.6686868686868687,0.005889850398833682,5
+poisson_clipped_C1,poisson_clipped,1,sex,Male,balanced_accuracy,0.6599427168576104,0.006491946204070022,5
+poisson_clipped_C1,poisson_clipped,1,sex,Male,fpr,0.1669230769230769,0.014796449278208728,5
+poisson_clipped_C1,poisson_clipped,1,sex,Male,npv,0.6424855446454822,0.007249894430041512,5
+poisson_clipped_C1,poisson_clipped,1,sex,Male,positive_rate,0.47474747474747475,0.0,5
+poisson_clipped_C1,poisson_clipped,1,sex,Male,ppv,0.7253022306144863,0.01039010291590599,5
+poisson_clipped_C1,poisson_clipped,1,sex,Male,selection_rate,0.3187878787878788,0.01826021258743703,5
+poisson_clipped_C1,poisson_clipped,1,sex,Male,tpr,0.4868085106382979,0.023423589692804912,5
+poisson_clipped_C2,poisson_clipped,2,race,African-American,accuracy,0.6773584905660377,0.01269599323156375,5
+poisson_clipped_C2,poisson_clipped,2,race,African-American,balanced_accuracy,0.6789951068146557,0.011140214055825569,5
+poisson_clipped_C2,poisson_clipped,2,race,African-American,fpr,0.29931972789115646,0.012726725805353556,5
+poisson_clipped_C2,poisson_clipped,2,race,African-American,npv,0.6380325289209646,0.018651675053392457,5
+poisson_clipped_C2,poisson_clipped,2,race,African-American,positive_rate,0.5377358490566038,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,African-American,ppv,0.718596851841087,0.004669679191714444,5
+poisson_clipped_C2,poisson_clipped,2,race,African-American,selection_rate,0.4918238993710692,0.02295812861439494,5
+poisson_clipped_C2,poisson_clipped,2,race,African-American,tpr,0.6573099415204678,0.03271719469169441,5
+poisson_clipped_C2,poisson_clipped,2,race,Asian,accuracy,0.8,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Asian,balanced_accuracy,0.5,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Asian,fpr,0.0,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Asian,npv,0.8,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Asian,positive_rate,0.2,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Asian,ppv,,,0
+poisson_clipped_C2,poisson_clipped,2,race,Asian,selection_rate,0.0,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Asian,tpr,0.0,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Caucasian,accuracy,0.6880382775119618,0.0052413641866522935,5
+poisson_clipped_C2,poisson_clipped,2,race,Caucasian,balanced_accuracy,0.6161654135338346,0.015192459137037751,5
+poisson_clipped_C2,poisson_clipped,2,race,Caucasian,fpr,0.12030075187969924,0.021920871785132707,5
+poisson_clipped_C2,poisson_clipped,2,race,Caucasian,npv,0.7043383732403445,0.011153947928671299,5
+poisson_clipped_C2,poisson_clipped,2,race,Caucasian,positive_rate,0.36363636363636365,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Caucasian,ppv,0.6274623531769468,0.010676941298504557,5
+poisson_clipped_C2,poisson_clipped,2,race,Caucasian,selection_rate,0.20478468899521532,0.03287189289438789,5
+poisson_clipped_C2,poisson_clipped,2,race,Caucasian,tpr,0.3526315789473684,0.05213582304252356,5
+poisson_clipped_C2,poisson_clipped,2,race,Hispanic,accuracy,0.7185185185185186,0.015493704195075448,5
+poisson_clipped_C2,poisson_clipped,2,race,Hispanic,balanced_accuracy,0.6505263157894736,0.01195228609334392,5
+poisson_clipped_C2,poisson_clipped,2,race,Hispanic,fpr,0.12,0.02390457218668787,5
+poisson_clipped_C2,poisson_clipped,2,race,Hispanic,npv,0.7367582313696891,0.005238584785337774,5
+poisson_clipped_C2,poisson_clipped,2,race,Hispanic,positive_rate,0.35185185185185186,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Hispanic,ppv,0.6582750582750583,0.04631602501452604,5
+poisson_clipped_C2,poisson_clipped,2,race,Hispanic,selection_rate,0.22592592592592592,0.015493704195075474,5
+poisson_clipped_C2,poisson_clipped,2,race,Hispanic,tpr,0.42105263157894735,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Native American,accuracy,0.5333333333333333,0.18257418583505536,5
+poisson_clipped_C2,poisson_clipped,2,race,Native American,balanced_accuracy,0.55,0.2738612787525831,5
+poisson_clipped_C2,poisson_clipped,2,race,Native American,fpr,0.5,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Native American,npv,0.8,0.2738612787525831,5
+poisson_clipped_C2,poisson_clipped,2,race,Native American,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Native American,ppv,0.3,0.2738612787525831,5
+poisson_clipped_C2,poisson_clipped,2,race,Native American,selection_rate,0.5333333333333333,0.18257418583505536,5
+poisson_clipped_C2,poisson_clipped,2,race,Native American,tpr,0.6,0.5477225575051662,5
+poisson_clipped_C2,poisson_clipped,2,race,Other,accuracy,0.7214285714285714,0.02988071523335983,5
+poisson_clipped_C2,poisson_clipped,2,race,Other,balanced_accuracy,0.7051282051282051,0.032179231789772104,5
+poisson_clipped_C2,poisson_clipped,2,race,Other,fpr,0.06666666666666667,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Other,npv,0.673939393939394,0.026814329461368407,5
+poisson_clipped_C2,poisson_clipped,2,race,Other,positive_rate,0.4642857142857143,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race,Other,ppv,0.8595238095238095,0.017148643203438008,5
+poisson_clipped_C2,poisson_clipped,2,race,Other,selection_rate,0.2571428571428571,0.029880715233359844,5
+poisson_clipped_C2,poisson_clipped,2,race,Other,tpr,0.4769230769230769,0.06435846357954425,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Female,accuracy,0.7213114754098361,0.020077784776911318,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Female,balanced_accuracy,0.6809684684684685,0.01457778860816992,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Female,fpr,0.12972972972972974,0.04834741572972518,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Female,npv,0.7252898550724638,0.007972661226474874,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Female,positive_rate,0.39344262295081966,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Female,ppv,0.7171428571428571,0.055466481880906186,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Female,selection_rate,0.2721311475409836,0.041147214419708616,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Female,tpr,0.4916666666666666,0.034860834438919776,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Male,accuracy,0.6669260700389106,0.014969170476008866,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Male,balanced_accuracy,0.6639950525664812,0.012016888373178373,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Male,fpr,0.3563636363636363,0.01493788793195907,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Male,npv,0.6050316523416532,0.022178584158144082,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Male,positive_rate,0.5719844357976653,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Male,ppv,0.7195042016806722,0.006178499638132589,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Male,selection_rate,0.5439688715953308,0.024975574374912424,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,African-American | Male,tpr,0.6843537414965987,0.03421707847607971,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Female,accuracy,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Female,balanced_accuracy,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Female,fpr,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Female,npv,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Female,positive_rate,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Female,ppv,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Female,selection_rate,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Female,tpr,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Male,accuracy,0.8,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Male,balanced_accuracy,0.5,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Male,fpr,0.0,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Male,npv,0.8,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Male,positive_rate,0.2,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Male,ppv,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Male,selection_rate,0.0,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Asian | Male,tpr,0.0,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Female,accuracy,0.7021276595744681,0.015044825131628713,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Female,balanced_accuracy,0.6195402298850574,0.016176116346808052,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Female,fpr,0.027586206896551724,0.015421158465515792,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Female,npv,0.6811846689895471,0.008749430414238889,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Female,positive_rate,0.3829787234042553,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Female,ppv,0.86,0.07958224257542217,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Female,selection_rate,0.11914893617021276,0.011653671436280122,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Female,tpr,0.2666666666666667,0.024845199749997677,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Male,accuracy,0.6839506172839507,0.005164568065025146,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Male,balanced_accuracy,0.6165782493368701,0.016745426971317545,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Male,fpr,0.14615384615384616,0.028361310007216586,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Male,npv,0.7120618617754857,0.012932452091066785,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Male,positive_rate,0.35802469135802467,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Male,ppv,0.5929359044891779,0.01389622599353846,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Male,selection_rate,0.22962962962962963,0.03986144269373565,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Caucasian | Male,tpr,0.3793103448275862,0.06095748113677133,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Female,accuracy,0.6666666666666666,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Female,balanced_accuracy,0.5833333333333333,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Female,fpr,0.16666666666666666,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Female,npv,0.7142857142857143,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Female,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Female,ppv,0.5,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Female,selection_rate,0.22222222222222224,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Female,tpr,0.3333333333333333,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Male,accuracy,0.7288888888888889,0.018592445034090573,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Male,balanced_accuracy,0.6635775862068966,0.014425172871277196,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Male,fpr,0.1103448275862069,0.028850345742554327,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Male,npv,0.7412605042016807,0.006178042445617728,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Male,positive_rate,0.35555555555555557,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Male,ppv,0.6901010101010101,0.05843502003222656,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Male,selection_rate,0.22666666666666666,0.018592445034090563,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Hispanic | Male,tpr,0.4375,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Female,accuracy,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Female,balanced_accuracy,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Female,fpr,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Female,npv,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Female,positive_rate,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Female,ppv,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Female,selection_rate,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Female,tpr,,,0
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Male,accuracy,0.5333333333333333,0.18257418583505536,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Male,balanced_accuracy,0.55,0.2738612787525831,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Male,fpr,0.5,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Male,npv,0.8,0.2738612787525831,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Male,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Male,ppv,0.3,0.2738612787525831,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Male,selection_rate,0.5333333333333333,0.18257418583505536,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Native American | Male,tpr,0.6,0.5477225575051662,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Female,accuracy,0.96,0.08944271909999156,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Female,balanced_accuracy,0.9,0.22360679774997896,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Female,fpr,0.0,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Female,npv,0.96,0.08944271909999156,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Female,positive_rate,0.2,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Female,ppv,1.0,0.0,4
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Female,selection_rate,0.16,0.0894427190999916,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Female,tpr,0.8,0.4472135954999579,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Male,accuracy,0.6695652173913043,0.023814024239355056,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Male,balanced_accuracy,0.6795454545454546,0.022821773229381916,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Male,fpr,0.09090909090909091,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Male,npv,0.6029411764705882,0.020136858731807584,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Male,positive_rate,0.5217391304347826,0.0,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Male,ppv,0.8428571428571429,0.01304101327393248,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Male,selection_rate,0.2782608695652174,0.023814024239355067,5
+poisson_clipped_C2,poisson_clipped,2,race_sex,Other | Male,tpr,0.45,0.045643546458763826,5
+poisson_clipped_C2,poisson_clipped,2,sex,Female,accuracy,0.719672131147541,0.014662740836064222,5
+poisson_clipped_C2,poisson_clipped,2,sex,Female,balanced_accuracy,0.656578947368421,0.012604650972821567,5
+poisson_clipped_C2,poisson_clipped,2,sex,Female,fpr,0.08684210526315789,0.02564945880212885,5
+poisson_clipped_C2,poisson_clipped,2,sex,Female,npv,0.7154437625338856,0.006770645645274697,5
+poisson_clipped_C2,poisson_clipped,2,sex,Female,positive_rate,0.3770491803278688,0.0,5
+poisson_clipped_C2,poisson_clipped,2,sex,Female,ppv,0.7393823088455772,0.049522895610828566,5
+poisson_clipped_C2,poisson_clipped,2,sex,Female,selection_rate,0.20491803278688522,0.02007778477691129,5
+poisson_clipped_C2,poisson_clipped,2,sex,Female,tpr,0.4,0.019444069369563402,5
+poisson_clipped_C2,poisson_clipped,2,sex,Male,accuracy,0.6787878787878788,0.008570991287109673,5
+poisson_clipped_C2,poisson_clipped,2,sex,Male,balanced_accuracy,0.6738952536824877,0.009134059810128164,5
+poisson_clipped_C2,poisson_clipped,2,sex,Male,fpr,0.2292307692307692,0.015044313242775357,5
+poisson_clipped_C2,poisson_clipped,2,sex,Male,npv,0.6686688617564915,0.01093382333253621,5
+poisson_clipped_C2,poisson_clipped,2,sex,Male,positive_rate,0.47474747474747475,0.0,5
+poisson_clipped_C2,poisson_clipped,2,sex,Male,ppv,0.694812760815991,0.010130761162379895,5
+poisson_clipped_C2,poisson_clipped,2,sex,Male,selection_rate,0.39434343434343433,0.01864724163105347,5
+poisson_clipped_C2,poisson_clipped,2,sex,Male,tpr,0.5770212765957446,0.02563807715981627,5
+poisson_clipped_C5,poisson_clipped,5,race,African-American,accuracy,0.6779874213836478,0.012300381896608786,5
+poisson_clipped_C5,poisson_clipped,5,race,African-American,balanced_accuracy,0.6796753789234993,0.010634272991470687,5
+poisson_clipped_C5,poisson_clipped,5,race,African-American,fpr,0.2979591836734694,0.013085295280048554,5
+poisson_clipped_C5,poisson_clipped,5,race,African-American,npv,0.638492196028049,0.01819320966299124,5
+poisson_clipped_C5,poisson_clipped,5,race,African-American,positive_rate,0.5377358490566038,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,African-American,ppv,0.7195293298048132,0.0033505742851055553,5
+poisson_clipped_C5,poisson_clipped,5,race,African-American,selection_rate,0.49119496855345907,0.023679057354737992,5
+poisson_clipped_C5,poisson_clipped,5,race,African-American,tpr,0.6573099415204678,0.033235724534228836,5
+poisson_clipped_C5,poisson_clipped,5,race,Asian,accuracy,0.8,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Asian,balanced_accuracy,0.5,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Asian,fpr,0.0,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Asian,npv,0.8,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Asian,positive_rate,0.2,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Asian,ppv,,,0
+poisson_clipped_C5,poisson_clipped,5,race,Asian,selection_rate,0.0,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Asian,tpr,0.0,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Caucasian,accuracy,0.6803827751196172,0.006238471201150908,5
+poisson_clipped_C5,poisson_clipped,5,race,Caucasian,balanced_accuracy,0.6045112781954887,0.015913738544196684,5
+poisson_clipped_C5,poisson_clipped,5,race,Caucasian,fpr,0.11729323308270675,0.030355833440881726,5
+poisson_clipped_C5,poisson_clipped,5,race,Caucasian,npv,0.696760685889416,0.011397537025312899,5
+poisson_clipped_C5,poisson_clipped,5,race,Caucasian,positive_rate,0.36363636363636365,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Caucasian,ppv,0.6176410852020608,0.025362211150478976,5
+poisson_clipped_C5,poisson_clipped,5,race,Caucasian,selection_rate,0.19330143540669856,0.040683926640155625,5
+poisson_clipped_C5,poisson_clipped,5,race,Caucasian,tpr,0.3263157894736842,0.059864806137249066,5
+poisson_clipped_C5,poisson_clipped,5,race,Hispanic,accuracy,0.7185185185185186,0.024145194093343106,5
+poisson_clipped_C5,poisson_clipped,5,race,Hispanic,balanced_accuracy,0.6505263157894736,0.01862629258629329,5
+poisson_clipped_C5,poisson_clipped,5,race,Hispanic,fpr,0.12,0.03725258517258657,5
+poisson_clipped_C5,poisson_clipped,5,race,Hispanic,npv,0.7366349296383329,0.008303977753747492,5
+poisson_clipped_C5,poisson_clipped,5,race,Hispanic,positive_rate,0.35185185185185186,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Hispanic,ppv,0.6616050616050616,0.06877178473699823,5
+poisson_clipped_C5,poisson_clipped,5,race,Hispanic,selection_rate,0.22592592592592592,0.024145194093343144,5
+poisson_clipped_C5,poisson_clipped,5,race,Hispanic,tpr,0.42105263157894735,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Native American,accuracy,0.39999999999999997,0.14907119849998596,5
+poisson_clipped_C5,poisson_clipped,5,race,Native American,balanced_accuracy,0.35,0.22360679774997896,5
+poisson_clipped_C5,poisson_clipped,5,race,Native American,fpr,0.5,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Native American,npv,0.6,0.22360679774997896,5
+poisson_clipped_C5,poisson_clipped,5,race,Native American,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Native American,ppv,0.1,0.22360679774997896,5
+poisson_clipped_C5,poisson_clipped,5,race,Native American,selection_rate,0.39999999999999997,0.14907119849998596,5
+poisson_clipped_C5,poisson_clipped,5,race,Native American,tpr,0.2,0.4472135954999579,5
+poisson_clipped_C5,poisson_clipped,5,race,Other,accuracy,0.7071428571428571,0.029880715233359847,5
+poisson_clipped_C5,poisson_clipped,5,race,Other,balanced_accuracy,0.6887179487179488,0.03195369759933203,5
+poisson_clipped_C5,poisson_clipped,5,race,Other,fpr,0.05333333333333333,0.029814239699997195,5
+poisson_clipped_C5,poisson_clipped,5,race,Other,npv,0.6583135704874835,0.026499185038850133,5
+poisson_clipped_C5,poisson_clipped,5,race,Other,positive_rate,0.4642857142857143,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race,Other,ppv,0.8797619047619047,0.06946711648045314,5
+poisson_clipped_C5,poisson_clipped,5,race,Other,selection_rate,0.22857142857142856,0.040720550896397784,5
+poisson_clipped_C5,poisson_clipped,5,race,Other,tpr,0.43076923076923085,0.06880209161537812,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Female,accuracy,0.7278688524590164,0.008979058319756834,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Female,balanced_accuracy,0.68490990990991,0.010508331766889081,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Female,fpr,0.1135135135135135,0.012086853932431297,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Female,npv,0.7257444005270092,0.008016670388584767,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Female,positive_rate,0.39344262295081966,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Female,ppv,0.7345098039215686,0.018042945053546665,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Female,selection_rate,0.25901639344262295,0.013715738139902837,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Female,tpr,0.4833333333333333,0.022821773229381927,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Male,accuracy,0.6661478599221791,0.0135908554058934,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Male,balanced_accuracy,0.6628571428571428,0.010221551358101289,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Male,fpr,0.36,0.017721444263289025,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Male,npv,0.6047330899681997,0.02066809609575335,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Male,positive_rate,0.5719844357976653,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Male,ppv,0.7179141902010114,0.004341715052606814,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Male,selection_rate,0.5463035019455253,0.027181710811786757,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,African-American | Male,tpr,0.6857142857142857,0.03515104947690834,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Female,accuracy,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Female,balanced_accuracy,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Female,fpr,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Female,npv,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Female,positive_rate,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Female,ppv,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Female,selection_rate,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Female,tpr,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Male,accuracy,0.8,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Male,balanced_accuracy,0.5,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Male,fpr,0.0,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Male,npv,0.8,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Male,positive_rate,0.2,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Male,ppv,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Male,selection_rate,0.0,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Asian | Male,tpr,0.0,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Female,accuracy,0.6936170212765957,0.011653671436280169,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Female,balanced_accuracy,0.6021072796934867,0.012879491428330715,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Female,fpr,0.006896551724137931,0.01542115846551579,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Female,npv,0.6698026779422128,0.006864708602542899,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Female,positive_rate,0.3829787234042553,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Female,ppv,0.96,0.08944271909999157,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Female,selection_rate,0.0851063829787234,0.015044825131628673,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Female,tpr,0.2111111111111111,0.02484519974999767,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Male,accuracy,0.6765432098765432,0.005521155499999502,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Male,balanced_accuracy,0.6069960212201592,0.018160789257106857,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Male,fpr,0.14807692307692308,0.036360904617671226,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Male,npv,0.706084927102687,0.01381766857046589,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Male,positive_rate,0.35802469135802467,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Male,ppv,0.5797431953409582,0.019270809794443993,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Male,selection_rate,0.22469135802469137,0.04852652841242851,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Caucasian | Male,tpr,0.3620689655172414,0.07108802802789072,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Female,accuracy,0.6666666666666666,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Female,balanced_accuracy,0.5833333333333333,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Female,fpr,0.16666666666666666,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Female,npv,0.7142857142857143,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Female,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Female,ppv,0.5,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Female,selection_rate,0.22222222222222224,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Female,tpr,0.3333333333333333,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Male,accuracy,0.7288888888888889,0.028974232912011746,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Male,balanced_accuracy,0.6635775862068966,0.022480008293802287,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Male,fpr,0.1103448275862069,0.04496001658760448,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Male,npv,0.7410847975553858,0.009828633379307753,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Male,positive_rate,0.35555555555555557,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Male,ppv,0.695050505050505,0.08607696529675347,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Male,selection_rate,0.22666666666666666,0.02897423291201176,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Hispanic | Male,tpr,0.4375,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Female,accuracy,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Female,balanced_accuracy,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Female,fpr,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Female,npv,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Female,positive_rate,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Female,ppv,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Female,selection_rate,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Female,tpr,,,0
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Male,accuracy,0.39999999999999997,0.14907119849998596,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Male,balanced_accuracy,0.35,0.22360679774997896,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Male,fpr,0.5,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Male,npv,0.6,0.22360679774997896,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Male,positive_rate,0.3333333333333333,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Male,ppv,0.1,0.22360679774997896,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Male,selection_rate,0.39999999999999997,0.14907119849998596,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Native American | Male,tpr,0.2,0.4472135954999579,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Female,accuracy,0.8800000000000001,0.10954451150103317,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Female,balanced_accuracy,0.7,0.2738612787525831,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Female,fpr,0.0,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Female,npv,0.8800000000000001,0.10954451150103317,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Female,positive_rate,0.2,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Female,ppv,1.0,0.0,2
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Female,selection_rate,0.08,0.10954451150103323,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Female,tpr,0.4,0.5477225575051662,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Male,accuracy,0.6695652173913043,0.023814024239355042,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Male,balanced_accuracy,0.6803030303030304,0.023896682266041646,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Male,fpr,0.07272727272727272,0.040655781409087086,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Male,npv,0.6001633986928104,0.017055411223085504,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Male,positive_rate,0.5217391304347826,0.0,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Male,ppv,0.8714285714285716,0.0726092889617948,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Male,selection_rate,0.2608695652173913,0.030743773095067286,5
+poisson_clipped_C5,poisson_clipped,5,race_sex,Other | Male,tpr,0.4333333333333334,0.03726779962499649,5
+poisson_clipped_C5,poisson_clipped,5,sex,Female,accuracy,0.7163934426229508,0.007331370418032111,5
+poisson_clipped_C5,poisson_clipped,5,sex,Female,balanced_accuracy,0.6470823798627002,0.009021414448796538,5
+poisson_clipped_C5,poisson_clipped,5,sex,Female,fpr,0.07105263157894737,0.007206875756646925,5
+poisson_clipped_C5,poisson_clipped,5,sex,Female,npv,0.7074512022630834,0.005815974150364333,5
+poisson_clipped_C5,poisson_clipped,5,sex,Female,positive_rate,0.3770491803278688,0.0,5
+poisson_clipped_C5,poisson_clipped,5,sex,Female,ppv,0.7569264069264069,0.01904884883869418,5
+poisson_clipped_C5,poisson_clipped,5,sex,Female,selection_rate,0.1819672131147541,0.00897905831975682,5
+poisson_clipped_C5,poisson_clipped,5,sex,Female,tpr,0.3652173913043478,0.018188261446392955,5
+poisson_clipped_C5,poisson_clipped,5,sex,Male,accuracy,0.6751515151515152,0.006291883435312129,5
+poisson_clipped_C5,poisson_clipped,5,sex,Male,balanced_accuracy,0.6701472995090016,0.006261873600641236,5
+poisson_clipped_C5,poisson_clipped,5,sex,Male,fpr,0.23076923076923075,0.023864757011520875,5
+poisson_clipped_C5,poisson_clipped,5,sex,Male,npv,0.6650697722564182,0.007687258668438986,5
+poisson_clipped_C5,poisson_clipped,5,sex,Male,positive_rate,0.47474747474747475,0.0,5
+poisson_clipped_C5,poisson_clipped,5,sex,Male,ppv,0.6916475977576617,0.015137446333218424,5
+poisson_clipped_C5,poisson_clipped,5,sex,Male,selection_rate,0.3923232323232323,0.023446531139319837,5
+poisson_clipped_C5,poisson_clipped,5,sex,Male,tpr,0.571063829787234,0.024702851529702096,5
+poisson_unclipped,poisson_unclipped,none,race,African-American,accuracy,0.6817610062893081,0.007170914623265024,5
+poisson_unclipped,poisson_unclipped,none,race,African-American,balanced_accuracy,0.6831841508533237,0.005854404084069117,5
+poisson_unclipped,poisson_unclipped,none,race,African-American,fpr,0.2979591836734694,0.013085295280048554,5
+poisson_unclipped,poisson_unclipped,none,race,African-American,npv,0.6429427554957283,0.011963706252378312,5
+poisson_unclipped,poisson_unclipped,none,race,African-American,positive_rate,0.5377358490566038,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,African-American,ppv,0.7217729135877773,0.0024620404211865453,5
+poisson_unclipped,poisson_unclipped,none,race,African-American,selection_rate,0.4949685534591195,0.018815440631008293,5
+poisson_unclipped,poisson_unclipped,none,race,African-American,tpr,0.664327485380117,0.023969475475928842,5
+poisson_unclipped,poisson_unclipped,none,race,Asian,accuracy,0.8,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Asian,balanced_accuracy,0.5,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Asian,fpr,0.0,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Asian,npv,0.8,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Asian,positive_rate,0.2,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Asian,ppv,,,0
+poisson_unclipped,poisson_unclipped,none,race,Asian,selection_rate,0.0,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Asian,tpr,0.0,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Caucasian,accuracy,0.6822966507177034,0.006419333906697993,5
+poisson_unclipped,poisson_unclipped,none,race,Caucasian,balanced_accuracy,0.606015037593985,0.01667273100894809,5
+poisson_unclipped,poisson_unclipped,none,race,Caucasian,fpr,0.11428571428571428,0.028332998017168078,5
+poisson_unclipped,poisson_unclipped,none,race,Caucasian,npv,0.697485185819852,0.011789989731693616,5
+poisson_unclipped,poisson_unclipped,none,race,Caucasian,positive_rate,0.36363636363636365,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Caucasian,ppv,0.6231430991887661,0.022329812248577406,5
+poisson_unclipped,poisson_unclipped,none,race,Caucasian,selection_rate,0.19138755980861244,0.03945555622600632,5
+poisson_unclipped,poisson_unclipped,none,race,Caucasian,tpr,0.3263157894736842,0.059864806137249066,5
+poisson_unclipped,poisson_unclipped,none,race,Hispanic,accuracy,0.7185185185185186,0.024145194093343106,5
+poisson_unclipped,poisson_unclipped,none,race,Hispanic,balanced_accuracy,0.6505263157894736,0.01862629258629329,5
+poisson_unclipped,poisson_unclipped,none,race,Hispanic,fpr,0.12,0.03725258517258657,5
+poisson_unclipped,poisson_unclipped,none,race,Hispanic,npv,0.7366349296383329,0.008303977753747492,5
+poisson_unclipped,poisson_unclipped,none,race,Hispanic,positive_rate,0.35185185185185186,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Hispanic,ppv,0.6616050616050616,0.06877178473699823,5
+poisson_unclipped,poisson_unclipped,none,race,Hispanic,selection_rate,0.22592592592592592,0.024145194093343144,5
+poisson_unclipped,poisson_unclipped,none,race,Hispanic,tpr,0.42105263157894735,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Native American,accuracy,0.39999999999999997,0.14907119849998596,5
+poisson_unclipped,poisson_unclipped,none,race,Native American,balanced_accuracy,0.35,0.22360679774997896,5
+poisson_unclipped,poisson_unclipped,none,race,Native American,fpr,0.5,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Native American,npv,0.6,0.22360679774997896,5
+poisson_unclipped,poisson_unclipped,none,race,Native American,positive_rate,0.3333333333333333,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Native American,ppv,0.1,0.22360679774997896,5
+poisson_unclipped,poisson_unclipped,none,race,Native American,selection_rate,0.39999999999999997,0.14907119849998596,5
+poisson_unclipped,poisson_unclipped,none,race,Native American,tpr,0.2,0.4472135954999579,5
+poisson_unclipped,poisson_unclipped,none,race,Other,accuracy,0.6928571428571428,0.019561519910898797,5
+poisson_unclipped,poisson_unclipped,none,race,Other,balanced_accuracy,0.6733333333333333,0.02210190968154868,5
+poisson_unclipped,poisson_unclipped,none,race,Other,fpr,0.05333333333333333,0.029814239699997195,5
+poisson_unclipped,poisson_unclipped,none,race,Other,npv,0.6462121212121212,0.01924003802909135,5
+poisson_unclipped,poisson_unclipped,none,race,Other,positive_rate,0.4642857142857143,0.0,5
+poisson_unclipped,poisson_unclipped,none,race,Other,ppv,0.8761904761904763,0.07022800573215537,5
+poisson_unclipped,poisson_unclipped,none,race,Other,selection_rate,0.21428571428571427,0.04374088826398533,5
+poisson_unclipped,poisson_unclipped,none,race,Other,tpr,0.4,0.06435846357954429,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Female,accuracy,0.7311475409836066,0.008979058319756834,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Female,balanced_accuracy,0.6890765765765765,0.009755788635388986,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Female,fpr,0.1135135135135135,0.012086853932431297,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Female,npv,0.7289328063241106,0.006965200000755834,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Female,positive_rate,0.39344262295081966,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Female,ppv,0.737843137254902,0.019269133353429047,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Female,selection_rate,0.26229508196721313,0.011591914445681074,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Female,tpr,0.4916666666666666,0.018633899812498255,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Male,accuracy,0.6700389105058366,0.009289755942656304,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Male,balanced_accuracy,0.6662585034013605,0.006549819139583148,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Male,fpr,0.36,0.017721444263289025,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Male,npv,0.6095882741675844,0.014880506406824293,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Male,positive_rate,0.5719844357976653,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Male,ppv,0.7199938553625526,0.003761587339328078,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Male,selection_rate,0.5501945525291829,0.023118211326868417,5
+poisson_unclipped,poisson_unclipped,none,race_sex,African-American | Male,tpr,0.6925170068027211,0.027799750668983048,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Female,accuracy,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Female,balanced_accuracy,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Female,fpr,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Female,npv,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Female,positive_rate,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Female,ppv,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Female,selection_rate,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Female,tpr,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Male,accuracy,0.8,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Male,balanced_accuracy,0.5,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Male,fpr,0.0,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Male,npv,0.8,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Male,positive_rate,0.2,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Male,ppv,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Male,selection_rate,0.0,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Asian | Male,tpr,0.0,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Female,accuracy,0.6936170212765957,0.011653671436280169,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Female,balanced_accuracy,0.6021072796934867,0.012879491428330715,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Female,fpr,0.006896551724137931,0.01542115846551579,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Female,npv,0.6698026779422128,0.006864708602542899,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Female,positive_rate,0.3829787234042553,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Female,ppv,0.96,0.08944271909999157,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Female,selection_rate,0.0851063829787234,0.015044825131628673,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Female,tpr,0.2111111111111111,0.02484519974999767,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Male,accuracy,0.6790123456790124,0.0061728395061728565,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Male,balanced_accuracy,0.6089190981432361,0.019263968530383337,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Male,fpr,0.14423076923076922,0.03399551832627632,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Male,npv,0.7070256337079097,0.014370887262837665,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Male,positive_rate,0.35802469135802467,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Male,ppv,0.5855304478846366,0.016884464201376775,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Male,selection_rate,0.22222222222222224,0.04701094509792536,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Caucasian | Male,tpr,0.3620689655172414,0.07108802802789072,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Female,accuracy,0.6666666666666666,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Female,balanced_accuracy,0.5833333333333333,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Female,fpr,0.16666666666666666,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Female,npv,0.7142857142857143,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Female,positive_rate,0.3333333333333333,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Female,ppv,0.5,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Female,selection_rate,0.22222222222222224,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Female,tpr,0.3333333333333333,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Male,accuracy,0.7288888888888889,0.028974232912011746,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Male,balanced_accuracy,0.6635775862068966,0.022480008293802287,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Male,fpr,0.1103448275862069,0.04496001658760448,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Male,npv,0.7410847975553858,0.009828633379307753,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Male,positive_rate,0.35555555555555557,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Male,ppv,0.695050505050505,0.08607696529675347,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Male,selection_rate,0.22666666666666666,0.02897423291201176,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Hispanic | Male,tpr,0.4375,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Female,accuracy,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Female,balanced_accuracy,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Female,fpr,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Female,npv,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Female,positive_rate,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Female,ppv,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Female,selection_rate,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Female,tpr,,,0
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Male,accuracy,0.39999999999999997,0.14907119849998596,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Male,balanced_accuracy,0.35,0.22360679774997896,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Male,fpr,0.5,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Male,npv,0.6,0.22360679774997896,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Male,positive_rate,0.3333333333333333,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Male,ppv,0.1,0.22360679774997896,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Male,selection_rate,0.39999999999999997,0.14907119849998596,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Native American | Male,tpr,0.2,0.4472135954999579,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Female,accuracy,0.8800000000000001,0.10954451150103317,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Female,balanced_accuracy,0.7,0.2738612787525831,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Female,fpr,0.0,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Female,npv,0.8800000000000001,0.10954451150103317,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Female,positive_rate,0.2,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Female,ppv,1.0,0.0,2
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Female,selection_rate,0.08,0.10954451150103323,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Female,tpr,0.4,0.5477225575051662,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Male,accuracy,0.6521739130434783,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Male,balanced_accuracy,0.6636363636363637,0.001693990892045228,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Male,fpr,0.07272727272727272,0.040655781409087086,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Male,npv,0.5863777089783282,0.004153686645510387,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Male,positive_rate,0.5217391304347826,0.0,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Male,ppv,0.8666666666666668,0.07453559924999299,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Male,selection_rate,0.24347826086956523,0.03888813873912677,5
+poisson_unclipped,poisson_unclipped,none,race_sex,Other | Male,tpr,0.4,0.03726779962499651,5
+poisson_unclipped,poisson_unclipped,none,sex,Female,accuracy,0.718032786885246,0.009345700205730665,5
+poisson_unclipped,poisson_unclipped,none,sex,Female,balanced_accuracy,0.6492562929061785,0.011451297418112025,5
+poisson_unclipped,poisson_unclipped,none,sex,Female,fpr,0.07105263157894737,0.007206875756646925,5
+poisson_unclipped,poisson_unclipped,none,sex,Female,npv,0.7088855456974269,0.00729738919096862,5
+poisson_unclipped,poisson_unclipped,none,sex,Female,positive_rate,0.3770491803278688,0.0,5
+poisson_unclipped,poisson_unclipped,none,sex,Female,ppv,0.7589026915113871,0.021458207396298397,5
+poisson_unclipped,poisson_unclipped,none,sex,Female,selection_rate,0.18360655737704917,0.009345700205730636,5
+poisson_unclipped,poisson_unclipped,none,sex,Female,tpr,0.3695652173913043,0.02173913043478263,5
+poisson_unclipped,poisson_unclipped,none,sex,Male,accuracy,0.6771717171717172,0.00437969361387453,5
+poisson_unclipped,poisson_unclipped,none,sex,Male,balanced_accuracy,0.6721931260229133,0.00475861182135489,5
+poisson_unclipped,poisson_unclipped,none,sex,Male,fpr,0.2292307692307692,0.02301273123331013,5
+poisson_unclipped,poisson_unclipped,none,sex,Male,npv,0.6669008950283317,0.008060232333506457,5
+poisson_unclipped,poisson_unclipped,none,sex,Male,positive_rate,0.47474747474747475,0.0,5
+poisson_unclipped,poisson_unclipped,none,sex,Male,ppv,0.6939851547578872,0.012706548804053343,5
+poisson_unclipped,poisson_unclipped,none,sex,Male,selection_rate,0.3927272727272727,0.024518628563149524,5
+poisson_unclipped,poisson_unclipped,none,sex,Male,tpr,0.5736170212765958,0.026980199973016768,5
+sgd,sgd,none,race,African-American,accuracy,0.6817610062893081,0.005167193938727988,5
+sgd,sgd,none,race,African-American,balanced_accuracy,0.6808927079603772,0.006091411307409763,5
+sgd,sgd,none,race,African-American,fpr,0.33061224489795915,0.02286766845438315,5
+sgd,sgd,none,race,African-American,npv,0.6517268176226263,0.0050032003905259035,5
+sgd,sgd,none,race,African-American,positive_rate,0.5377358490566038,0.0,5
+sgd,sgd,none,race,African-American,ppv,0.7092581054248257,0.011055054443934488,5
+sgd,sgd,none,race,African-American,selection_rate,0.5251572327044025,0.01764932729610349,5
+sgd,sgd,none,race,African-American,tpr,0.6923976608187135,0.014083736349464679,5
+sgd,sgd,none,race,Asian,accuracy,0.8,0.0,5
+sgd,sgd,none,race,Asian,balanced_accuracy,0.5,0.0,5
+sgd,sgd,none,race,Asian,fpr,0.0,0.0,5
+sgd,sgd,none,race,Asian,npv,0.8,0.0,5
+sgd,sgd,none,race,Asian,positive_rate,0.2,0.0,5
+sgd,sgd,none,race,Asian,ppv,,,0
+sgd,sgd,none,race,Asian,selection_rate,0.0,0.0,5
+sgd,sgd,none,race,Asian,tpr,0.0,0.0,5
+sgd,sgd,none,race,Caucasian,accuracy,0.6727272727272727,0.00992174227431948,5
+sgd,sgd,none,race,Caucasian,balanced_accuracy,0.6013157894736842,0.008572747557136428,5
+sgd,sgd,none,race,Caucasian,fpr,0.13684210526315788,0.0384856658408112,5
+sgd,sgd,none,race,Caucasian,npv,0.6959938706520378,0.007137200075953387,5
+sgd,sgd,none,race,Caucasian,positive_rate,0.36363636363636365,0.0,5
+sgd,sgd,none,race,Caucasian,ppv,0.5920981158420815,0.040056858324754155,5
+sgd,sgd,none,race,Caucasian,selection_rate,0.21052631578947373,0.04129826914266046,5
+sgd,sgd,none,race,Caucasian,tpr,0.3394736842105263,0.047805005591013035,5
+sgd,sgd,none,race,Hispanic,accuracy,0.7074074074074075,0.02414519409334307,5
+sgd,sgd,none,race,Hispanic,balanced_accuracy,0.6419548872180452,0.018626292586293308,5
+sgd,sgd,none,race,Hispanic,fpr,0.13714285714285715,0.03725258517258656,5
+sgd,sgd,none,race,Hispanic,npv,0.7327977203360073,0.008374895994047657,5
+sgd,sgd,none,race,Hispanic,positive_rate,0.35185185185185186,0.0,5
+sgd,sgd,none,race,Hispanic,ppv,0.6304362304362304,0.06685863891039606,5
+sgd,sgd,none,race,Hispanic,selection_rate,0.23703703703703702,0.02414519409334314,5
+sgd,sgd,none,race,Hispanic,tpr,0.42105263157894735,0.0,5
+sgd,sgd,none,race,Native American,accuracy,0.39999999999999997,0.14907119849998596,5
+sgd,sgd,none,race,Native American,balanced_accuracy,0.35,0.22360679774997896,5
+sgd,sgd,none,race,Native American,fpr,0.5,0.0,5
+sgd,sgd,none,race,Native American,npv,0.6,0.22360679774997896,5
+sgd,sgd,none,race,Native American,positive_rate,0.3333333333333333,0.0,5
+sgd,sgd,none,race,Native American,ppv,0.1,0.22360679774997896,5
+sgd,sgd,none,race,Native American,selection_rate,0.39999999999999997,0.14907119849998596,5
+sgd,sgd,none,race,Native American,tpr,0.2,0.4472135954999579,5
+sgd,sgd,none,race,Other,accuracy,0.6928571428571428,0.019561519910898797,5
+sgd,sgd,none,race,Other,balanced_accuracy,0.6743589743589744,0.02106625221173719,5
+sgd,sgd,none,race,Other,fpr,0.06666666666666667,0.0,5
+sgd,sgd,none,race,Other,npv,0.6484848484848484,0.0165976532577323,5
+sgd,sgd,none,race,Other,positive_rate,0.4642857142857143,0.0,5
+sgd,sgd,none,race,Other,ppv,0.8428571428571429,0.01304101327393248,5
+sgd,sgd,none,race,Other,selection_rate,0.22857142857142856,0.019561519910898793,5
+sgd,sgd,none,race,Other,tpr,0.4153846153846154,0.04213250442347432,5
+sgd,sgd,none,race_sex,African-American | Female,accuracy,0.7213114754098361,0.011591914445681119,5
+sgd,sgd,none,race_sex,African-American | Female,balanced_accuracy,0.6853603603603604,0.005937579426335156,5
+sgd,sgd,none,race_sex,African-American | Female,fpr,0.14594594594594595,0.04098851591379217,5
+sgd,sgd,none,race_sex,African-American | Female,npv,0.7317482517482518,0.007120821066712396,5
+sgd,sgd,none,race_sex,African-American | Female,positive_rate,0.39344262295081966,0.0,5
+sgd,sgd,none,race_sex,African-American | Female,ppv,0.7008021390374332,0.04077430523643642,5
+sgd,sgd,none,race_sex,African-American | Female,selection_rate,0.2918032786885246,0.03913880782397811,5
+sgd,sgd,none,race_sex,African-American | Female,tpr,0.5166666666666667,0.03726779962499654,5
+sgd,sgd,none,race_sex,African-American | Male,accuracy,0.6723735408560312,0.005073309264749195,5
+sgd,sgd,none,race_sex,African-American | Male,balanced_accuracy,0.6641805813234385,0.0063529340683509015,5
+sgd,sgd,none,race_sex,African-American | Male,fpr,0.39272727272727276,0.021704247975115123,5
+sgd,sgd,none,race_sex,African-American | Male,npv,0.6197525945023894,0.006458823046939626,5
+sgd,sgd,none,race_sex,African-American | Male,positive_rate,0.5719844357976653,0.0,5
+sgd,sgd,none,race_sex,African-American | Male,ppv,0.7106266109973886,0.008670077656526538,5
+sgd,sgd,none,race_sex,African-American | Male,selection_rate,0.5805447470817121,0.016370182076235515,5
+sgd,sgd,none,race_sex,African-American | Male,tpr,0.7210884353741497,0.013605442176870776,5
+sgd,sgd,none,race_sex,Asian | Female,accuracy,,,0
+sgd,sgd,none,race_sex,Asian | Female,balanced_accuracy,,,0
+sgd,sgd,none,race_sex,Asian | Female,fpr,,,0
+sgd,sgd,none,race_sex,Asian | Female,npv,,,0
+sgd,sgd,none,race_sex,Asian | Female,positive_rate,,,0
+sgd,sgd,none,race_sex,Asian | Female,ppv,,,0
+sgd,sgd,none,race_sex,Asian | Female,selection_rate,,,0
+sgd,sgd,none,race_sex,Asian | Female,tpr,,,0
+sgd,sgd,none,race_sex,Asian | Male,accuracy,0.8,0.0,5
+sgd,sgd,none,race_sex,Asian | Male,balanced_accuracy,0.5,0.0,5
+sgd,sgd,none,race_sex,Asian | Male,fpr,0.0,0.0,5
+sgd,sgd,none,race_sex,Asian | Male,npv,0.8,0.0,5
+sgd,sgd,none,race_sex,Asian | Male,positive_rate,0.2,0.0,5
+sgd,sgd,none,race_sex,Asian | Male,ppv,,,0
+sgd,sgd,none,race_sex,Asian | Male,selection_rate,0.0,0.0,5
+sgd,sgd,none,race_sex,Asian | Male,tpr,0.0,0.0,5
+sgd,sgd,none,race_sex,Caucasian | Female,accuracy,0.6936170212765957,0.011653671436280136,5
+sgd,sgd,none,race_sex,Caucasian | Female,balanced_accuracy,0.6042145593869732,0.009443492370778756,5
+sgd,sgd,none,race_sex,Caucasian | Female,fpr,0.013793103448275862,0.018886984741557453,5
+sgd,sgd,none,race_sex,Caucasian | Female,npv,0.6713178294573643,0.004245911298489663,5
+sgd,sgd,none,race_sex,Caucasian | Female,positive_rate,0.3829787234042553,0.0,5
+sgd,sgd,none,race_sex,Caucasian | Female,ppv,0.9199999999999999,0.10954451150103316,5
+sgd,sgd,none,race_sex,Caucasian | Female,selection_rate,0.09361702127659574,0.011653671436280134,5
+sgd,sgd,none,race_sex,Caucasian | Female,tpr,0.22222222222222224,0.0,5
+sgd,sgd,none,race_sex,Caucasian | Male,accuracy,0.6666666666666667,0.009760116235087563,5
+sgd,sgd,none,race_sex,Caucasian | Male,balanced_accuracy,0.6023541114058355,0.011819838366161128,5
+sgd,sgd,none,race_sex,Caucasian | Male,fpr,0.17115384615384616,0.04479159499558507,5
+sgd,sgd,none,race_sex,Caucasian | Male,npv,0.7047534186727227,0.010649740899721932,5
+sgd,sgd,none,race_sex,Caucasian | Male,positive_rate,0.35802469135802467,0.0,5
+sgd,sgd,none,race_sex,Caucasian | Male,ppv,0.5547958105017906,0.03052535723405693,5
+sgd,sgd,none,race_sex,Caucasian | Male,selection_rate,0.24444444444444446,0.050639862474058495,5
+sgd,sgd,none,race_sex,Caucasian | Male,tpr,0.37586206896551727,0.06264104180891361,5
+sgd,sgd,none,race_sex,Hispanic | Female,accuracy,0.6666666666666666,0.0,5
+sgd,sgd,none,race_sex,Hispanic | Female,balanced_accuracy,0.5833333333333333,0.0,5
+sgd,sgd,none,race_sex,Hispanic | Female,fpr,0.16666666666666666,0.0,5
+sgd,sgd,none,race_sex,Hispanic | Female,npv,0.7142857142857143,0.0,5
+sgd,sgd,none,race_sex,Hispanic | Female,positive_rate,0.3333333333333333,0.0,5
+sgd,sgd,none,race_sex,Hispanic | Female,ppv,0.5,0.0,5
+sgd,sgd,none,race_sex,Hispanic | Female,selection_rate,0.22222222222222224,0.0,5
+sgd,sgd,none,race_sex,Hispanic | Female,tpr,0.3333333333333333,0.0,5
+sgd,sgd,none,race_sex,Hispanic | Male,accuracy,0.7155555555555555,0.0289742329120118,5
+sgd,sgd,none,race_sex,Hispanic | Male,balanced_accuracy,0.6532327586206896,0.022480008293802263,5
+sgd,sgd,none,race_sex,Hispanic | Male,fpr,0.13103448275862067,0.04496001658760448,5
+sgd,sgd,none,race_sex,Hispanic | Male,npv,0.7365393430099313,0.009929687836987208,5
+sgd,sgd,none,race_sex,Hispanic | Male,positive_rate,0.35555555555555557,0.0,5
+sgd,sgd,none,race_sex,Hispanic | Male,ppv,0.6561616161616162,0.08323486683374307,5
+sgd,sgd,none,race_sex,Hispanic | Male,selection_rate,0.24,0.02897423291201177,5
+sgd,sgd,none,race_sex,Hispanic | Male,tpr,0.4375,0.0,5
+sgd,sgd,none,race_sex,Native American | Female,accuracy,,,0
+sgd,sgd,none,race_sex,Native American | Female,balanced_accuracy,,,0
+sgd,sgd,none,race_sex,Native American | Female,fpr,,,0
+sgd,sgd,none,race_sex,Native American | Female,npv,,,0
+sgd,sgd,none,race_sex,Native American | Female,positive_rate,,,0
+sgd,sgd,none,race_sex,Native American | Female,ppv,,,0
+sgd,sgd,none,race_sex,Native American | Female,selection_rate,,,0
+sgd,sgd,none,race_sex,Native American | Female,tpr,,,0
+sgd,sgd,none,race_sex,Native American | Male,accuracy,0.39999999999999997,0.14907119849998596,5
+sgd,sgd,none,race_sex,Native American | Male,balanced_accuracy,0.35,0.22360679774997896,5
+sgd,sgd,none,race_sex,Native American | Male,fpr,0.5,0.0,5
+sgd,sgd,none,race_sex,Native American | Male,npv,0.6,0.22360679774997896,5
+sgd,sgd,none,race_sex,Native American | Male,positive_rate,0.3333333333333333,0.0,5
+sgd,sgd,none,race_sex,Native American | Male,ppv,0.1,0.22360679774997896,5
+sgd,sgd,none,race_sex,Native American | Male,selection_rate,0.39999999999999997,0.14907119849998596,5
+sgd,sgd,none,race_sex,Native American | Male,tpr,0.2,0.4472135954999579,5
+sgd,sgd,none,race_sex,Other | Female,accuracy,0.8800000000000001,0.10954451150103317,5
+sgd,sgd,none,race_sex,Other | Female,balanced_accuracy,0.7,0.2738612787525831,5
+sgd,sgd,none,race_sex,Other | Female,fpr,0.0,0.0,5
+sgd,sgd,none,race_sex,Other | Female,npv,0.8800000000000001,0.10954451150103317,5
+sgd,sgd,none,race_sex,Other | Female,positive_rate,0.2,0.0,5
+sgd,sgd,none,race_sex,Other | Female,ppv,1.0,0.0,2
+sgd,sgd,none,race_sex,Other | Female,selection_rate,0.08,0.10954451150103323,5
+sgd,sgd,none,race_sex,Other | Female,tpr,0.4,0.5477225575051662,5
+sgd,sgd,none,race_sex,Other | Male,accuracy,0.6521739130434783,0.0,5
+sgd,sgd,none,race_sex,Other | Male,balanced_accuracy,0.662878787878788,0.0,5
+sgd,sgd,none,race_sex,Other | Male,fpr,0.09090909090909091,0.0,5
+sgd,sgd,none,race_sex,Other | Male,npv,0.5882352941176471,0.0,5
+sgd,sgd,none,race_sex,Other | Male,positive_rate,0.5217391304347826,0.0,5
+sgd,sgd,none,race_sex,Other | Male,ppv,0.8333333333333334,0.0,5
+sgd,sgd,none,race_sex,Other | Male,selection_rate,0.2608695652173913,0.0,5
+sgd,sgd,none,race_sex,Other | Male,tpr,0.4166666666666667,0.0,5
+sgd,sgd,none,sex,Female,accuracy,0.7131147540983607,0.008196721311475419,5
+sgd,sgd,none,sex,Female,balanced_accuracy,0.648741418764302,0.006485002316221177,5
+sgd,sgd,none,sex,Female,fpr,0.0894736842105263,0.019516311808146482,5
+sgd,sgd,none,sex,Female,npv,0.7104947021142303,0.0039248388916092855,5
+sgd,sgd,none,sex,Female,positive_rate,0.3770491803278688,0.0,5
+sgd,sgd,none,sex,Female,ppv,0.7259264069264069,0.03659573552920041,5
+sgd,sgd,none,sex,Female,selection_rate,0.20163934426229507,0.017958116639513643,5
+sgd,sgd,none,sex,Female,tpr,0.3869565217391304,0.018188261446392948,5
+sgd,sgd,none,sex,Male,accuracy,0.6731313131313131,0.006608253427796418,5
+sgd,sgd,none,sex,Male,balanced_accuracy,0.6694108019639935,0.00572009581130386,5
+sgd,sgd,none,sex,Male,fpr,0.2569230769230769,0.029841791909647405,5
+sgd,sgd,none,sex,Male,npv,0.6704943984939435,0.005332750417653765,5
+sgd,sgd,none,sex,Male,positive_rate,0.47474747474747475,0.0,5
+sgd,sgd,none,sex,Male,ppv,0.6778673175243044,0.0186181508262501,5
+sgd,sgd,none,sex,Male,selection_rate,0.4177777777777778,0.026161421160694448,5
+sgd,sgd,none,sex,Male,tpr,0.5957446808510638,0.022915594923976563,5

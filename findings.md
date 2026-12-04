@@ -1422,3 +1422,94 @@ All 91 tests passed before fitting. Independent verification reconstructs **20 c
 Each private model achieves epsilon **0.9999148774** at delta **1/30,860≈3.24044e-5**, sigma **3.5302734375**, q **0.04**, **500 steps**, expected-batch normalizer **123**, C **1**. Clipped/no-noise controls are non-private. The five COMPAS releases have conservative basic composition epsilon **4.9995743868**, delta **1.6202203500e-4**. The cumulative ledger retains 103 prior private models, giving 108 total attempts/models and summed bounds epsilon 217.9513323040/delta 2.4275126166e-4. This joint-release sum is conservative across different populations, not a statement that every prior person incurs every dataset's cost. Fixed public auxiliary assumptions and nonprivate descriptive/control releases prevent an end-to-end repository privacy claim. No private RNG state is exported.
 
 Records: [frozen protocol](results/compas_baselines/protocol.json), [compact method/fairness table](results/compas_baselines/report_assets/report_summary.csv), [all seed/paired/group tables](results/compas_baselines/aggregate/), [core audit](results/compas_baselines/validation.json), [report audit](results/compas_baselines/delivery_validation.json), [resume audit](results/compas_baselines/resume_validation.json) and [privacy composition](results/compas_baselines/aggregate/privacy_composition.json). COMPAS calibration/test performance, interventions and clipping sweeps remain unrun. Diabetes130 is prepared but untrained. Review the next setting before starting another stage.
+
+## 19. COMPAS Phase 2 clipping sensitivity completed December 3
+
+**The clipping norm changes utility substantially even when privacy stays fixed.** C=2 has the highest mean DP accuracy in the approved grid; C=0.5 predicts very few positives and has poor accuracy/recall despite smaller independence/separation gaps. Increasing C further to 5 does not improve accuracy further. No norm improves every fairness criterion.
+
+### Approved setup and utility results
+
+Protocol checkpoint `c8e45f6` was committed/pushed before fitting. The full grid is C={0.5,1,2,5} at epsilon≈1, with clipping-only/no-noise and DP-SGD, seeds 42/123/285/2026/2027. Reuse 20 original Phase 1 checkpoints, including C=1 and SGD/unclipped references; train 30 new models/15 private releases at C=0.5/2/5. Data, 15→64→32→1 MLP, 20 epochs, lr 0.05, batch 128, momentum 0, unweighted BCE, threshold 0.5 and fixed final epoch remain unchanged. Evaluate the same 617 development people only. No EO/LFR/calibration/test performance evaluation or Diabetes130 training is included.
+
+| C | Clipping-only accuracy (%) | DP accuracy (%) | DP minus clipping accuracy (pp) |
+| --- | ---: | ---: | ---: |
+| 0.5 | 59.00 ± 2.34 | 59.06 ± 2.42 | +0.06 ± 0.34 |
+| 1 | 67.33 ± 0.39 | 67.13 ± 0.50 | -0.19 ± 0.80 |
+| 2 | 68.69 ± 0.76 | 68.36 ± 0.40 | -0.32 ± 0.55 |
+| 5 | 68.33 ± 0.48 | 67.81 ± 0.34 | -0.52 ± 0.53 |
+
+Values are mean ± sample SD over five matched initialization seeds on one split, not confidence intervals. SGD remains 68.10 ± 0.59% and Poisson-unclipped 68.53 ± 0.27%. Paired DP accuracy changes relative to C=1 are **+1.23 ± 0.73 pp at C=2**, +0.68 ± 0.31 pp at C=5 and -8.07 ± 2.40 pp at C=0.5. C=2 is a development candidate, not a proven population optimum or a test-selected setting.
+
+Clipping-only tracks the large C=0.5→C=2 utility recovery. Both clipping-only and DP peak at C=2 in these means, so C=5's lower accuracy cannot be attributed solely to Gaussian noise. DP-versus-clipping differences also contain fresh private sampling/noise variation; these are controlled empirical comparisons, not exact causal decompositions.
+
+![COMPAS clipping sensitivity](results/compas_clipping/report_assets/clipping_comparison.png)
+
+The dashed lines are unchanged SGD/unclipped means. C=0.5's low error rates partly reflect very infrequent positive decisions; read the accuracy and recall alongside the fairness gaps.
+
+### All four fairness criteria at fixed epsilon
+
+All gaps below are in pp, smaller meaning closer parity. Accuracy parity compares accuracy; independence compares positive-prediction rates; separation is the larger TPR/FPR gap; binary sufficiency is the larger PPV/NPV gap. Gaps are calculated within each seed before averaging. Sex uses both original groups; race headlines are the prespecified African-American/Caucasian comparison.
+
+**Sex-target audit, DP models:**
+
+| C | Accuracy parity gap | Independence | Separation | Binary sufficiency |
+| --- | ---: | ---: | ---: | ---: |
+| 0.5 | 4.65 ± 1.69 | 5.49 ± 3.02 | 10.20 ± 4.21 | 38.21 ± 35.86 |
+| 1 | 2.55 ± 2.56 | 15.81 ± 2.11 | 18.09 ± 4.88 | 6.21 ± 1.69 |
+| 2 | 2.86 ± 1.08 | 18.21 ± 1.45 | 18.40 ± 3.14 | 4.14 ± 1.05 |
+| 5 | 2.03 ± 2.26 | 18.72 ± 11.02 | 20.26 ± 13.95 | 7.62 ± 3.04 |
+
+**Black–White audit, DP models:**
+
+| C | Accuracy parity gap | Independence | Separation | Binary sufficiency |
+| --- | ---: | ---: | ---: | ---: |
+| 0.5 | 10.13 ± 2.86 | 11.68 ± 5.40 | 16.78 ± 7.20 | 17.70 ± 5.26 † (3/5) |
+| 1 | 1.52 ± 0.73 | 27.25 ± 3.84 | 32.49 ± 5.10 | 11.67 ± 2.56 |
+| 2 | 1.43 ± 0.88 | 29.59 ± 6.69 | 32.66 ± 8.59 | 11.21 ± 1.73 |
+| 5 | 2.01 ± 1.76 | 28.56 ± 7.46 | 29.04 ± 9.82 | 9.27 ± 2.16 |
+
+† At C=0.5, only three race-sufficiency values are defined. Caucasian predicted-positive counts are zero for seeds 123/2027, making PPV and hence the strict two-group sufficiency gap undefined. The reported mean/SD uses the three valid seeds; two missing values are not replaced by zero. Sex sufficiency at C=0.5 also varies greatly because positive predictions are scarce. Every compact table exports valid-seed counts and class/prediction support flags.
+
+C=1→C=2 improves accuracy but raises mean sex independence 15.81→18.21 pp and race independence 27.25→29.59 pp. Mean separation changes little (sex 18.09→18.40; race 32.49→32.66), while sex sufficiency falls 6.21→4.14 pp. At C=5, race separation is lower in the mean 29.03 pp but seed SD is 9.82 pp, and sex separation has SD 13.95 pp. These mixed and variable effects do not establish a universally best or uniformly fairer norm.
+
+![All fairness criteria versus clipping norm](results/compas_clipping/report_assets/fairness_by_norm.png)
+
+The C=0.5 race-sufficiency point uses 3/5 valid seeds. Other headline gaps use 5/5. Error bars are sample SD, not population confidence intervals. Full-six-race/intersection gaps remain undefined when a necessary rate is undefined; no group is silently removed to create a complete gap.
+
+### Named groups and the recovered accuracy
+
+| Group | n | Accuracy C=1→C=2 (%) | TPR C=1→C=2 (%) | FPR C=1→C=2 (%) |
+| --- | ---: | ---: | ---: | ---: |
+| Female | 122 | 69.18→70.66 | 30.87→39.13 | 7.63→10.26 |
+| Male | 495 | 66.63→67.80 | 48.77→57.53 | 17.23→22.92 |
+| African-American | 318 | 65.97→67.61 | 56.96→66.08 | 23.54→30.61 |
+| Caucasian | 209 | 67.18→67.85 | 24.47→33.42 | 8.42→12.48 |
+
+All four displayed groups improve mean accuracy from C=1 to C=2, alongside increased TPR and FPR. African-American accuracy increases 1.64 pp and Caucasian 0.67 pp; their FPR increases are 7.07 and 4.06 pp. This illustrates the different error burdens hidden by the overall accuracy gain. Against ordinary SGD rather than C=1, C=2 DP still has a 0.57 pp mean accuracy loss for African-American people and a 0.57 pp mean gain for Caucasian people; a slightly higher overall mean does not eliminate unequal group effects.
+
+The [200-row absolute group table](results/compas_clipping/report_assets/absolute_group_rates.csv) gives every condition, all six races, both sexes and all 12 intersections, including PPV/NPV, class counts, minimum prediction counts, valid-seed counts and support warnings. [Group-paired changes](results/compas_clipping/aggregate/group_paired_mean_std.csv) give source-paired mean/SD versus SGD, versus C=1 and DP versus clipping. Smaller groups are retained, not merged or reweighted.
+
+### Score and threshold diagnosis
+
+| C | Selection (%) | TPR (%) | FPR (%) | ROC-AUC (%) |
+| --- | ---: | ---: | ---: | ---: |
+| 0.5 | 7.52 | 13.31 | 2.68 | 72.81 |
+| 1 | 29.08 | 45.84 | 15.06 | 73.54 |
+| 2 | 35.75 | 54.52 | 20.06 | 73.45 |
+| 5 | 36.82 | 55.09 | 21.55 | 73.14 |
+
+ROC-AUC remains around 73%, while decisions at threshold 0.5 change much more. At C=0.5,92.48% of predictions are negative, overall TPR is 13.31% and balanced accuracy is 55.32%. Smaller independence/separation gaps therefore coexist with a largely negative decision rule and weak utility. C=2 raises recall but also false positives. This is an operating-point/optimization observation, not proof of score miscalibration or a justification for choosing a threshold from test data. No threshold search was performed.
+
+![ROC and fixed-threshold diagnostics](results/compas_clipping/report_assets/score_diagnostics.png)
+
+The [label/group score quantiles](results/compas_clipping/aggregate/score_quantiles_by_label.csv) retain mean/quantiles and threshold-crossing rates for both true labels, with low-support flags. [ROC curves](results/compas_clipping/aggregate/roc_curve_seed.csv) retain each seed. Fixed 20-epoch training may interact with clipping-limited update sizes; the sweep does not establish converged optima or separate every optimization effect.
+
+### Research questions, auditing and accounting
+
+For **RQ1**, the accuracy/group costs depend on clipping choice; C=1's disparity pattern is not a universal DP penalty. For **RQ3**, substantial changes occur at the same epsilon/delta, reinforcing that privacy budget alone does not specify the utility/fairness trade-off. Increasing C changes retained gradients and absolute noise together; absolute noise size alone cannot explain performance. This sweep establishes no COMPAS epsilon trend. For **RQ2**, COMPAS EO/LFR remains unrun; C=2 and the original C=1 reference can be reviewed before choosing intervention settings. Across tasks, the clipping-only controls again help explain DP losses, but the best observed norm and fairness responses differ.
+
+All 96 tests passed before fitting. Core/delivery audits reconstruct 50 unique checkpoints, 30,850 probabilities, 1,000 group confusion matrices and 20 RDP accountants (15 new/5 reused), verify 18,905 paired values, 16,713 aggregate statistics, 8,100 score diagnostics, 10,100 ROC values and 5,340 compact-report values. All 3,440 earlier result/cache/model files remain unchanged. Three figures were inspected. Resume skips 30 models and preserves 165 completed run files, retaining exactly 15 new private attempts with no retry or extra training step.
+
+Every private model achieves epsilon 0.9999148774 at delta 1/30,860≈3.24044e-5, sigma 3.5302734375, q 0.04,500 steps, expected normalizer 123. Gaussian sum SD is sigma×C:1.76514/3.53027/7.06055/17.65137 for C=0.5/1/2/5; per-model privacy does not change. The 15 new releases add conservative basic composition epsilon 14.9987231603/delta 4.8606610499e-4. The ledger retains 108 prior models/attempts, giving 123 total and joint sums epsilon 232.9500554643/delta 7.2881736665e-4. Reused models are not charged again. The cross-population sum is conservative, not every person's actual cost; public-auxiliary assumptions and nonprivate audits/controls prevent an end-to-end repository privacy claim. Private RNG state is not exported.
+
+Records: [frozen protocol](results/compas_clipping/protocol.json), [compact summary](results/compas_clipping/report_assets/report_summary.csv), [all group/paired/score tables](results/compas_clipping/aggregate/), [core audit](results/compas_clipping/validation.json), [report audit](results/compas_clipping/delivery_validation.json), [resume audit](results/compas_clipping/resume_validation.json) and [privacy ledger](results/compas_clipping/aggregate/privacy_composition.json). COMPAS test performance, interventions and Diabetes130 training remain deferred. Review the next settings before another fitting stage.

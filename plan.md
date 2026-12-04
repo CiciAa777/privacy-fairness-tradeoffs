@@ -4,17 +4,15 @@ Updated December 3, 2026. Progress report: November 18. **Final deadline: Decemb
 
 Use the same phases below for every dataset. Tick only completed work; postponement does not cancel a task. Exact settings/history belong in [project_log.md](project_log.md), numerical conclusions in [findings.md](findings.md), and commands in [README.md](README.md).
 
-**Latest completed work: COMPAS Phase 1.** All 20 models, five private attempts, independent results audits, compact tables and two inspected plots are complete. All 3,312 earlier artifacts remain unchanged. Diabetes130 training stays deferred; COMPAS clipping/EO/LFR/test stages need review. Existing Employment/Income test studies remain frozen.
+**Latest completed work: COMPAS Phase 2.** All 30 new clipping/DP models and 15 private attempts finished; 50 unique checkpoints including 20 reused models are audited. All 3,440 prior artifacts remain unchanged, 96 tests pass, three figures are inspected and resume adds no attempt. C=2 has the highest mean DP accuracy in this grid; C=0.5 has weak utility despite smaller selection/error-rate gaps. See [findings Section 19](findings.md#19-compas-phase-2-clipping-sensitivity-completed-december-3). Review COMPAS EO/LFR settings next; test and Diabetes130 training remain deferred.
 
-**Active approved stage:** COMPAS Phase 2 full C={0.5,1,2,5} sweep at epsilon≈1. Prepare/freeze a separate protocol, train 30 new models including15 private releases, then audit and report development results. Reuse all20 Phase 1 models. EO/LFR/test and Diabetes130 remain deferred.
-
-**Timing:** Dec 3 COMPAS baselines/audits complete; Dec 4 review the next COMPAS stage against the reporting deadline. Dec 4-6 prioritize the report alongside any separately approved extension; Dec 7 submit. Diabetes130 remains a later task rather than a canceled task.
+**Timing:** Dec 3 COMPAS baselines/clipping/audits complete; Dec 4 review intervention settings against the reporting deadline. Dec 4-6 prioritize the report alongside separately approved extensions; Dec 7 submit. Diabetes130 remains a later task rather than a canceled task.
 
 | Dataset | Phase 0: data | Phase 1: baselines | Phase 2: clipping | Phase 3: EO / LFR | Phase 4: test |
 | --- | --- | --- | --- | --- | --- |
 | ACS Employment | Complete | Complete | C=0.5/1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
 | ACS Income | Complete | Complete | C=1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
-| COMPAS | Complete | Complete: 20 models, audited | Full sweep approved; preparing | Pending review | Reserved |
+| COMPAS | Complete | Complete: 20 models, audited | C=0.5/1/2/5 complete, audited | Pending review | Reserved |
 | Diabetes130 | Complete | Deferred | Deferred | Deferred | Reserved |
 
 ## Phase 0. Prepare and audit data
@@ -46,9 +44,9 @@ At fixed target epsilon, vary C with matched clipping-only controls and scale ab
 
 - [x] Employment: C={0.5,1,2,5} at epsilon 1,30 new models/15 private releases; public-reference gradient audit complete. Development only.
 - [x] Income: C={1,2,5} at epsilon 1,20 new models/10 private releases. Development only.
-- [ ] COMPAS Phase 2 approved: C={0.5,1,2,5} at fixed epsilon≈1, matched five seeds and unchanged Phase 1 settings. Reuse C1/SGD/Poisson; train clipping-only and DP at C=0.5/2/5 (30 new models/15 private releases). Freeze code/protocol before training; independently audit checkpoints/accountants, all four fairness criteria, group rates, paired changes, score/ROC diagnostics and resume behavior. Development only. `configs/compas_clipping.json` records approval; the earlier preflight remains a historical preapproval check.
+- [x] COMPAS: C={0.5,1,2,5} at epsilon≈1, five seeds; 30 new models/15 private releases and 20 reused models, frozen protocol `c8e45f6`. All 50 checkpoints, 1,000 group confusions, 20 accountants, paired/score/ROC/report statistics pass; 3,440 prior artifacts unchanged. Three inspected figures; resume skips 30 and preserves 165 files without an attempt. All four fairness criteria and native group rates/support remain visible, including undefined C=0.5 sufficiency. Development only; no test/EO/LFR/Diabetes130 fitting.
 - [ ] Diabetes130: run the same phase after baselines are reviewed and scope is approved.
-- [ ] Retained robustness work: selected **ten-seed** expansions, development score/ROC/threshold diagnosis, Income epsilon 4/8 and useful broader C/epsilon coverage. Prespecify new seeds/settings; five-seed results do not complete a ten-seed study.
+- [ ] Retained robustness work: selected **ten-seed** expansions, dedicated Employment/Income score/ROC diagnosis, Income epsilon 4/8 and useful broader C/epsilon coverage. COMPAS development score/ROC diagnostics are complete above. Prespecify new seeds/settings; five-seed results do not complete a ten-seed study.
 
 ## Phase 3. Fairness interventions with matched controls
 
@@ -57,7 +55,7 @@ Fit separate sex/race EO on calibration only, with group-blind threshold control
 - [x] Employment: 60 EO fits/30 global controls; sex-LFR pilot/stability/warm starts and 30 downstream MLPs; C=5 EO follow-up complete.
 - [x] Income: 40 EO fits/20 global controls, both sex-LFR transforms and 30 downstream MLPs complete.
 - [x] Employment + Income: six-fit race-LFR pilot, 18-fit public stability study, four gated full-reference transforms and 60 downstream MLPs complete. Retain the historical 17/18 stability flag; all four selected full-reference fits passed. Development comparison uses Employment weights 0/1 and Income 0/10.
-- [ ] COMPAS: choose EO targets/support rules and public LFR setup after Phase 1 review.
+- [ ] COMPAS: review C=2 as a candidate alongside original C=1, then choose EO targets/support rules and public LFR setup. No intervention fitting is included in the completed clipping approval.
 - [ ] Diabetes130: repeat the same phase later, with its own rare-group support and imbalance considerations.
 - [ ] Retained extensions: selected LFR epsilon 4/8/C coverage and combined LFR+EO, each with its own scope review and controls.
 

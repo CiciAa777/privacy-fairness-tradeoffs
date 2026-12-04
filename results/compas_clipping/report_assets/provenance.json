@@ -1,0 +1,26 @@
+{
+  "evaluation": "development_only",
+  "source_tables": {
+    "group_metrics_mean_std.csv": "1e148d082211a73c7f53068f1fd8802976ec9fdf49c665224e224eb921aadde4",
+    "group_paired_mean_std.csv": "80971e7f8e5764029f12ba7f7e34744aa939473c8e7610cd62c5bd689c970114",
+    "group_paired_seed.csv": "998193767883565e44964f388bf4a46370ea55c81942b763b5ea67973db6186b",
+    "group_seed_metrics.csv": "a9d651348dae0f4ea681ad88a4b3410c5038ab2464e035abda0580d7e1ddade0",
+    "metrics_mean_std.csv": "25128da550224e2e7977f152871263c45d217106904c152c4a7554ab646acacb",
+    "overall_paired_mean_std.csv": "8267ec561eab9e9102eb332e1e0044da966f228afbbbefefa3aeb2dbb2f46a12",
+    "overall_paired_seed.csv": "84b76e6f25eb98d3eb81dd19a3778f1dbcb50a65e8cf16cefb051b1c8d84d7b4",
+    "roc_curve_seed.csv": "27f60557e7faa6f11d1f4f077e546ecd47f41dc73cbaec841537d708390acf65",
+    "score_quantiles_by_label.csv": "ec334620a3981fee1410f54a15d6651d5b044dd4668490c05c93d66b24312a82",
+    "seed_metrics.csv": "c08781c1b51ae7afa1a185957dbffc124f3de0ff16332ac8eb43df7e906efcf2"
+  },
+  "report_tables": {
+    "absolute_group_rates.csv": "d4f50b3427f686e3d447629256f330a60ccc4d7bc760bb1383b8c7b55a232d2f",
+    "report_summary.csv": "22ad36953c00c0aa511d3b0724b9084fefe2c073de8e0fd972e492534014282a"
+  },
+  "figures": {
+    "clipping_comparison.png": "946b0663b6f8c22898708f104069a3574ef23ad5ea48476a54418bdcd88f6f3b",
+    "fairness_by_norm.png": "40090f08704330f7ccd531330c6b0e43a2a01bc59f5a49206dd2759f283b645d",
+    "score_diagnostics.png": "ad5acd108bffd6a65b95a705980378c234af5f1736fa3583c46bb45d7add930e"
+  },
+  "units": "Compact means/SD use percent/pp; valid-seed counts and support remain counts; raw rate CSVs use fractions",
+  "uncertainty": "Sample SD over five model seeds on one fixed split, not confidence intervals"
+}

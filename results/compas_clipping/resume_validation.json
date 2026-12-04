@@ -1,0 +1,12 @@
+{
+  "passed": true,
+  "skipped_completed_models": 30,
+  "run_files_unchanged": 165,
+  "private_attempts_before": 15,
+  "private_attempts_after": 15,
+  "new_private_attempts": 0,
+  "new_training_steps": 0,
+  "C1_SGD_and_unclipped_reused": true,
+  "test_evaluated": false,
+  "diabetes130_training": false
+}
