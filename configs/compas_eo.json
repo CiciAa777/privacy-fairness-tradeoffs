@@ -1,20 +1,29 @@
 {
-  "status": "proposed_COMPAS_phase3_awaiting_settings_confirmation",
+  "status": "approved_COMPAS_phase3_EO",
   "proposal_date": "2026-12-04",
   "dataset": "COMPAS_existing_6172_person_cohort",
   "output_dir": "results/compas_eo",
   "model_grid": "SGD_and_Poisson_unclipped_plus_clipping_only_and_DP_epsilon1_at_C1_and_C2",
-  "clipping_norms": [1.0, 2.0],
-  "model_seeds": [42, 123, 285, 2026, 2027],
+  "clipping_norms": [
+    1.0,
+    2.0
+  ],
+  "model_seeds": [
+    42,
+    123,
+    285,
+    2026,
+    2027
+  ],
   "expected_unique_checkpoints": 30,
   "expected_EO_fits": 60,
   "expected_group_blind_controls": 30,
-  "EO_fitting_authorized": false,
+  "EO_fitting_authorized": true,
   "model_training_authorized": false,
   "LFR_fitting_authorized": false,
   "test_evaluation_authorized": false,
   "diabetes130_training_authorized": false,
-  "sequence": "proposed_EO_first_review_before_LFR_pilot",
+  "sequence": "EO_first_review_before_LFR_pilot",
   "intervention": {
     "implementation": "fairlearn.postprocessing.ThresholdOptimizer",
     "fairlearn_version": "0.15.0",
@@ -26,15 +35,27 @@
     "fit_split": "calibration",
     "evaluation_split": "development",
     "target_label": "Original Y=two_year_recid,1=recorded recidivism,0=favorable label; do not invert the task",
-    "sex": {"column": "sex", "groups": ["Female", "Male"]},
+    "sex": {
+      "column": "sex",
+      "groups": [
+        "Female",
+        "Male"
+      ]
+    },
     "race": {
       "column": "race",
-      "groups": ["African-American", "Caucasian"],
+      "groups": [
+        "African-American",
+        "Caucasian"
+      ],
       "group_selection": "prespecified two-group headline comparison with adequate original class support",
       "other_groups": "retain original model threshold0.5 decisions; audit every group without an EO guarantee for fallback groups"
     },
     "minimum_actual_class_count_per_target_group": 30,
-    "comparison_controls": ["original_threshold0.5", "single_group_blind_calibration_accuracy_threshold"],
+    "comparison_controls": [
+      "original_threshold0.5",
+      "single_group_blind_calibration_accuracy_threshold"
+    ],
     "evaluation": "Expected confusion counts from randomized-rule decision probabilities; PPV/NPV are ratios of expected counts; never threshold EO probabilities at0.5",
     "uncertainty": "Pair before/after changes per model seed, then mean/sample SD and valid counts; fixed calibration split uncertainty not covered by seed SD",
     "audit": "All six races, both sexes and twelve intersections; accuracy,selection,TPR,FPR,PPV,NPV and four fairness criteria; preserve undefined rates/support warnings",
@@ -47,5 +68,6 @@
     "nonprivate_baselines_controls_and_descriptive_audits_remain_nonprivate": true,
     "prior_ledger": "results/compas_clipping/aggregate/privacy_composition.json"
   },
-  "execution_gate": "Await the user's C1/C2 versus C2-only model-grid and EO/LFR-sequencing answers; freeze a separate approved protocol before fitting"
+  "execution_gate": "User approved C1+C2 comparison and EO first; run60 EO fits/30 controls on30 existing checkpoints,development only; review before LFR",
+  "approved_date": "2026-12-04"
 }

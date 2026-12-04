@@ -1,5 +1,7 @@
 # Privacy-Fairness Tradeoffs
 
+**Active approved COMPAS EO stage (Dec4):** C1+C2 over30 saved checkpoints;60 separate sex/race EO fits and30 group-blind threshold controls. Fit calibration only and evaluate development; audit expected confusion counts, all groups, parity transfer and paired effects. All101 tests pass before fitting. No model/private training, LFR or test evaluation. See [commands](#compas-phase-3-equalized-odds), [plan](plan.md) and [protocol](results/compas_eo/protocol.json).
+
 **COMPAS Phase 2 complete:**30 new models/15 private attempts and 20 reused checkpoints are verified. Five-seed DP accuracy is 59.06±2.42%, 67.13±0.50%, 68.36±0.40%, 67.81±0.34% at C=0.5/1/2/5 respectively, all at epsilon≈1. C=2 has the highest grid mean; small C reduces recall/accuracy alongside some fairness gaps. All 96 tests pass, 3,440 older artifacts are unchanged, three plots inspected and resume adds no attempt. Read [findings Section 19](findings.md#19-compas-phase-2-clipping-sensitivity-completed-december-3), [commands](#compas-phase-2-clipping-sensitivity), [shared plan](plan.md) and [audit](results/compas_clipping/delivery_validation.json). COMPAS test/EO/LFR and Diabetes130 training remain deferred.
 
 **December 3 COMPAS Phase 1 complete:** all 20 baseline models/five private attempts and independent audits passed. Five-seed development accuracy is 68.10±0.59% (SGD),68.53±0.27% (Poisson),67.33±0.39% (clipping-only),67.13±0.50% (DP epsilon 1). Losses differ by group; sex/Black–White separation decrease while sufficiency changes are mixed. All 91 tests pass, 3,312 earlier artifacts are unchanged, and resume skips 20 models without a new attempt. See [findings Section 18](findings.md#18-compas-phase-1-baselines-completed-december-3), the [shared phase plan](plan.md), [audit](results/compas_baselines/delivery_validation.json) and [commands](#compas-phase-1-baselines). Diabetes130 training and COMPAS EO/LFR/test evaluation remain deferred.
@@ -52,6 +54,7 @@ Read only these four notes:
 | `results/compas/` | Pinned source receipt, raw/candidate audits, approved preparation manifest, split/group support and independent/resume checks; raw/processed individual records remain ignored in `data/compas/` |
 | `results/compas_baselines/` | Separate COMPAS Phase1 protocol, matched model records, native-group/paired summaries, accountant journals and audits; private checkpoints/person-level scores stay local |
 | `results/compas_clipping/` | Separate approved C sweep, reused baseline references, new attempt journals, paired/group/score tables, audits and figures; checkpoints/person-level scores remain ignored |
+| `results/compas_eo/` | Approved C1/C2 frozen-model EO, sex/race rules, global controls, expected-count/group/paired tables, audits and figures; individual probabilities remain ignored |
 | `results/diabetes130/` | Original UCI archive receipt, all-column missingness/candidate audits, approved 20-feature preparation, split/group support and independent/resume checks; individual records stay ignored in `data/diabetes130/` |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
@@ -309,6 +312,23 @@ The user approved the full grid in `configs/compas_clipping.json`. The new CLI r
 Aggregation requires 50 unique checkpoints (30 new/20 reused). Tables retain paired comparisons versus SGD, versus C=1 within method/seed, and DP versus its same-C clipping-only control; gaps are calculated before averaging. Mean/sample SD and valid-seed counts use one fixed development split. All groups/intersections, undefined rates and support flags remain visible. Score quantiles by true label/group and overall ROC curves supplement the fixed-threshold confusion metrics; no threshold search or test evaluation is performed. Compact report means/SD use percent/pp, counts remain counts, and raw rate CSVs use fractions. Fresh-clone tables are readable without ignored checkpoints; numerical verification/resume requires local original models/scores.
 
 Completed outputs: [compact comparison](results/compas_clipping/report_assets/report_summary.csv), [absolute group rates/support](results/compas_clipping/report_assets/absolute_group_rates.csv), [paired/score tables](results/compas_clipping/aggregate/), [core audit](results/compas_clipping/validation.json), [report audit](results/compas_clipping/delivery_validation.json) and [resume audit](results/compas_clipping/resume_validation.json). C=0.5 race sufficiency has only 3/5 valid seeds because Caucasian predicted-positive counts are zero in two runs; undefined values remain missing. Other headline gap counts are 5/5. Three PNGs cover the C comparison, all four fairness criteria and ROC/threshold diagnostics. Source protocol `c8e45f6` precedes every new fit; all prior artifacts and both Census test studies remain unchanged.
+
+## COMPAS Phase 3 equalized odds
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_compas_eo.py --stage prepare
+.\.venv\Scripts\python.exe scripts/run_compas_eo.py --stage run
+.\.venv\Scripts\python.exe scripts/run_compas_eo.py --stage summarize
+.\.venv\Scripts\python.exe scripts/verify_compas_eo.py
+.\.venv\Scripts\python.exe scripts/run_compas_eo.py --stage report
+.\.venv\Scripts\python.exe scripts/verify_compas_eo.py --reports
+```
+
+`configs/compas_eo.json` records approval for both C1/C2 and EO first. Reuse SGD/Poisson-unclipped plus clipping-only/DP epsilon≈1 at both norms, five seeds:30 unique checkpoints,60 EO fits and30 global controls. The new adapter reuses the existing frozen Fairlearn fitting/serialization helpers with native COMPAS labels; it loads only calibration/development matrices and never retrains an MLP. The CLI restores historical baseline JSON line endings before checking frozen hashes. Matching completed runs are hash-checked/skipped; changed protocol/data/model bytes stop reuse.
+
+Fit separate Female/Male and African-American/Caucasian rules on calibration only (Fairlearn0.15.0, grid1000, flipFalse, accuracy objective). Other races retain original threshold0.5 decisions in the race-targeted variant; everyone remains in overall/group/intersection audits. EO probabilities are randomized decision probabilities, not risk scores to threshold at0.5. Primary metrics use expected confusion counts, with PPV/NPV as ratios of expected counts; exact calibration parity need not transfer to development. Before/after changes are paired by seed before mean/sample SD and valid counts. Fixed calibration-sample uncertainty is not covered by seed SD.
+
+Tracked rules/tables are readable from a fresh clone. Numerical audit/resume needs ignored original checkpoints and per-person probability files. Compact rate/gap means/SD use percent/pp; support and valid-seed fields remain counts; raw rate files use fractions. Under the existing fixed-public-calibration assumption, postprocessing adds no private training release. Nonprivate controls and descriptive audits remain nonprivate. LFR and test evaluation are outside this stage.
 
 ## Diabetes130 download and preparation
 
