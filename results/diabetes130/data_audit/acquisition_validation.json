@@ -1,0 +1,21 @@
+{
+  "passed": true,
+  "archive_CRC_and_member_bytes_verified": true,
+  "source_checksums_verified": true,
+  "restore_recorded_source_checked": true,
+  "reuse_without_network_checked": true,
+  "original_encounters": 101766,
+  "unique_patients": 71518,
+  "proposed_unique_patients": 69970,
+  "proposed_early_readmissions": 6277,
+  "proposed_any_readmissions": 28499,
+  "every_column_missingness_verified": true,
+  "literal_None_preserved": true,
+  "all_candidate_group_counts_verified": true,
+  "candidate_filtering_in_memory_only": true,
+  "preprocessing_approval_pending": true,
+  "processed_dataset_created": false,
+  "splits_assigned": false,
+  "preprocessor_fitted": false,
+  "model_training_started": false
+}

@@ -1,5 +1,7 @@
 # Privacy-Fairness Tradeoffs
 
+**December 3: approved Diabetes130 preparation is complete.** The fourth benchmark has 69,970 unique patients, the approved recorded 30-day readmission target (8.97% positive), 20 clinical predictors and 88 reference-fitted float32 inputs. Unknown race and unmeasured lab results are preserved as distinct categories. All five matrices/patient roles and 100 group-support rows pass independent verification; all 3,295 previous result files are unchanged. See the [processing record](project_log.md#diabetes130-data-preparation-completed-december-3), [reproduction commands](#diabetes130-download-and-preparation) and [next-stage plan](plan.md#fourth-benchmark-diabetes130-december-3). Diabetes130 and COMPAS are prepared; their model settings need review before training.
+
 **December 3: approved COMPAS preparation is complete and verified.** The cohort retains 6,172 people/all six races and eight complete predictors including sex/race. Reference-only encoding produces 15 float32 inputs; fixed label-stratified roles are 617/3,086/617/617/1,235. All five matrices, original labels/roles and 100 group-support rows pass independent checks; all 3,279 earlier result files are unchanged. Start with the readable local `data/compas/processed/cohort.csv`. COMPAS model training still needs a separate settings/grid review. See the [plan](plan.md#third-benchmark-compas-december-3), [processing log](project_log.md#compas-data-preparation-completed-december-3) and [audit](results/compas/data_audit/preparation_validation.json).
 
 A Folktables study of DP-SGD, unequal group accuracy losses and fairness. **Both selected baseline/EO/LFR/test studies and clipping follow-ups are complete.** The latest development-only studies show different Employment EO costs at C=5, and Income accuracy improving 79.32 -> 81.59% with race separation 49.04 -> 39.75 pp when C changes from 1 to 5 at fixed target epsilon=1. Read the [Employment C5 EO findings](findings.md#13-employment-eo-at-c5-development-follow-up), [Income clipping findings](findings.md#14-income-clipping-sensitivity-development-follow-up) and [original Income held-out findings](findings.md#12-income-fairness-interventions-and-held-out-evaluation). Both frozen test studies are preserved. Unfinished extensions remain in [plan.md](plan.md).
@@ -44,6 +46,7 @@ Read only these four notes:
 | `results/race_lfr_reference_stability/` | Completed 12-new/6-reused public initialization check; all quality flags, source-paired means/SDs, group rates, audits and two figures |
 | `results/race_lfr_mlp/` | Completed four-reference/60-MLP development comparison; paired/group tables, seven-pipeline comparison, 20-attempt ledger, independent audits and four PNG/PDF figures; private caches/checkpoints ignored |
 | `results/compas/` | Pinned source receipt, raw/candidate audits, approved preparation manifest, split/group support and independent/resume checks; raw/processed individual records remain ignored in `data/compas/` |
+| `results/diabetes130/` | Original UCI archive receipt, all-column missingness/candidate audits, approved 20-feature preparation, split/group support and independent/resume checks; individual records stay ignored in `data/diabetes130/` |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
 
@@ -265,6 +268,31 @@ df.groupby("split")["Y"].agg(["size", "mean"])
 `Y` preserves recorded two-year recidivism (1=yes, 0=no); label 0 is favorable. `row_id`, `split`, `Y` and `two_year_recid` are bookkeeping/target fields, not model predictors. Eight approved inputs encode to 15 columns: five standardized numeric features, two sex indicators, six race indicators and two charge-degree indicators. Encoded training data lives in `X_<role>.npy`; original group labels remain in `metadata_<role>.csv`. Split support flags true-label denominators below 30; smaller races are retained separately rather than merged. Black/White headline groups and both sexes have at least 30 actual positives/negatives in development/calibration.
 
 Read [all-column missingness](results/compas/data_audit/column_missingness.csv), [filter counts](results/compas/data_audit/candidate_filter_flow.csv), [approved predictor rules](results/compas/data_audit/approved_predictors.csv), [split totals](results/compas/data_audit/split_counts.csv), [all group/intersection support](results/compas/data_audit/split_group_support.csv), [reference-only feature manifest](results/compas/data_audit/preparation.json), [independent audit](results/compas/data_audit/preparation_validation.json) and [resume check](results/compas/data_audit/preparation_resume_validation.json). The initial audit also verified all 3,279 earlier result files using a local pre-preparation checksum snapshot; generic verification on a fresh clone reconstructs COMPAS data without requiring earlier ignored Folktables caches/checkpoints. No MLP predictions or privacy release are added by these commands.
+
+## Diabetes130 download and preparation
+
+```powershell
+.\.venv\Scripts\python.exe scripts/acquire_diabetes130.py
+.\.venv\Scripts\python.exe scripts/inspect_diabetes130.py
+.\.venv\Scripts\python.exe scripts/prepare_diabetes130.py
+.\.venv\Scripts\python.exe scripts/verify_diabetes130_preparation.py
+```
+
+Acquisition preserves the original [UCI](https://archive.ics.uci.edu/dataset/296/diabetes-130-us-hospitals-for-years-1999-2008) ZIP, patient-level CSV and ID dictionary, verifies their checksums and restores matching originals on a fresh clone. Preparation follows `configs/diabetes130.json`: first available record per patient, then exclude death/hospice discharge codes 11/13/14/19/20/21 and Unknown/Invalid gender. It retains all age bands and races (missing race becomes Unknown). Primary diagnosis uses fixed clinical groups from [Strack et al., Table 2](https://onlinelibrary.wiley.com/doi/10.1155/2014/781670). Actual dates are unavailable, so this is not a verified first lifetime admission. A matching preparation is skipped with all 14 processed files unchanged; conflicting definitions or changed files stop regeneration. No extra dependency is required.
+
+For notebook inspection, load one DataFrame:
+
+```python
+import pandas as pd
+df = pd.read_csv("data/diabetes130/processed/cohort.csv", keep_default_na=False)
+df.groupby("split")["Y"].agg(["size", "sum", "mean"])
+```
+
+`Y=1` means original `readmitted='<30'`; both `'>30'` and `'NO'` map to 0. `row_id` is the original patient number; it, `encounter_id`, `split`, `readmitted`, `Y` and the traceability-only `diag_1` are excluded from model inputs. The 20 inputs are eight numeric z-scores plus twelve categorical features, totaling **88 columns**. Scaling and category vocabularies fit only the 6,997 reference patients. Lab `None` means **Not_measured**, whereas true question-mark/blank values become **Unknown**. No numeric imputation, oversampling, class rebalancing or patient overlap is introduced. Later splits retain a few reference-unseen admission/discharge codes; those receive an all-zero block for that feature.
+
+The [single processing log](project_log.md#diabetes130-data-preparation-completed-december-3) lists all predictors and rules. Read the [50-column missingness audit](results/diabetes130/data_audit/column_missingness.csv), [cohort flow](results/diabetes130/data_audit/proposed_cohort_flow.csv), [approved predictors](results/diabetes130/data_audit/approved_predictors.csv), [split totals](results/diabetes130/data_audit/split_counts.csv), [all group/intersection supports](results/diabetes130/data_audit/split_group_support.csv), [reference-unseen codes](results/diabetes130/data_audit/reference_unseen_categories.csv), [manifest](results/diabetes130/data_audit/preparation.json), [independent validation](results/diabetes130/data_audit/preparation_validation.json) and [resume validation](results/diabetes130/data_audit/preparation_resume_validation.json). Generic verification reconstructs Diabetes130 without requiring earlier ignored model caches. Acquisition receipts describe their historical preapproval checkpoint; the approved config/preparation validation records the current state.
+
+**Training review next:** 91.03% of patients have label 0, so an always-negative predictor already has 91.03% accuracy. Review balanced accuracy, positive-class recall and PR-AUC alongside our existing fairness/group metrics before freezing a training protocol. AfricanAmerican/Caucasian and both genders have at least 30 actual positives/negatives in development/calibration; smaller races remain separately audited and flagged. These data commands fit no MLP/EO/LFR, evaluate no model on test and add no private training release.
 
 ## Race-LFR downstream comparison
 

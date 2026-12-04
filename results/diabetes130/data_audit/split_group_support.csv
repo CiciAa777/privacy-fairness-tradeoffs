@@ -1,0 +1,101 @@
+split,attribute,group,n,positives,negatives,positive_rate,any_true_label_denominator_below_30,headline_group
+reference,gender,Female,3702,339,3363,0.09157212317666126,False,True
+reference,gender,Male,3295,289,3006,0.08770864946889226,False,True
+reference,race,AfricanAmerican,1244,116,1128,0.0932475884244373,False,True
+reference,race,Asian,56,3,53,0.05357142857142857,True,False
+reference,race,Caucasian,5220,471,4749,0.09022988505747126,False,True
+reference,race,Hispanic,163,16,147,0.09815950920245399,True,False
+reference,race,Other,126,12,114,0.09523809523809523,True,False
+reference,race,Unknown,188,10,178,0.05319148936170213,True,False
+reference,race_gender,AfricanAmerican | Female,716,70,646,0.09776536312849161,False,False
+reference,race_gender,AfricanAmerican | Male,528,46,482,0.08712121212121213,False,False
+reference,race_gender,Asian | Female,34,2,32,0.058823529411764705,True,False
+reference,race_gender,Asian | Male,22,1,21,0.045454545454545456,True,False
+reference,race_gender,Caucasian | Female,2705,251,2454,0.09279112754158965,False,False
+reference,race_gender,Caucasian | Male,2515,220,2295,0.0874751491053678,False,False
+reference,race_gender,Hispanic | Female,83,7,76,0.08433734939759036,True,False
+reference,race_gender,Hispanic | Male,80,9,71,0.1125,True,False
+reference,race_gender,Other | Female,64,6,58,0.09375,True,False
+reference,race_gender,Other | Male,62,6,56,0.0967741935483871,True,False
+reference,race_gender,Unknown | Female,100,3,97,0.03,True,False
+reference,race_gender,Unknown | Male,88,7,81,0.07954545454545454,True,False
+train,gender,Female,18609,1670,16939,0.08974152291901769,False,True
+train,gender,Male,16376,1468,14908,0.08964338055691255,False,True
+train,race,AfricanAmerican,6305,552,5753,0.08754956383822363,False,True
+train,race,Asian,244,23,221,0.0942622950819672,True,False
+train,race,Caucasian,26200,2390,23810,0.09122137404580152,False,True
+train,race,Hispanic,721,62,659,0.08599167822468794,False,False
+train,race,Other,545,43,502,0.07889908256880734,False,False
+train,race,Unknown,970,68,902,0.07010309278350516,False,False
+train,race_gender,AfricanAmerican | Female,3869,359,3510,0.09278883432411476,False,False
+train,race_gender,AfricanAmerican | Male,2436,193,2243,0.07922824302134647,False,False
+train,race_gender,Asian | Female,121,8,113,0.06611570247933884,True,False
+train,race_gender,Asian | Male,123,15,108,0.12195121951219512,True,False
+train,race_gender,Caucasian | Female,13462,1224,12238,0.0909225969395335,False,False
+train,race_gender,Caucasian | Male,12738,1166,11572,0.09153713298791019,False,False
+train,race_gender,Hispanic | Female,391,27,364,0.06905370843989769,True,False
+train,race_gender,Hispanic | Male,330,35,295,0.10606060606060606,False,False
+train,race_gender,Other | Female,269,19,250,0.07063197026022305,True,False
+train,race_gender,Other | Male,276,24,252,0.08695652173913043,True,False
+train,race_gender,Unknown | Female,497,33,464,0.06639839034205232,False,False
+train,race_gender,Unknown | Male,473,35,438,0.07399577167019028,False,False
+development,gender,Female,3776,322,3454,0.08527542372881355,False,True
+development,gender,Male,3221,306,2915,0.0950015523129463,False,True
+development,race,AfricanAmerican,1254,100,1154,0.07974481658692185,False,True
+development,race,Asian,44,5,39,0.11363636363636363,True,False
+development,race,Caucasian,5219,483,4736,0.09254646484000767,False,True
+development,race,Hispanic,159,14,145,0.0880503144654088,True,False
+development,race,Other,129,6,123,0.046511627906976744,True,False
+development,race,Unknown,192,20,172,0.10416666666666667,True,False
+development,race_gender,AfricanAmerican | Female,765,52,713,0.06797385620915032,False,False
+development,race_gender,AfricanAmerican | Male,489,48,441,0.09815950920245399,False,False
+development,race_gender,Asian | Female,16,0,16,0.0,True,False
+development,race_gender,Asian | Male,28,5,23,0.17857142857142858,True,False
+development,race_gender,Caucasian | Female,2733,247,2486,0.09037687522868643,False,False
+development,race_gender,Caucasian | Male,2486,236,2250,0.09493161705551086,False,False
+development,race_gender,Hispanic | Female,96,8,88,0.08333333333333333,True,False
+development,race_gender,Hispanic | Male,63,6,57,0.09523809523809523,True,False
+development,race_gender,Other | Female,72,4,68,0.05555555555555555,True,False
+development,race_gender,Other | Male,57,2,55,0.03508771929824561,True,False
+development,race_gender,Unknown | Female,94,11,83,0.11702127659574468,True,False
+development,race_gender,Unknown | Male,98,9,89,0.09183673469387756,True,False
+calibration,gender,Female,3677,331,3346,0.09001903725863476,False,True
+calibration,gender,Male,3320,297,3023,0.0894578313253012,False,True
+calibration,race,AfricanAmerican,1254,105,1149,0.08373205741626795,False,True
+calibration,race,Asian,50,5,45,0.1,True,False
+calibration,race,Caucasian,5223,485,4738,0.09285851043461613,False,True
+calibration,race,Hispanic,159,6,153,0.03773584905660377,True,False
+calibration,race,Other,132,8,124,0.06060606060606061,True,False
+calibration,race,Unknown,179,19,160,0.10614525139664804,True,False
+calibration,race_gender,AfricanAmerican | Female,793,63,730,0.07944514501891552,False,False
+calibration,race_gender,AfricanAmerican | Male,461,42,419,0.0911062906724512,False,False
+calibration,race_gender,Asian | Female,29,3,26,0.10344827586206896,True,False
+calibration,race_gender,Asian | Male,21,2,19,0.09523809523809523,True,False
+calibration,race_gender,Caucasian | Female,2609,250,2359,0.09582215408202377,False,False
+calibration,race_gender,Caucasian | Male,2614,235,2379,0.08990053557765876,False,False
+calibration,race_gender,Hispanic | Female,96,3,93,0.03125,True,False
+calibration,race_gender,Hispanic | Male,63,3,60,0.047619047619047616,True,False
+calibration,race_gender,Other | Female,64,3,61,0.046875,True,False
+calibration,race_gender,Other | Male,68,5,63,0.07352941176470588,True,False
+calibration,race_gender,Unknown | Female,86,9,77,0.10465116279069768,True,False
+calibration,race_gender,Unknown | Male,93,10,83,0.10752688172043011,True,False
+test,gender,Female,7465,699,6766,0.09363697253851307,False,True
+test,gender,Male,6529,556,5973,0.08515852351049165,False,True
+test,race,AfricanAmerican,2568,220,2348,0.08566978193146417,False,True
+test,race,Asian,94,5,89,0.05319148936170213,True,False
+test,race,Caucasian,10430,972,9458,0.09319271332694151,False,True
+test,race,Hispanic,298,24,274,0.08053691275167785,True,False
+test,race,Other,217,10,207,0.04608294930875576,True,False
+test,race,Unknown,387,24,363,0.06201550387596899,True,False
+test,race_gender,AfricanAmerican | Female,1537,133,1404,0.08653220559531555,False,False
+test,race_gender,AfricanAmerican | Male,1031,87,944,0.08438409311348205,False,False
+test,race_gender,Asian | Female,47,2,45,0.0425531914893617,True,False
+test,race_gender,Asian | Male,47,3,44,0.06382978723404255,True,False
+test,race_gender,Caucasian | Female,5441,529,4912,0.09722477485756295,False,False
+test,race_gender,Caucasian | Male,4989,443,4546,0.08879534976949288,False,False
+test,race_gender,Hispanic | Female,140,15,125,0.10714285714285714,True,False
+test,race_gender,Hispanic | Male,158,9,149,0.056962025316455694,True,False
+test,race_gender,Other | Female,110,7,103,0.06363636363636363,True,False
+test,race_gender,Other | Male,107,3,104,0.028037383177570093,True,False
+test,race_gender,Unknown | Female,190,13,177,0.06842105263157895,True,False
+test,race_gender,Unknown | Male,197,11,186,0.05583756345177665,True,False

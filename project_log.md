@@ -2,6 +2,8 @@
 
 Updated December 3, 2026. This is the single record of data processing, experimental settings, decisions and completed work. Read [findings.md](findings.md) for results and [plan.md](plan.md) for next steps.
 
+**December 3 Diabetes130 preparation complete:** after the team approved all four recommended options, the original UCI data were reduced to 69,970 unique patients with a recorded 30-day readmission target (6,277 positives, 8.97%). The approved 20 predictors encode to 88 reference-fitted float32 inputs. Five fixed label-stratified patient roles, every encoded value and 100 group-support rows pass independent reconstruction; all 3,295 prior result files are unchanged. Resume preserves all 14 local processed files. [The detailed processing record](#diabetes130-data-preparation-completed-december-3) defines every feature, exclusion, category and split. COMPAS and Diabetes130 are now prepared; baseline settings still require review. No new model/private training release/test performance evaluation was added.
+
 **December 3 COMPAS preparation complete:** the user approved all four recommended options. The standard filtered cohort retains 6,172 people, all six original races and eight predictors including sex/race; Y preserves `two_year_recid` (1=recorded recidivism, 0=no recorded recidivism). Label-stratified seed 285 roles are reference 617/train 3,086/development 617/calibration 617/test 1,235, with positive-label rates within 45.50-45.54%. Numeric standardization and categorical one-hot encoding fit only the 617 reference people and produce 15 float32 model inputs. No input imputation or further row removal was needed. Original risk scores, names/identifiers and follow-up outcomes are excluded from predictors. [The detailed processing record](#compas-data-preparation-completed-december-3) explains every input and output.
 
 The [independent audit](results/compas/data_audit/preparation_validation.json) reconstructs all five matrices/92,580 values, the exact seeded split order, original labels/protected categories and 100 group/class-support rows. All 3,279 earlier result files are unchanged. Both sexes and Black/White headline groups have at least 30 actual positives and negatives in development/calibration; other races/intersections remain in the audit with explicit low-support flags. [Resume validation](results/compas/data_audit/preparation_resume_validation.json) skips regeneration and preserves all 14 processed files. The raw source is unchanged; no model, EO/LFR rule or test prediction was fitted/evaluated and no private training release was added. `configs/compas.json` authorizes data preparation only. Model settings and the training grid require a separate review.
@@ -132,6 +134,66 @@ The eight raw predictors therefore yield **5 numeric + 2 sex + 6 race + 2 charge
 The implementation floors the first four role sizes and assigns remaining rows to test. Positive-label quotas use proportional allocation with largest remainders; ties follow the listed role order. NumPy `default_rng(285)` shuffles label-0 rows and then label-1 rows, assigns quotas to the five roles and shuffles within each role. Protected attributes are not used to stratify or rebalance. Roles/row order are fixed for every future seed or model variant. Test labels are used only for approved stratification and data-validation counts here; no model performance or threshold choice has been evaluated.
 
 Start inspection with the single readable `data/compas/processed/cohort.csv`: it contains the eight raw predictors, original `row_id`, `split`, `Y` and `two_year_recid`. Encoded arrays `X_<role>.npy`, aligned `metadata_<role>.csv`, `preprocessor.joblib`, the manifest and local checksums support later training. All individual records remain ignored by Git. Tracked records are [split totals](results/compas/data_audit/split_counts.csv), [100 sex/race/intersection support rows](results/compas/data_audit/split_group_support.csv), [predictor rules](results/compas/data_audit/approved_predictors.csv), [reference-unseen categories](results/compas/data_audit/reference_unseen_categories.csv), [preparation manifest](results/compas/data_audit/preparation.json) and the independent/resume audits linked above. Group counts below 30 are flagged rather than dropped; future predicted-class denominator checks belong to model evaluation.
+
+### Diabetes130 data preparation completed December 3
+
+**Source and task.** Original [UCI Diabetes 130-US Hospitals, 1999-2008](https://archive.ics.uci.edu/dataset/296/diabetes-130-us-hospitals-for-years-1999-2008), DOI 10.24432/C5230J, not a preprocessed table containing outcome aliases. The original archive (3,170,254 bytes), `diabetic_data.csv` (19,159,383 bytes) and `IDS_mapping.csv` remain intact in ignored `data/diabetes130/raw/`; the [receipt](results/diabetes130/data_acquisition.json) pins all three SHA-256 values. Source CSV SHA-256 is `0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97`. The acquisition receipt/validation describe the preapproval checkpoint; the current `configs/diabetes130.json` and preparation audit record the subsequent approved state. Diabetes130 was selected to add a healthcare domain and a defined binary outcome to the Census/recidivism studies; LSAC remains an unselected alternative.
+
+The prediction is made **at discharge**: `Y=1` iff original `readmitted` is `<30`; `>30` and `NO` map to 0. This means recorded early readmission, not a guarantee that no readmission occurred elsewhere. Label 0 is favorable. Existing outcome aliases (`readmit_binary`, `readmit_30_days`), original outcome, patient/encounter identifiers and split labels never enter the model matrix. The target is not interchangeable with any-readmission, which would have 40.73% positives in this same cohort.
+
+| Processing step, in this order | Remaining records | Removed at step |
+| --- | ---: | ---: |
+| Original source encounters, 50 columns | 101,766 | - |
+| First available source record per patient | 71,518 | 30,248 repeat encounters |
+| Exclude discharge disposition 11/13/14/19/20/21 | 69,973 | 1,545 first records |
+| Retain recorded Female/Male (exclude Unknown/Invalid) | **69,970** | 3 first records |
+
+Codes 11/19/20/21 describe death and 13/14 hospice in the supplied dictionary; the [mapped exclusions](results/diabetes130/data_audit/mapped_death_hospice_codes.csv) preserve their exact meanings/counts. We select first records **before** exclusions; we do not substitute a later eligible encounter for an excluded patient. For every source patient, first in the file equals the minimum encounter ID, independently verified. Actual admission dates are unavailable, so this is the first available source record, not a proven first lifetime admission. Each retained person contributes exactly one example and appears in exactly one role. All ten original age bands are retained; there is no additional age cutoff. The explicit rules yield 69,970; do not label this as the exact 69,984-person cohort reported by Strack et al.
+
+**Twenty approved predictors.** Numeric ranges below describe the full cleaned cohort, not clipping or learned cutoffs. All eight numeric fields are complete and standardized using reference means/population SD only. The other twelve fields are categorical, including administrative IDs and age bands; their numeric codes are not treated as ordered magnitudes.
+
+| Input(s) | Meaning and retained values | Encoding |
+| --- | --- | --- |
+| `race` | AfricanAmerican, Asian, Caucasian, Hispanic, Other, Unknown | 6 indicators |
+| `gender` | Recorded Female/Male | 2 indicators |
+| `age` | Ten original bands `[0-10)` through `[90-100)` | 10 indicators |
+| `admission_type_id` | Admission type, original dictionary codes | 8 reference indicators |
+| `discharge_disposition_id` | Discharge destination/status, original codes after exclusions | 18 reference indicators |
+| `admission_source_id` | Admission referral/source, original dictionary codes | 10 reference indicators |
+| `time_in_hospital` | Stay length, 1-14 days | Numeric z-score |
+| `num_lab_procedures` | Laboratory procedures, 1-132 | Numeric z-score |
+| `num_procedures` | Other procedures, 0-6 | Numeric z-score |
+| `num_medications` | Medications administered, 1-81 | Numeric z-score |
+| `number_outpatient`, `number_emergency`, `number_inpatient` | Recorded visits in the preceding year; ranges 0-42, 0-42, 0-12 | Three numeric z-scores |
+| `number_diagnoses` | Diagnoses entered, 1-16 | Numeric z-score |
+| `primary_diagnosis_group` | Fixed grouping of original `diag_1`, below | 10 indicators |
+| `max_glu_serum` | Glucose result: Norm, >200, >300, Not_measured | 4 indicators |
+| `A1Cresult` | A1c result: Norm, >7, >8, Not_measured | 4 indicators |
+| `insulin` | No, Steady, Up, Down | 4 indicators |
+| `change` | Diabetes medication changed: Ch/No | 2 indicators |
+| `diabetesMed` | Diabetes medication prescribed: Yes/No | 2 indicators |
+
+**Primary diagnosis:** fixed [Strack et al. (2014), Table 2](https://onlinelibrary.wiley.com/doi/10.1155/2014/781670) groups: Circulatory (390-459 or 785), Respiratory (460-519 or 786), Digestive (520-579 or 787), Diabetes (250.xx), Injury (800-999), Musculoskeletal (710-739), Genitourinary (580-629 or 788), Neoplasms (140-239), Other (remaining observed codes, including E/V), and Unknown (question-mark/blank). Decimal codes use their integer category. Group definitions are fixed before fitting, never learned from outcome/frequency. Original `diag_1` remains in the readable cohort for traceability, outside the 20 model inputs. Secondary diagnoses, detailed remaining drugs, weight, payer and specialty are omitted by the compact-feature choice.
+
+**Missingness and encoding:** `keep_default_na=False` prevents the literal lab value `None` from being silently converted to a missing cell. It becomes `Not_measured`: 66,622 glucose and 57,125 A1c results. True question-mark/blank values become Unknown; 1,916 race values and 10 primary diagnoses use this category. No race is inferred. Weight is missing in 67,182/69,970 records and is omitted, as are payer (30,414 missing) and specialty (33,637 missing). The [50-column audit](results/diabetes130/data_audit/column_missingness.csv) covers omitted and included fields and distinguishes missing cells from valid unmeasured-lab markers. No numeric imputation, winsorization, oversampling, class weights or rebalancing is applied during preparation.
+
+The reference-fitted transform has **8 standardized numeric + 80 categorical = 88 inputs**, saved float32. There are 18 split/feature/category combinations (36 occurrences) of reference-unseen administrative codes across later splits. They receive an all-zero block for that feature via `handle_unknown='ignore'`; neither the reference vocabulary nor fixed roles were changed after seeing them. See [unseen codes](results/diabetes130/data_audit/reference_unseen_categories.csv) and the [full feature manifest](results/diabetes130/data_audit/preparation.json).
+
+| Role | Unique patients | Y=1 | Y=0 | Y=1 rate (%) |
+| --- | ---: | ---: | ---: | ---: |
+| Reference | 6,997 | 628 | 6,369 | 8.98 |
+| Training | 34,985 | 3,138 | 31,847 | 8.97 |
+| Development | 6,997 | 628 | 6,369 | 8.98 |
+| Calibration | 6,997 | 628 | 6,369 | 8.98 |
+| Test | 13,994 | 1,255 | 12,739 | 8.97 |
+
+Splitting uses the same exact-size, label-only stratified algorithm described for COMPAS above: seed 285; floor the first four role sizes, test gets remaining rows; largest-remainder positive quotas; shuffle each label pool, allocate quotas and shuffle within roles. Race/gender are not used for stratification or rebalancing. The split helper is reused without modifying frozen COMPAS code. Test labels are used only for approved stratification/data checks here, with no test model performance or threshold selection.
+
+**Protected-group support:** retain all five known races plus Unknown, and both recorded genders, including them as predictors. Headline race comparisons are AfricanAmerican versus Caucasian, with both gender groups and every race/gender intersection audited separately. Development positive counts are AfricanAmerican 100/Caucasian 483 and calibration counts 105/485. Smaller-race development/calibration positives are Asian 5/5, Hispanic 14/6, Other 6/8 and Unknown 20/19; these remain visible with true-label denominators below 30 flagged. They should not be treated as equally stable evidence of separation. Future PPV/NPV support must also check predicted-positive/negative counts after fitting.
+
+**Outputs and validation:** start with the single local `data/diabetes130/processed/cohort.csv`. It contains the 20 model inputs plus patient `row_id`, `encounter_id`, fixed `split`, binary `Y`, original `readmitted` and traceability-only `diag_1`. Five `X_<role>.npy` matrices and aligned `metadata_<role>.csv`, `preprocessor.joblib`, manifest and local checksum map support later training. All individual records are Git-ignored. The [independent audit](results/diabetes130/data_audit/preparation_validation.json) reconstructs the full cohort, exact role order, diagnosis/lab recoding, reference-only stats/vocabularies, all 6,157,360 encoded values and 100 support rows; all 3,295 prior artifacts are unchanged. [Resume validation](results/diabetes130/data_audit/preparation_resume_validation.json) confirms all 14 processed files are preserved. Verification initially exposed CSV category-type inference and a read-only pandas array in the verifier; correcting its input dtype/copy handling required no change to prepared data or the frozen producer.
+
+**Next review:** the always-negative rule has 91.03% cohort accuracy (a prevalence calculation, not a trained result). Accuracy alone is therefore insufficient: propose balanced accuracy, positive-class recall and PR-AUC alongside the existing group rates/four fairness criteria. Review loss, sampling, batch sizes, privacy calibration and the five-seed methods grid for COMPAS and Diabetes130 before training separate models. Data-only approval does not authorize MLP/EO/LFR fitting or test performance evaluation. No new private attempt/release occurred; the existing 103-model ledger and earlier findings/test studies remain unchanged.
 
 ## 2. Completed experiments and exact settings
 

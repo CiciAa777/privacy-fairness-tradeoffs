@@ -1,0 +1,5 @@
+step,rows
+original visits,101766
+one first record per patient,71518
+exclude all six mapped death/hospice codes,69973
+exclude Unknown/Invalid gender,69970

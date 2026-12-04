@@ -1,0 +1,110 @@
+{
+  "original_encounters": 101766,
+  "original_columns": 50,
+  "unique_patients": 71518,
+  "patients_with_multiple_encounters": 16773,
+  "maximum_encounters_per_patient": 40,
+  "duplicate_encounter_ids": 0,
+  "exact_duplicate_rows": 0,
+  "first_in_file_matches_lowest_encounter_id": true,
+  "first_record_note": "First available source record per patient, not a verified first lifetime admission; dates are not provided.",
+  "recommended_candidate_rows": 69970,
+  "candidate_cohorts": [
+    {
+      "candidate": "original_encounters",
+      "rows": 101766,
+      "unique_patients": 71518,
+      "positive_30_days": 11357,
+      "positive_any_readmission": 46902,
+      "positive_30_days_rate": 0.11159915885462728,
+      "positive_any_rate": 0.4608808442898414,
+      "always_negative_accuracy_30_days": 0.8884008411453728
+    },
+    {
+      "candidate": "one_first_record_per_patient",
+      "rows": 71518,
+      "unique_patients": 71518,
+      "positive_30_days": 6293,
+      "positive_any_readmission": 28533,
+      "positive_30_days_rate": 0.08799183422355211,
+      "positive_any_rate": 0.39896249895131297,
+      "always_negative_accuracy_30_days": 0.9120081657764478
+    },
+    {
+      "candidate": "one_first_record_no_core_death_hospice",
+      "rows": 69980,
+      "unique_patients": 69980,
+      "positive_30_days": 6277,
+      "positive_any_readmission": 28499,
+      "positive_30_days_rate": 0.08969705630180051,
+      "positive_any_rate": 0.40724492712203486,
+      "always_negative_accuracy_30_days": 0.9103029436981995
+    },
+    {
+      "candidate": "one_first_record_no_all_mapped_death_hospice",
+      "rows": 69973,
+      "unique_patients": 69973,
+      "positive_30_days": 6277,
+      "positive_any_readmission": 28499,
+      "positive_30_days_rate": 0.08970602946850928,
+      "positive_any_rate": 0.4072856673288268,
+      "always_negative_accuracy_30_days": 0.9102939705314907
+    },
+    {
+      "candidate": "recommended_patient_cohort",
+      "rows": 69970,
+      "unique_patients": 69970,
+      "positive_30_days": 6277,
+      "positive_any_readmission": 28499,
+      "positive_30_days_rate": 0.08970987566099757,
+      "positive_any_rate": 0.4073031299128198,
+      "always_negative_accuracy_30_days": 0.9102901243390025
+    }
+  ],
+  "compact_predictors": [
+    "race",
+    "gender",
+    "age",
+    "admission_type_id",
+    "discharge_disposition_id",
+    "admission_source_id",
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses",
+    "diag_1",
+    "max_glu_serum",
+    "A1Cresult",
+    "insulin",
+    "change",
+    "diabetesMed"
+  ],
+  "numeric_predictors": [
+    "time_in_hospital",
+    "num_lab_procedures",
+    "num_procedures",
+    "num_medications",
+    "number_outpatient",
+    "number_emergency",
+    "number_inpatient",
+    "number_diagnoses"
+  ],
+  "excluded_identifier_or_outcome_columns": [
+    "encounter_id",
+    "patient_nbr",
+    "readmitted"
+  ],
+  "literal_None_lab_meaning": "not measured; preserve as a valid categorical level instead of imputing or dropping it",
+  "raw_source_sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97",
+  "preprocessing_authorized": true,
+  "candidate_cohorts_in_memory_only": true,
+  "processed_dataset_created": true,
+  "splits_assigned": true,
+  "preprocessor_fitted": true,
+  "model_training_started": false,
+  "state_note": "State at inspection time; this inspection command itself never prepares data or trains models."
+}

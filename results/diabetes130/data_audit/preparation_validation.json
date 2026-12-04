@@ -1,0 +1,52 @@
+{
+  "passed": true,
+  "original_archive_and_csv_hashes_verified": true,
+  "cohort_rows": 69970,
+  "unique_patients": 69970,
+  "first_source_record_and_minimum_encounter_id_verified": true,
+  "repeat_encounters_removed": 30248,
+  "excluded_death_hospice_first_records": 1545,
+  "excluded_invalid_gender_first_records": 3,
+  "original_outcome_and_protected_values_preserved_by_approved_mapping": true,
+  "early_readmission_positives": 6277,
+  "original_age_bands_retained": 10,
+  "known_races_retained": 5,
+  "unknown_race_rows": 1916,
+  "fixed_diagnosis_groups_verified": true,
+  "lab_Not_measured_counts": {
+    "max_glu_serum": 66622,
+    "A1Cresult": 57125
+  },
+  "disjoint_complete_patient_roles": true,
+  "split_seed": 285,
+  "exact_label_stratification_and_order_verified": true,
+  "split_counts": {
+    "reference": 6997,
+    "train": 34985,
+    "development": 6997,
+    "calibration": 6997,
+    "test": 13994
+  },
+  "split_positive_counts": {
+    "reference": 628,
+    "train": 3138,
+    "development": 628,
+    "calibration": 628,
+    "test": 1255
+  },
+  "reference_only_scaling_and_categories_verified": true,
+  "independent_encoded_matrices": 5,
+  "independent_encoded_values": 6157360,
+  "encoded_dimension": 88,
+  "reference_unseen_category_rows_verified": 18,
+  "group_support_rows_verified": 100,
+  "predictor_target_or_identifier_leakage": false,
+  "oversampling_or_rebalancing": false,
+  "prior_result_files_unchanged": 3295,
+  "prior_snapshot_sha256": "91f78920e670ff1cb289db3bb71afdc7b87ed89d923d57fac16b7871b53dde5b",
+  "data_preparation_and_checks_only": true,
+  "model_training_started": false,
+  "calibration_rule_fitted": false,
+  "test_model_evaluation": false,
+  "new_private_training_releases": 0
+}

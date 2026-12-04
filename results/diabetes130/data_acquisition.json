@@ -1,0 +1,28 @@
+{
+  "dataset": "Diabetes 130-US Hospitals for Years 1999-2008",
+  "source_url": "https://archive.ics.uci.edu/static/public/296/diabetes%2B130-us%2Bhospitals%2Bfor%2Byears%2B1999-2008.zip",
+  "dataset_page": "https://archive.ics.uci.edu/dataset/296/diabetes-130-us-hospitals-for-years-1999-2008",
+  "dataset_doi": "10.24432/C5230J",
+  "downloaded_utc": "2026-12-04T05:04:24.910589+00:00",
+  "archive_path": "data/diabetes130/raw/uci_diabetes130.zip",
+  "archive_bytes": 3170254,
+  "archive_sha256": "f82ac129da2ddd2299391ff6fbae3a6a58b3edcf59ac9d7bd480c00fe453112a",
+  "files": {
+    "diabetic_data.csv": {
+      "path": "data/diabetes130/raw/diabetic_data.csv",
+      "bytes": 19159383,
+      "sha256": "0689e7ec031237dc63031b938805c48377748761a3b26acab621567afa24df97"
+    },
+    "IDS_mapping.csv": {
+      "path": "data/diabetes130/raw/IDS_mapping.csv",
+      "bytes": 2547,
+      "sha256": "f1bb82b471cb34649352597572c9b1fb00bd27f77b9f5a22a03dc3eb1039749e"
+    }
+  },
+  "original_bytes_preserved": true,
+  "receipt_scope": "source-acquisition checkpoint",
+  "preprocessing_authorized": false,
+  "processed_dataset_created": false,
+  "splits_assigned": false,
+  "training_started": false
+}
