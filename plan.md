@@ -4,9 +4,7 @@ Updated December 4, 2026. Progress report: November 18. **Final deadline: Decemb
 
 Use the same phases below for every dataset. Tick only completed work; postponement does not cancel a task. Exact settings/history belong in [project_log.md](project_log.md), numerical conclusions in [findings.md](findings.md), and commands in [README.md](README.md).
 
-**Latest completed work: COMPAS Phase 2.** All 30 new clipping/DP models and 15 private attempts finished; 50 unique checkpoints including 20 reused models are audited. All 3,440 prior artifacts remain unchanged, 96 tests pass, three figures are inspected and resume adds no attempt. C=2 has the highest mean DP accuracy in this grid; C=0.5 has weak utility despite smaller selection/error-rate gaps. See [findings Section 19](findings.md#19-compas-phase-2-clipping-sensitivity-completed-december-3). Review COMPAS EO/LFR settings next; test and Diabetes130 training remain deferred.
-
-**Active approved stage, Dec4:** COMPAS EO first, comparing C1+C2 over30 existing checkpoints. Fit60 sex/race EO rules and30 group-blind threshold controls on calibration only; audit development outcomes, then review before choosing LFR pilot settings. All101 prefit tests pass. No new MLP/private training or test evaluation.
+**Latest completed work: COMPAS EO, Phase 3 postprocessing.** All 60 EO fits/30 threshold controls on 30 existing C=1/C=2 checkpoints are complete and audited. Targeted separation improves with unequal accuracy/FPR costs and worse targeted sufficiency; calibration equality does not fully transfer to development. All 101 tests pass, 3,627 older artifacts are unchanged, three plots inspected and resume performs no refit. See [findings Section 20](findings.md#20-compas-equalized-odds-comparison-completed-december-4). Review these outcomes before choosing LFR pilot settings, as approved. LFR, COMPAS test and Diabetes130 training remain deferred.
 
 **Timing:** Dec 3 COMPAS baselines/clipping/audits complete; Dec 4 review intervention settings against the reporting deadline. Dec 4-6 prioritize the report alongside separately approved extensions; Dec 7 submit. Diabetes130 remains a later task rather than a canceled task.
 
@@ -14,7 +12,7 @@ Use the same phases below for every dataset. Tick only completed work; postponem
 | --- | --- | --- | --- | --- | --- |
 | ACS Employment | Complete | Complete | C=0.5/1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
 | ACS Income | Complete | Complete | C=1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
-| COMPAS | Complete | Complete: 20 models, audited | C=0.5/1/2/5 complete, audited | EO C1+C2 approved; preparing | Reserved |
+| COMPAS | Complete | Complete: 20 models, audited | C=0.5/1/2/5 complete, audited | EO complete; LFR pilot pending review | Reserved |
 | Diabetes130 | Complete | Deferred | Deferred | Deferred | Reserved |
 
 ## Phase 0. Prepare and audit data
@@ -57,7 +55,7 @@ Fit separate sex/race EO on calibration only, with group-blind threshold control
 - [x] Employment: 60 EO fits/30 global controls; sex-LFR pilot/stability/warm starts and 30 downstream MLPs; C=5 EO follow-up complete.
 - [x] Income: 40 EO fits/20 global controls, both sex-LFR transforms and 30 downstream MLPs complete.
 - [x] Employment + Income: six-fit race-LFR pilot, 18-fit public stability study, four gated full-reference transforms and 60 downstream MLPs complete. Retain the historical 17/18 stability flag; all four selected full-reference fits passed. Development comparison uses Employment weights 0/1 and Income 0/10.
-- [ ] COMPAS EO approved: reuse SGD/unclipped plus clipping-only/DP epsilon≈1 at C1+C2, five seeds (30 checkpoints). Fit60 separate sex/race EO rules and30 global-threshold controls; target African-American/Caucasian for race, retaining original decisions for other races. Freeze protocol before fitting and audit expected counts, calibration/development parity, group effects, paired costs, source preservation and resume. Development only; no new private training or test evaluation.
+- [x] COMPAS EO:60 sex/race fits and 30 global controls over 30 frozen checkpoints (C=1/C=2, five seeds), protocol `ec130d0` pushed before fitting. All models/rules/counts/paired/report checks pass; 3,627 prior artifacts and 123-model privacy ledger unchanged. Three inspected plots; resume skips 30 tasks/preserves 180 files without refitting. At DP C=2, sex/race separation falls 18.40→5.07/32.66→9.83 pp, with accuracy/FPR/sufficiency costs. All other races retained/audited; no new MLP/private release/test evaluation.
 - [ ] COMPAS LFR: review EO outcomes first, then select reference-only sex/race pilot settings and quality/stability gates. Full-reference refits and downstream MLPs need a separate reviewed scope; they are not part of the current EO approval.
 - [ ] Diabetes130: repeat the same phase later, with its own rare-group support and imbalance considerations.
 - [ ] Retained extensions: selected LFR epsilon 4/8/C coverage and combined LFR+EO, each with its own scope review and controls.

@@ -1,0 +1,25 @@
+{
+  "evaluation": "development_with_calibration_diagnostics",
+  "source_tables": {
+    "group_metrics_mean_std.csv": "e19114082e176ad08de9e9bc0d58df66f3cf924f604a075c3b0cf64c1e299c9c",
+    "group_paired_mean_std.csv": "84b93165679dd3bf2f31f22e081dd736461bc4db544e69f81c4d1e95336fd8e7",
+    "group_paired_seed.csv": "a8f31fc660e5d75c0164ad5ac37f1a48247b99bfc99545018afd3e025a4fde5b",
+    "group_seed_metrics.csv": "9b09e45ac687df922470dd36f5ea6b1d3e89479fd2517eed65a98f0a78b3cfc1",
+    "metrics_mean_std.csv": "04d82b5cae95713861ae75d507259d63753ec35de5ee06f18707ee5fb9919e9d",
+    "overall_paired_mean_std.csv": "82d2d1462dcfe6582df4e71220b027007476fb3df3cc4cbb24bddc53c4e7856e",
+    "overall_paired_seed.csv": "94144df953988dc7056381e4aea8bd2f5decafa45e759da2b8e5bb51a6ea8a73",
+    "seed_metrics.csv": "8da796e5f5831fe7ed8e48e7d2a092f15629850c732e7c30270af1424f8a1828"
+  },
+  "report_tables": {
+    "absolute_group_rates.csv": "7fd9b621a27d88129076335283e671299d71b56856208a44782a92d2d00dd55d",
+    "report_summary.csv": "b3cad912b8e48970dabfd9c870ce4a37bd200d7891d8cae4173bd15586d46580"
+  },
+  "figures": {
+    "calibration_development_parity.png": "75cc502fd19ef7930780079323c09c42379409cf5b3a6d0a4b9421af63535269",
+    "dp_EO_comparison.png": "7e9f7da1bdd30957bb4c46d6d747fd654919c2f0519ea70331917f5d9ec2f255",
+    "group_EO_changes.png": "b3a5a32c5e691230edb0626bd3d7a97313605bca98e27a51b17cf58ab64bc03f"
+  },
+  "units": "Compact rate/gap means and SD are percent/pp; support/valid-seed fields are counts; raw rates are fractions",
+  "metrics": "Expected confusion counts; PPV/NPV ratios of expected counts",
+  "uncertainty": "Sample SD over five model seeds; fixed calibration sampling uncertainty is not included"
+}

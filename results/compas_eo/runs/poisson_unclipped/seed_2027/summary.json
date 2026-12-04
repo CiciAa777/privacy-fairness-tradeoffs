@@ -1,0 +1,27 @@
+{
+  "completed": true,
+  "run_signature": "d371395c8a3959aa13c876775b0fab7b1f3f3864e9a02300da14f5527295bbdc",
+  "condition": "poisson_unclipped",
+  "method": "poisson_unclipped",
+  "norm": "none",
+  "model_seed": 2027,
+  "source_model_sha256": "ce38fead0562be8c3a7c62f202585ea5888414621193b494f3fdffb758a1ea45",
+  "n_calibration": 617,
+  "n_development": 617,
+  "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e",
+  "fitted_EO_rules": 2,
+  "fitted_global_controls": 1,
+  "decision_metrics": "expected_counts; never threshold randomized decision probabilities",
+  "new_private_training_releases": 0,
+  "MLP_retrained": false,
+  "LFR_fitted": false,
+  "test_evaluated": false,
+  "seconds": 0.1496298999991268,
+  "output_sha256": {
+    "rules.json": "9af82c446bc61a6935a8305534d0c5c9a70029444e644bc4c2f5c50a0c3a9568",
+    "pipeline_metrics.csv": "c59a2badaa5bf7b726dafb05a4cd4a9cdd5b8254bd3e374b509d17993e7b95bf",
+    "group_metrics.csv": "32e944d07025758f3e81f7b7dd5762baea9850803a381b0aaee4c40d7b72d45a",
+    "calibration_predictions.csv": "0d5a9052440a028898e8080f25e781c62fe0944e037ffb82d7bfed59fdbe45b8",
+    "development_predictions.csv": "cd39ec4314707a8c5b8e54a31c519a4a38dc2710285159a2d2848a01552e357a"
+  }
+}

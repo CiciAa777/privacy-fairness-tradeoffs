@@ -1513,3 +1513,106 @@ All 96 tests passed before fitting. Core/delivery audits reconstruct 50 unique c
 Every private model achieves epsilon 0.9999148774 at delta 1/30,860≈3.24044e-5, sigma 3.5302734375, q 0.04,500 steps, expected normalizer 123. Gaussian sum SD is sigma×C:1.76514/3.53027/7.06055/17.65137 for C=0.5/1/2/5; per-model privacy does not change. The 15 new releases add conservative basic composition epsilon 14.9987231603/delta 4.8606610499e-4. The ledger retains 108 prior models/attempts, giving 123 total and joint sums epsilon 232.9500554643/delta 7.2881736665e-4. Reused models are not charged again. The cross-population sum is conservative, not every person's actual cost; public-auxiliary assumptions and nonprivate audits/controls prevent an end-to-end repository privacy claim. Private RNG state is not exported.
 
 Records: [frozen protocol](results/compas_clipping/protocol.json), [compact summary](results/compas_clipping/report_assets/report_summary.csv), [all group/paired/score tables](results/compas_clipping/aggregate/), [core audit](results/compas_clipping/validation.json), [report audit](results/compas_clipping/delivery_validation.json), [resume audit](results/compas_clipping/resume_validation.json) and [privacy ledger](results/compas_clipping/aggregate/privacy_composition.json). COMPAS test performance, interventions and Diabetes130 training remain deferred. Review the next settings before another fitting stage.
+
+## 20. COMPAS equalized-odds comparison completed December 4
+
+**EO substantially improves the targeted development separation gaps, with accuracy and group-error costs.** It achieves calibration equality to numerical tolerance, but residual gaps remain on different people. Improving separation does not improve every fairness definition: targeted binary sufficiency worsens markedly in this comparison. C=2's original accuracy advantage also does not persist equally under each intervention.
+
+### Approved experiment and primary DP results
+
+Protocol `ec130d0` was committed/pushed before fitting. Reuse 30 saved checkpoints: SGD/Poisson-unclipped plus clipping-only/DP epsilon≈1 at C=1/C=2, seeds 42/123/285/2026/2027. Fit 60 separate sex/race EO rules and 30 group-blind accuracy-threshold controls on 617 calibration people; evaluate 617 development people. Fairlearn 0.15.0 uses accuracy objective, grid 1000, flipFalse and prefitTrue. Original task remains recorded two-year recidivism, Y=1. No MLP is retrained; LFR, final test evaluation and Diabetes130 training remain deferred as approved.
+
+| C | Rule | Accuracy (%) | Sex separation (pp) | Black–White separation (pp) |
+| --- | --- | ---: | ---: | ---: |
+| 1 | Original threshold 0.5 | 67.13 ± 0.50 | 18.09 ± 4.88 | 32.49 ± 5.10 |
+| 1 | Global threshold control | 68.10 ± 0.66 | 14.32 ± 2.20 | 31.17 ± 4.71 |
+| 1 | Sex EO | 66.75 ± 0.88 | 4.11 ± 1.65 | 29.82 ± 4.93 |
+| 1 | Race EO | 65.26 ± 0.64 | 13.46 ± 2.79 | 8.24 ± 4.96 |
+| 2 | Original threshold 0.5 | 68.36 ± 0.40 | 18.40 ± 3.14 | 32.66 ± 8.59 |
+| 2 | Global threshold control | 68.49 ± 0.39 | 17.88 ± 2.38 | 31.14 ± 7.20 |
+| 2 | Sex EO | 66.55 ± 0.74 | 5.07 ± 1.02 | 30.30 ± 3.32 |
+| 2 | Race EO | 65.94 ± 0.56 | 15.34 ± 2.23 | 9.83 ± 2.14 |
+
+These are five-seed means ± sample SD, not confidence intervals. EO uses expected randomized decision counts, not a hard threshold on its decision probabilities. PPV/NPV are ratios of expected counts. Sex EO targets both original sexes; race EO targets the prespecified African-American/Caucasian pair. Other races retain original decisions in the race variant, and all people stay in overall/group/intersection audits.
+
+![COMPAS EO accuracy and separation](results/compas_eo/report_assets/dp_EO_comparison.png)
+
+At C=2, sex separation falls 18.40→5.07 pp and race separation 32.66→9.83 pp under the corresponding targeted rule. Accuracy falls 68.36→66.55% for sex EO and 68.36→65.94% for race EO. These outcomes mitigate specific disparities rather than establish a uniformly better classifier.
+
+### Accuracy costs and the threshold control
+
+| C | Intervention | Accuracy cost vs original (pp) | Cost vs global control (pp) |
+| --- | --- | ---: | ---: |
+| 1 | Sex EO | 0.38 ± 1.23 | 1.35 ± 0.76 |
+| 1 | Race EO | 1.87 ± 0.99 | 2.84 ± 0.68 |
+| 2 | Sex EO | 1.81 ± 0.76 | 1.94 ± 0.92 |
+| 2 | Race EO | 2.43 ± 0.77 | 2.56 ± 0.90 |
+
+Costs are original/control accuracy minus EO accuracy, paired within model seed before averaging. At C=1 the group-blind calibration threshold alone raises development accuracy 67.13→68.10%; the apparent sex-EO cost is therefore larger versus that control than versus threshold 0.5. At C=2 the global control is 68.49% versus original 68.36%, while sex/race EO cost 1.94/2.56 pp relative to the control. A fairness intervention should not be credited with ordinary threshold calibration effects.
+
+C=2 improves original DP accuracy over C=1 by 1.23 pp, but sex-EO accuracy is slightly lower at C=2 (66.55 versus 66.75%). Race-EO accuracy is higher at C=2 (65.94 versus 65.26%) with a larger mean race separation residual (9.83 versus 8.24 pp). The [C=2-minus-C=1 paired results](results/compas_eo/aggregate/overall_paired_mean_std.csv) preserve the uncertainty of these comparisons; choosing C from raw accuracy alone does not determine the postprocessed trade-off.
+
+### Named-group outcomes at DP C=2
+
+| Targeted rule / group | n | Accuracy original→EO (%) | TPR original→EO (%) | FPR original→EO (%) |
+| --- | ---: | ---: | ---: | ---: |
+| Sex EO / Female | 122 | 70.66→69.00 | 39.13→46.72 | 10.26→17.51 |
+| Sex EO / Male | 495 | 67.80→65.95 | 57.53→43.47 | 22.92→13.74 |
+| Race EO / African-American | 318 | 67.61→66.24 | 66.08→61.87 | 30.61→28.68 |
+| Race EO / Caucasian | 209 | 67.85→62.77 | 33.42→65.01 | 12.48→38.51 |
+
+For race EO, Caucasian FPR rises 12.48→38.51% and accuracy falls 67.85→62.77% (paired loss 5.08±2.48 pp), while African-American FPR falls 30.61→28.68% and accuracy falls 67.61→66.24% (loss 1.37±1.63 pp). TPR increases sharply for Caucasian people and decreases for African-American people. Lowering a disparity can redistribute errors and costs substantially.
+
+For sex EO, Female FPR rises 10.26→17.51% while Male FPR falls 22.92→13.74%; Female TPR rises 39.13→46.72% while Male TPR falls 57.53→43.47%. Both groups lose mean accuracy. Since positive predictions flag recorded recidivism risk, a higher TPR or selection rate is not automatically a benefit; false flags, missed positives and predictive values must be interpreted together.
+
+![Paired EO group effects](results/compas_eo/report_assets/group_EO_changes.png)
+
+Bars show changes versus the same saved model's original decisions, with sample SD across five seeds. The [960-row absolute group table](results/compas_eo/report_assets/absolute_group_rates.csv) includes every calibration/development condition, all six races, both sexes and 12 intersections, PPV/NPV, support flags and valid counts. The [group-paired table](results/compas_eo/aggregate/group_paired_mean_std.csv) includes before/after costs and cross-C comparisons. Smaller groups were retained without merging; their conditional rates may be undefined or unstable.
+
+### All four fairness definitions at DP C=2
+
+Five-seed mean gaps below are pp; smaller means closer parity. Accuracy parity compares group accuracy; independence compares selection rates; separation is the larger TPR/FPR gap; binary sufficiency is the larger PPV/NPV gap. Every gap is calculated per seed before averaging, so it need not equal a gap reconstructed from averaged rates. All displayed headline values have 5/5 valid seeds; sample SD/counts are in the compact CSV.
+
+| Attribute | Criterion | Original | Global control | Sex EO | Race EO |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Sex | Accuracy parity | 2.86 | 3.31 | 3.05 | 5.38 |
+| Sex | Independence | 18.21 | 18.25 | 1.11 | 16.61 |
+| Sex | Separation | 18.40 | 17.88 | 5.07 | 15.34 |
+| Sex | Binary sufficiency | 4.14 | 4.61 | 12.88 | 6.98 |
+| Black–White | Accuracy parity | 1.43 | 0.98 | 2.91 | 3.47 |
+| Black–White | Independence | 29.59 | 28.70 | 26.63 | 1.61 |
+| Black–White | Separation | 32.66 | 31.14 | 30.30 | 9.83 |
+| Black–White | Binary sufficiency | 11.21 | 10.35 | 9.29 | 22.32 |
+
+Targeted separation and independence improve greatly, but sex-EO sex sufficiency rises 4.14→12.88 pp, and race-EO race sufficiency 11.21→22.32 pp. Accuracy parity also worsens for both corresponding targets. The two EO variants target one protected attribute at a time; they do not jointly equalize sex, race and intersections, nor promise predictive parity.
+
+### Calibration equality versus development generalization
+
+All 60 EO fits equalize their calibration TPR/FPR to numerical tolerance (<1e-8 in rate units). Development residuals remain:4.11/5.07 pp for DP sex EO at C=1/C=2 and 8.24/9.83 pp for race EO. Zero in-sample EO gaps are not a guarantee of zero gaps on a fresh sample.
+
+Calibration support is modest: Female/Male n 124/493 with 42/239 positives; African-American/Caucasian n 331/203 with 166/87 positives. Finite calibration support and different sampled conditional score distributions are possible reasons for residual gaps; this experiment does not isolate a causal explanation. Five model seeds share the same calibration split, so their SD does not cover calibration/population sampling uncertainty.
+
+| Saved model | Original accuracy (%) | Sex EO accuracy (%) | Race EO accuracy (%) | Sex EO target gap (pp) | Race EO target gap (pp) |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| SGD | 68.10 | 66.83 | 64.78 | 2.94 | 8.09 |
+| Poisson-unclipped | 68.53 | 66.78 | 65.02 | 2.65 | 9.05 |
+| Clipped C=1 | 67.33 | 67.01 | 65.29 | 4.09 | 7.74 |
+| DP C=1 | 67.13 | 66.75 | 65.26 | 4.11 | 8.24 |
+| Clipped C=2 | 68.69 | 67.13 | 65.41 | 4.33 | 9.57 |
+| DP C=2 | 68.36 | 66.55 | 65.94 | 5.07 | 9.83 |
+
+The same pattern appears for nonprivate SGD and Poisson controls, so residual EO generalization gaps are not uniquely caused by DP. All other-race decisions remain original in race EO:83 calibration and 90 development people per checkpoint. No EO guarantee is made for these fallback groups, but their outcomes remain in reported overall metrics and audits.
+
+![Calibration and development parity](results/compas_eo/report_assets/calibration_development_parity.png)
+
+The calibration EO bars are zero to numerical precision; development bars are measured outcomes. Global threshold controls and both protected-attribute audits distinguish general calibration gains, targeted fairness gains and cross-attribute effects.
+
+### Research questions, privacy and completed checks
+
+For **RQ2**, postprocessing mitigates DP separation disparities at both C=1 and C=2, but costs accuracy and may worsen binary sufficiency or redistribute group errors. It also helps nonprivate baselines, so it is a general constraint intervention rather than a DP-specific repair. For **RQ1**, the observed fairness cost is criterion-specific; per-group harm must be assessed from absolute rates alongside gaps. For **RQ3**, the interaction with clipping matters: the original C=2 accuracy gain is partly reduced or reversed after EO. This stage varies no epsilon, so it establishes no new epsilon trend. LFR remains the next separately reviewed method, with the existing representation-only controls and public stability lessons to inform its pilot.
+
+All 101 tests passed before fitting. Independent core/delivery audits reconstruct 30 saved models, 37,020 scores and 148,080 decision probabilities; verify 4,800 expected group confusion matrices, 60 calibration equalities, 30 brute-force global threshold optima, 74,860 paired values, 70,260 aggregate statistics and 25,344 compact-report cells. All 3,627 earlier result/cache/model artifacts remain unchanged. The 5,190 unsupported-race decisions across both splits/source models match originals exactly. Three figures were inspected. Resume skips all 30 postprocessing tasks and preserves 180 run files, with zero additional EO fits, threshold fits or private releases.
+
+Under the existing fixed-public-calibration assumption, these rules are postprocessing of existing private models and add **zero private training releases**. The 123-model/attempt ledger and its epsilon/delta bounds remain byte-for-byte unchanged. Nonprivate baselines/controls and descriptive audits remain nonprivate; this is not an end-to-end repository DP claim. Group membership is required to apply group-specific rules. No new MLP, LFR, test performance evaluation or Diabetes130 model is included.
+
+Records: [frozen protocol](results/compas_eo/protocol.json), [compact summary](results/compas_eo/report_assets/report_summary.csv), [absolute group rates](results/compas_eo/report_assets/absolute_group_rates.csv), [all paired/calibration tables](results/compas_eo/aggregate/), [core audit](results/compas_eo/validation.json), [report audit](results/compas_eo/delivery_validation.json), [resume audit](results/compas_eo/resume_validation.json) and [unchanged-ledger record](results/compas_eo/aggregate/privacy_accounting.json). Review EO outcomes before selecting sex/race LFR pilot settings; the original final-test reservation remains in place.

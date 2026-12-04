@@ -1,0 +1,89 @@
+{
+  "original_threshold": 0.5,
+  "global_threshold": 0.4201277792453766,
+  "global_calibration_accuracy": 0.6807131280388979,
+  "targets": {
+    "sex": {
+      "column": "sex",
+      "applied_groups": [
+        "Female",
+        "Male"
+      ],
+      "rules": {
+        "Female": {
+          "p0": 0.000615384615384616,
+          "p1": 0.9993846153846154,
+          "p_ignore": 0.0,
+          "prediction_constant": 0.256,
+          "operation0": {
+            "operator": ">",
+            "threshold": 0.4194304347038269
+          },
+          "operation1": {
+            "operator": ">",
+            "threshold": 0.23888375610113144
+          }
+        },
+        "Male": {
+          "p0": 0.8488,
+          "p1": 0.1512,
+          "p_ignore": 0.05072639747596685,
+          "prediction_constant": 0.256,
+          "operation0": {
+            "operator": ">",
+            "threshold": 0.41975365579128265
+          },
+          "operation1": {
+            "operator": ">",
+            "threshold": 0.31680288910865784
+          }
+        }
+      },
+      "calibration_fit_n": 617,
+      "calibration_tpr_gap": 1.1102230246251565e-16,
+      "calibration_fpr_gap": 5.551115123125783e-17,
+      "unsupported_groups": "retain_original_threshold0.5"
+    },
+    "race": {
+      "column": "race",
+      "applied_groups": [
+        "African-American",
+        "Caucasian"
+      ],
+      "rules": {
+        "African-American": {
+          "p0": 0.24750000000000008,
+          "p1": 0.7525,
+          "p_ignore": 0.08477478001770287,
+          "prediction_constant": 0.379,
+          "operation0": {
+            "operator": ">",
+            "threshold": 0.41975365579128265
+          },
+          "operation1": {
+            "operator": ">",
+            "threshold": 0.3143441379070282
+          }
+        },
+        "Caucasian": {
+          "p0": 0.001333333333333236,
+          "p1": 0.9986666666666668,
+          "p_ignore": 0.0,
+          "prediction_constant": 0.379,
+          "operation0": {
+            "operator": ">",
+            "threshold": 0.3684990555047989
+          },
+          "operation1": {
+            "operator": ">",
+            "threshold": 0.14140205085277557
+          }
+        }
+      },
+      "calibration_fit_n": 534,
+      "calibration_tpr_gap": 1.1102230246251565e-16,
+      "calibration_fpr_gap": 5.551115123125783e-17,
+      "unsupported_groups": "retain_original_threshold0.5"
+    }
+  }
+}

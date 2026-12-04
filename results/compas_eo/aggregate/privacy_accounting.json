@@ -1,0 +1,14 @@
+{
+  "new_private_training_releases": 0,
+  "base_models_retrained": 0,
+  "existing_training_models_or_attempts": 123,
+  "prior_ledger": "results/compas_clipping/aggregate/privacy_composition.json",
+  "prior_ledger_sha256": "28ac924dda841cb5c7bd8cdf4f721af101d515b8ac5dc7f02510d9c75c85348f",
+  "training_epsilon_delta_bounds_unchanged": true,
+  "public_calibration_assumption": true,
+  "whole_repository_private": false,
+  "nonprivate_baselines_controls_audits_remain_nonprivate": true,
+  "LFR_fitted": false,
+  "test_evaluated": false,
+  "diabetes130_training": false
+}

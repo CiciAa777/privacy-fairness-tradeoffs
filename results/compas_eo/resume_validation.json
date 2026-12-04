@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "completed_model_postprocess_tasks_skipped": 30,
+  "existing_EO_fits": 60,
+  "existing_global_controls": 30,
+  "run_files_unchanged": 180,
+  "new_EO_fits": 0,
+  "new_threshold_controls": 0,
+  "models_retrained": 0,
+  "new_private_training_releases": 0,
+  "LFR_fitted": false,
+  "test_evaluated": false
+}
