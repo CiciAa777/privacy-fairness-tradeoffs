@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-**COMPAS LFR stability approved (Dec 4):** eight new reference-only fits add source seeds 123/285 to the preserved seed-42 candidates: sex K=5 and race K=10, weights 0/1. The split/objective/limits/quality rules are unchanged. All 111 prefit tests pass; every outcome will remain in the three-initialization summaries. See [config](configs/compas_lfr_stability.json) and [plan](plan.md). Review before full-reference refits, downstream MLPs or test evaluation.
+**COMPAS LFR stability complete (Dec 4):** eight new reference-only fits plus four reused seed-42 fits are audited; all 12 selected outcomes pass every quality gate. Across three initializations, sex K=5/weight 1 reduces prediction-rate gaps with mixed accuracy changes; race K=10/weight 1 reduces gaps with consistent accuracy/sufficiency costs. All 111 tests pass; 3,967 preceding artifacts and the private ledger remain unchanged. Two inspected plots; resume skips eight fits without an optimizer call. Read [findings Section 22](findings.md#22-compas-lfr-initialization-stability-completed-december-4), [audit](results/compas_lfr_stability/delivery_validation.json), [commands](#compas-lfr-initialization-stability) and [plan](plan.md). These are internal-head reference results; full-reference refits, MLPs and test evaluation remain pending review.
 
 **COMPAS LFR pilot complete (Dec 4):** all 12 reference-only fits are audited; 10/12 pass every quality gate, with no collapse. Sex-targeted LFR reduces its prediction-rate gap with little accuracy cost in this pilot; race-targeted LFR reduces race gaps with larger accuracy and sufficiency costs. Two race fits fail holdout BCE against a constant predictor. These are one-initialization internal-head results, not downstream DP performance. All 106 tests pass; 3,828 older artifacts and the 123-model privacy ledger are unchanged. Two plots inspected; resume skips all 12 without refitting. See [findings Section 21](findings.md#21-compas-lfr-reference-only-pilot-completed-december-4), [audit](results/compas_lfr_pilot/delivery_validation.json), [commands](#compas-phase-3-lfr-reference-only-pilot) and [plan](plan.md). Review before stability/full-reference/downstream stages; test and Diabetes130 training remain deferred.
 
@@ -406,3 +406,19 @@ The approved 12 fits use the existing COMPAS reference data only. Restore histor
 ```
 
 The original workstation additionally used `--prior-snapshot tmp/compas_lfr_pilot_prior_artifacts.json` to verify all 3,828 preceding result files. That checksum snapshot is local/ignored, so fresh checkouts omit the optional argument. Prepare first with the unchanged frozen sources/environment and reproduced COMPAS preparation. On a fresh checkout, existing tracked summaries reference ignored local prediction files; `run` refuses an incomplete artifact set rather than silently refitting or overwriting a completed study. Regeneration into a separately reviewed output location is needed for a fully independent rerun. Full-reference refits, downstream MLPs and test evaluation need separate reviewed settings. The pilot's public-reference assumption does not make the whole repository private.
+
+
+## COMPAS LFR initialization stability
+
+The approved extension adds only source seeds 123/285 for sex K=5/race K=10 and weights 0/1; source 42 is reused from the preserved pilot. Only original reference records are loaded. Summaries keep all initializations and quality flags, pair controls within seed, and report sample SD/valid counts separately from the earlier MLP studies.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_stability.py --stage prepare
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_stability.py --stage run
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_stability.py --stage summarize
+$env:MPLCONFIGDIR = Join-Path (Get-Location) 'tmp\matplotlib'
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_stability.py --stage report
+.\.venv\Scripts\python.exe scripts/verify_compas_lfr_stability.py --reports
+```
+
+Freeze/commit the source protocol before an initial run. The original workstation also passed `--prior-snapshot tmp/compas_lfr_stability_prior_artifacts.json`, an ignored local preservation map for 3,967 older files. Saved summaries require all their local hashed outputs, including ignored predictions; incomplete copied/clone artifact sets fail verification rather than silently refitting. The same limitation applies to reused pilot outcomes. The internal predictor/public prototypes are distinct from future downstream MLPs; full-reference refits and private/test stages require separate reviewed scopes. Zero new private training releases under the existing public-reference assumption.

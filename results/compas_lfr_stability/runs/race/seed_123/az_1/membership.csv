@@ -1,0 +1,321 @@
+attribute,group,prototype,n,mean_membership,split
+sex,Female,0,105,0.025633435201959414,reference_fit_all
+sex,Female,1,105,0.08083991138660838,reference_fit_all
+sex,Female,2,105,0.14978904459856784,reference_fit_all
+sex,Female,3,105,0.061163934719097195,reference_fit_all
+sex,Female,4,105,0.0018836508940270236,reference_fit_all
+sex,Female,5,105,0.3929002019577235,reference_fit_all
+sex,Female,6,105,0.0033691346768902346,reference_fit_all
+sex,Female,7,105,0.07032007393651027,reference_fit_all
+sex,Female,8,105,0.08629119657878866,reference_fit_all
+sex,Female,9,105,0.1278094160498274,reference_fit_all
+sex,Male,0,388,0.03859682149331159,reference_fit_all
+sex,Male,1,388,0.07412163614943697,reference_fit_all
+sex,Male,2,388,0.22588001703298227,reference_fit_all
+sex,Male,3,388,0.13776958266789502,reference_fit_all
+sex,Male,4,388,0.016131084522690516,reference_fit_all
+sex,Male,5,388,0.16839928651898786,reference_fit_all
+sex,Male,6,388,0.005703254800321541,reference_fit_all
+sex,Male,7,388,0.0828661347977178,reference_fit_all
+sex,Male,8,388,0.13486114461013296,reference_fit_all
+sex,Male,9,388,0.11567103740652349,reference_fit_all
+race,African-American,0,252,0.03388322983189879,reference_fit_all
+race,African-American,1,252,0.0529467807814675,reference_fit_all
+race,African-American,2,252,0.20823628608532013,reference_fit_all
+race,African-American,3,252,0.12910836810873602,reference_fit_all
+race,African-American,4,252,0.016293998131127578,reference_fit_all
+race,African-American,5,252,0.21484153991449148,reference_fit_all
+race,African-American,6,252,0.009550952784386316,reference_fit_all
+race,African-American,7,252,0.09201566810088031,reference_fit_all
+race,African-American,8,252,0.12329038942265948,reference_fit_all
+race,African-American,9,252,0.1198327868390324,reference_fit_all
+race,Asian,0,2,0.021794828502752543,reference_fit_all
+race,Asian,1,2,0.09513504750745196,reference_fit_all
+race,Asian,2,2,0.36101546479898583,reference_fit_all
+race,Asian,3,2,0.11344937600540414,reference_fit_all
+race,Asian,4,2,0.002019273176418303,reference_fit_all
+race,Asian,5,2,0.1460119826054804,reference_fit_all
+race,Asian,6,2,0.0004260182072665158,reference_fit_all
+race,Asian,7,2,0.0731065789841548,reference_fit_all
+race,Asian,8,2,0.07985877324565538,reference_fit_all
+race,Asian,9,2,0.10718265696643015,reference_fit_all
+race,Caucasian,0,170,0.04091996543879066,reference_fit_all
+race,Caucasian,1,170,0.10808084790932079,reference_fit_all
+race,Caucasian,2,170,0.20827200562496676,reference_fit_all
+race,Caucasian,3,170,0.11083066961373597,reference_fit_all
+race,Caucasian,4,170,0.007866435625996466,reference_fit_all
+race,Caucasian,5,170,0.21484153998987357,reference_fit_all
+race,Caucasian,6,170,0.000537929462930111,reference_fit_all
+race,Caucasian,7,170,0.06590154358010551,reference_fit_all
+race,Caucasian,8,170,0.1229161357429619,reference_fit_all
+race,Caucasian,9,170,0.1198329270113183,reference_fit_all
+race,Hispanic,0,47,0.03230367447220297,reference_fit_all
+race,Hispanic,1,47,0.07286719987117561,reference_fit_all
+race,Hispanic,2,47,0.22346448496472426,reference_fit_all
+race,Hispanic,3,47,0.11529961935482498,reference_fit_all
+race,Hispanic,4,47,0.02045130627650643,reference_fit_all
+race,Hispanic,5,47,0.19019667153133893,reference_fit_all
+race,Hispanic,6,47,0.0012094548842884712,reference_fit_all
+race,Hispanic,7,47,0.07810288273874173,reference_fit_all
+race,Hispanic,8,47,0.14997799367590745,reference_fit_all
+race,Hispanic,9,47,0.11612671223028914,reference_fit_all
+race,Native American,0,0,,reference_fit_all
+race,Native American,1,0,,reference_fit_all
+race,Native American,2,0,,reference_fit_all
+race,Native American,3,0,,reference_fit_all
+race,Native American,4,0,,reference_fit_all
+race,Native American,5,0,,reference_fit_all
+race,Native American,6,0,,reference_fit_all
+race,Native American,7,0,,reference_fit_all
+race,Native American,8,0,,reference_fit_all
+race,Native American,9,0,,reference_fit_all
+race,Other,0,22,0.027738501644485592,reference_fit_all
+race,Other,1,22,0.08709200595913294,reference_fit_all
+race,Other,2,22,0.19375679631644174,reference_fit_all
+race,Other,3,22,0.12974126187383206,reference_fit_all
+race,Other,4,22,0.0021823914483895426,reference_fit_all
+race,Other,5,22,0.30450213595518183,reference_fit_all
+race,Other,6,22,0.00048352169357593794,reference_fit_all
+race,Other,7,22,0.06033675673268815,reference_fit_all
+race,Other,8,22,0.10059524042871476,reference_fit_all
+race,Other,9,22,0.09357138794755743,reference_fit_all
+sex,Female,0,26,0.0306808972508061,reference_holdout_all
+sex,Female,1,26,0.07198704756711527,reference_holdout_all
+sex,Female,2,26,0.1588156118745088,reference_holdout_all
+sex,Female,3,26,0.04777579423556271,reference_holdout_all
+sex,Female,4,26,0.0016803355695867274,reference_holdout_all
+sex,Female,5,26,0.3826338643315485,reference_holdout_all
+sex,Female,6,26,0.0006694178989298477,reference_holdout_all
+sex,Female,7,26,0.07198092901099176,reference_holdout_all
+sex,Female,8,26,0.08353998080307523,reference_holdout_all
+sex,Female,9,26,0.15023612145787507,reference_holdout_all
+sex,Male,0,98,0.03137023053655587,reference_holdout_all
+sex,Male,1,98,0.08036210115435222,reference_holdout_all
+sex,Male,2,98,0.22102030681449147,reference_holdout_all
+sex,Male,3,98,0.13299542804312492,reference_holdout_all
+sex,Male,4,98,0.004694180799935907,reference_holdout_all
+sex,Male,5,98,0.15370174692401375,reference_holdout_all
+sex,Male,6,98,0.0005804903097405476,reference_holdout_all
+sex,Male,7,98,0.0901005255194895,reference_holdout_all
+sex,Male,8,98,0.1526359432123563,reference_holdout_all
+sex,Male,9,98,0.1325390466859395,reference_holdout_all
+race,African-American,0,60,0.029356574850420456,reference_holdout_all
+race,African-American,1,60,0.04996433477771783,reference_holdout_all
+race,African-American,2,60,0.22317325045598663,reference_holdout_all
+race,African-American,3,60,0.11528268592067512,reference_holdout_all
+race,African-American,4,60,0.004641893258003102,reference_holdout_all
+race,African-American,5,60,0.17616507681324384,reference_holdout_all
+race,African-American,6,60,0.0006577859324123767,reference_holdout_all
+race,African-American,7,60,0.10441912480789478,reference_holdout_all
+race,African-American,8,60,0.14733025328216817,reference_holdout_all
+race,African-American,9,60,0.14900901990147766,reference_holdout_all
+race,Asian,0,1,0.027120552069406896,reference_holdout_all
+race,Asian,1,1,0.08306275516081435,reference_holdout_all
+race,Asian,2,1,0.3653645384777897,reference_holdout_all
+race,Asian,3,1,0.07180050368910812,reference_holdout_all
+race,Asian,4,1,0.0018476848448216751,reference_holdout_all
+race,Asian,5,1,0.1576006115724336,reference_holdout_all
+race,Asian,6,1,0.0004471807601821692,reference_holdout_all
+race,Asian,7,1,0.05611516074279719,reference_holdout_all
+race,Asian,8,1,0.08508036150258455,reference_holdout_all
+race,Asian,9,1,0.15156065118006173,reference_holdout_all
+race,Caucasian,0,46,0.03338398389434026,reference_holdout_all
+race,Caucasian,1,46,0.11521428118249802,reference_holdout_all
+race,Caucasian,2,46,0.18759453410329305,reference_holdout_all
+race,Caucasian,3,46,0.10408853372245869,reference_holdout_all
+race,Caucasian,4,46,0.0019366236251191118,reference_holdout_all
+race,Caucasian,5,46,0.2151272517331723,reference_holdout_all
+race,Caucasian,6,46,0.0005659382469160356,reference_holdout_all
+race,Caucasian,7,46,0.07135123567906347,reference_holdout_all
+race,Caucasian,8,46,0.13656496281878447,reference_holdout_all
+race,Caucasian,9,46,0.13417265499435457,reference_holdout_all
+race,Hispanic,0,11,0.02947189118656537,reference_holdout_all
+race,Hispanic,1,11,0.07732355417835286,reference_holdout_all
+race,Hispanic,2,11,0.2234955055391139,reference_holdout_all
+race,Hispanic,3,11,0.12580227385869505,reference_holdout_all
+race,Hispanic,4,11,0.010913772435607788,reference_holdout_all
+race,Hispanic,5,11,0.24320727514309096,reference_holdout_all
+race,Hispanic,6,11,0.0004851523656228735,reference_holdout_all
+race,Hispanic,7,11,0.06917410413579927,reference_holdout_all
+race,Hispanic,8,11,0.10780881008635906,reference_holdout_all
+race,Hispanic,9,11,0.11231766107079279,reference_holdout_all
+race,Native American,0,1,0.053673454288890275,reference_holdout_all
+race,Native American,1,1,0.05308565194842187,reference_holdout_all
+race,Native American,2,1,0.10977710309283281,reference_holdout_all
+race,Native American,3,1,0.23970811551756013,reference_holdout_all
+race,Native American,4,1,0.002419117829897385,reference_holdout_all
+race,Native American,5,1,0.24611627767650338,reference_holdout_all
+race,Native American,6,1,0.0005613822471461893,reference_holdout_all
+race,Native American,7,1,0.07151466022593911,reference_holdout_all
+race,Native American,8,1,0.16348156912753808,reference_holdout_all
+race,Native American,9,1,0.059662668045270845,reference_holdout_all
+race,Other,0,5,0.03398867230560772,reference_holdout_all
+race,Other,1,5,0.0925449251484835,reference_holdout_all
+race,Other,2,5,0.16717203558916777,reference_holdout_all
+race,Other,3,5,0.17507105204499013,reference_holdout_all
+race,Other,4,5,0.002360372300180754,reference_holdout_all
+race,Other,5,5,0.2932993133660228,reference_holdout_all
+race,Other,6,5,0.0004894722789379011,reference_holdout_all
+race,Other,7,5,0.0531012718045243,reference_holdout_all
+race,Other,8,5,0.11481992150332536,reference_holdout_all
+race,Other,9,5,0.06715296365875977,reference_holdout_all
+sex,Female,0,91,0.025655669032030464,reference_fit_target
+sex,Female,1,91,0.08246240160505085,reference_fit_target
+sex,Female,2,91,0.14760297735096928,reference_fit_target
+sex,Female,3,91,0.06106888602701908,reference_fit_target
+sex,Female,4,91,0.001891646238425764,reference_fit_target
+sex,Female,5,91,0.3825856361294999,reference_fit_target
+sex,Female,6,91,0.0038151814910201503,reference_fit_target
+sex,Female,7,91,0.0742793008851514,reference_fit_target
+sex,Female,8,91,0.08639123593692208,reference_fit_target
+sex,Female,9,91,0.134247065303911,reference_fit_target
+sex,Male,0,331,0.039759221028151465,reference_fit_target
+sex,Male,1,331,0.07314880469925897,reference_fit_target
+sex,Male,2,331,0.22492421181512634,reference_fit_target
+sex,Male,3,331,0.13842674915189684,reference_fit_target
+sex,Male,4,331,0.015925201745519046,reference_fit_target
+sex,Male,5,331,0.16872458298775186,reference_fit_target
+sex,Male,6,331,0.006498811464291955,reference_fit_target
+sex,Male,7,331,0.08347974135797885,reference_fit_target
+sex,Male,8,331,0.1332426548052985,reference_fit_target
+sex,Male,9,331,0.11587002094472622,reference_fit_target
+race,African-American,0,252,0.03388322983189879,reference_fit_target
+race,African-American,1,252,0.0529467807814675,reference_fit_target
+race,African-American,2,252,0.20823628608532013,reference_fit_target
+race,African-American,3,252,0.12910836810873602,reference_fit_target
+race,African-American,4,252,0.016293998131127578,reference_fit_target
+race,African-American,5,252,0.21484153991449148,reference_fit_target
+race,African-American,6,252,0.009550952784386316,reference_fit_target
+race,African-American,7,252,0.09201566810088031,reference_fit_target
+race,African-American,8,252,0.12329038942265948,reference_fit_target
+race,African-American,9,252,0.1198327868390324,reference_fit_target
+race,Asian,0,0,,reference_fit_target
+race,Asian,1,0,,reference_fit_target
+race,Asian,2,0,,reference_fit_target
+race,Asian,3,0,,reference_fit_target
+race,Asian,4,0,,reference_fit_target
+race,Asian,5,0,,reference_fit_target
+race,Asian,6,0,,reference_fit_target
+race,Asian,7,0,,reference_fit_target
+race,Asian,8,0,,reference_fit_target
+race,Asian,9,0,,reference_fit_target
+race,Caucasian,0,170,0.04091996543879066,reference_fit_target
+race,Caucasian,1,170,0.10808084790932079,reference_fit_target
+race,Caucasian,2,170,0.20827200562496676,reference_fit_target
+race,Caucasian,3,170,0.11083066961373597,reference_fit_target
+race,Caucasian,4,170,0.007866435625996466,reference_fit_target
+race,Caucasian,5,170,0.21484153998987357,reference_fit_target
+race,Caucasian,6,170,0.000537929462930111,reference_fit_target
+race,Caucasian,7,170,0.06590154358010551,reference_fit_target
+race,Caucasian,8,170,0.1229161357429619,reference_fit_target
+race,Caucasian,9,170,0.1198329270113183,reference_fit_target
+race,Hispanic,0,0,,reference_fit_target
+race,Hispanic,1,0,,reference_fit_target
+race,Hispanic,2,0,,reference_fit_target
+race,Hispanic,3,0,,reference_fit_target
+race,Hispanic,4,0,,reference_fit_target
+race,Hispanic,5,0,,reference_fit_target
+race,Hispanic,6,0,,reference_fit_target
+race,Hispanic,7,0,,reference_fit_target
+race,Hispanic,8,0,,reference_fit_target
+race,Hispanic,9,0,,reference_fit_target
+race,Native American,0,0,,reference_fit_target
+race,Native American,1,0,,reference_fit_target
+race,Native American,2,0,,reference_fit_target
+race,Native American,3,0,,reference_fit_target
+race,Native American,4,0,,reference_fit_target
+race,Native American,5,0,,reference_fit_target
+race,Native American,6,0,,reference_fit_target
+race,Native American,7,0,,reference_fit_target
+race,Native American,8,0,,reference_fit_target
+race,Native American,9,0,,reference_fit_target
+race,Other,0,0,,reference_fit_target
+race,Other,1,0,,reference_fit_target
+race,Other,2,0,,reference_fit_target
+race,Other,3,0,,reference_fit_target
+race,Other,4,0,,reference_fit_target
+race,Other,5,0,,reference_fit_target
+race,Other,6,0,,reference_fit_target
+race,Other,7,0,,reference_fit_target
+race,Other,8,0,,reference_fit_target
+race,Other,9,0,,reference_fit_target
+sex,Female,0,22,0.0319855179715997,reference_holdout_target
+sex,Female,1,22,0.07145960724931287,reference_holdout_target
+sex,Female,2,22,0.15722094860056166,reference_holdout_target
+sex,Female,3,22,0.04875827833084039,reference_holdout_target
+sex,Female,4,22,0.0016710902540385713,reference_holdout_target
+sex,Female,5,22,0.3817690099948672,reference_holdout_target
+sex,Female,6,22,0.0007044488161499111,reference_holdout_target
+sex,Female,7,22,0.07379656914723128,reference_holdout_target
+sex,Female,8,22,0.08476401363903713,reference_holdout_target
+sex,Female,9,22,0.1478705159963613,reference_holdout_target
+sex,Male,0,84,0.03087352803321054,reference_holdout_target
+sex,Male,1,84,0.08006673406634637,reference_holdout_target
+sex,Male,2,84,0.22096288960593247,reference_holdout_target
+sex,Male,3,84,0.1265756140856562,reference_holdout_target
+sex,Male,4,84,0.003938503531509723,reference_holdout_target
+sex,Male,5,84,0.14365285676944617,reference_holdout_target
+sex,Male,6,84,0.000595267158899788,reference_holdout_target
+sex,Male,7,84,0.09433071200561331,reference_holdout_target
+sex,Male,8,84,0.15782137126827805,reference_holdout_target
+sex,Male,9,84,0.1411825234751074,reference_holdout_target
+race,African-American,0,60,0.029356574850420456,reference_holdout_target
+race,African-American,1,60,0.04996433477771783,reference_holdout_target
+race,African-American,2,60,0.22317325045598663,reference_holdout_target
+race,African-American,3,60,0.11528268592067512,reference_holdout_target
+race,African-American,4,60,0.004641893258003102,reference_holdout_target
+race,African-American,5,60,0.17616507681324384,reference_holdout_target
+race,African-American,6,60,0.0006577859324123767,reference_holdout_target
+race,African-American,7,60,0.10441912480789478,reference_holdout_target
+race,African-American,8,60,0.14733025328216817,reference_holdout_target
+race,African-American,9,60,0.14900901990147766,reference_holdout_target
+race,Asian,0,0,,reference_holdout_target
+race,Asian,1,0,,reference_holdout_target
+race,Asian,2,0,,reference_holdout_target
+race,Asian,3,0,,reference_holdout_target
+race,Asian,4,0,,reference_holdout_target
+race,Asian,5,0,,reference_holdout_target
+race,Asian,6,0,,reference_holdout_target
+race,Asian,7,0,,reference_holdout_target
+race,Asian,8,0,,reference_holdout_target
+race,Asian,9,0,,reference_holdout_target
+race,Caucasian,0,46,0.03338398389434026,reference_holdout_target
+race,Caucasian,1,46,0.11521428118249802,reference_holdout_target
+race,Caucasian,2,46,0.18759453410329305,reference_holdout_target
+race,Caucasian,3,46,0.10408853372245869,reference_holdout_target
+race,Caucasian,4,46,0.0019366236251191118,reference_holdout_target
+race,Caucasian,5,46,0.2151272517331723,reference_holdout_target
+race,Caucasian,6,46,0.0005659382469160356,reference_holdout_target
+race,Caucasian,7,46,0.07135123567906347,reference_holdout_target
+race,Caucasian,8,46,0.13656496281878447,reference_holdout_target
+race,Caucasian,9,46,0.13417265499435457,reference_holdout_target
+race,Hispanic,0,0,,reference_holdout_target
+race,Hispanic,1,0,,reference_holdout_target
+race,Hispanic,2,0,,reference_holdout_target
+race,Hispanic,3,0,,reference_holdout_target
+race,Hispanic,4,0,,reference_holdout_target
+race,Hispanic,5,0,,reference_holdout_target
+race,Hispanic,6,0,,reference_holdout_target
+race,Hispanic,7,0,,reference_holdout_target
+race,Hispanic,8,0,,reference_holdout_target
+race,Hispanic,9,0,,reference_holdout_target
+race,Native American,0,0,,reference_holdout_target
+race,Native American,1,0,,reference_holdout_target
+race,Native American,2,0,,reference_holdout_target
+race,Native American,3,0,,reference_holdout_target
+race,Native American,4,0,,reference_holdout_target
+race,Native American,5,0,,reference_holdout_target
+race,Native American,6,0,,reference_holdout_target
+race,Native American,7,0,,reference_holdout_target
+race,Native American,8,0,,reference_holdout_target
+race,Native American,9,0,,reference_holdout_target
+race,Other,0,0,,reference_holdout_target
+race,Other,1,0,,reference_holdout_target
+race,Other,2,0,,reference_holdout_target
+race,Other,3,0,,reference_holdout_target
+race,Other,4,0,,reference_holdout_target
+race,Other,5,0,,reference_holdout_target
+race,Other,6,0,,reference_holdout_target
+race,Other,7,0,,reference_holdout_target
+race,Other,8,0,,reference_holdout_target
+race,Other,9,0,,reference_holdout_target

@@ -1,0 +1,12 @@
+{
+  "protocol_sha256": "2ac2637f19b6bc615ecbae501d83e4ca71070bcfe0764ba36abe45bd9aecf65f",
+  "error_bars": "sample_SD_across_3_LFR_initializations;not_CI_or_MLP_seed_SD",
+  "all_quality_flags_retained": true,
+  "output_sha256": {
+    "stability_summary.csv": "7693fd05ae782906e11a0a8571274a0240e5b9650f1e8701e50b9619c3627dbb",
+    "absolute_group_rates_mean_std.csv": "c373ed47790c91a180067a4f07bc3fefda3a2e0d20d23c63af7be3f22362e204",
+    "absolute_group_seed_rates.csv": "914a8147f9a19e36eeab6e131e80758f5038238480dce9c5b5f457850e8282df",
+    "initialization_stability.png": "1b85e3c68c34fd71de69485e37dbea8fd8fe2adc67be48eef8989ee74c05297e",
+    "group_rate_stability.png": "df717cd353d8f4e934b4b7a1f47054e10c0dcf4f6d0b2665c7216ba59a57a3f3"
+  }
+}

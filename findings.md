@@ -1684,3 +1684,62 @@ African-American selection/TPR/FPR decrease, while Caucasian selection/TPR/FPR i
 **Connection to the research questions and recommended next step:** this pilot supports the possibility that representation interventions trade prediction-rate/separation gaps against accuracy and predictive parity; it does not yet answer whether LFR mitigates DP-SGD's group losses. Before any private comparison, consider a separately approved initialization-stability check of two candidates with matched controls: sex K=5/weights 0 and 1, race K=10/weights 0 and 1. Reuse source 42 and add 123/285, on the same fixed reference split/objective/limits: eight new public fits. This is a proposal, not an approved or completed experiment. Then review full-reference quality and the downstream five-seed model grid separately. Preserve the report deadline and all deferred datasets/extensions.
 
 Sources: [frozen protocol](results/compas_lfr_pilot/protocol.json), [all 24 population/setting summary rows](results/compas_lfr_pilot/report_assets/pilot_summary.csv), [absolute rates for all groups](results/compas_lfr_pilot/report_assets/absolute_group_rates.csv), [paired group changes](results/compas_lfr_pilot/aggregate/paired_group_changes.csv), [quality flags](results/compas_lfr_pilot/aggregate/quality_checks.csv), [independent audit](results/compas_lfr_pilot/delivery_validation.json), [resume audit](results/compas_lfr_pilot/resume_validation.json).
+
+## 22. COMPAS LFR initialization stability (completed December 4)
+
+**Status:** all eight approved additional reference-only fits are complete and audited. Together with four reused seed-42 fits, all **12 selected candidate outcomes pass every prespecified quality check**. COMPAS now has 20 distinct public LFR fits: the original 12-fit pilot plus eight new fits. The original pilot's two BCE failures remain unchanged in Section 21; they are not among these prespecified stability candidates. No fits were retried, removed or replaced.
+
+**What changed:** initialization seeds 123/285 were added for sex K=5 and race K=10, weights 0/1. Keep the same common reference split (493 fit/124 holdout; race target 422 fit/106 holdout), encoding, labels, native groups, objective, quality gates and optimization limits. Each weight-1 fit warm-starts from its own target/seed weight-0 fit. Seed 42 is reused from the immutable pilot. This checks sensitivity to initialization, not new data splits or downstream MLP seeds. Mean ± sample SD below uses all three initializations 42/123/285 on one fixed small reference holdout, with all quality outcomes retained. It is not a population confidence interval.
+
+**Targeted utility and all four fairness criteria.** Sex uses all 124 holdout people; race uses 106 African-American/Caucasian people. Accuracy is in %, AUC on its 0-1 scale, and gaps in pp (smaller indicates closer parity). Gaps are calculated separately for each seed before averaging; do not calculate them from averaged group rates. All tabled headline rates/gaps have 3/3 valid initializations.
+
+| Target / K | Weight | Accuracy (%) | AUC | Accuracy gap | Independence | Separation | Sufficiency |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Sex / 5 | 0 | 67.20 ± 0.93 | 0.737 ± 0.005 | 15.54 ± 1.63 | 32.84 ± 2.44 | 33.33 ± 1.15 | 36.23 ± 0.70 |
+| Sex / 5 | 1 | 68.01 ± 1.68 | 0.737 ± 0.010 | 24.25 ± 0.91 | 16.27 ± 5.76 | 26.75 ± 4.55 | 28.60 ± 6.15 |
+| Race / 10 | 0 | 67.92 ± 0.00 | 0.721 ± 0.000 | 1.59 ± 1.13 | 49.95 ± 0.29 | 54.01 ± 1.52 | 28.90 ± 4.51 |
+| Race / 10 | 1 | 61.95 ± 0.54 | 0.685 ± 0.003 | 5.75 ± 3.05 | 14.93 ± 6.85 | 18.80 ± 5.06 | 40.19 ± 3.61 |
+
+**Main observations:** sex-targeted LFR consistently reduces independence/separation gaps, but its accuracy effect varies: paired mean change +0.81 ± 2.42 pp. Mean accuracy-gap growth is +8.71 ± 1.81 pp, despite better prediction-rate parity, and binary sufficiency improves on average. Race-targeted LFR consistently reduces independence/separation, but paired target accuracy falls 5.97 ± 0.54 pp and race sufficiency worsens 11.30 ± 0.92 pp. On all 124 people, race-LFR accuracy falls 68.55 ± 0.00% to 63.17 ± 0.47%. Therefore neither intervention is an improvement on every fairness definition, and the small positive sex accuracy mean should not be presented as a reliable accuracy gain.
+
+**Same-seed changes before averaging.** Change columns are pp, weight 1 minus its matched weight-0 control. Negative fairness-gap changes indicate smaller gaps.
+
+| Target | Source seed | Control accuracy (%) | Weight-1 accuracy (%) | Accuracy change | Independence change | Separation change |
+| --- | --- | --- | --- | --- | --- | --- |
+| Sex | 42 | 67.74 | 68.55 | +0.81 | -18.45 | -7.88 |
+| Sex | 123 | 66.13 | 69.35 | +3.23 | -12.56 | -2.00 |
+| Sex | 285 | 67.74 | 66.13 | -1.61 | -18.68 | -9.88 |
+| Race | 42 | 67.92 | 62.26 | -5.66 | -35.07 | -34.59 |
+| Race | 123 | 67.92 | 62.26 | -5.66 | -28.41 | -29.32 |
+| Race | 285 | 67.92 | 61.32 | -6.60 | -41.59 | -41.73 |
+
+All six target/initialization comparisons reduce their targeted independence and separation gaps. Sex accuracy improves for seeds 42/123 and decreases for 285. Race accuracy decreases for all three. Race accuracy parity worsens on average but not in every seed: seed 123's race accuracy-gap change is negative, so avoid a universal claim about that criterion.
+
+**Named-group rates (mean ± initialization SD, %).** Counts/class denominators are fixed across seeds; all six races and twelve intersections remain in the downloadable audits even though the headline race comparison is Black/White.
+
+| Target | Group | Weight | n (Y=1 / Y=0) | Accuracy | Positive predictions | TPR | FPR | PPV | NPV |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sex | Female | 0 | 26 (9 / 17) | 79.49 ± 2.22 | 14.10 ± 2.22 | 40.74 ± 6.42 | 0.00 ± 0.00 | 100.00 ± 0.00 | 76.15 ± 1.94 |
+| Sex | Male | 0 | 98 (48 / 50) | 63.95 ± 0.59 | 46.94 ± 1.02 | 61.11 ± 1.20 | 33.33 ± 1.15 | 63.77 ± 0.70 | 64.11 ± 0.62 |
+| Sex | Female | 1 | 26 (9 / 17) | 87.18 ± 2.22 | 26.92 ± 3.85 | 70.37 ± 6.42 | 3.92 ± 3.40 | 91.07 ± 7.78 | 86.03 ± 2.50 |
+| Sex | Male | 1 | 98 (48 / 50) | 62.93 ± 1.56 | 43.20 ± 2.57 | 56.25 ± 4.17 | 30.67 ± 1.15 | 63.74 ± 1.08 | 62.33 ± 1.91 |
+| Race | African-American | 0 | 60 (38 / 22) | 67.78 ± 0.96 | 64.44 ± 0.96 | 75.44 ± 1.52 | 45.45 ± 0.00 | 74.13 ± 0.39 | 56.28 ± 1.50 |
+| Race | Caucasian | 0 | 46 (14 / 32) | 68.12 ± 1.26 | 14.49 ± 1.26 | 21.43 ± 0.00 | 11.46 ± 1.80 | 45.24 ± 4.12 | 72.03 ± 0.41 |
+| Race | African-American | 1 | 60 (38 / 22) | 64.44 ± 0.96 | 53.33 ± 2.89 | 64.04 ± 1.52 | 34.85 ± 5.25 | 76.12 ± 2.25 | 51.15 ± 1.00 |
+| Race | Caucasian | 1 | 46 (14 / 32) | 58.70 ± 2.17 | 38.41 ± 4.53 | 45.24 ± 4.12 | 35.42 ± 4.77 | 35.93 ± 1.37 | 72.94 ± 0.47 |
+
+Female mean accuracy rises 79.49->87.18%, while Male accuracy falls 63.95->62.93%, explaining the larger sex accuracy gap. For race LFR, Caucasian mean FPR rises 11.46->35.42% and accuracy falls 68.12->58.70%; African-American FPR falls 45.45->34.85% and accuracy falls 67.78->64.44%. Equalizing prediction/error rates redistributes errors rather than guaranteeing utility improvements for every group. Y=1 remains recorded recidivism, not a favorable outcome.
+
+**Other protected attributes:** on all 124 holdout people, race-targeted LFR increases sex independence 31.71->43.90 pp, separation 35.33->46.00 pp and sufficiency 36.30->42.32 pp. Sex-targeted LFR leaves race independence almost unchanged on average (49.40->49.06 pp), with mixed seed-level changes. Targeting one attribute does not ensure fairness for the other; intersections/tiny groups remain descriptive, with low-support and undefined-rate warnings preserved.
+
+**Quality and interpretation limits:** no selected fit collapsed or reached an optimizer cap; all holdout AUC/BCE gates pass. All six controls meet projected-gradient tolerance. All six weight-1 fits stop on relative objective reduction without meeting that tolerance, so these are not proven stationary/global optima. The Female holdout has only nine actual positives and 17 negatives; African-American/Caucasian actual positive counts are 38/14. Repeating initializations does not remedy these small denominators, make the original encoder independent of the full reference set, or demonstrate stability across data splits. These are LFR internal-head results; the DP-SGD mitigation question still requires downstream training/evaluation.
+
+![COMPAS LFR initialization utility and fairness](results/compas_lfr_stability/report_assets/initialization_stability.png)
+
+![COMPAS LFR initialization group-rate comparison](results/compas_lfr_stability/report_assets/group_rate_stability.png)
+
+**Verification/delivery:** frozen protocol `6704ca9` was pushed before fitting; all 111 tests passed first. Independent reconstruction checks 12 maps, 14,274 scores, 960 group confusion matrices, 2,880 membership entries, 288 objective components, six exact warm starts, 126 quality decisions, 4,224 paired values, 17,280 statistics checks, 56,784 aggregate cells and 3,088 report checks. All 3,967 preceding result artifacts, including the complete pilot and prior test studies, are unchanged. Both figures were inspected. Resume skips eight fits, preserves 80 new run files and calls no optimizer. Zero new private training releases; the 123-model/attempt privacy ledger is unchanged under the fixed-public-reference assumption. No full-reference LFR refit, MLP, COMPAS development/calibration/test evaluation or Diabetes130 training occurred.
+
+**Recommended next stage, pending review:** fit the selected sex K=5 and race K=10 transforms on the full original reference set, weights 0/1 and source seed 42 (four public fits, with matched warm starts and quality checks). Then separately choose the downstream five-seed SGD/clipping-only/DP comparison, including whether to retain C=1, C=2 or both. Full-reference refits/downstream training/test evaluation are not authorized by this stability approval. Preserve time for final synthesis/reporting rather than silently expanding the grid.
+
+Sources: [frozen protocol](results/compas_lfr_stability/protocol.json), [eight setting/population summary rows](results/compas_lfr_stability/report_assets/stability_summary.csv), [all group-rate means/SDs and valid counts](results/compas_lfr_stability/report_assets/absolute_group_rates_mean_std.csv), [per-seed group rates](results/compas_lfr_stability/report_assets/absolute_group_seed_rates.csv), [paired changes](results/compas_lfr_stability/aggregate/paired_changes_mean_std.csv), [quality checks](results/compas_lfr_stability/aggregate/quality_checks.csv), [delivery audit](results/compas_lfr_stability/delivery_validation.json), [resume audit](results/compas_lfr_stability/resume_validation.json).

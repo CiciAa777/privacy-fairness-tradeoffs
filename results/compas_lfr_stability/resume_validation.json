@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "skipped_new_fits": 8,
+  "reused_pilot_fits": 4,
+  "run_files_unchanged": 80,
+  "new_LFR_fits": 0,
+  "new_private_training_releases": 0,
+  "optimizer_disabled_to_detect_accidental_refitting": true
+}

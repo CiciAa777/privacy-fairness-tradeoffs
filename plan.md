@@ -4,7 +4,7 @@ Updated December 4, 2026. Progress report: November 18. **Final deadline: Decemb
 
 Use the same phases below for every dataset. Tick only completed work; postponement does not cancel a task. Exact settings/history belong in [project_log.md](project_log.md), numerical conclusions in [findings.md](findings.md), and commands in [README.md](README.md).
 
-**Latest completed work: COMPAS LFR reference-only pilot, Phase 3.** All 12 approved fits are audited; 10/12 pass every prespecified quality check, with no collapse. Two race fits fail holdout BCE against a constant predictor. Sex/race parity gains have different accuracy and predictive-parity costs. All 106 tests pass; 3,828 preceding artifacts/privacy ledger unchanged, two plots inspected and resume skips all 12 fits. See [findings Section 21](findings.md#21-compas-lfr-reference-only-pilot-completed-december-4). Review this single-initialization internal-head pilot before separately approving stability/full-reference/downstream stages. COMPAS test and Diabetes130 training remain deferred.
+**Latest completed work: COMPAS LFR initialization stability, Phase 3.** Eight new reference-only fits plus four reused pilot fits are audited; all 12 selected candidates pass quality checks. Across three initializations, both targets reduce independence/separation; sex accuracy changes vary, while race accuracy/sufficiency costs persist. All 111 tests pass; 3,967 preceding artifacts/private ledger unchanged, two plots inspected and resume skips eight fits. See [findings Section 22](findings.md#22-compas-lfr-initialization-stability-completed-december-4). The original pilot/two flags remain preserved. Review before full-reference refits, downstream MLPs or COMPAS test evaluation; Diabetes130 training stays deferred.
 
 **Timing:** Dec 3 COMPAS baselines/clipping/audits complete; Dec 4 EO reviewed and the 12-fit reference-only LFR pilot approved. Dec 4-6 prioritize the report alongside separately approved extensions; Dec 7 submit. Diabetes130 remains a later task rather than a canceled task.
 
@@ -12,7 +12,7 @@ Use the same phases below for every dataset. Tick only completed work; postponem
 | --- | --- | --- | --- | --- | --- |
 | ACS Employment | Complete | Complete | C=0.5/1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
 | ACS Income | Complete | Complete | C=1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
-| COMPAS | Complete | Complete: 20 models, audited | C=0.5/1/2/5 complete, audited | EO and 12-fit LFR pilot complete; later LFR stages pending | Reserved |
+| COMPAS | Complete | Complete: 20 models, audited | C=0.5/1/2/5 complete, audited | EO, LFR pilot and initialization stability complete; downstream pending | Reserved |
 | Diabetes130 | Complete | Deferred | Deferred | Deferred | Reserved |
 
 ## Phase 0. Prepare and audit data
@@ -59,8 +59,8 @@ Fit separate sex/race EO on calibration only, with group-blind threshold control
 - [x] COMPAS LFR scope review: approved separate sex and African-American/Caucasian race targets, K=5/10, weights 0/1/10, source seed 42 and shared seed-285 80/20 reference split. Fairness weights warm-start from matched weight 0; 2,000-iteration/10,000-evaluation caps. All 106 prefit tests pass.
 - [x] COMPAS LFR pilot: all 12 reference-only fits complete/audited (10/12 quality pass; two race holdout-BCE flags; no collapse). Protocol `2a9425a` pushed before fitting. Independent maps/counts/objective/quality/paired/report checks pass; all 3,828 preceding artifacts and private ledger unchanged. Two inspected plots; resume skips 12/preserves 120 files without an optimizer call. Single source seed 42; internal predictor only. [Findings Section 21](findings.md#21-compas-lfr-reference-only-pilot-completed-december-4).
 - [x] COMPAS LFR stability settings: user approved eight new reference-only fits (sex K=5, race K=10; weights 0/1; new source seeds 123/285; reuse four seed-42 fits). Preserve the split/objective/limits/quality gates and warm-start each fair fit from its own control. All 111 prefit tests pass.
-- [ ] COMPAS LFR stability: run/audit the eight new fits, summarize all 12 candidate outcomes across three initializations, keep every quality flag and review before later fitting stages.
-- [ ] COMPAS LFR later stages: separately review full-reference refits and the downstream five-seed MLP grid after the public stability results. Neither current approval includes those stages or test evaluation.
+- [x] COMPAS LFR stability: eight new fits/four reused (source seeds 42/123/285) complete and audited, all 12 selected quality pass. Protocol `6704ca9` pushed first; source/reference/objective/group/paired/SD/report audits pass, 3,967 preceding artifacts/private ledger unchanged. Two inspected plots; resume skips eight/preserves 80 files without optimization. Original pilot/two BCE flags remain preserved. [Findings Section 22](findings.md#22-compas-lfr-initialization-stability-completed-december-4).
+- [ ] COMPAS LFR later stages: review four proposed full-reference fits (sex K=5, race K=10, weights 0/1, source 42), then separately choose the downstream five-seed MLP grid and C=1/C=2 coverage. Neither current approval includes those stages or test evaluation.
 - [ ] Diabetes130: repeat the same phase later, with its own rare-group support and imbalance considerations.
 - [ ] Retained extensions: selected LFR epsilon 4/8/C coverage and combined LFR+EO, each with its own scope review and controls.
 
