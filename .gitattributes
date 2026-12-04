@@ -11,6 +11,7 @@ configs/compas_baselines.json text eol=lf
 configs/compas_clipping.json text eol=lf
 configs/compas_eo.json text eol=lf
 configs/compas_lfr_pilot.json text eol=lf
+configs/compas_lfr_stability.json text eol=lf
 # Preserve verified table bytes and their SHA-256 provenance on every platform.
 results/final_test/aggregate/*.csv -text whitespace=cr-at-eol
 results/clipping_sensitivity/aggregate/*.csv -text whitespace=cr-at-eol
@@ -50,3 +51,5 @@ results/compas_eo/**/*.json -text whitespace=cr-at-eol
 results/compas_eo/**/*.csv -text whitespace=cr-at-eol
 results/compas_lfr_pilot/**/*.json -text whitespace=cr-at-eol
 results/compas_lfr_pilot/**/*.csv -text whitespace=cr-at-eol
+results/compas_lfr_stability/**/*.json -text whitespace=cr-at-eol
+results/compas_lfr_stability/**/*.csv -text whitespace=cr-at-eol

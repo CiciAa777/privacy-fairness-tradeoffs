@@ -52,3 +52,5 @@ results/compas_eo/**/.running
 results/compas_eo/**/*_predictions.csv
 results/compas_lfr_pilot/**/.running
 results/compas_lfr_pilot/**/*_predictions.csv
+results/compas_lfr_stability/**/.running
+results/compas_lfr_stability/**/*_predictions.csv
