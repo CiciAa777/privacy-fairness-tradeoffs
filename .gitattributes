@@ -9,6 +9,7 @@ configs/compas.json text eol=lf
 configs/diabetes130.json text eol=lf
 configs/compas_baselines.json text eol=lf
 configs/compas_clipping.json text eol=lf
+configs/compas_eo.json text eol=lf
 # Preserve verified table bytes and their SHA-256 provenance on every platform.
 results/final_test/aggregate/*.csv -text whitespace=cr-at-eol
 results/clipping_sensitivity/aggregate/*.csv -text whitespace=cr-at-eol
@@ -44,3 +45,5 @@ results/compas_baselines/**/*.json -text whitespace=cr-at-eol
 results/compas_baselines/**/*.csv -text whitespace=cr-at-eol
 results/compas_clipping/**/*.json -text whitespace=cr-at-eol
 results/compas_clipping/**/*.csv -text whitespace=cr-at-eol
+results/compas_eo/**/*.json -text whitespace=cr-at-eol
+results/compas_eo/**/*.csv -text whitespace=cr-at-eol

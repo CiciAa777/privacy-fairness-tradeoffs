@@ -1,0 +1,17 @@
+split,attribute,group,n,positives,negatives,targeted_in_own_EO_variant,below30_actual_class_support
+calibration,sex,Female,124,42,82,True,False
+calibration,sex,Male,493,239,254,True,False
+calibration,race,African-American,331,166,165,True,False
+calibration,race,Asian,3,1,2,False,True
+calibration,race,Caucasian,203,87,116,True,False
+calibration,race,Hispanic,46,15,31,False,True
+calibration,race,Native American,1,1,0,False,True
+calibration,race,Other,33,11,22,False,True
+development,sex,Female,122,46,76,True,False
+development,sex,Male,495,235,260,True,False
+development,race,African-American,318,171,147,True,False
+development,race,Asian,5,1,4,False,True
+development,race,Caucasian,209,76,133,True,False
+development,race,Hispanic,54,19,35,False,True
+development,race,Native American,3,1,2,False,True
+development,race,Other,28,13,15,False,True

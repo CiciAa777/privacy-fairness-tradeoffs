@@ -1,6 +1,6 @@
 # Project plan
 
-Updated December 3, 2026. Progress report: November 18. **Final deadline: December 7.**
+Updated December 4, 2026. Progress report: November 18. **Final deadline: December 7.**
 
 Use the same phases below for every dataset. Tick only completed work; postponement does not cancel a task. Exact settings/history belong in [project_log.md](project_log.md), numerical conclusions in [findings.md](findings.md), and commands in [README.md](README.md).
 
@@ -12,7 +12,7 @@ Use the same phases below for every dataset. Tick only completed work; postponem
 | --- | --- | --- | --- | --- | --- |
 | ACS Employment | Complete | Complete | C=0.5/1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
 | ACS Income | Complete | Complete | C=1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
-| COMPAS | Complete | Complete: 20 models, audited | C=0.5/1/2/5 complete, audited | Pending review | Reserved |
+| COMPAS | Complete | Complete: 20 models, audited | C=0.5/1/2/5 complete, audited | EO settings/sequence confirmation pending | Reserved |
 | Diabetes130 | Complete | Deferred | Deferred | Deferred | Reserved |
 
 ## Phase 0. Prepare and audit data
@@ -55,7 +55,7 @@ Fit separate sex/race EO on calibration only, with group-blind threshold control
 - [x] Employment: 60 EO fits/30 global controls; sex-LFR pilot/stability/warm starts and 30 downstream MLPs; C=5 EO follow-up complete.
 - [x] Income: 40 EO fits/20 global controls, both sex-LFR transforms and 30 downstream MLPs complete.
 - [x] Employment + Income: six-fit race-LFR pilot, 18-fit public stability study, four gated full-reference transforms and 60 downstream MLPs complete. Retain the historical 17/18 stability flag; all four selected full-reference fits passed. Development comparison uses Employment weights 0/1 and Income 0/10.
-- [ ] COMPAS: review C=2 as a candidate alongside original C=1, then choose EO targets/support rules and public LFR setup. No intervention fitting is included in the completed clipping approval.
+- [ ] COMPAS Phase3 requested: confirm the proposed C1+C2 model grid (30 existing checkpoints;60 sex/race EO fits and30 global-threshold controls) versus C2-only (20/40/20), and EO-first review versus parallel pilot preparation. Race EO targets prespecified African-American/Caucasian; other races retain original decisions and stay audited. Calibration support is adequate for both target pairs. `configs/compas_eo.json` has fitting disabled pending those answers; no new model/private release/test evaluation. Review reference-only sex/race LFR pilot settings separately; no downstream training is authorized by the proposal.
 - [ ] Diabetes130: repeat the same phase later, with its own rare-group support and imbalance considerations.
 - [ ] Retained extensions: selected LFR epsilon 4/8/C coverage and combined LFR+EO, each with its own scope review and controls.
 
