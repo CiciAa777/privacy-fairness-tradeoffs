@@ -1,0 +1,1081 @@
+policy,method,reference_policy,reference_method,comparison,attribute,group,metric,mean,std,count
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,accuracy_dp_penalty_change_pp,0.5031446540880502,0.7239537379384487,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,accuracy_loss_change_pp,-0.5031446540880502,0.7239537379384487,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,balanced_accuracy_dp_penalty_change_pp,0.3246210765007751,0.4709745472541273,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,fpr_dp_penalty_change_pp,2.0408163265306127,4.588686245997294,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,npv_dp_penalty_change_pp,1.0530100727122016,1.8600226282314503,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,ppv_dp_penalty_change_pp,-0.5763597752279193,1.5445764513256157,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,selection_rate_dp_penalty_change_pp,2.3899371069182385,4.823739470753537,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,tpr_dp_penalty_change_pp,2.6900584795321647,5.057718903026818,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,accuracy_loss_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,npv_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,ppv_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,accuracy_dp_penalty_change_pp,-1.052631578947365,2.651080416688051,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,accuracy_loss_change_pp,1.052631578947365,2.651080416688051,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,balanced_accuracy_dp_penalty_change_pp,-1.0526315789473695,2.7177747138245794,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,fpr_dp_penalty_change_pp,1.0526315789473681,3.035583344088172,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,npv_dp_penalty_change_pp,-0.5968898589578853,1.5570188030077765,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,ppv_dp_penalty_change_pp,-1.9252492661471265,6.922349103716942,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,selection_rate_dp_penalty_change_pp,0.28708133971291794,2.0468181470054954,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,tpr_dp_penalty_change_pp,-1.0526315789473684,3.7678476482306213,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,accuracy_dp_penalty_change_pp,-2.592592592592591,5.171940756951452,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,accuracy_loss_change_pp,2.592592592592591,5.171940756951452,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,balanced_accuracy_dp_penalty_change_pp,-2.7218045112781963,5.1206264456494495,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,fpr_dp_penalty_change_pp,2.285714285714286,5.855400437691198,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,npv_dp_penalty_change_pp,-1.7152227617343918,3.208008475677187,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,ppv_dp_penalty_change_pp,-5.93392572339941,12.379164602818301,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,selection_rate_dp_penalty_change_pp,0.37037037037037035,3.312693299999686,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,tpr_dp_penalty_change_pp,-3.157894736842106,6.000923289995465,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,accuracy_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,accuracy_loss_change_pp,19.999999999999996,18.257418583505537,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,balanced_accuracy_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,npv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,ppv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,selection_rate_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,tpr_dp_penalty_change_pp,-60.0,54.77225575051661,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,accuracy_dp_penalty_change_pp,-3.5714285714285703,3.57142857142857,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,accuracy_loss_change_pp,3.5714285714285703,3.57142857142857,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,balanced_accuracy_dp_penalty_change_pp,-3.8461538461538387,3.846153846153835,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,npv_dp_penalty_change_pp,-3.3254281949934117,3.194858940706826,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,ppv_dp_penalty_change_pp,-1.7142857142857146,2.2089669864876442,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,selection_rate_dp_penalty_change_pp,-3.5714285714285707,3.57142857142857,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,tpr_dp_penalty_change_pp,-7.692307692307688,7.692307692307689,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,accuracy_dp_penalty_change_pp,0.0,3.477574333704336,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,accuracy_loss_change_pp,0.0,3.477574333704336,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,balanced_accuracy_dp_penalty_change_pp,0.14639639639639537,2.931336806298186,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,fpr_dp_penalty_change_pp,0.5405405405405403,6.1631104059412865,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,npv_dp_penalty_change_pp,0.30431729811369435,1.4784580858345706,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,ppv_dp_penalty_change_pp,-1.3992869875222795,9.045392535031755,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,selection_rate_dp_penalty_change_pp,0.6557377049180335,4.429264290526654,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,tpr_dp_penalty_change_pp,0.8333333333333313,3.4860834438919803,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,accuracy_dp_penalty_change_pp,0.6225680933852162,1.3921045774317753,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,accuracy_loss_change_pp,-0.6225680933852162,1.3921045774317753,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,balanced_accuracy_dp_penalty_change_pp,0.2238713667285186,0.6512422018197334,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,fpr_dp_penalty_change_pp,2.5454545454545463,4.608651583867849,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,npv_dp_penalty_change_pp,1.2529178594057,2.7759739655232565,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,ppv_dp_penalty_change_pp,-0.6109903331141875,0.9682895834851551,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,selection_rate_dp_penalty_change_pp,2.8015564202334633,5.323776303964844,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,tpr_dp_penalty_change_pp,2.9931972789115635,5.863771956329242,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,accuracy_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,accuracy_loss_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,fpr_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,npv_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,positive_rate_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,ppv_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,selection_rate_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,tpr_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,accuracy_loss_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,npv_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,ppv_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,accuracy_dp_penalty_change_pp,-0.42553191489361764,1.7801277160299505,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,accuracy_loss_change_pp,0.42553191489361764,1.7801277160299505,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,balanced_accuracy_dp_penalty_change_pp,-1.1877394636015226,1.8419717056032727,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,fpr_dp_penalty_change_pp,-2.0689655172413794,1.8886984741557453,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,npv_dp_penalty_change_pp,-0.8356967290603201,0.9803871416029081,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,ppv_dp_penalty_change_pp,9.333333333333332,11.642832797715318,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,selection_rate_dp_penalty_change_pp,-2.9787234042553186,1.1653671436280129,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,tpr_dp_penalty_change_pp,-4.444444444444446,2.4845199749997673,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,accuracy_dp_penalty_change_pp,-1.2345679012345645,2.9923949737137887,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,accuracy_loss_change_pp,1.2345679012345645,2.9923949737137887,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,balanced_accuracy_dp_penalty_change_pp,-0.9615384615384606,3.0959409029534357,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,fpr_dp_penalty_change_pp,1.923076923076923,3.3995518326276324,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,npv_dp_penalty_change_pp,-0.4732208824711548,1.807704086086807,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,ppv_dp_penalty_change_pp,-2.249978103141705,6.735498420632381,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,selection_rate_dp_penalty_change_pp,1.2345679012345692,2.350547254896268,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,tpr_dp_penalty_change_pp,-1.2434497875801752e-15,4.39570647723516,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,accuracy_loss_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,npv_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,ppv_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,accuracy_dp_penalty_change_pp,-3.1111111111111116,6.206328908341751,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,accuracy_loss_change_pp,3.1111111111111116,6.206328908341751,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,balanced_accuracy_dp_penalty_change_pp,-3.2543103448275894,6.1296566479113865,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,fpr_dp_penalty_change_pp,2.758620689655173,7.066862597213517,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,npv_dp_penalty_change_pp,-2.1055194805194795,3.9527493291743685,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,ppv_dp_penalty_change_pp,-7.2176973353443925,15.217934159192625,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,selection_rate_dp_penalty_change_pp,0.4444444444444441,3.9752319599996273,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,tpr_dp_penalty_change_pp,-3.75,7.126096406869612,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,accuracy_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,accuracy_loss_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,fpr_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,npv_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,positive_rate_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,ppv_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,selection_rate_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,tpr_dp_penalty_change_pp,,,0
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,accuracy_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,accuracy_loss_change_pp,19.999999999999996,18.257418583505537,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,balanced_accuracy_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,npv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,ppv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,selection_rate_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,tpr_dp_penalty_change_pp,-60.0,54.77225575051661,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,accuracy_dp_penalty_change_pp,-15.999999999999996,16.733200530681508,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,accuracy_loss_change_pp,15.999999999999996,16.733200530681508,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,balanced_accuracy_dp_penalty_change_pp,-40.0,41.83300132670378,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,npv_dp_penalty_change_pp,-15.999999999999996,16.733200530681508,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,ppv_dp_penalty_change_pp,0.0,,1
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,selection_rate_dp_penalty_change_pp,-16.0,16.73320053068151,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,tpr_dp_penalty_change_pp,-80.0,83.66600265340756,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,accuracy_dp_penalty_change_pp,-0.8695652173913038,3.637652289278587,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,accuracy_loss_change_pp,0.8695652173913038,3.637652289278587,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,balanced_accuracy_dp_penalty_change_pp,-0.8333333333333302,3.4860834438919786,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,npv_dp_penalty_change_pp,-0.8169934640522868,3.056909629717271,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,ppv_dp_penalty_change_pp,-0.2857142857142825,2.0919888225227368,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,selection_rate_dp_penalty_change_pp,-0.8695652173913053,3.637652289278591,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,tpr_dp_penalty_change_pp,-1.6666666666666654,6.972166887783962,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,accuracy_dp_penalty_change_pp,-0.8196721311475418,2.0897620957347502,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,accuracy_loss_change_pp,0.8196721311475418,2.0897620957347502,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,balanced_accuracy_dp_penalty_change_pp,-1.2585812356979442,1.890578636477944,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,fpr_dp_penalty_change_pp,-0.5263157894736841,2.728479125437858,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,npv_dp_penalty_change_pp,-0.8801840248511095,0.9972261087970664,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,ppv_dp_penalty_change_pp,-0.9436337090570216,6.84266353001736,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,selection_rate_dp_penalty_change_pp,-1.4754098360655732,1.3468587479635228,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,tpr_dp_penalty_change_pp,-3.043478260869564,1.1907012119677507,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,accuracy_dp_penalty_change_pp,-0.5252525252525286,1.5023024196022785,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,accuracy_loss_change_pp,0.5252525252525286,1.5023024196022785,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,balanced_accuracy_dp_penalty_change_pp,-0.43862520458264553,1.5132352405976623,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,fpr_dp_penalty_change_pp,2.153846153846152,3.2929007373852293,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,npv_dp_penalty_change_pp,-0.003515093847763495,1.5890634889680568,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,ppv_dp_penalty_change_pp,-1.4121516834058134,2.3709424615379397,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,selection_rate_dp_penalty_change_pp,1.7373737373737377,3.1054651642448223,5
+race_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,tpr_dp_penalty_change_pp,1.2765957446808507,3.623273694877958,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,accuracy_dp_penalty_change_pp,0.5031446540880502,0.9059660560306875,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,accuracy_loss_change_pp,-0.5031446540880502,0.9059660560306875,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,balanced_accuracy_dp_penalty_change_pp,0.28643036161833724,0.7062494611710467,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,fpr_dp_penalty_change_pp,2.5850340136054397,4.8198611112703,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,npv_dp_penalty_change_pp,1.1971369619636052,2.0953063892825767,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,ppv_dp_penalty_change_pp,-0.8403886840108153,1.7268611354252845,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,selection_rate_dp_penalty_change_pp,2.8930817610062887,5.028497563461467,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,tpr_dp_penalty_change_pp,3.157894736842106,5.289084937822227,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,accuracy_loss_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,npv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,ppv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,accuracy_dp_penalty_change_pp,-0.19138755980861122,1.4591340365528127,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,accuracy_loss_change_pp,0.19138755980861122,1.4591340365528127,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,balanced_accuracy_dp_penalty_change_pp,-0.03759398496240518,1.7003227854628022,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,fpr_dp_penalty_change_pp,0.601503759398496,1.4462694783211536,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,npv_dp_penalty_change_pp,0.03690817925051437,1.2456509936097988,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,ppv_dp_penalty_change_pp,-0.6490392382182519,4.062556104168791,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,selection_rate_dp_penalty_change_pp,0.5741626794258375,1.4112804979667584,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,tpr_dp_penalty_change_pp,0.5263157894736835,3.029174850847721,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,accuracy_dp_penalty_change_pp,-1.481481481481479,3.312693299999683,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,accuracy_loss_change_pp,1.481481481481479,3.312693299999683,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,balanced_accuracy_dp_penalty_change_pp,-1.1428571428571455,2.5555062599997638,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,fpr_dp_penalty_change_pp,2.285714285714286,5.1110125199995196,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,npv_dp_penalty_change_pp,-0.5111719106247148,1.1308186363774602,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,ppv_dp_penalty_change_pp,-4.442697653223971,9.931541484039158,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,selection_rate_dp_penalty_change_pp,1.481481481481482,3.3126932999996885,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,accuracy_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,accuracy_loss_change_pp,19.999999999999996,18.257418583505537,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,balanced_accuracy_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,npv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,ppv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,selection_rate_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,tpr_dp_penalty_change_pp,-60.0,54.77225575051661,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,accuracy_dp_penalty_change_pp,-1.428571428571428,1.9561519910898781,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,accuracy_loss_change_pp,1.428571428571428,1.9561519910898781,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,balanced_accuracy_dp_penalty_change_pp,-1.5384615384615397,2.1066252211737124,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,npv_dp_penalty_change_pp,-1.3254281949934121,1.7724725110680564,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,ppv_dp_penalty_change_pp,-0.6428571428571406,1.6646340591158333,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,selection_rate_dp_penalty_change_pp,-1.428571428571429,1.9561519910898784,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,tpr_dp_penalty_change_pp,-3.0769230769230758,4.21325044234743,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,accuracy_dp_penalty_change_pp,1.6393442622950836,3.2786885245901676,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,accuracy_loss_change_pp,-1.6393442622950836,3.2786885245901676,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,balanced_accuracy_dp_penalty_change_pp,1.790540540540544,3.6774958645717115,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,fpr_dp_penalty_change_pp,-1.0810810810810811,4.522486629913922,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,npv_dp_penalty_change_pp,1.2004251416379486,2.5625117553702226,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,ppv_dp_penalty_change_pp,2.46273334508629,6.09510585243522,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,selection_rate_dp_penalty_change_pp,0.3278688524590162,4.694367561729952,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,tpr_dp_penalty_change_pp,2.500000000000001,7.569125885243729,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,accuracy_dp_penalty_change_pp,0.23346303501945442,0.8068654223084715,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,accuracy_loss_change_pp,-0.23346303501945442,0.8068654223084715,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,balanced_accuracy_dp_penalty_change_pp,-0.2764378478664131,0.36477232025168793,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,fpr_dp_penalty_change_pp,3.8181818181818192,5.277427372254545,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,npv_dp_penalty_change_pp,0.9535720711279593,2.1939534346541256,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,ppv_dp_penalty_change_pp,-1.2283670062731122,1.480807836086297,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,selection_rate_dp_penalty_change_pp,3.501945525291832,5.22763768192389,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,tpr_dp_penalty_change_pp,3.2653061224489788,5.211967703232096,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,accuracy_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,accuracy_loss_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,fpr_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,npv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,positive_rate_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,ppv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,selection_rate_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,tpr_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,accuracy_loss_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,npv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,ppv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,accuracy_dp_penalty_change_pp,0.0,2.127659574468088,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,accuracy_loss_change_pp,0.0,2.127659574468088,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,balanced_accuracy_dp_penalty_change_pp,-0.632183908045969,2.263254097233648,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,fpr_dp_penalty_change_pp,-2.0689655172413794,1.8886984741557453,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,npv_dp_penalty_change_pp,-0.510493477027798,1.2155852004129117,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,ppv_dp_penalty_change_pp,9.999999999999998,12.247448713915889,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,selection_rate_dp_penalty_change_pp,-2.553191489361702,0.9515182882977827,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,tpr_dp_penalty_change_pp,-3.333333333333335,3.042903097250924,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,accuracy_dp_penalty_change_pp,-0.24691358024691024,1.3524013765559677,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,accuracy_loss_change_pp,0.24691358024691024,1.3524013765559677,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,balanced_accuracy_dp_penalty_change_pp,0.18899204244031687,1.6487066881775336,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,fpr_dp_penalty_change_pp,1.3461538461538463,1.4582452777022212,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,npv_dp_penalty_change_pp,0.2636661925949224,1.3631678654997244,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,ppv_dp_penalty_change_pp,-0.9299869226829284,3.240791034046284,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,selection_rate_dp_penalty_change_pp,1.4814814814814823,1.6096796062228742,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,tpr_dp_penalty_change_pp,1.7241379310344829,3.2255667127361582,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,accuracy_loss_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,npv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,ppv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,accuracy_dp_penalty_change_pp,-1.7777777777777757,3.9752319599996233,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,accuracy_loss_change_pp,1.7777777777777757,3.9752319599996233,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,balanced_accuracy_dp_penalty_change_pp,-1.3793103448275892,3.084231693103164,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,fpr_dp_penalty_change_pp,2.7586206896551735,6.168463386206318,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,npv_dp_penalty_change_pp,-0.6075036075036078,1.33808112699736,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,ppv_dp_penalty_change_pp,-5.56862745098039,12.512015472174635,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,selection_rate_dp_penalty_change_pp,1.7777777777777772,3.9752319599996246,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,accuracy_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,accuracy_loss_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,fpr_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,npv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,positive_rate_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,ppv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,selection_rate_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,tpr_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,accuracy_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,accuracy_loss_change_pp,19.999999999999996,18.257418583505537,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,balanced_accuracy_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,npv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,ppv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,selection_rate_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,tpr_dp_penalty_change_pp,-60.0,54.77225575051661,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,accuracy_dp_penalty_change_pp,-7.999999999999998,10.95445115010332,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,accuracy_loss_change_pp,7.999999999999998,10.95445115010332,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,balanced_accuracy_dp_penalty_change_pp,-20.0,27.386127875258303,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,npv_dp_penalty_change_pp,-7.999999999999998,10.95445115010332,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,ppv_dp_penalty_change_pp,0.0,0.0,2
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,selection_rate_dp_penalty_change_pp,-8.0,10.954451150103322,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,tpr_dp_penalty_change_pp,-40.0,54.77225575051661,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,accuracy_dp_penalty_change_pp,0.0,3.074377309506726,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,accuracy_loss_change_pp,0.0,3.074377309506726,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,balanced_accuracy_dp_penalty_change_pp,2.3092638912203257e-15,2.946278254943945,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,npv_dp_penalty_change_pp,-0.08169934640522847,2.6479916455297126,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,ppv_dp_penalty_change_pp,0.19047619047619202,1.8645304832322978,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,selection_rate_dp_penalty_change_pp,-5.329070518200751e-16,3.07437730950673,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,tpr_dp_penalty_change_pp,1.0658141036401502e-15,5.892556509887895,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,accuracy_dp_penalty_change_pp,0.49180327868852514,2.0573607209854337,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,accuracy_loss_change_pp,-0.49180327868852514,2.0573607209854337,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,balanced_accuracy_dp_penalty_change_pp,0.2231121281464521,2.5956878664032623,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,fpr_dp_penalty_change_pp,-1.3157894736842104,2.080445829058144,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,npv_dp_penalty_change_pp,-0.03454741465827693,1.773009951966792,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,ppv_dp_penalty_change_pp,2.2790757452313786,4.607808933304247,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,selection_rate_dp_penalty_change_pp,-1.1475409836065578,2.755366608847806,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,tpr_dp_penalty_change_pp,-0.8695652173913025,5.456478433917883,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,accuracy_dp_penalty_change_pp,-0.24242424242423954,0.6608253427796452,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,accuracy_loss_change_pp,0.24242424242423954,0.6608253427796452,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,balanced_accuracy_dp_penalty_change_pp,-0.12438625204582276,0.6726358998672097,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,fpr_dp_penalty_change_pp,2.4615384615384626,2.8986836432948877,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,npv_dp_penalty_change_pp,0.44444593580529324,0.9776971594576074,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,ppv_dp_penalty_change_pp,-1.350487833967151,1.7362982296045673,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,selection_rate_dp_penalty_change_pp,2.343434343434344,2.9435390260289274,5
+race_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,tpr_dp_penalty_change_pp,2.2127659574468073,3.147210568017121,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,accuracy_dp_penalty_change_pp,0.0,0.5883109098701165,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,accuracy_loss_change_pp,0.0,0.5883109098701165,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,balanced_accuracy_dp_penalty_change_pp,-0.03819071488243786,0.45774669474344426,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,fpr_dp_penalty_change_pp,0.5442176870748268,2.424289752544962,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,npv_dp_penalty_change_pp,0.1441268892514036,1.249034110732176,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,ppv_dp_penalty_change_pp,-0.2640289087828962,0.6958256036095269,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,selection_rate_dp_penalty_change_pp,0.5031446540880502,2.655324758815666,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,tpr_dp_penalty_change_pp,0.4678362573099416,2.9063797987810913,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,accuracy_loss_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,npv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,ppv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,accuracy_dp_penalty_change_pp,0.8612440191387538,1.8344774653283087,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,accuracy_loss_change_pp,-0.8612440191387538,1.8344774653283087,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,balanced_accuracy_dp_penalty_change_pp,1.0150375939849643,2.0935664597112513,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,fpr_dp_penalty_change_pp,-0.4511278195488722,2.0314670806174884,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,npv_dp_penalty_change_pp,0.6337980382083996,1.2950729954005062,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,ppv_dp_penalty_change_pp,1.2762100279288746,3.578195692754221,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,selection_rate_dp_penalty_change_pp,0.2870813397129196,1.931734855328837,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,tpr_dp_penalty_change_pp,1.578947368421052,3.767847648230621,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,accuracy_dp_penalty_change_pp,1.1111111111111116,2.111435972405809,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,accuracy_loss_change_pp,-1.1111111111111116,2.111435972405809,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,balanced_accuracy_dp_penalty_change_pp,1.5789473684210509,2.8536781525335875,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,fpr_dp_penalty_change_pp,0.0,2.0203050891044203,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,npv_dp_penalty_change_pp,1.204050851109677,2.2434773622749553,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,ppv_dp_penalty_change_pp,1.4912280701754388,2.835352843064434,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,selection_rate_dp_penalty_change_pp,1.1111111111111116,2.8084723866857586,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,tpr_dp_penalty_change_pp,3.157894736842106,6.000923289995465,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,accuracy_loss_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,npv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,ppv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,accuracy_dp_penalty_change_pp,2.142857142857142,1.9561519910898781,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,accuracy_loss_change_pp,-2.142857142857142,1.9561519910898781,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,balanced_accuracy_dp_penalty_change_pp,2.3076923076922995,2.1066252211737186,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,npv_dp_penalty_change_pp,1.9999999999999996,2.019594749097861,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,ppv_dp_penalty_change_pp,1.0714285714285743,0.9880872696816413,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,selection_rate_dp_penalty_change_pp,2.142857142857142,1.9561519910898808,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,tpr_dp_penalty_change_pp,4.615384615384612,4.213250442347435,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,accuracy_dp_penalty_change_pp,1.6393442622950836,1.6393442622950838,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,accuracy_loss_change_pp,-1.6393442622950836,1.6393442622950838,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,balanced_accuracy_dp_penalty_change_pp,1.6441441441441484,2.755386940336107,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,fpr_dp_penalty_change_pp,-1.6216216216216217,3.626056179729389,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,npv_dp_penalty_change_pp,0.8961078435242541,2.2688788436942495,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,ppv_dp_penalty_change_pp,3.8620203326085694,3.1838694780190697,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,selection_rate_dp_penalty_change_pp,-0.3278688524590173,5.486295255961151,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,tpr_dp_penalty_change_pp,1.6666666666666696,8.640183897219883,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,accuracy_dp_penalty_change_pp,-0.3891050583657618,0.8700653608948568,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,accuracy_loss_change_pp,0.3891050583657618,0.8700653608948568,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,balanced_accuracy_dp_penalty_change_pp,-0.5003092145949317,0.7062030817359533,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,fpr_dp_penalty_change_pp,1.2727272727272732,2.1893808325076884,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,npv_dp_penalty_change_pp,-0.2993457882777406,1.4186235395786897,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,ppv_dp_penalty_change_pp,-0.6173766731589247,0.6270904010743911,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,selection_rate_dp_penalty_change_pp,0.7003891050583688,2.341106452372192,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,tpr_dp_penalty_change_pp,0.27210884353741527,2.6170590560097082,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,accuracy_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,accuracy_loss_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,fpr_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,npv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,positive_rate_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,ppv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,selection_rate_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,tpr_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,accuracy_loss_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,npv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,ppv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,accuracy_dp_penalty_change_pp,0.42553191489361764,0.9515182882977842,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,accuracy_loss_change_pp,-0.42553191489361764,0.9515182882977842,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,balanced_accuracy_dp_penalty_change_pp,0.5555555555555536,1.2422599874998788,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,npv_dp_penalty_change_pp,0.3252032520325221,0.727176578048716,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,ppv_dp_penalty_change_pp,0.6666666666666665,1.4907119849998594,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,selection_rate_dp_penalty_change_pp,0.42553191489361686,0.9515182882977825,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,tpr_dp_penalty_change_pp,1.1111111111111116,2.4845199749997673,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,accuracy_dp_penalty_change_pp,0.9876543209876543,2.1648985082407646,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,accuracy_loss_change_pp,-0.9876543209876543,2.1648985082407646,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,balanced_accuracy_dp_penalty_change_pp,1.1505305039787772,2.3941253649680583,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,fpr_dp_penalty_change_pp,-0.5769230769230766,2.59793386271275,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,npv_dp_penalty_change_pp,0.7368870750660772,1.5188874366286065,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,ppv_dp_penalty_change_pp,1.3199911804587772,3.991078943460067,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,selection_rate_dp_penalty_change_pp,0.24691358024691343,2.33428029644309,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,tpr_dp_penalty_change_pp,1.724137931034484,4.223258177212377,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,accuracy_loss_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,npv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,ppv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,accuracy_dp_penalty_change_pp,1.3333333333333353,2.5337231668869773,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,accuracy_loss_change_pp,-1.3333333333333353,2.5337231668869773,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,balanced_accuracy_dp_penalty_change_pp,1.875,3.3893469555910847,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,fpr_dp_penalty_change_pp,6.217248937900876e-16,2.4382992454708536,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,npv_dp_penalty_change_pp,1.4980158730158721,2.8119744826581186,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,ppv_dp_penalty_change_pp,1.6490698843640028,3.1444628559566694,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,selection_rate_dp_penalty_change_pp,1.3333333333333328,3.3701668640229125,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,tpr_dp_penalty_change_pp,3.75,7.126096406869612,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,accuracy_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,accuracy_loss_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,fpr_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,npv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,positive_rate_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,ppv_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,selection_rate_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,tpr_dp_penalty_change_pp,,,0
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,accuracy_loss_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,npv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,ppv_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,tpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,accuracy_dp_penalty_change_pp,7.999999999999998,10.95445115010332,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,accuracy_loss_change_pp,-7.999999999999998,10.95445115010332,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,balanced_accuracy_dp_penalty_change_pp,20.0,27.386127875258307,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,npv_dp_penalty_change_pp,7.999999999999998,10.95445115010332,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,ppv_dp_penalty_change_pp,0.0,,1
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,selection_rate_dp_penalty_change_pp,8.0,10.954451150103322,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,tpr_dp_penalty_change_pp,40.0,54.772255750516614,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,accuracy_dp_penalty_change_pp,0.8695652173913038,1.9444069369563375,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,accuracy_loss_change_pp,-0.8695652173913038,1.9444069369563375,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,balanced_accuracy_dp_penalty_change_pp,0.8333333333333325,1.8633899812498294,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,npv_dp_penalty_change_pp,0.7352941176470584,1.9299038906891672,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,ppv_dp_penalty_change_pp,0.4761904761904745,0.7760955244288882,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,selection_rate_dp_penalty_change_pp,0.8695652173913049,1.944406936956337,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,tpr_dp_penalty_change_pp,1.6666666666666665,3.726779962499652,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,accuracy_dp_penalty_change_pp,1.311475409836067,1.2430943350904196,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,accuracy_loss_change_pp,-1.311475409836067,1.2430943350904196,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,balanced_accuracy_dp_penalty_change_pp,1.4816933638443963,1.862389563599575,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,fpr_dp_penalty_change_pp,-0.7894736842105263,1.7653168243419393,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,npv_dp_penalty_change_pp,0.8456366101928324,1.2879665581522795,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,ppv_dp_penalty_change_pp,3.2227094542884,2.9599351323486993,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,selection_rate_dp_penalty_change_pp,0.3278688524590156,2.755366608847806,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,tpr_dp_penalty_change_pp,2.1739130434782616,4.861017342390846,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,accuracy_dp_penalty_change_pp,0.2828282828282891,1.0360308206026656,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,accuracy_loss_change_pp,-0.2828282828282891,1.0360308206026656,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,balanced_accuracy_dp_penalty_change_pp,0.31423895253682277,1.1155830263985154,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,fpr_dp_penalty_change_pp,0.3076923076923111,1.0320313742306704,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,npv_dp_penalty_change_pp,0.44796102965305673,1.4189296041146258,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,ppv_dp_penalty_change_pp,0.06166384943866232,0.6562451423723078,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,selection_rate_dp_penalty_change_pp,0.6060606060606066,1.7899035501686213,5
+race_weight1,dp_epsilon_1,race_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,tpr_dp_penalty_change_pp,0.9361702127659566,2.860891287484534,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,accuracy_dp_penalty_change_pp,0.12578616352201255,1.7593208466288506,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,accuracy_loss_change_pp,-0.12578616352201255,1.7593208466288506,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,balanced_accuracy_dp_penalty_change_pp,-0.2172096908939003,1.5204708807946672,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,fpr_dp_penalty_change_pp,4.761904761904762,4.8818707804106545,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,npv_dp_penalty_change_pp,1.4219348601646065,2.9831998980212964,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,ppv_dp_penalty_change_pp,-1.6386710932681647,1.6317371638706062,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,selection_rate_dp_penalty_change_pp,4.528301886792453,5.503593872051663,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,tpr_dp_penalty_change_pp,4.327485380116962,6.333633013596398,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,ppv_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,accuracy_dp_penalty_change_pp,-0.19138755980861566,1.9901085495775543,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,accuracy_loss_change_pp,0.19138755980861566,1.9901085495775543,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,balanced_accuracy_dp_penalty_change_pp,1.1466165413533869,2.1753001772139413,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,fpr_dp_penalty_change_pp,3.759398496240601,2.9601533360946655,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,npv_dp_penalty_change_pp,1.0231337767676618,1.2899237366209235,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,ppv_dp_penalty_change_pp,-2.8528461307014363,5.150239479844143,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,selection_rate_dp_penalty_change_pp,4.593301435406699,2.88275030265877,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,tpr_dp_penalty_change_pp,6.052631578947371,4.423088503676742,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,accuracy_dp_penalty_change_pp,-5.555555555555552,2.9280348705262744,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,accuracy_loss_change_pp,5.555555555555552,2.9280348705262744,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,balanced_accuracy_dp_penalty_change_pp,-3.563909774436091,2.264768492422421,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,fpr_dp_penalty_change_pp,10.285714285714286,6.880911187881312,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,npv_dp_penalty_change_pp,-1.1875662957708988,1.727080716941548,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,ppv_dp_penalty_change_pp,-14.446553446553448,8.64212049842073,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,selection_rate_dp_penalty_change_pp,7.777777777777779,6.599455437483505,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,tpr_dp_penalty_change_pp,3.157894736842106,7.061267297367759,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,accuracy_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,accuracy_loss_change_pp,19.999999999999996,18.257418583505537,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,balanced_accuracy_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,npv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,ppv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,selection_rate_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,tpr_dp_penalty_change_pp,-60.0,54.77225575051661,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,accuracy_dp_penalty_change_pp,-2.1428571428571415,5.416339602893962,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,accuracy_loss_change_pp,2.1428571428571415,5.416339602893962,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,balanced_accuracy_dp_penalty_change_pp,-2.1025641025640973,5.685720374197983,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,fpr_dp_penalty_change_pp,2.666666666666667,3.6514837167011076,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,npv_dp_penalty_change_pp,-1.4596273291925452,4.1774129611824655,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,ppv_dp_penalty_change_pp,-4.571428571428573,7.8022069382051065,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,selection_rate_dp_penalty_change_pp,0.7142857142857145,4.65657314657332,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,tpr_dp_penalty_change_pp,-1.5384615384615363,10.029542161850229,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,accuracy_dp_penalty_change_pp,3.6065573770491843,2.4315404875723514,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,accuracy_loss_change_pp,-3.6065573770491843,2.4315404875723514,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,balanced_accuracy_dp_penalty_change_pp,4.290540540540539,3.0110452091191617,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,fpr_dp_penalty_change_pp,-1.0810810810810811,4.522486629913922,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,npv_dp_penalty_change_pp,2.826228720025119,2.184346526043935,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,ppv_dp_penalty_change_pp,5.692170574523523,5.009163003216765,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,selection_rate_dp_penalty_change_pp,2.2950819672131155,5.387434991854092,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,tpr_dp_penalty_change_pp,7.499999999999998,8.014743359029728,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,accuracy_dp_penalty_change_pp,-0.7003891050583655,2.1907686008185583,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,accuracy_loss_change_pp,0.7003891050583655,2.1907686008185583,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,balanced_accuracy_dp_penalty_change_pp,-1.4588744588744507,1.730700633550978,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,fpr_dp_penalty_change_pp,6.727272727272728,5.086036629345223,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,npv_dp_penalty_change_pp,0.3959380160353552,3.695125215878008,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,ppv_dp_penalty_change_pp,-2.283322545308284,1.3780731939838204,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,selection_rate_dp_penalty_change_pp,5.0583657587548645,5.672132193429277,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,tpr_dp_penalty_change_pp,3.8095238095238093,6.4822472106512095,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,accuracy_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,accuracy_loss_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,fpr_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,npv_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,positive_rate_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,ppv_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,selection_rate_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,tpr_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,ppv_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,accuracy_dp_penalty_change_pp,-0.8510638297872353,2.4259051597854033,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,accuracy_loss_change_pp,0.8510638297872353,2.4259051597854033,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,balanced_accuracy_dp_penalty_change_pp,-1.111111111111105,2.489131702573492,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,fpr_dp_penalty_change_pp,0.0,2.438299245470853,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,npv_dp_penalty_change_pp,-0.6690558448924921,1.3020349821487986,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,ppv_dp_penalty_change_pp,-1.9999999999999993,15.383974345619098,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,selection_rate_dp_penalty_change_pp,-0.8510638297872333,1.1653671436280135,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,tpr_dp_penalty_change_pp,-2.2222222222222237,3.0429030972509237,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,accuracy_dp_penalty_change_pp,0.0,2.2680460581325765,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,accuracy_loss_change_pp,0.0,2.2680460581325765,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,balanced_accuracy_dp_penalty_change_pp,1.906498673740049,2.682245983518584,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,fpr_dp_penalty_change_pp,4.807692307692307,3.189062298418652,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,npv_dp_penalty_change_pp,1.6914197731865244,1.6874724592290473,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,ppv_dp_penalty_change_pp,-1.957434946047465,4.789046360186261,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,selection_rate_dp_penalty_change_pp,6.17283950617284,3.409062042341748,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,tpr_dp_penalty_change_pp,8.620689655172413,5.718318604061031,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,ppv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,accuracy_dp_penalty_change_pp,-6.666666666666666,3.5136418446315343,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,accuracy_loss_change_pp,6.666666666666666,3.5136418446315343,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,balanced_accuracy_dp_penalty_change_pp,-4.331896551724144,2.70943832453938,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,fpr_dp_penalty_change_pp,12.413793103448276,8.304547985373999,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,npv_dp_penalty_change_pp,-1.3529623970800464,2.182451047492304,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,ppv_dp_penalty_change_pp,-17.693861693861688,10.843354022063023,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,selection_rate_dp_penalty_change_pp,9.333333333333334,7.919346524980206,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,tpr_dp_penalty_change_pp,3.75,8.38525491562421,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,accuracy_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,accuracy_loss_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,fpr_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,npv_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,positive_rate_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,ppv_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,selection_rate_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,tpr_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,accuracy_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,accuracy_loss_change_pp,19.999999999999996,18.257418583505537,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,balanced_accuracy_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,npv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,ppv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,selection_rate_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,tpr_dp_penalty_change_pp,-60.0,54.77225575051661,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,accuracy_dp_penalty_change_pp,-7.999999999999998,10.95445115010332,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,accuracy_loss_change_pp,7.999999999999998,10.95445115010332,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,balanced_accuracy_dp_penalty_change_pp,-20.0,27.386127875258303,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,npv_dp_penalty_change_pp,-7.999999999999998,10.95445115010332,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,ppv_dp_penalty_change_pp,,,0
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,selection_rate_dp_penalty_change_pp,-8.0,10.954451150103322,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,tpr_dp_penalty_change_pp,-40.0,54.77225575051661,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,accuracy_dp_penalty_change_pp,-0.8695652173913038,5.668871656697952,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,accuracy_loss_change_pp,0.8695652173913038,5.668871656697952,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,balanced_accuracy_dp_penalty_change_pp,-0.9848484848484862,5.551536654715536,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,fpr_dp_penalty_change_pp,3.6363636363636367,4.979295977319692,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,npv_dp_penalty_change_pp,-0.36111111111111205,4.300081164597738,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,ppv_dp_penalty_change_pp,-3.8571428571428568,7.423838541132694,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,selection_rate_dp_penalty_change_pp,2.608695652173913,4.957284456952776,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,tpr_dp_penalty_change_pp,1.6666666666666679,9.12870929175277,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,accuracy_dp_penalty_change_pp,1.1475409836065587,1.7958116639513664,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,accuracy_loss_change_pp,-1.1475409836065587,1.7958116639513664,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,balanced_accuracy_dp_penalty_change_pp,1.3501144164759626,2.1871772564603438,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,fpr_dp_penalty_change_pp,-0.5263157894736843,2.728479125437858,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,npv_dp_penalty_change_pp,0.7024821892221378,1.4072054095305369,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,ppv_dp_penalty_change_pp,1.8256569418125785,5.897407306544174,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,selection_rate_dp_penalty_change_pp,0.4918032786885254,3.153341649454318,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,tpr_dp_penalty_change_pp,2.17391304347826,5.098277999808076,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,accuracy_dp_penalty_change_pp,-1.131313131313132,0.9213538788679925,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,accuracy_loss_change_pp,1.131313131313132,0.9213538788679925,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,balanced_accuracy_dp_penalty_change_pp,-0.8559738134206185,1.0809764764997267,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,fpr_dp_penalty_change_pp,6.307692307692307,3.9279758251343946,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,npv_dp_penalty_change_pp,0.8262864963564699,1.983279618454061,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,ppv_dp_penalty_change_pp,-3.4942582827475093,1.6847597706457895,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,selection_rate_dp_penalty_change_pp,5.494949494949497,4.616504197884014,5
+sex_weight0,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,tpr_dp_penalty_change_pp,4.595744680851062,5.502376127742847,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,accuracy_dp_penalty_change_pp,0.4402515723270439,0.9328551556095172,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,accuracy_loss_change_pp,-0.4402515723270439,0.9328551556095172,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,balanced_accuracy_dp_penalty_change_pp,-0.06802721088435382,1.1158179360082305,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,fpr_dp_penalty_change_pp,6.802721088435371,6.2533252757994,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,npv_dp_penalty_change_pp,2.929998598315826,1.7782254450906412,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,ppv_dp_penalty_change_pp,-1.9000982086224316,2.6487651902957197,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,selection_rate_dp_penalty_change_pp,6.729559748427671,5.481087873328372,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,African-American,tpr_dp_penalty_change_pp,6.666666666666667,4.955256178787103,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,ppv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Asian,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,accuracy_dp_penalty_change_pp,0.8612440191387538,2.37794710809362,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,accuracy_loss_change_pp,-0.8612440191387538,2.37794710809362,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,balanced_accuracy_dp_penalty_change_pp,1.9736842105263164,2.806989572005272,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,fpr_dp_penalty_change_pp,2.105263157894737,2.2805640433237744,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,npv_dp_penalty_change_pp,1.3571113966883974,1.6384771603971713,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,ppv_dp_penalty_change_pp,0.8168108055959399,5.393160900507791,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,selection_rate_dp_penalty_change_pp,3.54066985645933,2.3095728968702702,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Caucasian,tpr_dp_penalty_change_pp,6.052631578947371,5.061943174124039,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,accuracy_dp_penalty_change_pp,-2.9629629629629584,3.0987408390150897,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,accuracy_loss_change_pp,2.9629629629629584,3.0987408390150897,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,balanced_accuracy_dp_penalty_change_pp,-2.285714285714291,2.3904572186687894,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,fpr_dp_penalty_change_pp,4.571428571428571,4.780914437337574,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,npv_dp_penalty_change_pp,-1.0110741971207071,1.066625642013234,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,ppv_dp_penalty_change_pp,-8.658008658008663,8.809983081228147,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,selection_rate_dp_penalty_change_pp,2.962962962962963,3.098740839015094,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Hispanic,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,accuracy_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,accuracy_loss_change_pp,19.999999999999996,18.257418583505537,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,balanced_accuracy_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,npv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,ppv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,selection_rate_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Native American,tpr_dp_penalty_change_pp,-60.0,54.77225575051661,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,accuracy_dp_penalty_change_pp,-2.1428571428571415,5.416339602893962,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,accuracy_loss_change_pp,2.1428571428571415,5.416339602893962,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,balanced_accuracy_dp_penalty_change_pp,-2.307692307692306,5.832981110808872,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,npv_dp_penalty_change_pp,-1.9920948616600789,4.777301177775697,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,ppv_dp_penalty_change_pp,-0.9999999999999988,3.481608628128066,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,selection_rate_dp_penalty_change_pp,-2.1428571428571432,5.416339602893962,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race,Other,tpr_dp_penalty_change_pp,-4.615384615384613,11.665962221617765,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,accuracy_dp_penalty_change_pp,-2.622950819672128,2.486188670180835,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,accuracy_loss_change_pp,2.622950819672128,2.486188670180835,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,balanced_accuracy_dp_penalty_change_pp,-1.5765765765765716,1.824967215162363,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,fpr_dp_penalty_change_pp,6.486486486486484,6.508970042590431,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,npv_dp_penalty_change_pp,-0.3486910461989967,1.1038026586296459,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,ppv_dp_penalty_change_pp,-1.53250773993808,5.523269331454458,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,selection_rate_dp_penalty_change_pp,5.245901639344268,5.842140879083758,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Female,tpr_dp_penalty_change_pp,3.3333333333333335,5.432668671002207,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,accuracy_dp_penalty_change_pp,1.1673151750972788,1.029475218313072,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,accuracy_loss_change_pp,-1.1673151750972788,1.029475218313072,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,balanced_accuracy_dp_penalty_change_pp,0.15089672232530216,1.139801655780607,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,fpr_dp_penalty_change_pp,6.909090909090912,6.185827576801457,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,npv_dp_penalty_change_pp,3.584364235924369,2.1404040796693624,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,ppv_dp_penalty_change_pp,-1.5841301031504607,2.135985365964933,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,selection_rate_dp_penalty_change_pp,7.081712062256814,5.477958045253869,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,African-American | Male,tpr_dp_penalty_change_pp,7.210884353741491,5.104307886341246,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,accuracy_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,accuracy_loss_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,fpr_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,npv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,positive_rate_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,ppv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,selection_rate_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Female,tpr_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,ppv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Asian | Male,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,accuracy_dp_penalty_change_pp,1.276595744680853,1.9030365765955684,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,accuracy_loss_change_pp,-1.276595744680853,1.9030365765955684,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,balanced_accuracy_dp_penalty_change_pp,1.45593869731802,2.084736612873812,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,fpr_dp_penalty_change_pp,-0.689655172413793,1.542115846551579,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,npv_dp_penalty_change_pp,0.903202583009719,1.1364271018350187,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,ppv_dp_penalty_change_pp,8.809523809523805,9.659744178619423,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,selection_rate_dp_penalty_change_pp,0.42553191489361797,0.9515182882977825,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Female,tpr_dp_penalty_change_pp,2.222222222222218,3.042903097250924,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,accuracy_dp_penalty_change_pp,0.7407407407407418,3.06784534315782,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,accuracy_loss_change_pp,-0.7407407407407418,3.06784534315782,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,balanced_accuracy_dp_penalty_change_pp,2.1783819628647256,3.732455788082737,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,fpr_dp_penalty_change_pp,2.8846153846153846,2.719641466102105,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,npv_dp_penalty_change_pp,1.554380880925199,2.1722926312110817,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,ppv_dp_penalty_change_pp,1.1848927635552873,6.758842993598469,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,selection_rate_dp_penalty_change_pp,4.444444444444445,2.9410195677954554,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Caucasian | Male,tpr_dp_penalty_change_pp,7.241379310344827,6.831590605572052,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,ppv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Female,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,accuracy_dp_penalty_change_pp,-3.555555555555556,3.718489006818111,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,accuracy_loss_change_pp,3.555555555555556,3.718489006818111,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,balanced_accuracy_dp_penalty_change_pp,-2.758620689655178,2.885034574255439,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,fpr_dp_penalty_change_pp,5.517241379310346,5.770069148510866,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,npv_dp_penalty_change_pp,-1.194805194805193,1.2626940027008942,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,ppv_dp_penalty_change_pp,-10.888888888888891,11.02610966651995,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,selection_rate_dp_penalty_change_pp,3.5555555555555545,3.718489006818113,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Hispanic | Male,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,accuracy_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,accuracy_loss_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,fpr_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,npv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,positive_rate_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,ppv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,selection_rate_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Female,tpr_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,accuracy_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,accuracy_loss_change_pp,19.999999999999996,18.257418583505537,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,balanced_accuracy_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,npv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,ppv_dp_penalty_change_pp,-30.0,27.386127875258303,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,selection_rate_dp_penalty_change_pp,-19.999999999999996,18.257418583505537,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Native American | Male,tpr_dp_penalty_change_pp,-60.0,54.77225575051661,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,accuracy_dp_penalty_change_pp,-7.999999999999998,10.95445115010332,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,accuracy_loss_change_pp,7.999999999999998,10.95445115010332,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,balanced_accuracy_dp_penalty_change_pp,-20.0,27.386127875258303,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,npv_dp_penalty_change_pp,-7.999999999999998,10.95445115010332,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,ppv_dp_penalty_change_pp,0.0,0.0,2
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,selection_rate_dp_penalty_change_pp,-8.0,10.954451150103322,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Female,tpr_dp_penalty_change_pp,-40.0,54.77225575051661,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,accuracy_dp_penalty_change_pp,-0.8695652173913038,6.448868249648398,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,accuracy_loss_change_pp,0.8695652173913038,6.448868249648398,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,balanced_accuracy_dp_penalty_change_pp,-0.8333333333333304,6.18016540591305,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,npv_dp_penalty_change_pp,-0.8169934640522868,5.302595990909789,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,ppv_dp_penalty_change_pp,-0.2857142857142826,3.891965093657619,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,selection_rate_dp_penalty_change_pp,-0.8695652173913052,6.448868249648405,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,race_sex,Other | Male,tpr_dp_penalty_change_pp,-1.666666666666665,12.360330811826106,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,accuracy_dp_penalty_change_pp,-1.1475409836065587,1.371573813990289,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,accuracy_loss_change_pp,1.1475409836065587,1.371573813990289,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,balanced_accuracy_dp_penalty_change_pp,-0.5778032036613334,1.5495672608551014,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,fpr_dp_penalty_change_pp,2.894736842105266,2.852563603773526,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,npv_dp_penalty_change_pp,0.0750203158651419,1.066719340509446,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,ppv_dp_penalty_change_pp,-0.6387085980848803,4.278037653148661,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,selection_rate_dp_penalty_change_pp,2.4590163934426235,3.0669322842409334,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Female,tpr_dp_penalty_change_pp,1.7391304347826075,4.181605230798119,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,accuracy_dp_penalty_change_pp,0.3636363636363593,1.80353245419521,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,accuracy_loss_change_pp,-0.3636363636363593,1.80353245419521,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,balanced_accuracy_dp_penalty_change_pp,0.6325695581014812,1.8276562658211546,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,fpr_dp_penalty_change_pp,4.692307692307691,3.7031092005879716,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,npv_dp_penalty_change_pp,1.89122470409433,1.9537031398018005,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,ppv_dp_penalty_change_pp,-1.9335252053591059,2.651686021690664,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,selection_rate_dp_penalty_change_pp,5.292929292929295,3.555211186261726,5
+sex_weight1,dp_epsilon_1,original_features,dp_epsilon_1,dp_cost_vs_original,sex,Male,tpr_dp_penalty_change_pp,5.957446808510641,4.297661675898758,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,accuracy_dp_penalty_change_pp,0.3144654088050314,2.6026643643469884,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,accuracy_loss_change_pp,-0.3144654088050314,2.6026643643469884,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,balanced_accuracy_dp_penalty_change_pp,0.14918248000954648,2.635172434374677,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,fpr_dp_penalty_change_pp,2.04081632653061,3.3326391058274556,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,npv_dp_penalty_change_pp,1.5080637381512196,3.456776705694861,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,ppv_dp_penalty_change_pp,-0.2614271153542669,2.308791597699712,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,selection_rate_dp_penalty_change_pp,2.201257861635219,1.2773645290308109,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,African-American,tpr_dp_penalty_change_pp,2.3391812865497053,2.5152997856849804,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,ppv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Asian,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,accuracy_dp_penalty_change_pp,1.0526315789473695,0.8559111875597302,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,accuracy_loss_change_pp,-1.0526315789473695,0.8559111875597302,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,balanced_accuracy_dp_penalty_change_pp,0.8270676691729296,1.3380897575349224,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,fpr_dp_penalty_change_pp,-1.6541353383458646,2.833299801716808,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,npv_dp_penalty_change_pp,0.3339776199207356,0.9593675423273273,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,ppv_dp_penalty_change_pp,3.6696569362973763,3.2342933768665962,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,selection_rate_dp_penalty_change_pp,-1.0526315789473693,3.4569171039595092,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Caucasian,tpr_dp_penalty_change_pp,-1.3322676295501878e-16,4.834519229177325,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,accuracy_dp_penalty_change_pp,2.592592592592593,1.0143010324169737,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,accuracy_loss_change_pp,-2.592592592592593,1.0143010324169737,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,balanced_accuracy_dp_penalty_change_pp,1.2781954887218006,1.292489732155715,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,fpr_dp_penalty_change_pp,-5.714285714285715,4.948716593053934,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,npv_dp_penalty_change_pp,0.17649209865019166,1.6301340173517036,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,ppv_dp_penalty_change_pp,5.788544788544785,4.262609065696612,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,selection_rate_dp_penalty_change_pp,-4.814814814814815,5.647389141472927,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Hispanic,tpr_dp_penalty_change_pp,-3.157894736842106,7.061267297367759,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,ppv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Native American,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,accuracy_dp_penalty_change_pp,0.0,2.525381361380526,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,accuracy_loss_change_pp,0.0,2.525381361380526,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,balanced_accuracy_dp_penalty_change_pp,-0.20512820512820884,2.5473813757989263,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,fpr_dp_penalty_change_pp,-2.666666666666667,3.6514837167011076,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,npv_dp_penalty_change_pp,-0.5324675324675332,1.9133268669468728,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,ppv_dp_penalty_change_pp,3.5714285714285743,6.142787928735206,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,selection_rate_dp_penalty_change_pp,-2.8571428571428577,2.988071523335983,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race,Other,tpr_dp_penalty_change_pp,-3.076923076923077,4.213250442347429,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,accuracy_dp_penalty_change_pp,-6.229508196721312,2.4315404875723465,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,accuracy_loss_change_pp,6.229508196721312,2.4315404875723465,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,balanced_accuracy_dp_penalty_change_pp,-5.867117117117111,2.246755680255958,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,fpr_dp_penalty_change_pp,7.567567567567565,4.440993709501349,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,npv_dp_penalty_change_pp,-3.1749197662241158,1.2188567623017506,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,ppv_dp_penalty_change_pp,-7.224678314461603,3.0559835587450155,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,selection_rate_dp_penalty_change_pp,2.950819672131152,3.738280082292259,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Female,tpr_dp_penalty_change_pp,-4.166666666666666,4.166666666666666,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,accuracy_dp_penalty_change_pp,1.8677042801556443,2.7705810301817717,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,accuracy_loss_change_pp,-1.8677042801556443,2.7705810301817717,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,balanced_accuracy_dp_penalty_change_pp,1.6097711811997528,2.76924985042473,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,fpr_dp_penalty_change_pp,0.18181818181818282,3.1095693411794683,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,npv_dp_penalty_change_pp,3.1884262198890134,4.22172605777782,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,ppv_dp_penalty_change_pp,0.6991924421578233,1.9452242890545377,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,selection_rate_dp_penalty_change_pp,2.0233463035019494,1.3866560063194862,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,African-American | Male,tpr_dp_penalty_change_pp,3.401360544217682,3.042269357142571,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,accuracy_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,accuracy_loss_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,fpr_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,npv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,positive_rate_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,ppv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,selection_rate_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Female,tpr_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,ppv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Asian | Male,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,accuracy_dp_penalty_change_pp,2.127659574468088,2.127659574468088,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,accuracy_loss_change_pp,-2.127659574468088,2.127659574468088,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,balanced_accuracy_dp_penalty_change_pp,2.567049808429125,2.025584657147323,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,fpr_dp_penalty_change_pp,-0.689655172413793,2.8850345742554326,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,npv_dp_penalty_change_pp,1.5722584279022112,1.0133941346092314,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,ppv_dp_penalty_change_pp,10.809523809523805,13.65014764067572,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,selection_rate_dp_penalty_change_pp,1.2765957446808514,1.903036576595566,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Female,tpr_dp_penalty_change_pp,4.444444444444441,2.484519974999766,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,accuracy_dp_penalty_change_pp,0.7407407407407418,1.3382397153505416,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,accuracy_loss_change_pp,-0.7407407407407418,1.3382397153505416,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,balanced_accuracy_dp_penalty_change_pp,0.27188328912467685,2.11037923404945,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,fpr_dp_penalty_change_pp,-1.923076923076922,3.04065159631575,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,npv_dp_penalty_change_pp,-0.13703889226132526,1.4385758498167227,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,ppv_dp_penalty_change_pp,3.1423277096027524,3.612950346427047,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,selection_rate_dp_penalty_change_pp,-1.7283950617283956,3.9861442693735665,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Caucasian | Male,tpr_dp_penalty_change_pp,-1.379310344827585,6.264104180891362,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,ppv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Female,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,accuracy_dp_penalty_change_pp,3.1111111111111085,1.2171612389003719,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,accuracy_loss_change_pp,-3.1111111111111085,1.2171612389003719,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,balanced_accuracy_dp_penalty_change_pp,1.5732758620689657,1.5001300478702424,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,fpr_dp_penalty_change_pp,-6.896551724137931,5.972588991616817,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,npv_dp_penalty_change_pp,0.1581572022748535,2.094729106722057,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,ppv_dp_penalty_change_pp,6.804972804972797,5.577001628956261,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,selection_rate_dp_penalty_change_pp,-5.77777777777778,6.7768669697675135,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Hispanic | Male,tpr_dp_penalty_change_pp,-3.75,8.38525491562421,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,accuracy_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,accuracy_loss_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,balanced_accuracy_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,fpr_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,npv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,positive_rate_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,ppv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,selection_rate_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Female,tpr_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,ppv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Native American | Male,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,accuracy_loss_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,balanced_accuracy_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,fpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,npv_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,ppv_dp_penalty_change_pp,,,0
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,selection_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Female,tpr_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,accuracy_dp_penalty_change_pp,0.0,3.074377309506726,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,accuracy_loss_change_pp,0.0,3.074377309506726,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,balanced_accuracy_dp_penalty_change_pp,0.15151515151515582,3.0842731796700438,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,fpr_dp_penalty_change_pp,-3.6363636363636367,4.979295977319692,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,npv_dp_penalty_change_pp,-0.45588235294117485,2.2629863601966287,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,ppv_dp_penalty_change_pp,3.5714285714285743,6.1858957413174185,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,selection_rate_dp_penalty_change_pp,-3.4782608695652177,3.6376522892785896,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,race_sex,Other | Male,tpr_dp_penalty_change_pp,-3.333333333333333,4.564354645876384,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,accuracy_dp_penalty_change_pp,-2.2950819672131173,0.6857869069951447,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,accuracy_loss_change_pp,2.2950819672131173,0.6857869069951447,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,balanced_accuracy_dp_penalty_change_pp,-1.9279176201372963,0.9625190410302131,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,fpr_dp_penalty_change_pp,3.4210526315789496,1.5002308224988654,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,npv_dp_penalty_change_pp,-0.6274618733569959,0.6033233451015096,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,ppv_dp_penalty_change_pp,-2.464365539897459,1.7294765443681026,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,selection_rate_dp_penalty_change_pp,1.9672131147540983,1.8870269562657913,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Female,tpr_dp_penalty_change_pp,-0.43478260869565244,2.8344358283489766,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,accuracy_dp_penalty_change_pp,1.4949494949494913,1.909064186654947,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,accuracy_loss_change_pp,-1.4949494949494913,1.909064186654947,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,balanced_accuracy_dp_penalty_change_pp,1.4885433715220997,1.9548049516120756,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,fpr_dp_penalty_change_pp,-1.615384615384616,2.4687394670586467,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,npv_dp_penalty_change_pp,1.06493820773786,2.069998719607632,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,positive_rate_dp_penalty_change_pp,0.0,0.0,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,ppv_dp_penalty_change_pp,1.5607330773884032,1.9847200857815859,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,selection_rate_dp_penalty_change_pp,-0.20202020202020124,2.428447531347742,5
+sex_weight1,dp_epsilon_1,sex_weight0,dp_epsilon_1,fairness_effect_on_dp_cost,sex,Male,tpr_dp_penalty_change_pp,1.3617021276595787,3.702372210069146,5

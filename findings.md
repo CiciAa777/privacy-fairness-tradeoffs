@@ -1785,3 +1785,113 @@ For sex LFR, Female FPR rises 3.45->25.29% while Male FPR falls 28.51->23.29%, a
 **Next stage, pending settings review:** train MLPs on the frozen transformations to answer whether LFR changes DP-SGD's accuracy/fairness costs. Recommend all four maps, the existing five MLP seeds, and four methods: ordinary SGD, Poisson-unclipped, Poisson-clipped/no-noise and DP epsilon approximately 1. The unclipped Poisson control separates sampling from clipping effects after LFR. Start with C=2 because it had the highest original-feature DP development accuracy in the approved clipping grid; this does not establish that C=2 is optimal after LFR. At C=2 only, this adds 80 MLPs/20 private models; reuses matching original-feature baselines; retains original Y, 15->64->32->1, 20 epochs, lr0.05, batch128, threshold0.5 and fixed final-epoch selection. Compare every original development person/group and all four fairness criteria, with paired five-seed means/sample SD and updated privacy composition. C=1+C=2 instead adds 120 models/40 private models, sharing SGD and Poisson-unclipped within each transform. Neither downstream choice nor test evaluation is authorized by the full-reference approval.
 
 Sources: [frozen protocol](results/compas_lfr_reference/protocol.json), [four-fit gate record](results/compas_lfr_reference/reference_quality.json), [eight population/setting rows](results/compas_lfr_reference/report_assets/reference_summary.csv), [all-group rates](results/compas_lfr_reference/report_assets/absolute_group_rates.csv), [paired changes](results/compas_lfr_reference/aggregate/paired_changes.csv), [public parameters](results/compas_lfr_reference/reference_models), [independent audit](results/compas_lfr_reference/delivery_validation.json), [resume audit](results/compas_lfr_reference/resume_validation.json).
+
+## 24. COMPAS LFR downstream C=2 comparison (completed December 4)
+
+**Status:** all 80 approved MLPs and 20 new private models are complete, audited and compared with 20 reused original-feature counterparts. This is the actual neural-network stage, distinct from the LFR prototype heads in Sections 21-23. Four frozen reference-only maps: sex K=5/race K=10, weights 0/1, source 42. Each reconstructs 15 float 32 features without rescaling; original recidivism labels and every person/group remain unchanged. Weight 0 controls representation compression without the fairness penalty. The two race objective groups do not restrict downstream fitting: all 3,086 training people are used, including other races.
+
+**Frozen setup:** MLP 15->64->32->1, ReLU, unweighted BCE, 20 epochs, lr 0.05, momentum 0, batch 128, threshold 0.5, fixed final epoch; SGD, Poisson-unclipped, Poisson-clipped/no-noise, DP epsilon approximately 1 at C=2. Seeds 42/123/285/2026/2027, with fresh unpublished private sampling/noise independent of public initialization. All results below evaluate the same 617 development people; race headline gaps use African-American 318/Caucasian 209, and sex uses Female 122/Male 495. No test or calibration evaluation occurred. Mean ± sample SD is over five MLP runs, with within-seed changes calculated before averaging. It is not public-LFR initialization SD, a population CI, or a guarantee for new splits. This stage fixes epsilon/C rather than estimating an epsilon-response curve.
+
+**1. Overall accuracy across all methods (%, mean ± seed SD).**
+
+| Model input | SGD | Poisson-unclipped | Clipping-only C=2 | DP epsilon1 C=2 |
+| --- | --- | --- | --- | --- |
+| Original features | 68.10 ± 0.59 | 68.53 ± 0.27 | 68.69 ± 0.76 | 68.36 ± 0.40 |
+| Sex LFR w0 | 69.01 ± 0.42 | 68.53 ± 0.64 | 68.72 ± 0.81 | 68.59 ± 0.66 |
+| Sex LFR w1 | 68.14 ± 0.77 | 68.56 ± 0.74 | 67.88 ± 0.37 | 68.46 ± 0.48 |
+| Race LFR w0 | 68.88 ± 0.75 | 68.91 ± 0.35 | 69.14 ± 0.61 | 68.56 ± 0.26 |
+| Race LFR w1 | 66.87 ± 0.62 | 66.68 ± 0.18 | 66.68 ± 0.32 | 67.03 ± 0.09 |
+
+Adding the sex fairness penalty changes DP accuracy 68.59->68.46% (paired -0.13±1.10 pp); the race penalty changes 68.56->67.03% (-1.52±0.27 pp). The matched weight-0 comparison isolates the added penalty from the compression itself. Against original features, fair-sex DP accuracy changes 68.36->68.46%, while fair-race DP changes 68.36->67.03%. These are development estimates, not evidence of a reliable sex accuracy gain or selected-test performance.
+
+**2. All four fairness criteria under DP epsilon 1/C=2.** Gaps are pp (smaller means closer parity). Accuracy gap=max-minus-min group accuracy; independence=positive-prediction-rate gap; separation=max(TPR gap,FPR gap); binary sufficiency=max(PPV gap,NPV gap). Each gap is calculated per seed before mean/SD; subtracting average group rates need not reproduce the average gap. Headline entries below have five valid seeds; tiny-group undefined rates remain missing in the full tables.
+
+Sex:
+
+| DP model input | Accuracy gap | Independence | Separation | Sufficiency |
+| --- | --- | --- | --- | --- |
+| Original features | 2.86 ± 1.08 | 18.21 ± 1.45 | 18.40 ± 3.14 | 4.14 ± 1.05 |
+| Sex LFR w0 | 1.23 ± 0.78 | 34.76 ± 0.71 | 41.83 ± 2.09 | 6.16 ± 2.06 |
+| Sex LFR w1 | 1.00 ± 1.08 | 2.86 ± 1.21 | 3.00 ± 0.87 | 11.91 ± 0.98 |
+| Race LFR w0 | 2.00 ± 1.68 | 25.74 ± 1.62 | 28.49 ± 3.70 | 5.42 ± 3.22 |
+| Race LFR w1 | 4.31 ± 0.11 | 20.95 ± 1.04 | 19.76 ± 1.07 | 4.63 ± 0.28 |
+
+Race (African-American versus Caucasian):
+
+| DP model input | Accuracy gap | Independence | Separation | Sufficiency |
+| --- | --- | --- | --- | --- |
+| Original features | 1.43 ± 0.88 | 29.59 ± 6.69 | 32.66 ± 8.59 | 11.21 ± 1.73 |
+| Sex LFR w0 | 1.49 ± 1.18 | 38.35 ± 3.46 | 38.63 ± 5.15 | 5.08 ± 1.06 |
+| Sex LFR w1 | 2.39 ± 0.58 | 44.70 ± 1.77 | 44.53 ± 2.47 | 2.41 ± 1.51 |
+| Race LFR w0 | 0.65 ± 0.67 | 32.59 ± 3.27 | 35.73 ± 3.91 | 9.22 ± 2.69 |
+| Race LFR w1 | 0.64 ± 0.51 | 7.28 ± 2.19 | 6.49 ± 2.41 | 20.20 ± 1.27 |
+
+Sex-targeted LFR reduces its matched-control independence 34.76->2.86 pp and separation 41.83->3.00 pp, but sex sufficiency worsens 6.16->11.91 pp. Race-targeted LFR reduces race independence 32.59->7.28 pp and separation 35.73->6.49 pp, but race sufficiency worsens 9.22->20.20 pp. Thus closer prediction/error-rate parity does not mean equally reliable positive predictions or improvement on every criterion.
+
+**Other-attribute effects:** fair-sex LFR increases race independence 38.35->44.70 pp and separation 38.63->44.53 pp versus its control. Fair-race LFR instead decreases sex independence 25.74->20.95 pp and separation 28.49->19.76 pp. Cross-attribute effects are mixed; do not state that targeting one attribute always helps or always harms the other.
+
+**3. Absolute DP group outcomes (%, mean ± seed SD).** All six races/twelve intersections and their denominator warnings remain available in the linked 400-row group table.
+
+| Targeted comparison | Input | Group | n (Y=1 / Y=0) | Accuracy | Positive predictions | TPR | FPR | PPV | NPV |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sex | Original features | Female | 122 (46 / 76) | 70.66 ± 0.90 | 21.15 ± 3.40 | 39.13 ± 4.86 | 10.26 ± 2.70 | 70.12 ± 3.41 | 70.93 ± 1.15 |
+| Sex | Original features | Male | 495 (235 / 260) | 67.80 ± 0.49 | 39.35 ± 2.52 | 57.53 ± 2.91 | 22.92 ± 2.24 | 69.45 ± 1.12 | 66.78 ± 0.94 |
+| Sex | Sex LFR w0 | Female | 122 (46 / 76) | 68.36 ± 0.73 | 13.61 ± 1.10 | 26.09 ± 2.17 | 6.05 ± 0.72 | 72.31 ± 2.29 | 67.75 ± 0.59 |
+| Sex | Sex LFR w0 | Male | 495 (235 / 260) | 68.65 ± 0.94 | 48.36 ± 1.47 | 67.91 ± 1.69 | 30.69 ± 1.79 | 66.68 ± 1.19 | 70.51 ± 1.00 |
+| Sex | Sex LFR w1 | Female | 122 (46 / 76) | 67.70 ± 0.45 | 40.49 ± 0.45 | 60.87 ± 0.00 | 28.16 ± 0.72 | 56.69 ± 0.63 | 75.21 ± 0.19 |
+| Sex | Sex LFR w1 | Male | 495 (235 / 260) | 68.65 ± 0.71 | 43.35 ± 1.50 | 62.64 ± 2.24 | 25.92 ± 0.93 | 68.59 ± 0.43 | 68.71 ± 1.07 |
+| Race | Original features | African-American | 318 (171 / 147) | 67.61 ± 1.20 | 49.69 ± 5.33 | 66.08 ± 5.68 | 30.61 ± 5.11 | 71.66 ± 1.85 | 63.93 ± 2.29 |
+| Race | Original features | Caucasian | 209 (76 / 133) | 67.85 ± 0.62 | 20.10 ± 2.00 | 33.42 ± 3.56 | 12.48 ± 1.14 | 60.44 ± 0.74 | 69.72 ± 0.86 |
+| Race | Race LFR w0 | African-American | 318 (171 / 147) | 68.30 ± 0.26 | 52.01 ± 2.27 | 68.89 ± 1.96 | 32.38 ± 2.66 | 71.26 ± 1.08 | 65.16 ± 0.58 |
+| Race | Race LFR w0 | Caucasian | 209 (76 / 133) | 68.33 ± 0.92 | 19.43 ± 1.29 | 33.16 ± 2.70 | 11.58 ± 0.86 | 62.04 ± 2.05 | 69.84 ± 0.79 |
+| Race | Race LFR w1 | African-American | 318 (171 / 147) | 66.29 ± 0.34 | 41.82 ± 0.44 | 57.54 ± 0.67 | 23.54 ± 0.37 | 73.98 ± 0.32 | 60.76 ± 0.36 |
+| Race | Race LFR w1 | Caucasian | 209 (76 / 133) | 66.22 ± 0.55 | 34.55 ± 2.12 | 51.05 ± 2.35 | 25.11 ± 2.03 | 53.78 ± 1.00 | 72.82 ± 0.46 |
+
+For sex LFR, Female FPR rises 6.05->28.16%, while Male FPR falls 30.69->25.92%; Female PPV falls 72.31->56.69%. Equalizing error rates can redistribute false positives. For race LFR, Caucasian FPR rises 11.58->25.11% while African-American FPR falls 32.38->23.54%; both groups lose roughly 2 pp accuracy versus the race representation-only control. Y=1 means recorded recidivism; higher selection/TPR is not automatically favorable. Named-group means and per-seed absolute gap means are different summaries.
+
+**4. Sampling, clipping and noise contrasts: overall accuracy changes (pp).** Positive changes indicate higher accuracy; compare within the same representation and seed, then average. These are matched initializations/distributions, not shared private random draws.
+
+| Model input | Poisson minus SGD | Clipping minus Poisson | DP minus clipping |
+| --- | --- | --- | --- |
+| Original features | +0.42 ± 0.41 | +0.16 ± 0.65 | -0.32 ± 0.55 |
+| Sex LFR w0 | -0.49 ± 0.55 | +0.19 ± 0.79 | -0.13 ± 0.35 |
+| Sex LFR w1 | +0.42 ± 0.44 | -0.68 ± 0.91 | +0.58 ± 0.73 |
+| Race LFR w0 | +0.03 ± 0.54 | +0.23 ± 0.57 | -0.58 ± 0.65 |
+| Race LFR w1 | -0.19 ± 0.63 | +0.00 ± 0.26 | +0.36 ± 0.33 |
+
+At this selected C=2, the mean incremental noise effect is small and varies in sign; it does not explain the large targeted fairness changes between weight 0 and weight 1. The fairness changes and race accuracy cost also appear without DP: SGD sex separation 41.88->2.23 pp and race separation 34.62->6.49 pp; race SGD accuracy 68.88->66.87%. Retain the earlier C=1/small-C clipping findings as separate settings; this fixed C=2 grid does not show that clipping is harmless at every norm or after every representation.
+
+**5. Does LFR specifically mitigate the DP accuracy cost?** Define each representation's DP accuracy cost as SGD accuracy minus DP accuracy, paired within model seed. A negative value means DP has higher mean accuracy in that comparison, not a universal benefit from privacy.
+
+| Model input | SGD accuracy (%) | DP accuracy (%) | SGD minus DP accuracy (pp) |
+| --- | --- | --- | --- |
+| Original features | 68.10 ± 0.59 | 68.36 ± 0.40 | -0.26 ± 0.41 |
+| Sex LFR w0 | 69.01 ± 0.42 | 68.59 ± 0.66 | +0.42 ± 0.48 |
+| Sex LFR w1 | 68.14 ± 0.77 | 68.46 ± 0.48 | -0.32 ± 1.20 |
+| Race LFR w0 | 68.88 ± 0.75 | 68.56 ± 0.26 | +0.32 ± 0.87 |
+| Race LFR w1 | 66.87 ± 0.62 | 67.03 ± 0.09 | -0.16 ± 0.55 |
+
+Compare those costs across representations using (SGD-DP)_representation - (SGD-DP)_reference. Negative values mean a smaller observed DP cost. This uses all four trained cells and retains uncertainty.
+
+| Representation | Reference representation | Change in DP accuracy cost (pp) |
+| --- | --- | --- |
+| Race LFR w0 | Original features | +0.58 ± 1.08 |
+| Race LFR w1 | Original features | +0.10 ± 0.69 |
+| Race LFR w1 | Race LFR w0 | -0.49 ± 0.92 |
+| Sex LFR w0 | Original features | +0.68 ± 0.48 |
+| Sex LFR w1 | Original features | -0.06 ± 1.45 |
+| Sex LFR w1 | Sex LFR w0 | -0.75 ± 1.56 |
+
+The sex/race fairness penalties reduce the observed DP cost relative to their own controls by 0.75±1.56/0.49±0.92 pp, small relative to run variation. The targeted fairness gains are much clearer than evidence of privacy-specific accuracy mitigation. On original features at C=2, DP already slightly exceeds SGD mean accuracy; avoid saying DP necessarily deteriorates overall accuracy in every setting. The research-question answer supported here is that LFR can improve targeted independence/separation under DP, with predictive-parity/cross-attribute and sometimes accuracy costs. It is not yet a held-out-test conclusion or evidence that LFR removes all privacy-induced disparities.
+
+![COMPAS LFR downstream accuracy and fairness](results/compas_lfr_mlp/report_assets/lfr_accuracy_fairness.png)
+
+![COMPAS DP named-group outcomes](results/compas_lfr_mlp/report_assets/dp_named_group_outcomes.png)
+
+![COMPAS sampling clipping and noise contrasts](results/compas_lfr_mlp/report_assets/training_components.png)
+
+**Verification/privacy:** protocol `6619009` was pushed before training; all 124 tests passed first. Eight matrices/222,180 transformed values and original metadata copies are independently reconstructed, with the historical training core unchanged. Independent delivery audit reconstructs 100 checkpoints/61,700 scores/2,000 native-group confusion matrices/25 accountants (20 new, five reused),39,160 paired values,5,340 DP-cost interaction values,40,590 statistics checks and 10,740 report values. All 4,117 preceding result artifacts are unchanged; three figures inspected. Resume skips 80 models, preserves 420 run files and 20 private attempts, and creates no model. Every private attempt completed without retries. Each new DP model uses q=0.04,500 steps, normalizer 123, sigma 3.5302734375, C=2, achieved epsilon 0.9999148773521089 and delta 1/30,860. The new 20 releases add basic-composition epsilon 19.998297547042178/delta 0.0006480881399870382; with all prior training, the ledger contains 143 private models/attempts, epsilon 252.94835301130433/delta 0.0013769055066384867. This conservative joint-release sum crosses populations; not every individual incurs every dataset's cost. Fixed-public-auxiliary assumptions and published nonprivate controls/audits preclude a whole-repository DP claim. Checkpoints, matrices, individual predictions and private RNG state are not published. Both earlier Census test histories remain unchanged; COMPAS test is still reserved, and Diabetes 130 training/C=1-LFR expansion remain deferred.
+
+**Recommended next step, pending scope review:** freeze a COMPAS final-test study of all 130 existing unique checkpoints (50 original-feature baseline/clipping +80 LFR) and 90 additional frozen original-feature EO/global-threshold variants, yielding 220 pipeline/seed outcomes. Use the untouched 1,235-person test role once, with unchanged metrics/group support/rules, no fitting/tuning/retraining or new private training release. A focused C=2 comparison would instead use 100 checkpoints plus 60 EO/control variants (160 outcomes). These are proposed test scopes, not approved or evaluated results. Preserve all deferred tasks and reserve time for final reporting.
+
+Sources: [frozen protocol](results/compas_lfr_mlp/protocol.json), [input validation](results/compas_lfr_mlp/input_validation.json), [all 20 policy/method summaries](results/compas_lfr_mlp/report_assets/comparison_summary.csv), [all 400 group summaries](results/compas_lfr_mlp/report_assets/absolute_group_rates.csv), [paired changes](results/compas_lfr_mlp/aggregate/overall_paired_mean_std.csv), [group changes](results/compas_lfr_mlp/aggregate/group_paired_mean_std.csv), [DP-cost interactions](results/compas_lfr_mlp/aggregate/overall_dp_interactions_mean_std.csv), [composition](results/compas_lfr_mlp/aggregate/privacy_composition.json), [delivery audit](results/compas_lfr_mlp/delivery_validation.json), [resume audit](results/compas_lfr_mlp/resume_validation.json).

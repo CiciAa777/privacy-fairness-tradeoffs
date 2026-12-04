@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "skipped_models": 80,
+  "run_files_unchanged": 420,
+  "private_attempts_unchanged": 20,
+  "new_private_attempts_on_resume": 0,
+  "model_factory_disabled_to_detect_accidental_retraining": true
+}

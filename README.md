@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-**COMPAS LFR downstream approved (Dec 4):** the C=2 grid adds 80 MLPs/20 private models across four frozen maps, four methods and five seeds. Compare SGD, Poisson-unclipped, clipping-only and DP epsilon approximately 1 with unchanged training settings and development-only evaluation. All 124 tests pass; eight transformed matrices/222,180 values and original metadata are independently verified. See [config](configs/compas_lfr_mlp.json) and [plan](plan.md). Test, C=1 expansion and Diabetes130 training remain deferred.
+**COMPAS LFR downstream complete (Dec 4):** all 80 approved C=2 MLPs/20 private releases and 20 reused controls are verified. Under DP, sex separation falls 41.83->3.00 pp with little mean accuracy change; race separation 35.73->6.49 pp with 1.52 pp accuracy loss versus matched weight0. Targeted sufficiency worsens. All 124 tests and independent checkpoint/group/accounting/paired/report audits pass; 4,117 older artifacts preserved, three plots inspected, resume skips 80 without another attempt. Read [findings Section 24](findings.md#24-compas-lfr-downstream-c2-comparison-completed-december-4), [audit](results/compas_lfr_mlp/delivery_validation.json), [commands](#compas-lfr-downstream-mlps) and [plan](plan.md). COMPAS final-test scope remains a review point; C=1-LFR/Diabetes130 training stay deferred.
 
 **COMPAS full-reference LFR complete (Dec 4):** all four sex K=5/race K=10 weight-0/1 transforms pass their quality gates and independent audits. Their reconstructed output remains 15 columns; fitting metrics are in-sample, not downstream DP or held-out results. All 116 tests pass; 4,069 preceding artifacts and the private ledger are unchanged. One inspected plot; resume skips four fits without optimization. See [findings Section 23](findings.md#23-compas-full-reference-lfr-transformations-completed-december-4), [audit](results/compas_lfr_reference/delivery_validation.json), [commands](#compas-full-reference-lfr-transformations) and [plan](plan.md). Downstream MLP settings and test evaluation remain separate review points.
 
@@ -442,3 +442,20 @@ $env:MPLCONFIGDIR = Join-Path (Get-Location) 'tmp\matplotlib'
 ```
 
 Freeze/commit the protocol before fitting. The original workstation additionally uses `--prior-snapshot tmp/compas_lfr_reference_prior_artifacts.json`, an ignored local map preserving 4,069 preceding files. Completed summaries require their local hashed outputs, including ignored prediction files; incomplete clone/copied artifact sets fail verification rather than silently refitting. This also applies to prior pilot/stability dependencies. Public parameters and aggregate diagnostics are tracked; individual reference predictions are ignored. Passing this gate does not authorize downstream private training or establish repository-wide privacy.
+
+
+## COMPAS LFR downstream MLPs
+
+The approved grid uses four frozen public maps, four methods and five seeds at C=2. All original train/development people and true labels are retained. Verify reference gates and fixed-map matrices before training. Each private attempt is journaled before fitting; unresolved attempts stop the grid without an automatic retry. Per-person outputs/checkpoints/transformed caches remain local and ignored. Published tables compare all four methods with matched raw/weight-0 controls and differences in DP-minus-SGD costs.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_mlp.py --stage prepare
+.\.venv\Scripts\python.exe scripts/verify_compas_lfr_mlp.py --inputs-only
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_mlp.py --stage train
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_mlp.py --stage summarize
+$env:MPLCONFIGDIR = Join-Path (Get-Location) 'tmp\matplotlib'
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_mlp.py --stage report
+.\.venv\Scripts\python.exe scripts/verify_compas_lfr_mlp.py --reports
+```
+
+Freeze/commit the protocol/input audit before training. `--policy sex_weight0` (or another approved policy) optionally selects a training subset; it never changes the grid. `--stage privacy` reconstructs cumulative accounting, including reserved/failed attempts. The original workstation also uses `--prior-snapshot tmp/compas_lfr_mlp_prior_artifacts.json`, an ignored map of 4,117 preceding files. Completed summaries require their hashed local checkpoints/predictions; copied/clone artifact sets with missing ignored outputs fail verification rather than silently retraining. The same applies to reused raw/reference studies. Input preparation can reproduce frozen matrices once those prerequisites are present. All current results are development only; no COMPAS test evaluation or combined LFR+EO has been performed.

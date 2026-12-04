@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checkpoints": 100,
+  "scores": 61700,
+  "group_confusions": 2000,
+  "accountants": 25,
+  "paired_values": 39160,
+  "interaction_values": 5340,
+  "statistics_checks": 40590,
+  "report_values": 10740,
+  "new_models": 80,
+  "reused_models": 20,
+  "new_private_models": 20,
+  "prior_artifacts_unchanged": 4117,
+  "original_Y_people_and_roles_preserved": true,
+  "private_rng_exported": false,
+  "calibration_or_test_evaluated": false,
+  "reports_checked": true
+}

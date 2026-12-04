@@ -1,0 +1,12 @@
+{
+  "protocol_sha256": "3326be9a942e2a5c9475eed56674b5a0f4462b2d70390eef4960ab11a26b75d8",
+  "evaluation": "development_only",
+  "error_bars": "five_MLP_seed_sample_SD;not_population_CI",
+  "output_sha256": {
+    "comparison_summary.csv": "20ee64fbee599129289c1a7d691aa7f4582df1bf39b12affe5373533cfc547d8",
+    "absolute_group_rates.csv": "8663593add5e34091a126103babe2d2c6c4c4654c89e2bbb91f7af91b7d2e5ed",
+    "lfr_accuracy_fairness.png": "25a7c5027f76de225ecbbb1940ef0907a7647ef69ffdbd332e2dc1dfe216b73a",
+    "dp_named_group_outcomes.png": "49f830a486bcd96bdc1b42f23b6f7099a3719fb92385942a9aa0bf3193ef18c0",
+    "training_components.png": "e9a9495b7a8b8d92874c8ae28786a62e76f2c2b1d4b55668058aeec0365199cc"
+  }
+}

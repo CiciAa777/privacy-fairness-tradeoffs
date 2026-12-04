@@ -1,0 +1,18 @@
+{
+  "new_private_attempts": 20,
+  "new_completed_private_models": 20,
+  "prior_private_models": 123,
+  "total_private_models_or_attempts": 143,
+  "new_basic_composition_epsilon": 19.998297547042178,
+  "new_basic_composition_delta": 0.0006480881399870382,
+  "with_all_prior_training_epsilon": 252.94835301130433,
+  "with_all_prior_training_delta": 0.0013769055066384867,
+  "all_reserved_or_failed_attempts_included": true,
+  "reused_private_models_not_charged_again": true,
+  "whole_repository_private": false,
+  "public_auxiliary_assumption": true,
+  "private_rng_exported": false,
+  "interpretation": "Conservative joint-release sum across populations; not every person incurs every dataset cost",
+  "test_evaluated": false,
+  "diabetes130_training": false
+}
