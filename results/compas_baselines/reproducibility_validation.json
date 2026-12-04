@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "verified_checkpoint": "434fe14",
+  "frozen_runtime_source_hashes_verified": 10,
+  "committed_result_files_verified": 87,
+  "source_mismatch_only_historical_compas_config_line_endings": true,
+  "LF_and_CRLF_exact_hash_restore_verified": true,
+  "substantive_settings_changes_rejected": true,
+  "fresh_clone_script_integration_verified": true,
+  "second_execution_skips": true,
+  "original_protocol_and_model_results_preserved": true,
+  "model_or_privacy_releases_added": 0,
+  "restore_script_sha256": "c599986e906777d838450e39b7b841127ecea0f1ab8dfbcd56a641c6f7e5bdc4"
+}

@@ -275,6 +275,7 @@ Read [all-column missingness](results/compas/data_audit/column_missingness.csv),
 ## COMPAS Phase 1 baselines
 
 ```powershell
+.\.venv\Scripts\python.exe scripts/restore_compas_protocol_config.py
 .\.venv\Scripts\python.exe scripts/run_compas.py --stage prepare
 .\.venv\Scripts\python.exe scripts/run_compas.py --stage train
 .\.venv\Scripts\python.exe scripts/run_compas.py --stage summarize
@@ -286,6 +287,8 @@ Read [all-column missingness](results/compas/data_audit/column_missingness.csv),
 Use the saved approved cohort and `configs/compas_baselines.json`, not the Census runner. Training loads train/development arrays only, uses fixed final epochs and keeps original group strings. The four methods share initialization seeds42/123/285/2026/2027; private sampling/noise use fresh unpublished entropy. DP uses RDP epsilon≈1/delta1/30,860, C1, q0.04,500 updates and expected-batch normalizer123. Clipping-only is a non-private control. Per-person probabilities/checkpoints are ignored; completed local runs are hash-checked/skipped, and incomplete private attempts require review before any retry. Numerical verification requires those local ignored files; tracked aggregate/report tables can be read from a fresh clone. All20 models and five private attempts must be present before aggregation.
 
 Sex gaps use both original groups; headline race gaps compare African-American and Caucasian. All six races and12 intersections remain audited, including undefined rates and low-denominator flags. Accuracy parity, independence, separation and binary sufficiency retain their existing definitions. Raw absolute-rate files use fractions, compact report summaries use percent/pp and paired changes use pp; SD is over five model seeds on one split. Positive predictions flag recorded recidivism risk, so higher selection/TPR is not automatically a benefit. No EO/LFR/calibration fitting or test performance evaluation is part of this baseline stage.
+
+The restoration command is a no-op on the original workspace. On a fresh clone, it restores only the historical LF/CRLF formatting of `configs/compas.json` to match the exact pretraining hash. It accepts no changed settings and preserves the original protocol/run signatures. The config remains equivalent to Git's normalized JSON; no model or privacy release is added. See [portability validation](results/compas_baselines/reproducibility_validation.json).
 
 ## Diabetes130 download and preparation
 
