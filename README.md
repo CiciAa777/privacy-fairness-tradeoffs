@@ -1,5 +1,7 @@
 # Privacy-Fairness Tradeoffs
 
+**December 3 active stage: COMPAS Phase 1.** The user authorized 20 baseline models (SGD/Poisson/clipping-only/DP epsilon1 × five matched seeds), native sex/race audits and development-only reporting. Architecture15→64→32→1,20 epochs,lr0.05,batch128,C1,threshold0.5. All91 tests pass; a separate protocol is frozen before training. Diabetes130 training and COMPAS EO/LFR/test evaluation remain deferred. See the [shared phase plan](plan.md), [protocol](results/compas_baselines/protocol.json) and [commands](#compas-phase-1-baselines).
+
 **December 3: approved Diabetes130 preparation is complete.** The fourth benchmark has 69,970 unique patients, the approved recorded 30-day readmission target (8.97% positive), 20 clinical predictors and 88 reference-fitted float32 inputs. Unknown race and unmeasured lab results are preserved as distinct categories. All five matrices/patient roles and 100 group-support rows pass independent verification; all 3,295 previous result files are unchanged. See the [processing record](project_log.md#diabetes130-data-preparation-completed-december-3), [reproduction commands](#diabetes130-download-and-preparation) and [next-stage plan](plan.md#fourth-benchmark-diabetes130-december-3). Diabetes130 and COMPAS are prepared; their model settings need review before training.
 
 **December 3: approved COMPAS preparation is complete and verified.** The cohort retains 6,172 people/all six races and eight complete predictors including sex/race. Reference-only encoding produces 15 float32 inputs; fixed label-stratified roles are 617/3,086/617/617/1,235. All five matrices, original labels/roles and 100 group-support rows pass independent checks; all 3,279 earlier result files are unchanged. Start with the readable local `data/compas/processed/cohort.csv`. COMPAS model training still needs a separate settings/grid review. See the [plan](plan.md#third-benchmark-compas-december-3), [processing log](project_log.md#compas-data-preparation-completed-december-3) and [audit](results/compas/data_audit/preparation_validation.json).
@@ -46,6 +48,7 @@ Read only these four notes:
 | `results/race_lfr_reference_stability/` | Completed 12-new/6-reused public initialization check; all quality flags, source-paired means/SDs, group rates, audits and two figures |
 | `results/race_lfr_mlp/` | Completed four-reference/60-MLP development comparison; paired/group tables, seven-pipeline comparison, 20-attempt ledger, independent audits and four PNG/PDF figures; private caches/checkpoints ignored |
 | `results/compas/` | Pinned source receipt, raw/candidate audits, approved preparation manifest, split/group support and independent/resume checks; raw/processed individual records remain ignored in `data/compas/` |
+| `results/compas_baselines/` | Separate COMPAS Phase1 protocol, matched model records, native-group/paired summaries, accountant journals and audits; private checkpoints/person-level scores stay local |
 | `results/diabetes130/` | Original UCI archive receipt, all-column missingness/candidate audits, approved 20-feature preparation, split/group support and independent/resume checks; individual records stay ignored in `data/diabetes130/` |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
@@ -268,6 +271,21 @@ df.groupby("split")["Y"].agg(["size", "mean"])
 `Y` preserves recorded two-year recidivism (1=yes, 0=no); label 0 is favorable. `row_id`, `split`, `Y` and `two_year_recid` are bookkeeping/target fields, not model predictors. Eight approved inputs encode to 15 columns: five standardized numeric features, two sex indicators, six race indicators and two charge-degree indicators. Encoded training data lives in `X_<role>.npy`; original group labels remain in `metadata_<role>.csv`. Split support flags true-label denominators below 30; smaller races are retained separately rather than merged. Black/White headline groups and both sexes have at least 30 actual positives/negatives in development/calibration.
 
 Read [all-column missingness](results/compas/data_audit/column_missingness.csv), [filter counts](results/compas/data_audit/candidate_filter_flow.csv), [approved predictor rules](results/compas/data_audit/approved_predictors.csv), [split totals](results/compas/data_audit/split_counts.csv), [all group/intersection support](results/compas/data_audit/split_group_support.csv), [reference-only feature manifest](results/compas/data_audit/preparation.json), [independent audit](results/compas/data_audit/preparation_validation.json) and [resume check](results/compas/data_audit/preparation_resume_validation.json). The initial audit also verified all 3,279 earlier result files using a local pre-preparation checksum snapshot; generic verification on a fresh clone reconstructs COMPAS data without requiring earlier ignored Folktables caches/checkpoints. No MLP predictions or privacy release are added by these commands.
+
+## COMPAS Phase 1 baselines
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_compas.py --stage prepare
+.\.venv\Scripts\python.exe scripts/run_compas.py --stage train
+.\.venv\Scripts\python.exe scripts/run_compas.py --stage summarize
+.\.venv\Scripts\python.exe scripts/verify_compas_baselines.py
+.\.venv\Scripts\python.exe scripts/run_compas.py --stage report
+.\.venv\Scripts\python.exe scripts/verify_compas_baselines.py --reports
+```
+
+Use the saved approved cohort and `configs/compas_baselines.json`, not the Census runner. Training loads train/development arrays only, uses fixed final epochs and keeps original group strings. The four methods share initialization seeds42/123/285/2026/2027; private sampling/noise use fresh unpublished entropy. DP uses RDP epsilon≈1/delta1/30,860, C1, q0.04,500 updates and expected-batch normalizer123. Clipping-only is a non-private control. Per-person probabilities/checkpoints are ignored; completed local runs are hash-checked/skipped, and incomplete private attempts require review before any retry. Numerical verification requires those local ignored files; tracked aggregate/report tables can be read from a fresh clone. All20 models and five private attempts must be present before aggregation.
+
+Sex gaps use both original groups; headline race gaps compare African-American and Caucasian. All six races and12 intersections remain audited, including undefined rates and low-denominator flags. Accuracy parity, independence, separation and binary sufficiency retain their existing definitions. Raw absolute-rate files use fractions, compact report summaries use percent/pp and paired changes use pp; SD is over five model seeds on one split. Positive predictions flag recorded recidivism risk, so higher selection/TPR is not automatically a benefit. No EO/LFR/calibration fitting or test performance evaluation is part of this baseline stage.
 
 ## Diabetes130 download and preparation
 

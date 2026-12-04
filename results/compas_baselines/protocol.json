@@ -1,0 +1,298 @@
+{
+  "task": "COMPAS",
+  "config": {
+    "status": "approved_COMPAS_phase1_baselines",
+    "approved_date": "2026-12-03",
+    "authorization": "User requested COMPAS only Phase 1 training, experiments and results auditing; use matched five-seed initial baseline comparison",
+    "data_config": "configs/compas.json",
+    "output_dir": "results/compas_baselines",
+    "training_authorized": true,
+    "development_evaluation_authorized": true,
+    "calibration_fitting_authorized": false,
+    "test_evaluation_authorized": false,
+    "datasets": [
+      "COMPAS"
+    ],
+    "seeds": [
+      42,
+      123,
+      285,
+      2026,
+      2027
+    ],
+    "methods": [
+      "sgd",
+      "poisson_unclipped",
+      "poisson_clipped",
+      "dp_epsilon_1"
+    ],
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "epochs": 20,
+    "batch_size": 128,
+    "learning_rate": 0.05,
+    "momentum": 0.0,
+    "threshold": 0.5,
+    "max_grad_norm": 1.0,
+    "accountant": "rdp",
+    "delta_rule": "1 / (10 * n_train)",
+    "secure_mode": false,
+    "cpu_threads": 4,
+    "loss": "unweighted_BCEWithLogitsLoss",
+    "selection": "fixed_final_epoch_no_early_stopping",
+    "headline_races": [
+      "African-American",
+      "Caucasian"
+    ],
+    "minimum_conditional_n": 30,
+    "expected_models": 20,
+    "expected_private_releases": 5,
+    "prior_composition": "results/race_lfr_mlp/aggregate/privacy_composition.json"
+  },
+  "manifest": {
+    "dataset": "COMPAS",
+    "preparation_request_sha256": "77b97cc721b0930ae3efb5438e977f026bac2c8ebfc7789b54ec9d62748d8019",
+    "approved_definition": {
+      "status": "approved_compas_data_preparation",
+      "selection_date": "2026-12-03",
+      "source_receipt": "results/compas/data_acquisition.json",
+      "inspection": "results/compas/data_audit/inspection.json",
+      "preparation_authorized": true,
+      "training_authorized": false,
+      "calibration_fitting_authorized": false,
+      "test_evaluation_authorized": false,
+      "cohort": "standard_ProPublica_filters",
+      "expected_cohort_rows": 6172,
+      "filters": [
+        "-30 <= days_b_screening_arrest <= 30",
+        "is_recid != -1",
+        "c_charge_degree != O",
+        "score_text is available"
+      ],
+      "extra_age_restriction": null,
+      "target": "Y = original two_year_recid; 1=recorded recidivism, 0=no recorded recidivism in the follow-up window",
+      "favorable_label": 0,
+      "population_races": "all six original categories retained without merging",
+      "protected_attributes": [
+        "sex",
+        "race"
+      ],
+      "headline_race_groups": [
+        "African-American",
+        "Caucasian"
+      ],
+      "features": [
+        "age",
+        "sex",
+        "race",
+        "juv_fel_count",
+        "juv_misd_count",
+        "juv_other_count",
+        "priors_count",
+        "c_charge_degree"
+      ],
+      "numeric_features": [
+        "age",
+        "juv_fel_count",
+        "juv_misd_count",
+        "juv_other_count",
+        "priors_count"
+      ],
+      "numeric_encoding": "standardize_using_reference_only",
+      "categorical_encoding": "one_hot_using_reference_only; retain_missing_as_UNKNOWN; ignore_unseen_categories",
+      "protected_attributes_included_as_predictors": true,
+      "weighted_training_or_metrics": false,
+      "split_seed": 285,
+      "split_policy": "label_stratified_shuffling",
+      "split_ratios": {
+        "reference": 0.1,
+        "train": 0.5,
+        "development": 0.1,
+        "calibration": 0.1,
+        "test": 0.2
+      },
+      "split_purposes": {
+        "reference": "fit encoding and possible later LFR under the fixed public-auxiliary assumption",
+        "train": "possible later MLP training",
+        "development": "possible later development inspection",
+        "calibration": "possible later EO rules; no fitting currently authorized",
+        "test": "reserve for a later frozen evaluation; no outcome evaluation currently authorized"
+      },
+      "row_level_records": "local_ignored_data_only",
+      "small_group_handling": "audit all original race/sex/intersection groups; do not reuse Folktables n>=500 as a COMPAS headline rule; inspect conditional support before any intervention",
+      "approved_date": "2026-12-03",
+      "approval": "User selected all four recommended cohort, race, feature and encoding/split choices; data preparation only",
+      "minimum_conditional_n_flag": 30,
+      "split_integer_policy": "floor first four role sizes; test gets remaining rows; largest-remainder positive-label quotas; ties use listed role order",
+      "split_shuffle_policy": "numpy default_rng(285), shuffle label0 then label1, allocate quotas by listed role, shuffle rows inside each role"
+    },
+    "source_sha256": "c451db85908b2f7fef1d83203bedf6b71ecda0d5af468d82ae62178f91d0cc7d",
+    "source_commit": "bafff5da3f2e45eca6c2d5055faad269defd135a",
+    "code_sha256": {
+      "src/compas_data.py": "623281316b7253eacb09e0206ab19a2aca62e97a4b1b6f65f23f5c4a7175f093",
+      "scripts/prepare_compas.py": "103e7de8843e9f509089beaa088e810cf6eebb4f36d8a0bc661d2e2f82882d5c"
+    },
+    "data_signature": "ca07097c615e8e47a061488be873d6821ca1a0aee6e78dbdae040912dc41a635",
+    "data_identity": {
+      "dataset": "COMPAS",
+      "source_sha256": "c451db85908b2f7fef1d83203bedf6b71ecda0d5af468d82ae62178f91d0cc7d",
+      "cohort": "standard_ProPublica_filters",
+      "target": "Y = original two_year_recid; 1=recorded recidivism, 0=no recorded recidivism in the follow-up window",
+      "row_id": "original ProPublica id",
+      "split_policy": "label_stratified_shuffling",
+      "split_seed": 285,
+      "ordered_role_id_hashes": {
+        "reference": "eb3fc79925a4ee158ac2b1886ef9ab809bef1f22994a02e3cbf2c65f6cb80738",
+        "train": "1ea6145fb670ddd4879cc7e221a8d99b3bf3d50c4312b43ed58bdc75602a644c",
+        "development": "b3ee182e6791e3e83f31d88718204ea4b2861f4660d24079579ec6ceef178400",
+        "calibration": "58bd53a71db6083034e4b462cb3f5b657b5e72745415f6bc4276a97854e639d0",
+        "test": "412caebfc5b00bde1bf34540b00e8a8c4860b9f90cf4a59104e7c9fec48329a9"
+      }
+    },
+    "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e",
+    "raw_rows": 7214,
+    "cohort_rows": 6172,
+    "excluded_rows": 1042,
+    "target": "Y = original two_year_recid; 1=recorded recidivism, 0=no recorded recidivism in the follow-up window",
+    "favorable_label": 0,
+    "original_labels_preserved": true,
+    "all_six_races_retained": true,
+    "protected_attributes": [
+      "sex",
+      "race"
+    ],
+    "headline_race_groups": [
+      "African-American",
+      "Caucasian"
+    ],
+    "split_counts": {
+      "reference": 617,
+      "train": 3086,
+      "development": 617,
+      "calibration": 617,
+      "test": 1235
+    },
+    "raw_predictors": [
+      "age",
+      "sex",
+      "race",
+      "juv_fel_count",
+      "juv_misd_count",
+      "juv_other_count",
+      "priors_count",
+      "c_charge_degree"
+    ],
+    "numeric_features": [
+      "age",
+      "juv_fel_count",
+      "juv_misd_count",
+      "juv_other_count",
+      "priors_count"
+    ],
+    "encoded_dimension": 15,
+    "encoded_features": [
+      "numeric__age",
+      "numeric__juv_fel_count",
+      "numeric__juv_misd_count",
+      "numeric__juv_other_count",
+      "numeric__priors_count",
+      "categories__sex_Female",
+      "categories__sex_Male",
+      "categories__race_African-American",
+      "categories__race_Asian",
+      "categories__race_Caucasian",
+      "categories__race_Hispanic",
+      "categories__race_Native American",
+      "categories__race_Other",
+      "categories__c_charge_degree_F",
+      "categories__c_charge_degree_M"
+    ],
+    "numeric_scaler_mean": [
+      34.343598055105346,
+      0.05348460291734198,
+      0.09076175040518639,
+      0.10048622366288493,
+      3.081037277147488
+    ],
+    "numeric_scaler_scale": [
+      11.814692746225393,
+      0.3251604967218619,
+      0.6300386419901766,
+      0.4690931527456334,
+      4.621833207501339
+    ],
+    "reference_categories": {
+      "sex": [
+        "Female",
+        "Male"
+      ],
+      "race": [
+        "African-American",
+        "Asian",
+        "Caucasian",
+        "Hispanic",
+        "Native American",
+        "Other"
+      ],
+      "c_charge_degree": [
+        "F",
+        "M"
+      ]
+    },
+    "preprocessing_fitted_on": "reference_only",
+    "matrix_dtype": "float32",
+    "categorical_unknown_policy": "all_zero_block",
+    "original_person_identifiers_not_model_inputs": true,
+    "risk_scores_and_followup_fields_not_model_inputs": true,
+    "test_labels_used_only_for_stratification_and_data_checks": true,
+    "model_training_started": false,
+    "calibration_rule_fitted": false,
+    "test_model_evaluation": false,
+    "prior_datasets_or_models_modified": false
+  },
+  "evaluation": "development_only",
+  "privacy_plan": {
+    "target_epsilon": 1.0,
+    "epsilon": 0.9999148773521089,
+    "delta": 3.2404406999351915e-05,
+    "noise_multiplier": 3.5302734375,
+    "sample_rate": 0.04,
+    "steps": 500,
+    "expected_batch_normalizer": 123,
+    "clipping_norm": 1.0,
+    "noise_std_on_clipped_sum": 3.5302734375
+  },
+  "source_sha256": {
+    "configs/compas_baselines.json": "c03f5f317bb347466d0acd9d3e34585136670006e2f73c249c4f764b7bb9cf0e",
+    "scripts/run_compas.py": "3379f35ecf88afe76382b6b66d66bb7bde05b1383ee280e56f1c6d2e51e3e280",
+    "scripts/verify_compas_baselines.py": "d5f78a3114ad2030f1c0536cb1681509847217287c84118d017cef8050a9dbdc",
+    "src/compas_baselines.py": "3fa1a363d81f570698c47a71cfeab2bccbebda101a321b965405a24742ec4f2f",
+    "src/baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+    "src/metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "src/controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "src/controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "src/compas_data.py": "623281316b7253eacb09e0206ab19a2aca62e97a4b1b6f65f23f5c4a7175f093",
+    "configs/compas.json": "640c68b84d7bff8d9f77a7e40d9cc6d5f6f198ba07c95d54b8da389077001e70"
+  },
+  "prior_composition": {
+    "new_private_attempts": 20,
+    "new_completed_private_models": 20,
+    "new_basic_composition_epsilon": 19.99180599245636,
+    "new_basic_composition_delta": 1.6834610813146338e-05,
+    "with_all_prior_training_epsilon": 212.95175791722,
+    "with_all_prior_training_delta": 8.072922666441028e-05,
+    "prior_private_models": 83,
+    "all_reserved_or_failed_attempts_included": true,
+    "whole_repository_private": false,
+    "public_auxiliary_assumption": true,
+    "private_rng_exported": false,
+    "final_test_not_reopened": true
+  },
+  "checkpoint_selection": "fixed final epoch; no tuning or early stopping",
+  "protected_label_semantics": "original sex/race strings; no ESR or Census race codes",
+  "favorable_label": 0,
+  "privacy_unit": "one retained person",
+  "whole_repository_private": false
+}
