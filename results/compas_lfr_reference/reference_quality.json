@@ -1,0 +1,27 @@
+{
+  "all_passed": true,
+  "complete": true,
+  "public_fits": 4,
+  "files": {
+    "sex/weight0": {
+      "summary_sha256": "5d9a8cd924a9bba9fa8c1682db8cfa040ad9db420063d16b8a65a90e77e59c43",
+      "parameters_sha256": "e96bb209f0f5690fa118a947e4ca5dec013d5abfa617aaf08e07ca6f8b547573"
+    },
+    "sex/weight1": {
+      "summary_sha256": "2ce5b746e737a820b139bae43a4591296e067719a56eb6340fb588d628bc966d",
+      "parameters_sha256": "4a96445cd1c5101778749824304f1440c61bf5fc06208a6bcb6695389d6f71c2"
+    },
+    "race/weight0": {
+      "summary_sha256": "a269d9a18580d708d4ceb24c9d71e1e2c28129e338c831b797a35d2ca37f5c01",
+      "parameters_sha256": "3ddbc52b6562dce4ed9940ce7ed35d83fe0ba23ea3842be036d5a36efd9d961f"
+    },
+    "race/weight1": {
+      "summary_sha256": "33e7ed1cae93eeb85ec980512fedb16c3fbd48a31bb2409c0584ee47be3095d3",
+      "parameters_sha256": "6e464e3b83e128f8d55cb8361e5c40feb9c3949fe59b9c6ed9bc7f2724e5a45d"
+    }
+  },
+  "original_Y_preserved": true,
+  "only_reference_loaded": true,
+  "new_private_training_releases": 0,
+  "downstream_training_authorized": false
+}

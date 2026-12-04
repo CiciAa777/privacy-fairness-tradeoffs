@@ -1,0 +1,9 @@
+{
+  "protocol_sha256": "e7fa16a7b97067e49fa42112f4e64d80614b511a81722a6f39150cfdc61422e2",
+  "fitting_metrics_are_in_sample": true,
+  "output_sha256": {
+    "reference_summary.csv": "0cc975b27c6b3049aef8f115c6cf45792fdb6ae94f5252bbc86722de393efd9f",
+    "absolute_group_rates.csv": "9430ca0dc09cc3012a41e140802a39174d78fd6c0ee1ba9118851ad89e79106c",
+    "full_reference_diagnostics.png": "99578f0eca39339331420e50d64a7536342c5ca4ac3b7a9a66e2f5757179bf38"
+  }
+}

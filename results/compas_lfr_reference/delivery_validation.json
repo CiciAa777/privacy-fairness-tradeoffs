@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "parameter_maps": 4,
+  "scores": 4758,
+  "group_confusions": 160,
+  "memberships": 480,
+  "objective_components": 48,
+  "quality_checks": 42,
+  "paired_values": 536,
+  "aggregate_values": 9464,
+  "report_values": 632,
+  "quality_passed": 4,
+  "prior_artifacts_unchanged": 4069,
+  "only_reference_loaded": true,
+  "in_sample_diagnostics": true,
+  "new_private_training_releases": 0,
+  "MLP_training": false,
+  "development_calibration_or_test_evaluated": false,
+  "reports_checked": true
+}

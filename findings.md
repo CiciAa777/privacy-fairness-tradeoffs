@@ -1743,3 +1743,45 @@ Female mean accuracy rises 79.49->87.18%, while Male accuracy falls 63.95->62.93
 **Recommended next stage, pending review:** fit the selected sex K=5 and race K=10 transforms on the full original reference set, weights 0/1 and source seed 42 (four public fits, with matched warm starts and quality checks). Then separately choose the downstream five-seed SGD/clipping-only/DP comparison, including whether to retain C=1, C=2 or both. Full-reference refits/downstream training/test evaluation are not authorized by this stability approval. Preserve time for final synthesis/reporting rather than silently expanding the grid.
 
 Sources: [frozen protocol](results/compas_lfr_stability/protocol.json), [eight setting/population summary rows](results/compas_lfr_stability/report_assets/stability_summary.csv), [all group-rate means/SDs and valid counts](results/compas_lfr_stability/report_assets/absolute_group_rates_mean_std.csv), [per-seed group rates](results/compas_lfr_stability/report_assets/absolute_group_seed_rates.csv), [paired changes](results/compas_lfr_stability/aggregate/paired_changes_mean_std.csv), [quality checks](results/compas_lfr_stability/aggregate/quality_checks.csv), [delivery audit](results/compas_lfr_stability/delivery_validation.json), [resume audit](results/compas_lfr_stability/resume_validation.json).
+
+## 23. COMPAS full-reference LFR transformations (completed December 4)
+
+**Status:** all four approved transformations are fitted, independently verified and pass every full-reference quality gate. Sex K=5 and race K=10, weights 0/1, source 42. Weight 0 is freshly fitted from uniform initialization; weight 1 warm-starts from its matched full-reference control. Sex uses all 617 original reference people. The race objective uses 528 African-American/Caucasian people; its shared map applies to all 617, including the other 89 people, who remain individually grouped in the audit. No groups were merged and no original target/feature/role was changed.
+
+**Purpose and interpretation:** these fixed pointwise maps are ready to reconstruct the 15 encoded input features for future downstream MLPs. Prototype counts 5/10 do not change the output width: reconstructed X remains 15 columns. The prototype head is separate from the later neural classifier, and original Y is preserved. All reference people, including the former pilot holdout, are now used for fitting. Therefore the following numbers are **in-sample fitting diagnostics**, not a new held-out result, a three-seed average, or downstream DP-SGD performance. Preserve Sections 21-22 as the separate pilot/stability evidence.
+
+**Targeted fitting diagnostics.** All rates are %, AUC is on 0-1, and gaps are pp (smaller means closer parity). All four fits pass optimizer/cap, collapse, target fitting-utility and relevant control-gradient checks.
+
+| Target / K | Weight | n | Accuracy (%) | AUC | Accuracy gap | Independence | Separation | Sufficiency |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sex / 5 | 0 | 617 | 69.04 | 0.751 | 9.26 | 30.56 | 26.08 | 16.63 |
+| Sex / 5 | 1 | 617 | 67.75 | 0.740 | 2.18 | 3.28 | 1.99 | 15.94 |
+| Race / 10 | 0 | 528 | 68.56 | 0.764 | 1.50 | 49.79 | 54.24 | 4.22 |
+| Race / 10 | 1 | 528 | 68.18 | 0.746 | 0.57 | 16.52 | 15.35 | 21.01 |
+
+Sex independence/separation decrease 30.56->3.28/26.08->1.99 pp, with fitting accuracy 69.04->67.75%. Race independence/separation decrease 49.79->16.52/54.24->15.35 pp, while binary sufficiency worsens 4.22->21.01 pp. Target-pair race fitting accuracy changes 68.56->68.18%; all-person race fitting accuracy changes 68.56->68.23%. These fitting numbers do not overturn the larger race accuracy cost on the earlier reference holdout.
+
+**Named-group fitting rates.** These describe the fitted reference examples only; every race and intersection is available in the linked audit.
+
+| Target | Group | Weight | n (Y=1 / Y=0) | Accuracy | Positive predictions | TPR | FPR | PPV | NPV |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sex | Female | 0 | 131 (44 / 87) | 76.34 | 14.50 | 36.36 | 3.45 | 84.21 | 75.00 |
+| Sex | Male | 0 | 486 (237 / 249) | 67.08 | 45.06 | 62.45 | 28.51 | 67.58 | 66.67 |
+| Sex | Female | 1 | 131 (44 / 87) | 69.47 | 36.64 | 59.09 | 25.29 | 54.17 | 78.31 |
+| Sex | Male | 1 | 486 (237 / 249) | 67.28 | 39.92 | 57.38 | 23.29 | 70.10 | 65.41 |
+| Race | African-American | 0 | 312 (174 / 138) | 67.95 | 60.90 | 75.86 | 42.03 | 69.47 | 65.57 |
+| Race | Caucasian | 0 | 216 (74 / 142) | 69.44 | 11.11 | 21.62 | 5.63 | 66.67 | 69.79 |
+| Race | African-American | 1 | 312 (174 / 138) | 67.95 | 46.15 | 62.64 | 25.36 | 75.69 | 61.31 |
+| Race | Caucasian | 1 | 216 (74 / 142) | 68.52 | 29.63 | 47.30 | 20.42 | 54.69 | 74.34 |
+
+For sex LFR, Female FPR rises 3.45->25.29% while Male FPR falls 28.51->23.29%, and Female fitting accuracy falls 76.34->69.47%. For race LFR, Caucasian FPR rises 5.63->20.42%, while African-American FPR falls 42.03->25.36%. Equalized group rates can redistribute errors. The full-reference sex accuracy gap decreases here, whereas it increased in the prior holdout study: these use different fits/populations and must not be presented as the same evaluation or evidence of improved generalization. Y=1 still means recorded recidivism.
+
+**Other-attribute effects, all 617 reference examples:** sex-targeted LFR increases race independence 45.76->50.96 pp and separation 50.76->55.96 pp. Race-targeted LFR increases sex independence 28.27->30.21 pp and separation 23.39->28.36 pp. Reducing the targeted gap does not ensure fairness across both attributes.
+
+![COMPAS full-reference LFR fitting diagnostics](results/compas_lfr_reference/report_assets/full_reference_diagnostics.png)
+
+**Quality, preservation and privacy:** protocol `a92ae8a` was pushed before fitting; all 116 tests passed, including stop-at-first-failed-gate behavior. Four fits pass all 42 prespecified quality decisions; none collapsed or hit a limit. Both controls meet projected-gradient tolerance. Both weight-1 fits stop on relative objective reduction without meeting that gradient tolerance; there is no stationarity/global-optimality claim. Independent reconstruction checks four maps/4,758 saved scores/160 group confusions/480 membership entries/48 objective components/536 paired values/9,464 aggregate cells/632 report values. The fitting-diagnostic figure was inspected. All 4,069 preceding result artifacts, including the original pilot, stability flags and prior test studies, remain unchanged. Resume skips four fits, preserves 32 run files and calls no optimizer. Zero new private releases; the 123-model/attempt privacy ledger is unchanged under the public-reference assumption. No downstream matrices were prepared, no MLP was trained and no COMPAS development/calibration/test or Diabetes130 evaluation occurred.
+
+**Next stage, pending settings review:** train MLPs on the frozen transformations to answer whether LFR changes DP-SGD's accuracy/fairness costs. Recommend all four maps, the existing five MLP seeds, and four methods: ordinary SGD, Poisson-unclipped, Poisson-clipped/no-noise and DP epsilon approximately 1. The unclipped Poisson control separates sampling from clipping effects after LFR. Start with C=2 because it had the highest original-feature DP development accuracy in the approved clipping grid; this does not establish that C=2 is optimal after LFR. At C=2 only, this adds 80 MLPs/20 private models; reuses matching original-feature baselines; retains original Y, 15->64->32->1, 20 epochs, lr0.05, batch128, threshold0.5 and fixed final-epoch selection. Compare every original development person/group and all four fairness criteria, with paired five-seed means/sample SD and updated privacy composition. C=1+C=2 instead adds 120 models/40 private models, sharing SGD and Poisson-unclipped within each transform. Neither downstream choice nor test evaluation is authorized by the full-reference approval.
+
+Sources: [frozen protocol](results/compas_lfr_reference/protocol.json), [four-fit gate record](results/compas_lfr_reference/reference_quality.json), [eight population/setting rows](results/compas_lfr_reference/report_assets/reference_summary.csv), [all-group rates](results/compas_lfr_reference/report_assets/absolute_group_rates.csv), [paired changes](results/compas_lfr_reference/aggregate/paired_changes.csv), [public parameters](results/compas_lfr_reference/reference_models), [independent audit](results/compas_lfr_reference/delivery_validation.json), [resume audit](results/compas_lfr_reference/resume_validation.json).

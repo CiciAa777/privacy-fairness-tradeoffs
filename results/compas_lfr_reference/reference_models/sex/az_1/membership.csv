@@ -1,0 +1,81 @@
+attribute,group,prototype,n,mean_membership,split
+sex,Female,0,131,0.3469895618103052,full_reference_all
+sex,Female,1,131,0.00895832378204193,full_reference_all
+sex,Female,2,131,0.29763485612099655,full_reference_all
+sex,Female,3,131,0.1283500853027216,full_reference_all
+sex,Female,4,131,0.21806717298393466,full_reference_all
+sex,Male,0,486,0.34645274785150054,full_reference_all
+sex,Male,1,486,0.025867815576607164,full_reference_all
+sex,Male,2,486,0.2911442933990371,full_reference_all
+sex,Male,3,486,0.12835008522014477,full_reference_all
+sex,Male,4,486,0.20818505795271045,full_reference_all
+race,African-American,0,312,0.45750663688358356,full_reference_all
+race,African-American,1,312,0.028333442903614888,full_reference_all
+race,African-American,2,312,0.2904822471422889,full_reference_all
+race,African-American,3,312,0.09641704816919965,full_reference_all
+race,African-American,4,312,0.12726062490131312,full_reference_all
+race,Asian,0,3,0.2520283115273047,full_reference_all
+race,Asian,1,3,0.007353378978737131,full_reference_all
+race,Asian,2,3,0.330722573545778,full_reference_all
+race,Asian,3,3,0.16526787324434236,full_reference_all
+race,Asian,4,3,0.24462786270383777,full_reference_all
+race,Caucasian,0,216,0.2179913175655616,full_reference_all
+race,Caucasian,1,216,0.014739467253009975,full_reference_all
+race,Caucasian,2,216,0.29997194118918347,full_reference_all
+race,Caucasian,3,216,0.17380078209811198,full_reference_all
+race,Caucasian,4,216,0.29349649189413296,full_reference_all
+race,Hispanic,0,58,0.26034317989212935,full_reference_all
+race,Hispanic,1,58,0.025190019143138044,full_reference_all
+race,Hispanic,2,58,0.2545471898259237,full_reference_all
+race,Hispanic,3,58,0.1441551165296712,full_reference_all
+race,Hispanic,4,58,0.3157644946091376,full_reference_all
+race,Native American,0,1,0.39507675292806904,full_reference_all
+race,Native American,1,1,0.010085204521385059,full_reference_all
+race,Native American,2,1,0.28384574779474353,full_reference_all
+race,Native American,3,1,0.07818568839534473,full_reference_all
+race,Native American,4,1,0.2328066063604576,full_reference_all
+race,Other,0,27,0.2871261714772744,full_reference_all
+race,Other,1,27,0.008458267457073008,full_reference_all
+race,Other,2,27,0.3341534022292282,full_reference_all
+race,Other,3,27,0.09755290973389288,full_reference_all
+race,Other,4,27,0.2727092491025316,full_reference_all
+sex,Female,0,131,0.3469895618103052,full_reference_target
+sex,Female,1,131,0.00895832378204193,full_reference_target
+sex,Female,2,131,0.29763485612099655,full_reference_target
+sex,Female,3,131,0.1283500853027216,full_reference_target
+sex,Female,4,131,0.21806717298393466,full_reference_target
+sex,Male,0,486,0.34645274785150054,full_reference_target
+sex,Male,1,486,0.025867815576607164,full_reference_target
+sex,Male,2,486,0.2911442933990371,full_reference_target
+sex,Male,3,486,0.12835008522014477,full_reference_target
+sex,Male,4,486,0.20818505795271045,full_reference_target
+race,African-American,0,312,0.45750663688358356,full_reference_target
+race,African-American,1,312,0.028333442903614888,full_reference_target
+race,African-American,2,312,0.2904822471422889,full_reference_target
+race,African-American,3,312,0.09641704816919965,full_reference_target
+race,African-American,4,312,0.12726062490131312,full_reference_target
+race,Asian,0,3,0.2520283115273047,full_reference_target
+race,Asian,1,3,0.007353378978737131,full_reference_target
+race,Asian,2,3,0.330722573545778,full_reference_target
+race,Asian,3,3,0.16526787324434236,full_reference_target
+race,Asian,4,3,0.24462786270383777,full_reference_target
+race,Caucasian,0,216,0.2179913175655616,full_reference_target
+race,Caucasian,1,216,0.014739467253009975,full_reference_target
+race,Caucasian,2,216,0.29997194118918347,full_reference_target
+race,Caucasian,3,216,0.17380078209811198,full_reference_target
+race,Caucasian,4,216,0.29349649189413296,full_reference_target
+race,Hispanic,0,58,0.26034317989212935,full_reference_target
+race,Hispanic,1,58,0.025190019143138044,full_reference_target
+race,Hispanic,2,58,0.2545471898259237,full_reference_target
+race,Hispanic,3,58,0.1441551165296712,full_reference_target
+race,Hispanic,4,58,0.3157644946091376,full_reference_target
+race,Native American,0,1,0.39507675292806904,full_reference_target
+race,Native American,1,1,0.010085204521385059,full_reference_target
+race,Native American,2,1,0.28384574779474353,full_reference_target
+race,Native American,3,1,0.07818568839534473,full_reference_target
+race,Native American,4,1,0.2328066063604576,full_reference_target
+race,Other,0,27,0.2871261714772744,full_reference_target
+race,Other,1,27,0.008458267457073008,full_reference_target
+race,Other,2,27,0.3341534022292282,full_reference_target
+race,Other,3,27,0.09755290973389288,full_reference_target
+race,Other,4,27,0.2727092491025316,full_reference_target

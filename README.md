@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-**COMPAS full-reference LFR approved (Dec 4):** four public fits, sex K=5/race K=10, weights 0/1, source 42. Refit on the full 617-person reference set (race objective: 528 Black/White people), warm-start weight 1 from its matched full-reference control and stop at the first failed quality check. All 116 prefit tests pass. These fitting diagnostics are in-sample; downstream MLPs and test evaluation remain unapproved. See [config](configs/compas_lfr_reference.json) and [plan](plan.md).
+**COMPAS full-reference LFR complete (Dec 4):** all four sex K=5/race K=10 weight-0/1 transforms pass their quality gates and independent audits. Their reconstructed output remains 15 columns; fitting metrics are in-sample, not downstream DP or held-out results. All 116 tests pass; 4,069 preceding artifacts and the private ledger are unchanged. One inspected plot; resume skips four fits without optimization. See [findings Section 23](findings.md#23-compas-full-reference-lfr-transformations-completed-december-4), [audit](results/compas_lfr_reference/delivery_validation.json), [commands](#compas-full-reference-lfr-transformations) and [plan](plan.md). Downstream MLP settings and test evaluation remain separate review points.
 
 **COMPAS LFR stability complete (Dec 4):** eight new reference-only fits plus four reused seed-42 fits are audited; all 12 selected outcomes pass every quality gate. Across three initializations, sex K=5/weight 1 reduces prediction-rate gaps with mixed accuracy changes; race K=10/weight 1 reduces gaps with consistent accuracy/sufficiency costs. All 111 tests pass; 3,967 preceding artifacts and the private ledger remain unchanged. Two inspected plots; resume skips eight fits without an optimizer call. Read [findings Section 22](findings.md#22-compas-lfr-initialization-stability-completed-december-4), [audit](results/compas_lfr_stability/delivery_validation.json), [commands](#compas-lfr-initialization-stability) and [plan](plan.md). These are internal-head reference results; full-reference refits, MLPs and test evaluation remain pending review.
 
@@ -424,3 +424,19 @@ $env:MPLCONFIGDIR = Join-Path (Get-Location) 'tmp\matplotlib'
 ```
 
 Freeze/commit the source protocol before an initial run. The original workstation also passed `--prior-snapshot tmp/compas_lfr_stability_prior_artifacts.json`, an ignored local preservation map for 3,967 older files. Saved summaries require all their local hashed outputs, including ignored predictions; incomplete copied/clone artifact sets fail verification rather than silently refitting. The same limitation applies to reused pilot outcomes. The internal predictor/public prototypes are distinct from future downstream MLPs; full-reference refits and private/test stages require separate reviewed scopes. Zero new private training releases under the existing public-reference assumption.
+
+
+## COMPAS full-reference LFR transformations
+
+Four fits use only the original reference set: sex K=5/all617 and race K=10/Black-White528, weights 0/1, source42. The runner stops at the first failed gate, preserves the outcome and never silently retries. Every race receives the same pointwise map. Public fitting diagnostics are in-sample; downstream MLPs/calibration/test are outside this stage.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_reference.py --stage prepare
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_reference.py --stage run
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_reference.py --stage summarize
+$env:MPLCONFIGDIR = Join-Path (Get-Location) 'tmp\matplotlib'
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_reference.py --stage report
+.\.venv\Scripts\python.exe scripts/verify_compas_lfr_reference.py --reports
+```
+
+Freeze/commit the protocol before fitting. The original workstation additionally uses `--prior-snapshot tmp/compas_lfr_reference_prior_artifacts.json`, an ignored local map preserving 4,069 preceding files. Completed summaries require their local hashed outputs, including ignored prediction files; incomplete clone/copied artifact sets fail verification rather than silently refitting. This also applies to prior pilot/stability dependencies. Public parameters and aggregate diagnostics are tracked; individual reference predictions are ignored. Passing this gate does not authorize downstream private training or establish repository-wide privacy.
