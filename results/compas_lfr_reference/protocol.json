@@ -1,0 +1,185 @@
+{
+  "config": {
+    "status": "approved_four_COMPAS_full_reference_LFR_fits",
+    "approved_date": "2026-12-04",
+    "output_dir": "results/compas_lfr_reference",
+    "preserved_stability_config": "configs/compas_lfr_stability.json",
+    "target_prototype_counts": {
+      "sex": 5,
+      "race": 10
+    },
+    "fairness_weights": [
+      0.0,
+      1.0
+    ],
+    "source_seed": 42,
+    "reference_population": "all_617_original_reference_people;race_objective_528_African-American_or_Caucasian_people",
+    "initialization": "weight0_uniform_seed42_full_reference;weight1_from_same_target_full_reference_weight0;fresh_optimizer_memory",
+    "unchanged_settings": "inherit_original_reference_fitted_15_inputs_native_groups_original_Y_binary_objective_Ax0.01_Ay1_optimizer_limits_and_noncollapse_rules",
+    "quality_gate": "optimizer_success_no_caps;control_gtol;target_and_all_reference_noncollapse;target_fit_AUC_above0.5_and_BCE_better_than_target_prevalence_constant",
+    "quality_metrics_are": "in_sample_full_reference_diagnostics;not_holdout_or_test_performance",
+    "expected_reference_fits": 4,
+    "full_reference_refits_authorized": true,
+    "private_training_authorized": false,
+    "development_calibration_or_test_authorized": false,
+    "diabetes130_training_authorized": false,
+    "expected_new_private_training_releases": 0,
+    "failure_policy": "stop_on_first_quality_failure;preserve_every_attempt;no_retry_or_limit_changes;review_before_downstream_training"
+  },
+  "inherited_pilot_config": {
+    "status": "approved_COMPAS_reference_only_LFR_pilot",
+    "approved_date": "2026-12-04",
+    "output_dir": "results/compas_lfr_pilot",
+    "targets": {
+      "sex": [
+        "Female",
+        "Male"
+      ],
+      "race": [
+        "African-American",
+        "Caucasian"
+      ]
+    },
+    "prototype_counts": [
+      5,
+      10
+    ],
+    "fairness_weights": [
+      0.0,
+      1.0,
+      10.0
+    ],
+    "source_seed": 42,
+    "reference_split_seed": 285,
+    "reference_holdout_fraction": 0.2,
+    "reference_split": "one_common_sex_by_Y_stratified_split_of_the_original_617_reference_people",
+    "fit_population": "target_groups_within_reference_fit_only",
+    "audit_populations": [
+      "all_reference_people",
+      "target_groups"
+    ],
+    "outside_race_target": "excluded_from_race_objective_but_receive_the_same_group_blind_transform_and_remain_in_every_audit",
+    "input_encoding": "unchanged_15_reference_fitted_inputs_including_sex_and_race;no_additional_scaling",
+    "original_Y_preserved": true,
+    "objective": "binary_LFR:Lx=sum_two_group_MSE;Ly=person_mean_BCE;Lz=mean_absolute_group_membership_difference",
+    "reconstruction_weight": 0.01,
+    "prediction_weight": 1.0,
+    "initialization": "weight0_uniform_seed42;weights1_and10_each_from_matched_weight0;fresh_optimizer_memory",
+    "optimization": {
+      "method": "L-BFGS-B",
+      "maxiter": 2000,
+      "maxfun": 10000,
+      "maxls": 50,
+      "maxcor": 10,
+      "ftol": 2.220446049250313e-09,
+      "gtol": 1e-05
+    },
+    "quality_gate": {
+      "require_optimizer_success": true,
+      "require_no_optimizer_cap": true,
+      "require_control_gtol": true,
+      "min_selection_rate": 0.01,
+      "max_selection_rate": 0.99,
+      "min_score_std": 0.0001,
+      "min_variance_ratio": 0.01,
+      "require_holdout_auc_above_chance": true,
+      "require_holdout_bce_better_than_fit_constant": true
+    },
+    "quality_gate_population": "target_groups;report_all_population_diagnostics_separately",
+    "cpu_threads": 4,
+    "prediction_threshold": 0.5,
+    "minimum_conditional_n": 30,
+    "expected_reference_fits": 12,
+    "reference_pilot_authorized": true,
+    "full_reference_refits_authorized": false,
+    "private_training_authorized": false,
+    "development_calibration_or_test_authorized": false,
+    "diabetes130_training_authorized": false,
+    "predictor": "LFR_internal_prototype_head;not_downstream_MLP",
+    "public_reference_assumption": true,
+    "prior_privacy_ledger": "results/compas_clipping/aggregate/privacy_composition.json",
+    "expected_new_private_training_releases": 0,
+    "failure_policy": "retain_all_outcomes_and_flags;complete_the_fixed_public_pilot_without_retries;review_before_any_later_stage"
+  },
+  "reference_identity": {
+    "source_sha256": {
+      "data/compas/processed/X_reference.npy": "2a531cfbbd1fce89b9706b31f1710c72dd539da14f66d5392d9f7bf8269d5ad8",
+      "data/compas/processed/metadata_reference.csv": "7e9c686ccba3b0ac81e5d26110ebd0962bde04977590d4c8180512469811e7bd",
+      "data/compas/processed/manifest.json": "9ec6b5bb231c58bc7cafab2b4106f32f2b9bee084b25013280e642c85495ecb3"
+    },
+    "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e",
+    "fit_n": 493,
+    "holdout_n": 124,
+    "fit_row_ids_sha256": "d50c8f398fb8263c6f36282768426056e60b1108b9ace93d7726219e427fd4c6",
+    "holdout_row_ids_sha256": "3dc8ba01b0e2368e3839326b386195e22e009c63e953d0619562d288ac744944"
+  },
+  "full_reference_row_ids_sha256": "eb3fc79925a4ee158ac2b1886ef9ab809bef1f22994a02e3cbf2c65f6cb80738",
+  "reference_n": 617,
+  "input_dimension": 15,
+  "target_reference_n": {
+    "sex": 617,
+    "race": 528
+  },
+  "full_target_row_ids_sha256": {
+    "sex": "eb3fc79925a4ee158ac2b1886ef9ab809bef1f22994a02e3cbf2c65f6cb80738",
+    "race": "631b3f0d62b5e6421d07a95d6d7ad2b83da1bf187a797f346b59f842984a0fa0"
+  },
+  "source_sha256": {
+    "configs/compas_lfr_reference.json": "f28cb285bb7e6e9a5c5eacf699d64195df3a868bbfe204c069a4787475b47660",
+    "src/compas_lfr_reference.py": "11c4276da9ebb436f4dc6f5be4ea824d0fa50ae9cc197fe8192d9c00dab20317",
+    "scripts/run_compas_lfr_reference.py": "f201e86e906594a0846c4eea0c3760588cdd187c01553719955aa998905384a3",
+    "scripts/verify_compas_lfr_reference.py": "9501fd7f3bc9d74bdada3d37cbd4a1b68fc6d5e890e9f63afdf74b98e09bd681",
+    "tests/test_compas_lfr_reference.py": "cbdff7effeaec08867078f43a7cbec9da67d154d2397347439a1842ae38d55c6",
+    "scripts/verify_compas_lfr_pilot.py": "eae56ce667ff252feff29171760676f2231c2e80bfc3301bc3624fc905647dd0",
+    "scripts/verify_compas_eo.py": "266bd0329102f385f56e0c3112e058c1f0dc7f4398aeb23e0c36bd50b69d98d7",
+    "scripts/verify_compas_baselines.py": "d5f78a3114ad2030f1c0536cb1681509847217287c84118d017cef8050a9dbdc"
+  },
+  "stability_protocol_sha256": "2ac2637f19b6bc615ecbae501d83e4ca71070bcfe0764ba36abe45bd9aecf65f",
+  "stability_summary_sha256": {
+    "results/compas_lfr_pilot/runs/sex/k_5/az_0/summary.json": "4f0e50fb602a37790f461bd2624f2e1efac622d999a32b9059b892c9f169176f",
+    "results/compas_lfr_pilot/runs/sex/k_5/az_1/summary.json": "c3295e9f8ef5610bd18174cde77eabe7b0375b567005b4a58e2c6c3b440e978d",
+    "results/compas_lfr_stability/runs/sex/seed_123/az_0/summary.json": "bf9483ed1c96e16298f77765ed1c327364c13b62e4792869617f1a122ccae436",
+    "results/compas_lfr_stability/runs/sex/seed_123/az_1/summary.json": "42a1eb57cc62e5000580d40476f900f77bcc277f2d502344985418a7e9d9508d",
+    "results/compas_lfr_stability/runs/sex/seed_285/az_0/summary.json": "8c69b04fd99284d093d6478abd03c4b59eb6fdd7ce6a196371c1af11e71f85ac",
+    "results/compas_lfr_stability/runs/sex/seed_285/az_1/summary.json": "e3fec0f5b27676669e134b261d25aef79ce6c454b36a9098276a41a8200053a1",
+    "results/compas_lfr_pilot/runs/race/k_10/az_0/summary.json": "befe2169138fcd58bc59447948e39e393f7f5d979449e809f21b44fdd59fe08a",
+    "results/compas_lfr_pilot/runs/race/k_10/az_1/summary.json": "3ab9d43a8081c3caa7d5836943dd9eb63b5221d898a4ca3dea25088cba942543",
+    "results/compas_lfr_stability/runs/race/seed_123/az_0/summary.json": "6a5a2d6438f3b2515b22d51507f43dbf4eaf5d8569f44d96ba7d7aadcee70b96",
+    "results/compas_lfr_stability/runs/race/seed_123/az_1/summary.json": "1738ad451bc40678a996ccefdb47d880a09a425a8428152f157860c9320a25d1",
+    "results/compas_lfr_stability/runs/race/seed_285/az_0/summary.json": "4f805fc90d8484781c9cc8c72d82aa0ea870faf1790c586e62a92132b230747c",
+    "results/compas_lfr_stability/runs/race/seed_285/az_1/summary.json": "f1bd3f080834972a86c62403be8db565698c0f61eb34810565c754ce30dec98f"
+  },
+  "environment": {
+    "python": "3.14.6",
+    "numpy": "2.5.1",
+    "pandas": "3.1.0",
+    "scipy": "1.18.0",
+    "sklearn": "1.9.0",
+    "torch": "2.13.0+cpu"
+  },
+  "expected_full_reference_fits": 4,
+  "fitting_metrics_are_in_sample": true,
+  "public_reference_assumption": true,
+  "new_private_training_releases": 0,
+  "MLP_training": false,
+  "development_calibration_or_test_evaluated": false,
+  "prior_privacy_ledger_sha256": "28ac924dda841cb5c7bd8cdf4f721af101d515b8ac5dc7f02510d9c75c85348f",
+  "prior_privacy_composition": {
+    "new_private_attempts": 15,
+    "new_completed_private_models": 15,
+    "prior_private_models": 108,
+    "total_private_models_or_attempts": 123,
+    "new_basic_composition_epsilon": 14.998723160281633,
+    "new_basic_composition_delta": 0.00048606610499027874,
+    "with_all_prior_training_epsilon": 232.95005546426216,
+    "with_all_prior_training_delta": 0.0007288173666514486,
+    "reused_private_models_not_charged_again": true,
+    "all_reserved_or_failed_attempts_included": true,
+    "whole_repository_private": false,
+    "public_auxiliary_assumption": true,
+    "private_rng_exported": false,
+    "interpretation": "Conservative joint-release sum across populations; not every person incurs every dataset cost",
+    "test_evaluated": false,
+    "diabetes130_training": false
+  }
+}

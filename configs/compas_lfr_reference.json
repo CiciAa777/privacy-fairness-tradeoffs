@@ -1,0 +1,21 @@
+{
+  "status": "approved_four_COMPAS_full_reference_LFR_fits",
+  "approved_date": "2026-12-04",
+  "output_dir": "results/compas_lfr_reference",
+  "preserved_stability_config": "configs/compas_lfr_stability.json",
+  "target_prototype_counts": {"sex": 5, "race": 10},
+  "fairness_weights": [0.0, 1.0],
+  "source_seed": 42,
+  "reference_population": "all_617_original_reference_people;race_objective_528_African-American_or_Caucasian_people",
+  "initialization": "weight0_uniform_seed42_full_reference;weight1_from_same_target_full_reference_weight0;fresh_optimizer_memory",
+  "unchanged_settings": "inherit_original_reference_fitted_15_inputs_native_groups_original_Y_binary_objective_Ax0.01_Ay1_optimizer_limits_and_noncollapse_rules",
+  "quality_gate": "optimizer_success_no_caps;control_gtol;target_and_all_reference_noncollapse;target_fit_AUC_above0.5_and_BCE_better_than_target_prevalence_constant",
+  "quality_metrics_are": "in_sample_full_reference_diagnostics;not_holdout_or_test_performance",
+  "expected_reference_fits": 4,
+  "full_reference_refits_authorized": true,
+  "private_training_authorized": false,
+  "development_calibration_or_test_authorized": false,
+  "diabetes130_training_authorized": false,
+  "expected_new_private_training_releases": 0,
+  "failure_policy": "stop_on_first_quality_failure;preserve_every_attempt;no_retry_or_limit_changes;review_before_downstream_training"
+}
