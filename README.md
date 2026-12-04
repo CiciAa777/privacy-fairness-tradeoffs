@@ -1,5 +1,7 @@
 # Privacy-Fairness Tradeoffs
 
+**Active approved COMPAS Phase 2:** C={0.5,1,2,5} at epsilon≈1, with unchanged Phase 1 settings and five seeds. Reuse20 original checkpoints and train30 new clipping-only/DP models (15 private releases). All96 tests pass before fitting. The separate frozen protocol preserves older results, uses development only and reserves COMPAS test/EO/LFR and Diabetes130. See [commands](#compas-phase-2-clipping-sensitivity), [plan](plan.md) and [protocol](results/compas_clipping/protocol.json).
+
 **December 3 COMPAS Phase 1 complete:** all 20 baseline models/five private attempts and independent audits passed. Five-seed development accuracy is 68.10±0.59% (SGD),68.53±0.27% (Poisson),67.33±0.39% (clipping-only),67.13±0.50% (DP epsilon 1). Losses differ by group; sex/Black–White separation decrease while sufficiency changes are mixed. All 91 tests pass, 3,312 earlier artifacts are unchanged, and resume skips 20 models without a new attempt. See [findings Section 18](findings.md#18-compas-phase-1-baselines-completed-december-3), the [shared phase plan](plan.md), [audit](results/compas_baselines/delivery_validation.json) and [commands](#compas-phase-1-baselines). Diabetes130 training and COMPAS EO/LFR/test evaluation remain deferred.
 
 **December 3: approved Diabetes130 preparation is complete.** The fourth benchmark has 69,970 unique patients, the recorded 30-day target (8.97% positive),20 clinical predictors and 88 reference-fitted inputs. Unknown race and unmeasured labs remain distinct categories. All matrices/patient roles/support checks passed; 3,295 preceding files were preserved at that checkpoint. See the [processing record](project_log.md#diabetes130-data-preparation-completed-december-3), [commands](#diabetes130-download-and-preparation) and [plan](plan.md#fourth-benchmark-diabetes130-december-3). Diabetes130 training remains deferred while we focus on COMPAS.
@@ -49,6 +51,7 @@ Read only these four notes:
 | `results/race_lfr_mlp/` | Completed four-reference/60-MLP development comparison; paired/group tables, seven-pipeline comparison, 20-attempt ledger, independent audits and four PNG/PDF figures; private caches/checkpoints ignored |
 | `results/compas/` | Pinned source receipt, raw/candidate audits, approved preparation manifest, split/group support and independent/resume checks; raw/processed individual records remain ignored in `data/compas/` |
 | `results/compas_baselines/` | Separate COMPAS Phase1 protocol, matched model records, native-group/paired summaries, accountant journals and audits; private checkpoints/person-level scores stay local |
+| `results/compas_clipping/` | Separate approved C sweep, reused baseline references, new attempt journals, paired/group/score tables, audits and figures; checkpoints/person-level scores remain ignored |
 | `results/diabetes130/` | Original UCI archive receipt, all-column missingness/candidate audits, approved 20-feature preparation, split/group support and independent/resume checks; individual records stay ignored in `data/diabetes130/` |
 | `reports/progress_report/` | Current Overleaf ZIP, synchronized source, compiled PDF, figure/table and build tools |
 | `tests/` | Numerical DP/metrics/aggregation checks |
@@ -289,6 +292,21 @@ Use the saved approved cohort and `configs/compas_baselines.json`, not the Censu
 Sex gaps use both original groups; headline race gaps compare African-American and Caucasian. All six races and12 intersections remain audited, including undefined rates and low-denominator flags. Accuracy parity, independence, separation and binary sufficiency retain their existing definitions. Raw absolute-rate files use fractions, compact report summaries use percent/pp and paired changes use pp; SD is over five model seeds on one split. Positive predictions flag recorded recidivism risk, so higher selection/TPR is not automatically a benefit. No EO/LFR/calibration fitting or test performance evaluation is part of this baseline stage.
 
 The restoration command is a no-op on the original workspace. On a fresh clone, it restores only the historical LF/CRLF formatting of `configs/compas.json` to match the exact pretraining hash. It accepts no changed settings and preserves the original protocol/run signatures. The config remains equivalent to Git's normalized JSON; no model or privacy release is added. See [portability validation](results/compas_baselines/reproducibility_validation.json).
+
+## COMPAS Phase 2 clipping sensitivity
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_compas_clipping.py --stage prepare
+.\.venv\Scripts\python.exe scripts/run_compas_clipping.py --stage train
+.\.venv\Scripts\python.exe scripts/run_compas_clipping.py --stage summarize
+.\.venv\Scripts\python.exe scripts/verify_compas_clipping.py
+.\.venv\Scripts\python.exe scripts/run_compas_clipping.py --stage report
+.\.venv\Scripts\python.exe scripts/verify_compas_clipping.py --reports
+```
+
+The user approved the full grid in `configs/compas_clipping.json`. The new CLI restores the historical baseline config line endings automatically before checking fingerprints. The separate runner retains the Phase1 numerical loop, model/data/settings and native sex/race semantics; only C, output paths/signatures and the per-norm bound vary. C1 and all SGD/unclipped checkpoints are reused in place, without duplicate training or copying private models. Train at C=0.5/2/5 only: two methods × five seeds =30 new models. Every DP run uses sigma3.5302734375, q0.04,500 steps and delta1/30,860; Gaussian sum SD is sigma×C, preserving epsilon≈1. Changed sources/configs or incomplete private journals block silent reuse/retry.
+
+Aggregation requires50 unique checkpoints (30 new/20 reused). Tables retain paired comparisons versus SGD, versus C1 within method/seed, and DP versus its same-C clipping-only control; gaps are calculated before averaging. Mean/sample SD and valid-seed counts use one fixed development split. All groups/intersections, undefined rates and support flags remain visible. Score quantiles by true label/group and overall ROC curves supplement the fixed-threshold confusion metrics; no threshold search or test evaluation is performed. Compact report means/SD use percent/pp, counts remain counts, and raw rate CSVs use fractions. Fresh-clone tables are readable without ignored checkpoints; numerical verification/resume requires local original models/scores.
 
 ## Diabetes130 download and preparation
 

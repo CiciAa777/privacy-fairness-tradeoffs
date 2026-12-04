@@ -6,13 +6,15 @@ Use the same phases below for every dataset. Tick only completed work; postponem
 
 **Latest completed work: COMPAS Phase 1.** All 20 models, five private attempts, independent results audits, compact tables and two inspected plots are complete. All 3,312 earlier artifacts remain unchanged. Diabetes130 training stays deferred; COMPAS clipping/EO/LFR/test stages need review. Existing Employment/Income test studies remain frozen.
 
+**Active approved stage:** COMPAS Phase 2 full C={0.5,1,2,5} sweep at epsilon≈1. Prepare/freeze a separate protocol, train 30 new models including15 private releases, then audit and report development results. Reuse all20 Phase 1 models. EO/LFR/test and Diabetes130 remain deferred.
+
 **Timing:** Dec 3 COMPAS baselines/audits complete; Dec 4 review the next COMPAS stage against the reporting deadline. Dec 4-6 prioritize the report alongside any separately approved extension; Dec 7 submit. Diabetes130 remains a later task rather than a canceled task.
 
 | Dataset | Phase 0: data | Phase 1: baselines | Phase 2: clipping | Phase 3: EO / LFR | Phase 4: test |
 | --- | --- | --- | --- | --- | --- |
 | ACS Employment | Complete | Complete | C=0.5/1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
 | ACS Income | Complete | Complete | C=1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
-| COMPAS | Complete | Complete: 20 models, audited | Sweep grid confirmation pending | Pending review | Reserved |
+| COMPAS | Complete | Complete: 20 models, audited | Full sweep approved; preparing | Pending review | Reserved |
 | Diabetes130 | Complete | Deferred | Deferred | Deferred | Reserved |
 
 ## Phase 0. Prepare and audit data
@@ -44,7 +46,7 @@ At fixed target epsilon, vary C with matched clipping-only controls and scale ab
 
 - [x] Employment: C={0.5,1,2,5} at epsilon 1,30 new models/15 private releases; public-reference gradient audit complete. Development only.
 - [x] Income: C={1,2,5} at epsilon 1,20 new models/10 private releases. Development only.
-- [ ] COMPAS Phase 2 requested: confirm C={0.5,1,2,5} at fixed epsilon≈1 with the same five seeds and Phase 1 settings; reuse C1/SGD/Poisson. Proposed full grid adds30 models/15 private attempts (smaller C={1,2,5} option:20/10). Development only; test/EO/LFR/Diabetes130 remain deferred. Pending grid confirmation; no new training has started. Settings/preflight: `configs/compas_clipping.json`, `results/compas_clipping/preflight.json`.
+- [ ] COMPAS Phase 2 approved: C={0.5,1,2,5} at fixed epsilon≈1, matched five seeds and unchanged Phase 1 settings. Reuse C1/SGD/Poisson; train clipping-only and DP at C=0.5/2/5 (30 new models/15 private releases). Freeze code/protocol before training; independently audit checkpoints/accountants, all four fairness criteria, group rates, paired changes, score/ROC diagnostics and resume behavior. Development only. `configs/compas_clipping.json` records approval; the earlier preflight remains a historical preapproval check.
 - [ ] Diabetes130: run the same phase after baselines are reviewed and scope is approved.
 - [ ] Retained robustness work: selected **ten-seed** expansions, development score/ROC/threshold diagnosis, Income epsilon 4/8 and useful broader C/epsilon coverage. Prespecify new seeds/settings; five-seed results do not complete a ten-seed study.
 

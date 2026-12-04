@@ -47,3 +47,4 @@ results/race_lfr_mlp/**/.running
 results/race_lfr_mlp/*/cache/
 results/race_lfr_mlp/**/*_predictions.csv
 results/compas_baselines/**/.running
+results/compas_clipping/**/.running
