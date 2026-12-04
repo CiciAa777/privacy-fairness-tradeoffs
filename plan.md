@@ -12,7 +12,7 @@ Use the same phases below for every dataset. Tick only completed work; postponem
 | --- | --- | --- | --- | --- | --- |
 | ACS Employment | Complete | Complete | C=0.5/1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
 | ACS Income | Complete | Complete | C=1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
-| COMPAS | Complete | Complete: 20 models, audited | Pending review | Pending review | Reserved |
+| COMPAS | Complete | Complete: 20 models, audited | Sweep grid confirmation pending | Pending review | Reserved |
 | Diabetes130 | Complete | Deferred | Deferred | Deferred | Reserved |
 
 ## Phase 0. Prepare and audit data
@@ -44,7 +44,7 @@ At fixed target epsilon, vary C with matched clipping-only controls and scale ab
 
 - [x] Employment: C={0.5,1,2,5} at epsilon 1,30 new models/15 private releases; public-reference gradient audit complete. Development only.
 - [x] Income: C={1,2,5} at epsilon 1,20 new models/10 private releases. Development only.
-- [ ] COMPAS: review Phase 1 evidence before choosing a clipping or epsilon sweep.
+- [ ] COMPAS Phase 2 requested: confirm C={0.5,1,2,5} at fixed epsilon≈1 with the same five seeds and Phase 1 settings; reuse C1/SGD/Poisson. Proposed full grid adds30 models/15 private attempts (smaller C={1,2,5} option:20/10). Development only; test/EO/LFR/Diabetes130 remain deferred. Pending grid confirmation; no new training has started. Settings/preflight: `configs/compas_clipping.json`, `results/compas_clipping/preflight.json`.
 - [ ] Diabetes130: run the same phase after baselines are reviewed and scope is approved.
 - [ ] Retained robustness work: selected **ten-seed** expansions, development score/ROC/threshold diagnosis, Income epsilon 4/8 and useful broader C/epsilon coverage. Prespecify new seeds/settings; five-seed results do not complete a ten-seed study.
 
