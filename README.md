@@ -1,6 +1,6 @@
 # Privacy-Fairness Tradeoffs
 
-**COMPAS LFR pilot approved (Dec 4):** run 12 reference-only fits: separate sex and African-American/Caucasian race targets, K=5/10, fairness weights 0/1/10, source seed 42 and a shared seed-285 80/20 reference split. Positive weights each warm-start from their matched weight-0 fit. All 106 prefit tests pass. Quality flags and all-group audits will be reviewed before full-reference refits or downstream MLPs; development/calibration/test evaluation and Diabetes130 training remain outside this pilot. See [config](configs/compas_lfr_pilot.json) and [plan](plan.md).
+**COMPAS LFR pilot complete (Dec 4):** all 12 reference-only fits are audited; 10/12 pass every quality gate, with no collapse. Sex-targeted LFR reduces its prediction-rate gap with little accuracy cost in this pilot; race-targeted LFR reduces race gaps with larger accuracy and sufficiency costs. Two race fits fail holdout BCE against a constant predictor. These are one-initialization internal-head results, not downstream DP performance. All 106 tests pass; 3,828 older artifacts and the 123-model privacy ledger are unchanged. Two plots inspected; resume skips all 12 without refitting. See [findings Section 21](findings.md#21-compas-lfr-reference-only-pilot-completed-december-4), [audit](results/compas_lfr_pilot/delivery_validation.json), [commands](#compas-phase-3-lfr-reference-only-pilot) and [plan](plan.md). Review before stability/full-reference/downstream stages; test and Diabetes130 training remain deferred.
 
 **COMPAS EO complete (Dec 4):**60 sex/race fits and 30 global controls over 30 frozen C=1/C=2 checkpoints are verified. At DP C=2, sex/race separation improves 18.40→5.07/32.66→9.83 pp, while accuracy falls 68.36→66.55/65.94% and targeted sufficiency worsens. Group costs differ substantially. All 101 tests pass, 3,627 prior artifacts are unchanged, three plots inspected and resume adds no fit/private release. Read [findings Section 20](findings.md#20-compas-equalized-odds-comparison-completed-december-4), [audit](results/compas_eo/delivery_validation.json), [commands](#compas-phase-3-equalized-odds) and [plan](plan.md). Review EO before LFR; test/Diabetes130 training remain deferred.
 
@@ -389,3 +389,18 @@ This imports the main source/figure/table and compiles a local PDF, preserving t
 Current [report PDF](reports/progress_report/ECE285_progress_report.pdf), [LaTeX source](reports/progress_report/ECE285_progress_report.tex), and [Overleaf ZIP](reports/progress_report/ECE285_progress_report_overleaf.zip). The imported user version compiles to three pages; its edits are preserved. Compilation diagnostics are in `validation.json` next to the report.
 
 Only individual model-training releases have DP bounds under fixed public auxiliary-data assumptions. Non-private baselines/audits and multiple releases require separate interpretation/composition; see the project log.
+
+
+## COMPAS Phase 3 LFR reference-only pilot
+
+The approved 12 fits use the existing COMPAS reference data only. Restore historical config bytes automatically, freeze/commit the source protocol before any initial fit, then run the saved grid. Completed runs are verified and skipped, including flagged outcomes; resume never silently retries. Individual reference predictions are local/ignored. Public reference parameters and aggregate audits are versioned.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_pilot.py --stage prepare
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_pilot.py --stage run
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_pilot.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_compas_lfr_pilot.py --stage report
+.\.venv\Scripts\python.exe scripts/verify_compas_lfr_pilot.py --reports
+```
+
+The original workstation additionally used `--prior-snapshot tmp/compas_lfr_pilot_prior_artifacts.json` to verify all 3,828 preceding result files. That checksum snapshot is local/ignored, so fresh checkouts omit the optional argument. Prepare first with the unchanged frozen sources/environment and reproduced COMPAS preparation. On a fresh checkout, existing tracked summaries reference ignored local prediction files; `run` refuses an incomplete artifact set rather than silently refitting or overwriting a completed study. Regeneration into a separately reviewed output location is needed for a fully independent rerun. Full-reference refits, downstream MLPs and test evaluation need separate reviewed settings. The pilot's public-reference assumption does not make the whole repository private.

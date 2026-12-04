@@ -1616,3 +1616,71 @@ All 101 tests passed before fitting. Independent core/delivery audits reconstruc
 Under the existing fixed-public-calibration assumption, these rules are postprocessing of existing private models and add **zero private training releases**. The 123-model/attempt ledger and its epsilon/delta bounds remain byte-for-byte unchanged. Nonprivate baselines/controls and descriptive audits remain nonprivate; this is not an end-to-end repository DP claim. Group membership is required to apply group-specific rules. No new MLP, LFR, test performance evaluation or Diabetes130 model is included.
 
 Records: [frozen protocol](results/compas_eo/protocol.json), [compact summary](results/compas_eo/report_assets/report_summary.csv), [absolute group rates](results/compas_eo/report_assets/absolute_group_rates.csv), [all paired/calibration tables](results/compas_eo/aggregate/), [core audit](results/compas_eo/validation.json), [report audit](results/compas_eo/delivery_validation.json), [resume audit](results/compas_eo/resume_validation.json) and [unchanged-ledger record](results/compas_eo/aggregate/privacy_accounting.json). Review EO outcomes before selecting sex/race LFR pilot settings; the original final-test reservation remains in place.
+
+## 21. COMPAS LFR reference-only pilot (completed December 4)
+
+**Status:** all 12 approved fits are complete and independently audited; 10/12 pass every prespecified quality check. No fit collapsed. Two race fits fail the holdout log-loss check and remain visible below. This is a single-initialization public-reference pilot of LFR's internal predictor. It does **not** establish downstream MLP or DP-SGD performance, and these values must not be mixed with the earlier five-seed development tables.
+
+**Setup:** separate sex and African-American/Caucasian race objectives; K=5/10 prototypes, weights 0/1/10, source seed 42, Ax=0.01/Ay=1. Each positive weight warm-starts from the same matched weight-0 fit. L-BFGS-B caps are 2,000 iterations/10,000 evaluations. A common sex-by-Y-stratified seed-285 split uses 493 of the original 617 reference examples for fitting and 124 for holdout checks. Sex uses all fitting examples; race uses 422 target-group fitting examples and evaluates its main comparison on 106 target holdout examples. All six races retain native labels, receive the same pointwise transform and remain audited; other races do not enter the race objective. Original Y and 15 encoded features are unchanged. The inherited encoder was fitted on the full original reference set; only LFR objective fitting/labels are held out here.
+
+**How to read the tables:** weight 0 is representation compression without a fairness penalty, not the original-feature SGD baseline. Increasing the weight encourages similar average prototype membership across the two target groups. This does not guarantee equal prediction or error rates on holdout data. Accuracy/AUC measure utility; all four gap columns are in pp, with smaller gaps indicating closer parity. Separation=max(TPR gap,FPR gap), binary sufficiency=max(PPV gap,NPV gap). There are no seed SDs or confidence intervals: the pilot has one initialization and one small holdout.
+
+**Sex target: Female versus Male, all 124 holdout people.**
+
+| K | Weight | Accuracy (%) | AUC | Accuracy gap | Independence | Separation | Sufficiency | Quality |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 0 | 67.74 | 0.736 | 16.48 | 30.53 | 32.00 | 35.56 | Pass |
+| 5 | 1 | 68.55 | 0.741 | 25.20 | 12.09 | 24.12 | 26.39 | Pass |
+| 5 | 10 | 68.55 | 0.737 | 25.20 | 17.74 | 28.00 | 35.00 | Pass |
+| 10 | 0 | 66.94 | 0.738 | 12.64 | 34.38 | 32.00 | 35.56 | Pass |
+| 10 | 1 | 70.16 | 0.746 | 23.16 | 21.82 | 30.00 | 34.09 | Pass |
+| 10 | 10 | 69.35 | 0.729 | 29.04 | 17.97 | 32.00 | 36.36 | Pass |
+
+Sex K=5/weight 1 reduces independence from 30.53 to 12.09 pp and separation from 32.00 to 24.12 pp, with accuracy 67.74 to 68.55%. However, the accuracy gap grows from 16.48 to 25.20 pp. K=10/weight 1 gives higher accuracy (70.16%) but a larger independence gap (21.82 pp). Weight 10 is not uniformly better than weight 1: optimization and thresholded holdout rates need not vary monotonically with the fairness weight.
+
+**Race target: African-American versus Caucasian, 106 targeted holdout people.** These accuracy values use the target pair, not all 124 people.
+
+| K | Weight | Accuracy (%) | AUC | Accuracy gap | Independence | Separation | Sufficiency | Quality |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 5 | 0 | 67.92 | 0.712 | 2.90 | 45.94 | 45.11 | 23.68 | Pass |
+| 5 | 1 | 61.32 | 0.660 | 8.48 | 5.14 | 26.99 | 51.96 | BCE flag |
+| 5 | 10 | 58.49 | 0.656 | 7.32 | 1.67 | 15.06 | 41.08 | Pass |
+| 10 | 0 | 67.92 | 0.721 | 0.94 | 49.78 | 54.89 | 31.50 | Pass |
+| 10 | 1 | 62.26 | 0.686 | 6.30 | 14.71 | 20.30 | 42.13 | Pass |
+| 10 | 10 | 57.55 | 0.632 | 9.71 | 4.93 | 15.91 | 47.25 | BCE flag |
+
+Race K=10/weight 1 reduces independence 49.78 to 14.71 pp and separation 54.89 to 20.30 pp, while target-pair accuracy falls 67.92 to 62.26% and sufficiency worsens 31.50 to 42.13 pp. On all 124 holdout people, accuracy falls 68.55 to 62.90%. K=5/weight 10 gets closer prediction-rate parity (1.67 pp), with lower target accuracy (58.49%) and worse sufficiency than its control. Thus the strongest independence result is not an across-metric improvement.
+
+**Named-group interpretation: sex K=5, weights 0 versus 1.** All rates below are percentages.
+
+| Group | Weight | n (Y=1 / Y=0) | Accuracy | Positive predictions | TPR | FPR | PPV | NPV |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Female | 0 | 26 (9 / 17) | 80.77 | 15.38 | 44.44 | 0.00 | 100.00 | 77.27 |
+| Male | 0 | 98 (48 / 50) | 64.29 | 45.92 | 60.42 | 32.00 | 64.44 | 64.15 |
+| Female | 1 | 26 (9 / 17) | 88.46 | 30.77 | 77.78 | 5.88 | 87.50 | 88.89 |
+| Male | 1 | 98 (48 / 50) | 63.27 | 42.86 | 56.25 | 30.00 | 64.29 | 62.50 |
+
+Female accuracy rises 80.77 to 88.46%, while Male accuracy falls 64.29 to 63.27%; the resulting larger accuracy gap coexists with a smaller prediction-rate gap. Female TPR is based on only nine actual positives, and FPR on 17 negatives: one changed decision can shift a rate substantially. A reduction in one disparity cannot establish that every group or fairness definition improved.
+
+**Named-group interpretation: race K=10, weights 0 versus 1.** All rates below are percentages.
+
+| Group | Weight | n (Y=1 / Y=0) | Accuracy | Positive predictions | TPR | FPR | PPV | NPV |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| African-American | 0 | 60 (38 / 22) | 68.33 | 65.00 | 76.32 | 45.45 | 74.36 | 57.14 |
+| Caucasian | 0 | 46 (14 / 32) | 67.39 | 15.22 | 21.43 | 12.50 | 42.86 | 71.79 |
+| African-American | 1 | 60 (38 / 22) | 65.00 | 51.67 | 63.16 | 31.82 | 77.42 | 51.72 |
+| Caucasian | 1 | 46 (14 / 32) | 58.70 | 36.96 | 42.86 | 34.38 | 35.29 | 72.41 |
+
+African-American selection/TPR/FPR decrease, while Caucasian selection/TPR/FPR increase. Caucasian FPR rises 12.50 to 34.38% and accuracy falls 67.39 to 58.70%; African-American accuracy falls 68.33 to 65.00%. This resembles the error-redistribution trade-off seen with COMPAS race EO, although these are different predictors and evaluation partitions, so the magnitudes are not directly comparable. Y=1 means recorded recidivism; a higher positive rate is not automatically favorable.
+
+**Quality and limitations.** Race K=5/weight 1 has holdout BCE 0.695623 and race K=10/weight 10 has BCE 0.710937, both worse than the fit-prevalence constant's 0.694337. These two quality failures are preserved, with no retries or altered thresholds. Every fit has informative scores and noncollapsed reconstructions; all 12 optimizers report successful stopping and no cap is reached. The four weight-0 controls meet projected-gradient tolerance; the eight positive-weight fits stop on relative objective reduction and do **not** meet that gradient tolerance. Successful stopping therefore does not prove stationarity/global optimality. Holdout n is Female/Male 26/98 and African-American/Caucasian 60/46; Asian/Hispanic/Native American/Other have 1/11/1/5 people. Keep low-denominator warnings and undefined rates, rather than reporting tiny-group estimates as reliable evidence.
+
+![COMPAS LFR pilot utility and targeted fairness](results/compas_lfr_pilot/report_assets/pilot_utility_fairness.png)
+
+![COMPAS LFR named-group rates](results/compas_lfr_pilot/report_assets/pilot_group_rates.png)
+
+**Audit/delivery:** 106 tests pass before fitting. Independent reconstruction verifies 12 parameter maps, 14,274 saved scores, 960 native-group confusion matrices, 2,880 membership entries, 288 objective components, eight matched warm starts, 124 quality checks, 4,288 paired values, 56,784 aggregate cells and 1,896 report values. All 3,828 preceding result artifacts are unchanged. Both plots were inspected. Resume skips all 12 fits, preserves 120 run files and executes no optimizer. The 123-model/attempt privacy ledger is unchanged: zero new private training releases under the existing public-reference assumption. COMPAS test/development/calibration records were not evaluated; no MLP, full-reference LFR refit or Diabetes130 model was trained.
+
+**Connection to the research questions and recommended next step:** this pilot supports the possibility that representation interventions trade prediction-rate/separation gaps against accuracy and predictive parity; it does not yet answer whether LFR mitigates DP-SGD's group losses. Before any private comparison, consider a separately approved initialization-stability check of two candidates with matched controls: sex K=5/weights 0 and 1, race K=10/weights 0 and 1. Reuse source 42 and add 123/285, on the same fixed reference split/objective/limits: eight new public fits. This is a proposal, not an approved or completed experiment. Then review full-reference quality and the downstream five-seed model grid separately. Preserve the report deadline and all deferred datasets/extensions.
+
+Sources: [frozen protocol](results/compas_lfr_pilot/protocol.json), [all 24 population/setting summary rows](results/compas_lfr_pilot/report_assets/pilot_summary.csv), [absolute rates for all groups](results/compas_lfr_pilot/report_assets/absolute_group_rates.csv), [paired group changes](results/compas_lfr_pilot/aggregate/paired_group_changes.csv), [quality flags](results/compas_lfr_pilot/aggregate/quality_checks.csv), [independent audit](results/compas_lfr_pilot/delivery_validation.json), [resume audit](results/compas_lfr_pilot/resume_validation.json).

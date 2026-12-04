@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "skipped_fits": 12,
+  "run_files_unchanged": 120,
+  "new_LFR_fits": 0,
+  "new_private_training_releases": 0,
+  "minimize_disabled_to_detect_accidental_refitting": true
+}

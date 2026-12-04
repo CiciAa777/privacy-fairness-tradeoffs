@@ -1,0 +1,63 @@
+{
+  "completed": true,
+  "target": "sex",
+  "k": 5,
+  "weight": 0.0,
+  "source_seed": 42,
+  "run_signature": "aee1f871e03abb13297c03e10f84f4eedb9c18add9f29008a2b9c0578c525368",
+  "initialization": {
+    "kind": "uniform_seed42"
+  },
+  "fit_n": 493,
+  "holdout_n": 124,
+  "optimizer_success": true,
+  "optimizer_message": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+  "iterations": 324,
+  "function_evaluations": 326,
+  "iteration_cap_reached": false,
+  "function_cap_reached": false,
+  "projected_gradient_inf": 9.743145973888459e-06,
+  "gradient_tolerance_met": true,
+  "initial_parameters_sha256": "620d36b3a605b3d70b9057829b27e3067297b484274742fe0f74caa1b3ea52aa",
+  "initial_objective": 0.7485726015852955,
+  "final_objective": 0.5889140774639103,
+  "final_components": {
+    "objective": 0.5889140774639104,
+    "reconstruction_loss": 0.5720425106701822,
+    "prediction_bce": 0.5831936523572087,
+    "fairness_loss": 0.0625272247593983,
+    "mean_pair_membership_tv": 0.15631806189849576,
+    "max_pair_membership_tv": 0.15631806189849576
+  },
+  "constant_holdout_bce": 0.6899487918728473,
+  "new_private_training_releases": 0,
+  "full_reference_refit": false,
+  "MLP_training": false,
+  "development_calibration_or_test_evaluated": false,
+  "seconds": 1.9300447998102754,
+  "quality_checks": {
+    "optimizer_success": true,
+    "no_optimizer_cap": true,
+    "holdout_auc_above_chance": true,
+    "holdout_bce_beats_fit_constant": true,
+    "fit_noncollapsed_decisions": true,
+    "fit_informative_scores": true,
+    "fit_noncollapsed_features": true,
+    "holdout_noncollapsed_decisions": true,
+    "holdout_informative_scores": true,
+    "holdout_noncollapsed_features": true,
+    "control_gradient_tolerance": true
+  },
+  "quality_passed": true,
+  "output_sha256": {
+    "metrics.csv": "ff920ff88411cf91f6332ca6eeb3bbe4b3a578a56f9b4e07b39346215b33fb0c",
+    "group_metrics.csv": "458ff9c6a1892cc30109d1f9c2a6850b5bead1903517101d98602bbd0e1a444d",
+    "membership.csv": "c175313c7815936de4814cc00ae8e52ea790d1a87f233754e19ad916bd6d9c0a",
+    "optimization_history.csv": "419688f3f084c6ff576811b8b8cad1afe757582575b18aeea23619457a72720d",
+    "parameters.npz": "d14a3666bace6a6de56b9ac5171e47699b6ab5eada4a57be9a2cea6bb176f1a3",
+    "reference_fit_all_predictions.csv": "cf2685e50362695833e4460164d21ac229d93b07a7499128d620443011dbe8d2",
+    "reference_holdout_all_predictions.csv": "ac2bc0ba928ae708a1e1c71fdb44c5fd3abfa1efc1471af7d01b10f97a49aefd",
+    "reference_fit_target_predictions.csv": "cf2685e50362695833e4460164d21ac229d93b07a7499128d620443011dbe8d2",
+    "reference_holdout_target_predictions.csv": "ac2bc0ba928ae708a1e1c71fdb44c5fd3abfa1efc1471af7d01b10f97a49aefd"
+  }
+}

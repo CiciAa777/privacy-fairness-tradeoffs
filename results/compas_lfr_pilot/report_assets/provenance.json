@@ -1,0 +1,14 @@
+{
+  "protocol_sha256": "405e319c46631fc0a98f17c4ca30c35df982e3fb3419cee416ea236bea96cadf",
+  "predictor": "LFR_internal_head_only",
+  "initialization_seeds": [
+    42
+  ],
+  "error_bars": false,
+  "output_sha256": {
+    "pilot_summary.csv": "a7960269c0d2187df13055799db9ead239fdad48587d366d12bf6bdbb9fa1e97",
+    "absolute_group_rates.csv": "61ef800fa34b30b3459cc1aa76c2278677991c4129f742dd76a2aae4d155c947",
+    "pilot_utility_fairness.png": "fe953ad20f1114449057f74052906b2141cf3ca9972b76415680252f24ebbdb5",
+    "pilot_group_rates.png": "8b329cb0c9d210b8de843dc8b8de24fcc20234f4774a58fcd5cd2ddc5db11765"
+  }
+}
