@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "original_frozen_auditor": "scripts/verify_compas_final_test.py",
+  "original_frozen_auditor_sha256": "20e485fcf22bb7c0b15c4d9f3478fd694b072d0b3906ee273e0e91ebf387bcbb",
+  "comparison_driver_sha256": "c59ae1092679b04511b45e829346512761153cd00a48ffa80c51819515f278a7",
+  "change": "convert_pandas_numeric_or_nullable_arrays_to_float64_before_comparison",
+  "unchanged_atol": 1e-07,
+  "unchanged_rtol": 1e-06,
+  "experiment_protocol_unchanged": true,
+  "test_run_files_unchanged": 520,
+  "models_rules_maps_predictions_or_metric_tables_changed": false,
+  "refitting_tuning_or_new_private_training": false
+}

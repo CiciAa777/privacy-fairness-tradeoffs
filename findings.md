@@ -1895,3 +1895,130 @@ The sex/race fairness penalties reduce the observed DP cost relative to their ow
 **Recommended next step, pending scope review:** freeze a COMPAS final-test study of all 130 existing unique checkpoints (50 original-feature baseline/clipping +80 LFR) and 90 additional frozen original-feature EO/global-threshold variants, yielding 220 pipeline/seed outcomes. Use the untouched 1,235-person test role once, with unchanged metrics/group support/rules, no fitting/tuning/retraining or new private training release. A focused C=2 comparison would instead use 100 checkpoints plus 60 EO/control variants (160 outcomes). These are proposed test scopes, not approved or evaluated results. Preserve all deferred tasks and reserve time for final reporting.
 
 Sources: [frozen protocol](results/compas_lfr_mlp/protocol.json), [input validation](results/compas_lfr_mlp/input_validation.json), [all 20 policy/method summaries](results/compas_lfr_mlp/report_assets/comparison_summary.csv), [all 400 group summaries](results/compas_lfr_mlp/report_assets/absolute_group_rates.csv), [paired changes](results/compas_lfr_mlp/aggregate/overall_paired_mean_std.csv), [group changes](results/compas_lfr_mlp/aggregate/group_paired_mean_std.csv), [DP-cost interactions](results/compas_lfr_mlp/aggregate/overall_dp_interactions_mean_std.csv), [composition](results/compas_lfr_mlp/aggregate/privacy_composition.json), [delivery audit](results/compas_lfr_mlp/delivery_validation.json), [resume audit](results/compas_lfr_mlp/resume_validation.json).
+
+## 25. COMPAS complete held-out test study (completed December 4)
+
+**Status and main conclusion:** the approved 130-checkpoint/220-outcome test study is complete and independently verified. Targeted fairness improvements generally transfer, but utility costs differ from development. Sex LFR's near-neutral development accuracy cost does not transfer: its test loss is 2.28 pp versus its representation-only control. Race LFR has a smaller test loss (0.45 pp versus control), and improves race gaps. Both EO and LFR retain predictive-parity or cross-attribute trade-offs. There is no across-metric winner or basis for treating development estimates as final performance.
+
+**Frozen evaluation:** protocol `5985da6` was pushed before test-record loading. Reuse 50 original-feature SGD/Poisson/clipping/DP checkpoints, 80 frozen-map LFR checkpoints and 90 additional existing sex-EO/race-EO/global-threshold variants on 30 models. This gives 44 conditions × five seeds = 220 pipeline/seed outcomes, all on the same original 1,235 test people (562 recorded recidivism / 673 other outcomes). No weights, transforms, thresholds, group rules or model choices were fitted/tuned/changed. Historical development summaries and both earlier Census test studies remain intact. Neural score AUC/AP/BCE are separately saved per underlying model; EO decision probabilities are not presented as calibrated scores. EO rates use expected confusion counts, with PPV/NPV ratios of expected counts; randomized probabilities are never hard-thresholded. For race EO, the 161 other-race test people retain original decisions.
+
+All following numbers are test means ± sample SD over seeds 42/123/285/2026/2027 unless marked otherwise. SD describes five fixed-split model runs, not population CI or reference-initialization uncertainty. Accuracy uses all 1,235 people; sex gaps compare Female 226/Male 1009; headline race gaps compare African-American 638/Caucasian 436. All six races and twelve intersections remain audited without merging; Asian/Native American have only three test people each, and undefined conditional rates stay missing.
+
+**1. Main comparison: DP epsilon approximately 1, C=2.** Separation=max(TPR gap,FPR gap), in pp; smaller gaps indicate closer parity. LFR w0 is the matched representation-only control; EO uses the original-feature model. The C=2 reporting focus was fixed before test results.
+
+| DP C=2 pipeline | Test accuracy (%) | Sex separation (pp) | Race separation (pp) |
+| --- | --- | --- | --- |
+| Original features | 65.09 ± 0.37 | 19.33 ± 2.99 | 25.30 ± 6.68 |
+| Global threshold | 65.31 ± 0.19 | 18.48 ± 3.13 | 24.64 ± 4.73 |
+| Sex EO | 64.49 ± 0.36 | 5.18 ± 0.84 | 19.81 ± 1.89 |
+| Race EO | 64.08 ± 0.62 | 13.25 ± 1.72 | 7.88 ± 1.26 |
+| Sex LFR w0 | 66.22 ± 0.33 | 36.35 ± 1.34 | 36.45 ± 3.24 |
+| Sex LFR w1 | 63.94 ± 0.23 | 9.23 ± 2.67 | 35.27 ± 1.76 |
+| Race LFR w0 | 66.11 ± 0.19 | 22.99 ± 2.32 | 30.00 ± 3.54 |
+| Race LFR w1 | 65.65 ± 0.22 | 10.76 ± 1.09 | 4.46 ± 1.20 |
+
+EO improves its targeted error-rate parity with test accuracy costs of 0.60±0.40 pp (sex) and 1.00±0.88 pp (race) versus original decisions. Sex LFR improves targeted separation 36.35->9.23 pp versus w0, with 2.28±0.41 pp accuracy loss. Race LFR improves separation 30.00->4.46 pp with 0.45±0.36 pp accuracy loss versus w0. In this fixed test comparison race LFR has higher accuracy and lower race separation than race EO, while sex EO has higher accuracy and lower sex separation than sex LFR. Those comparisons concern different fitted pipelines/public-auxiliary uses and do not establish universal method superiority or optimality.
+
+**2. All four fairness criteria under DP C=2 (pp; smaller = closer parity).** Independence is positive-prediction-rate parity; binary sufficiency=max(PPV gap,NPV gap). Each gap is computed within seed before averaging; gaps of averaged rates need not equal mean gaps. All headline focus cells have five valid seeds; full tables preserve valid counts/low-support warnings.
+
+Sex:
+
+| DP C=2 pipeline | Accuracy gap | Independence | Separation | Sufficiency |
+| --- | --- | --- | --- | --- |
+| Original features | 5.69 ± 0.77 | 18.95 ± 1.38 | 19.33 ± 2.99 | 14.64 ± 1.52 |
+| Global threshold | 5.52 ± 1.61 | 18.25 ± 2.10 | 18.48 ± 3.13 | 15.60 ± 1.50 |
+| Sex EO | 4.09 ± 1.61 | 0.78 ± 0.59 | 5.18 ± 0.84 | 23.63 ± 1.63 |
+| Race EO | 4.21 ± 1.33 | 15.64 ± 2.01 | 13.25 ± 1.72 | 15.88 ± 1.49 |
+| Sex LFR w0 | 7.88 ± 0.43 | 35.20 ± 0.98 | 36.35 ± 1.34 | 8.48 ± 0.47 |
+| Sex LFR w1 | 1.46 ± 1.23 | 6.94 ± 0.22 | 9.23 ± 2.67 | 23.76 ± 2.19 |
+| Race LFR w0 | 7.58 ± 1.25 | 24.31 ± 1.48 | 22.99 ± 2.32 | 11.80 ± 0.32 |
+| Race LFR w1 | 7.38 ± 0.55 | 15.54 ± 1.05 | 10.76 ± 1.09 | 14.11 ± 0.29 |
+
+Race (African-American/Caucasian):
+
+| DP C=2 pipeline | Accuracy gap | Independence | Separation | Sufficiency |
+| --- | --- | --- | --- | --- |
+| Original features | 1.51 ± 1.16 | 24.02 ± 5.13 | 25.30 ± 6.68 | 9.29 ± 1.20 |
+| Global threshold | 1.50 ± 0.82 | 23.68 ± 3.57 | 24.64 ± 4.73 | 8.72 ± 0.87 |
+| Sex EO | 3.35 ± 0.61 | 18.90 ± 1.23 | 19.81 ± 1.89 | 9.22 ± 0.69 |
+| Race EO | 1.26 ± 0.57 | 2.85 ± 1.59 | 7.88 ± 1.26 | 15.41 ± 0.37 |
+| Sex LFR w0 | 1.56 ± 0.56 | 35.92 ± 2.98 | 36.45 ± 3.24 | 3.75 ± 1.79 |
+| Sex LFR w1 | 4.92 ± 0.41 | 37.60 ± 1.72 | 35.27 ± 1.76 | 6.11 ± 0.43 |
+| Race LFR w0 | 1.82 ± 0.50 | 29.14 ± 3.24 | 30.00 ± 3.54 | 5.39 ± 1.00 |
+| Race LFR w1 | 0.48 ± 0.34 | 2.29 ± 1.61 | 4.46 ± 1.20 | 17.13 ± 0.85 |
+
+Sex EO reduces independence/separation 18.95->0.78/19.33->5.18 pp but worsens sex sufficiency 14.64->23.63 pp. Race EO reduces independence/separation 24.02->2.85/25.30->7.88 pp but worsens race sufficiency 9.29->15.41 pp. Fair sex LFR versus w0 similarly worsens sex sufficiency 8.48->23.76 pp, and fair race LFR worsens race sufficiency 5.39->17.13 pp. Equalizing rates does not make every group equally accurate or positive predictions equally reliable.
+
+Relative to original features, sex LFR has worse race separation (35.27 versus 25.30 pp). Relative to its own w0 control, however, the penalty slightly reduces race separation (36.45->35.27 pp) while increasing race independence (35.92->37.60 pp). Much of the race separation deterioration is therefore already present in that compressed representation. Race LFR improves sex separation versus w0 (22.99->10.76 pp) but slightly worsens sex sufficiency (11.80->14.11 pp). Cross-attribute effects remain mixed and the comparator matters.
+
+**3. Named-group rates: means (%), with all SDs/valid counts in the linked group table.** Original Y=1 means recorded recidivism, not a favorable outcome.
+
+| Target comparison | Pipeline | Group | n (Y=1 / Y=0) | Accuracy | Positive predictions | TPR | FPR | PPV | NPV |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Sex | Original features | Female | 226 (70 / 156) | 69.73 | 20.53 | 34.29 | 14.36 | 51.78 | 74.40 |
+| Sex | Original features | Male | 1009 (492 / 517) | 64.04 | 39.48 | 53.62 | 26.03 | 66.26 | 62.64 |
+| Sex | Sex EO | Female | 226 (70 / 156) | 67.82 | 28.36 | 43.85 | 21.42 | 48.01 | 75.74 |
+| Sex | Sex EO | Male | 1009 (492 / 517) | 63.74 | 29.14 | 42.70 | 16.24 | 71.64 | 60.60 |
+| Sex | Sex LFR w0 | Female | 226 (70 / 156) | 72.65 | 13.19 | 27.14 | 6.92 | 63.74 | 74.01 |
+| Sex | Sex LFR w0 | Male | 1009 (492 / 517) | 64.78 | 48.38 | 63.50 | 34.00 | 64.00 | 65.53 |
+| Sex | Sex LFR w1 | Female | 226 (70 / 156) | 62.74 | 36.19 | 48.29 | 30.77 | 41.28 | 74.92 |
+| Sex | Sex LFR w1 | Male | 1009 (492 / 517) | 64.20 | 43.13 | 57.52 | 29.44 | 65.05 | 63.59 |
+| Race | Original features | African-American | 638 (332 / 306) | 64.55 | 48.24 | 62.29 | 33.01 | 67.28 | 62.17 |
+| Race | Original features | Caucasian | 436 (166 / 270) | 65.87 | 24.22 | 36.99 | 16.37 | 58.10 | 68.35 |
+| Race | Race EO | African-American | 638 (332 / 306) | 63.74 | 45.87 | 59.23 | 31.38 | 67.33 | 60.84 |
+| Race | Race EO | Caucasian | 436 (166 / 270) | 64.21 | 48.73 | 67.00 | 37.50 | 52.44 | 75.52 |
+| Race | Race LFR w0 | African-American | 638 (332 / 306) | 65.52 | 51.16 | 66.02 | 35.03 | 67.19 | 63.81 |
+| Race | Race LFR w0 | Caucasian | 436 (166 / 270) | 67.34 | 22.02 | 36.02 | 13.41 | 62.30 | 68.77 |
+| Race | Race LFR w1 | African-American | 638 (332 / 306) | 65.55 | 39.91 | 55.24 | 23.27 | 72.04 | 61.24 |
+| Race | Race LFR w1 | Caucasian | 436 (166 / 270) | 65.60 | 37.61 | 54.22 | 27.41 | 54.91 | 72.06 |
+
+Sex EO raises Female FPR 14.36->21.42% and lowers Male FPR 26.03->16.24%. Race EO raises Caucasian FPR 16.37->37.50% while African-American FPR changes 33.01->31.38%. Sex LFR versus w0 raises Female FPR 6.92->30.77% and lowers Female accuracy 72.65->62.74%, while Male accuracy changes 64.78->64.20%. This concentrated cost explains why a much smaller accuracy gap is not a uniform utility improvement. Race LFR versus w0 raises Caucasian FPR 13.41->27.41% and lowers its accuracy 67.34->65.60%; African-American FPR falls 35.03->23.27% and accuracy is nearly unchanged (65.52->65.55%). All other races remain in the audit, including race-EO fallback decisions and shared race-LFR transformations.
+
+**4. Development effects versus test effects (pp).** Accuracy and targeted-separation changes are intervention minus its stated reference, paired within model seed. Negative accuracy changes are losses; negative gap changes are closer parity.
+
+| Intervention (reference) | Dev accuracy change | Test accuracy change | Dev targeted-separation change | Test targeted-separation change |
+| --- | --- | --- | --- | --- |
+| Sex EO (original) | -1.81 ± 0.76 | -0.60 ± 0.40 | -13.34 ± 3.95 | -14.15 ± 3.11 |
+| Race EO (original) | -2.43 ± 0.77 | -1.00 ± 0.88 | -22.83 ± 8.54 | -17.42 ± 5.78 |
+| Sex LFR w1 (matched w0) | -0.13 ± 1.10 | -2.28 ± 0.41 | -38.83 ± 2.93 | -27.12 ± 3.51 |
+| Race LFR w1 (matched w0) | -1.52 ± 0.27 | -0.45 ± 0.36 | -29.24 ± 3.00 | -25.54 ± 4.10 |
+
+Original-feature DP C=2 accuracy falls from 68.36% on development to 65.09% on test, a paired -3.28±0.53 pp change. Sex LFR w1 falls 68.46->63.94% (-4.53±0.32 pp), and its sex separation increases 3.00->9.23 pp. The earlier statement of little sex-LFR accuracy cost must therefore remain a development-only observation. Race-LFR targeted separation stays small (6.49->4.46 pp), with a smaller utility penalty on test than development. EO calibration equality remains neither a development nor test guarantee.
+
+The split is stratified on Y, not protected-group × Y cells. Overall prevalence is similar, but Female prevalence changes 46/122=37.70% in development to 70/226=30.97% in test, while Male prevalence is 47.47% versus 48.76%. African-American/Caucasian test prevalence is 52.04%/38.07%, versus 53.77%/36.36% on development. Different subgroup composition and finite reference/calibration/evaluation sizes are plausible contributors to changed gaps and precision; these observations do not identify a single cause. Five-seed SD does not quantify data-split uncertainty. We retain the pre-test model/norm choices rather than retuning to these results.
+
+**5. Clipping sweep on held-out test: original features.** Epsilon remains approximately 1 and delta remains 1/30,860; changing C scales absolute Gaussian noise. Both clipping-only and DP results are retained. Separation columns are pp.
+
+| C | Clipping-only accuracy (%) | DP accuracy (%) | DP positive predictions (%) | DP sex separation | DP race separation |
+| --- | --- | --- | --- | --- | --- |
+| 0.5 | 59.63 ± 2.66 | 59.66 ± 2.41 | 7.95 ± 4.25 | 7.98 ± 3.16 | 11.27 ± 4.48 |
+| 1 | 65.18 ± 0.21 | 65.10 ± 0.39 | 30.30 ± 1.60 | 16.75 ± 2.58 | 24.52 ± 4.41 |
+| 2 | 65.52 ± 0.41 | 65.09 ± 0.37 | 36.02 ± 2.17 | 19.33 ± 2.99 | 25.30 ± 6.68 |
+| 5 | 65.55 ± 0.33 | 65.72 ± 1.13 | 36.74 ± 2.51 | 18.43 ± 9.63 | 24.52 ± 6.46 |
+
+SGD test accuracy is 65.41±0.69%; Poisson-unclipped is 65.46±0.20%. At C=0.5, clipping-only and DP both have about 59.6% accuracy and predict positives for only about 8% of people; smaller separation gaps accompany poor utility/recall. This supports a clipping contribution in that regime, rather than attributing the entire loss to Gaussian noise. At C=1/2, DP accuracy is nearly identical (65.10/65.09%); C=5 has the highest observed test grid mean (65.72%) but larger run variability. C=2 was selected from development and remains the predeclared intervention setting; this held-out ranking is reported without changing the experiment or declaring a universally optimal C.
+
+**6. Does fairness preprocessing specifically reduce the DP accuracy penalty?** Define the cost as SGD accuracy minus DP accuracy within each representation, then compare costs across representations. Negative changes mean a smaller DP cost; all four SGD/DP cells enter the comparison.
+
+| Fairness penalty versus matched w0 | Dev change in DP accuracy cost | Test change in DP accuracy cost |
+| --- | --- | --- |
+| Sex LFR | -0.75 ± 1.56 | +0.45 ± 0.20 |
+| Race LFR | -0.49 ± 0.92 | -0.21 ± 0.40 |
+
+The sex-LFR penalty's effect on DP cost reverses direction: -0.75 pp on development to +0.45 pp on test. Race LFR changes -0.49 to -0.21 pp. Thus the stronger supported claim is improved targeted independence/separation under DP with other costs, not robust elimination of an extra privacy penalty. On raw C=2 features the test DP-versus-SGD accuracy cost is only 0.32±0.60 pp. Group costs are Female 0.44±0.83/Male 0.30±0.69 pp and African-American 0.47±0.97/Caucasian 0.14±0.66 pp, not a clear rule that the smaller group always loses more. This extends the motivating research question with setting-dependent evidence rather than assuming DP must uniformly worsen every measure.
+
+![Held-out DP interventions](results/compas_final_test/report_assets/test_DP_interventions.png)
+
+![Held-out clipping sweep](results/compas_final_test/report_assets/test_clipping_sweep.png)
+
+![Held-out named-group rates](results/compas_final_test/report_assets/test_DP_group_rates.png)
+
+![Development versus test](results/compas_final_test/report_assets/test_development_comparison.png)
+
+**Audit and preservation:** 129 tests passed before the frozen evaluation; all 131 now pass after adding two numeric-comparison compatibility tests. Independent audit reconstructs 130 checkpoints, 160,550 raw scores, 271,700 decision probabilities, 4,400 test group confusion matrices, 74,100 transformed values and 40 RDP accountants; verifies 230,560 paired values, 10,560 DP-cost interaction values, 208,866 statistics checks and 46,464 report values. All 4,586 preceding result files are unchanged, including all model/rule bytes, previous development outputs and both Census test studies. All 4,830 unsupported-race EO decisions match original predictions. Four figures inspected. Resume skips 130 checkpoints, preserves 520 run files and 220 outcomes with inference disabled; no second model scoring, fitting or tuning occurs on resume.
+
+The first audit run verified checkpoints/rules/counts but hit a Pandas/NumPy numeric-type error when comparing concatenated tables. Comparison-only driver `6af909a` coerces nullable numeric values to float64 with unchanged tolerances; the frozen protocol/original auditor remain unchanged. [Compatibility provenance](results/compas_final_test/numeric_audit_compatibility.json) verifies all 520 run files were preserved. No scientific result was changed to make verification pass.
+
+**Privacy/status:** no training, rule/map fitting, tuning or new private training release was added. The current training ledger stays at 143 private models/attempts and its epsilon/delta bounds are unchanged. Historical training-summary flags remain development-only; this separate test study records held-out evaluation. EO applies postprocessing under the existing public-auxiliary assumption; nonprivate controls and descriptive outputs still prevent a whole-repository DP claim. Individual predictions/transformed matrices remain local/ignored. COMPAS phases 0-4 are complete for this approved scope. Remaining core work is report/synthesis/delivery; Diabetes130 training, Census race-LFR test extensions, more seeds and optional budgets/norms are retained as deferred tasks, not silently completed or canceled.
+
+Sources: [pre-outcome freeze](results/compas_final_test/protocol.json), [130-model inventory](results/compas_final_test/inventory.json), [all 44 test condition summaries](results/compas_final_test/report_assets/test_summary.csv), [88 test/development summaries](results/compas_final_test/report_assets/test_development_summary.csv), [all 1760 group summaries](results/compas_final_test/report_assets/absolute_group_rates.csv), [base-score metrics](results/compas_final_test/aggregate/base_score_mean_std.csv), [paired contrasts](results/compas_final_test/aggregate/overall_paired_mean_std.csv), [group contrasts](results/compas_final_test/aggregate/group_paired_mean_std.csv), [test/development changes](results/compas_final_test/aggregate/overall_test_development_mean_std.csv), [DP-cost interactions](results/compas_final_test/aggregate/overall_dp_interactions_mean_std.csv), [privacy accounting](results/compas_final_test/aggregate/privacy_accounting.json), [delivery audit](results/compas_final_test/delivery_validation.json), [resume validation](results/compas_final_test/resume_validation.json).

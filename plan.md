@@ -4,15 +4,15 @@ Updated December 4, 2026. Progress report: November 18. **Final deadline: Decemb
 
 Use the same phases below for every dataset. Tick only completed work; postponement does not cancel a task. Exact settings/history belong in [project_log.md](project_log.md), numerical conclusions in [findings.md](findings.md), and commands in [README.md](README.md).
 
-**Latest completed work: COMPAS LFR C=2 downstream comparison, Phase 3.** All 80 approved MLPs/20 new private releases plus 20 reused controls are audited. DP targeted sex/race separation improves 41.83->3.00/35.73->6.49 pp versus weight-0 controls, with predictive-parity/cross-attribute and race accuracy costs. All 124 tests pass; 4,117 older artifacts unchanged, three plots inspected and resume skips 80 without retraining. Privacy composition is updated (143 private models/attempts). See [findings Section 24](findings.md#24-compas-lfr-downstream-c2-comparison-completed-december-4). Next review: COMPAS test freeze. C=1-LFR/Diabetes130 and other optional work stay deferred.
+**Latest completed work: COMPAS complete held-out test, Phase 4.** The frozen 130-checkpoint/220-outcome study is complete and audited on 1,235 people. Targeted EO/LFR fairness gains transfer with differing accuracy/predictive-parity/group costs; sex-LFR utility is worse than development suggested. All 131 tests pass; 4,586 earlier artifacts and the private ledger unchanged; four figures inspected, resume skips all 130 without inference. See [findings Section 25](findings.md#25-compas-complete-held-out-test-study-completed-december-4). Next priority: final report/cross-dataset synthesis/delivery. Deferred experiments remain unchecked.
 
-**Timing:** Dec 3 COMPAS baselines/clipping/audits complete; Dec 4 EO reviewed and the 12-fit reference-only LFR pilot approved. Dec 4-6 prioritize the report alongside separately approved extensions; Dec 7 submit. Diabetes130 remains a later task rather than a canceled task.
+**Timing:** Dec 3 COMPAS baselines/clipping/audits complete; Dec 4 EO, LFR and the frozen final-test study complete. Dec 4-6 prioritize synthesis and the final report; Dec 7 submit. Diabetes130 and other extensions remain later tasks rather than canceled tasks.
 
 | Dataset | Phase 0: data | Phase 1: baselines | Phase 2: clipping | Phase 3: EO / LFR | Phase 4: test |
 | --- | --- | --- | --- | --- | --- |
 | ACS Employment | Complete | Complete | C=0.5/1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
 | ACS Income | Complete | Complete | C=1/2/5 complete | Sex/race EO and sex/race LFR complete | Original comparison complete; race-LFR extension pending |
-| COMPAS | Complete | Complete: 20 models, audited | C=0.5/1/2/5 complete, audited | EO and LFR C=2 downstream complete, audited | Reserved |
+| COMPAS | Complete | Complete: 20 models, audited | C=0.5/1/2/5 complete, audited | EO and LFR C=2 downstream complete, audited | Complete: 130 checkpoints/220 outcomes |
 | Diabetes130 | Complete | Deferred | Deferred | Deferred | Reserved |
 
 ## Phase 0. Prepare and audit data
@@ -76,7 +76,7 @@ Freeze checkpoints/interventions/group rules before test evaluation. Report five
 - [x] Existing Employment/Income research-question synthesis complete in findings.md; preserve the separate frozen histories.
 - [ ] Employment + Income race LFR: review development trade-offs and freeze any later test extension before evaluation; both original test sets have already been seen.
 - [x] COMPAS final-test scope: user approved the complete 130-checkpoint/220-outcome study (50 raw-feature models, 80 LFR, 90 additional frozen EO/global variants), all five seeds and all original group/metric definitions. All 129 pre-evaluation tests pass. Freeze/commit model/rule/input/source hashes before reading test records; no fitting/tuning or new private release.
-- [ ] COMPAS final test: evaluate the original 1,235 test people with the frozen inventory; audit all scores/maps/rules/groups/paired rates and development-test changes, preserve previous studies/accounting, inspect report figures and update conclusions without retuning.
+- [x] COMPAS final test: 130 checkpoints/220 outcomes on the original 1,235 test people, frozen protocol `5985da6` pushed before test access. Full input/score/rule/expected-count/group/accountant/paired/SD/report audits pass; 4,586 prior artifacts and 143-model training ledger unchanged. All 131 tests pass (129 pre-freeze plus two numeric-audit compatibility tests); four inspected figures, resume skips 130/preserves 520 files with inference disabled. No fitting/tuning/new private release. [Findings Section 25](findings.md#25-compas-complete-held-out-test-study-completed-december-4).
 - [ ] Diabetes130: apply the same freeze/evaluation process later, after its baseline/intervention development work and separate approval.
 - [ ] Extend cross-dataset synthesis when new verified results exist; account for sample size, class/base rates, target meaning, features and dataset-specific privacy schedules.
 

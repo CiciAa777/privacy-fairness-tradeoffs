@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "unique_checkpoint_inferences": 130,
+  "pipeline_seed_outcomes": 220,
+  "test_people": 1235,
+  "fixed_test_row_ids_sha256": "412caebfc5b00bde1bf34540b00e8a8c4860b9f90cf4a59104e7c9fec48329a9",
+  "fitting_tuning_or_selection_performed": false,
+  "new_private_training_releases": 0
+}

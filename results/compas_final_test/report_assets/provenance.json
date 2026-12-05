@@ -1,0 +1,14 @@
+{
+  "protocol_sha256": "2b8df5be142f8ad3611f92e9e7af9044a706ab976dbfcd4626eaedde9181a960",
+  "all44_test_pipeline_conditions_retained": true,
+  "focus_fixed_before_evaluation": true,
+  "output_sha256": {
+    "test_summary.csv": "8df83e645171f8b387e9a6d37e2721293e8404f154205c719eb80ad731d2b9f3",
+    "test_development_summary.csv": "7c4f095324bba84d3b95963b365e9e19a7883f95cffc65aa410776ba7ea238eb",
+    "absolute_group_rates.csv": "881f1e783306d7fa079c04ac9cbeda515f65af0be8a85e9327144e24e1399dd3",
+    "test_DP_interventions.png": "7c8d44b9fd6e46bcebb2bbffc80184401aeaea3de748f0b5d9b0e9f1f6db0dcb",
+    "test_clipping_sweep.png": "86819d4f82fbc2744d1fb4d80fed885a90f28f8ed41bf010e767f439d11c983f",
+    "test_DP_group_rates.png": "1abb657c6b3807fc4c5fd12a4c283b530bfaec704a37b17c28c6f60830446ac7",
+    "test_development_comparison.png": "da55e9d241bfcec73325287a62cb5c4e74137e023cad24e5776665fe841eb9ff"
+  }
+}

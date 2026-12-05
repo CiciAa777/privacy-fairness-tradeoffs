@@ -1,0 +1,44 @@
+{
+  "completed": true,
+  "run_signature": "7729b60b3b268166264848c126820016d92463343455838e149d0042ef7e6eeb",
+  "frozen_model": {
+    "policy": "original_features",
+    "method": "dp_epsilon_1",
+    "norm": "1",
+    "model_seed": 2027,
+    "model_condition": "raw_dp_epsilon_1_C1",
+    "source_dir": "results/compas_baselines/runs/dp_epsilon_1/seed_2027",
+    "variants": [
+      "original",
+      "global_threshold",
+      "eo_sex",
+      "eo_race"
+    ],
+    "eo_source_dir": "results/compas_eo/runs/dp_epsilon_1_C1/seed_2027",
+    "public_parameters": null,
+    "checkpoint_sha256": "e914af24aa2dcd74d8ad0ce08fe237c3f593f7d295567803ff64d02b0db4d2a2",
+    "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+  },
+  "test_n": 1235,
+  "test_row_ids_sha256": "412caebfc5b00bde1bf34540b00e8a8c4860b9f90cf4a59104e7c9fec48329a9",
+  "evaluated_variants": [
+    "original",
+    "global_threshold",
+    "eo_sex",
+    "eo_race"
+  ],
+  "base_score_metrics": {
+    "roc_auc": 0.7083397228112291,
+    "average_precision": 0.6828682206227988,
+    "bce": 0.7462262511253357
+  },
+  "decision_metrics": "expected_counts;never_threshold_EO_probabilities",
+  "models_or_rules_refitted": false,
+  "new_private_training_releases": 0,
+  "seconds": 0.16297849989496171,
+  "output_sha256": {
+    "test_predictions.csv": "ab05f99962953eb2a54ad072b3ca009f43e0285f615a6311ddcd039188f15b9a",
+    "pipeline_metrics.csv": "e10fd9b74af646e36da26f6f0cd3f146d077ba73593419e14e64463c8920d9e5",
+    "group_metrics.csv": "a54b7eed46c906fae76615ed147d601d0c925d41519a3231113c48d315ef8910"
+  }
+}

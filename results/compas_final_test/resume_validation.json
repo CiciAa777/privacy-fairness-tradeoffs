@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "skipped_checkpoints": 130,
+  "existing_pipeline_outcomes": 220,
+  "run_files_unchanged": 520,
+  "additional_model_inferences": 0,
+  "fitting_or_tuning": false,
+  "new_private_training_releases": 0,
+  "inference_disabled_to_detect_accidental_recomputation": true
+}

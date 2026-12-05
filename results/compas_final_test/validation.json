@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checkpoints": 130,
+  "raw_scores": 160550,
+  "decision_probabilities": 271700,
+  "test_group_confusions": 4400,
+  "RDP_accountants": 40,
+  "unsupported_race_decisions": 4830,
+  "paired_values": 230560,
+  "DP_interaction_values": 10560,
+  "statistics_checks": 208866,
+  "report_values": 0,
+  "transformed_test_values": 74100,
+  "frozen_test_people": 1235,
+  "test_outcomes": 220,
+  "development_counterparts": 220,
+  "prior_artifacts_unchanged": 4586,
+  "models_rules_or_maps_refitted": 0,
+  "new_private_training_releases": 0,
+  "privacy_ledger_unchanged": true,
+  "reports_checked": false
+}
