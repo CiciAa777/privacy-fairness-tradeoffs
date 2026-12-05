@@ -1,6 +1,6 @@
 # Project plan
 
-Updated December 4, 2026. Progress report: November 18. **Final deadline: December 7.**
+Updated December 5, 2026. Progress report: November 18. **Final deadline: December 7.**
 
 Use the same phases below for every dataset. Tick only completed work; postponement does not cancel a task. Exact settings/history belong in [project_log.md](project_log.md), numerical conclusions in [findings.md](findings.md), and commands in [README.md](README.md).
 
@@ -75,6 +75,7 @@ Freeze checkpoints/interventions/group rules before test evaluation. Report five
 - [x] Income: original 50-checkpoint/110-pipeline test study and cross-task comparison complete.
 - [x] Existing Employment/Income research-question synthesis complete in findings.md; preserve the separate frozen histories.
 - [ ] Employment + Income race LFR: review development trade-offs and freeze any later test extension before evaluation; both original test sets have already been seen.
+- [x] December 5 race-LFR test-extension scope approved: evaluate all 60 existing models (Employment weights 0/1, Income 0/10; SGD, clipping-only and DP epsilon approximately 1 at C=1; five seeds), with 30 matching raw test outcomes and existing sex-LFR/EO/global results reused. Freeze/push source/model/map/input identities before new scoring. No fitting, retraining, tuning or new private training release; original test roles are previously seen, and all earlier studies remain unchanged. All 137 pre-evaluation tests pass.
 - [x] COMPAS final-test scope: user approved the complete 130-checkpoint/220-outcome study (50 raw-feature models, 80 LFR, 90 additional frozen EO/global variants), all five seeds and all original group/metric definitions. All 129 pre-evaluation tests pass. Freeze/commit model/rule/input/source hashes before reading test records; no fitting/tuning or new private release.
 - [x] COMPAS final test: 130 checkpoints/220 outcomes on the original 1,235 test people, frozen protocol `5985da6` pushed before test access. Full input/score/rule/expected-count/group/accountant/paired/SD/report audits pass; 4,586 prior artifacts and 143-model training ledger unchanged. All 131 tests pass (129 pre-freeze plus two numeric-audit compatibility tests); four inspected figures, resume skips 130/preserves 520 files with inference disabled. No fitting/tuning/new private release. [Findings Section 25](findings.md#25-compas-complete-held-out-test-study-completed-december-4).
 - [ ] Diabetes130: apply the same freeze/evaluation process later, after its baseline/intervention development work and separate approval.

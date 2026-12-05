@@ -62,3 +62,6 @@ results/compas_lfr_mlp/**/*_predictions.csv
 results/compas_final_test/cache/
 results/compas_final_test/**/.running
 results/compas_final_test/**/*_predictions.csv
+results/race_lfr_final_test/cache/
+results/race_lfr_final_test/**/.running
+results/race_lfr_final_test/**/*_predictions.csv

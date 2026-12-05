@@ -15,6 +15,7 @@ configs/compas_lfr_stability.json text eol=lf
 configs/compas_lfr_reference.json text eol=lf
 configs/compas_lfr_mlp.json text eol=lf
 configs/compas_final_test.json text eol=lf
+configs/race_lfr_final_test.json text eol=lf
 # Preserve verified table bytes and their SHA-256 provenance on every platform.
 results/final_test/aggregate/*.csv -text whitespace=cr-at-eol
 results/clipping_sensitivity/aggregate/*.csv -text whitespace=cr-at-eol
@@ -62,3 +63,5 @@ results/compas_lfr_mlp/**/*.json -text whitespace=cr-at-eol
 results/compas_lfr_mlp/**/*.csv -text whitespace=cr-at-eol
 results/compas_final_test/**/*.json -text whitespace=cr-at-eol
 results/compas_final_test/**/*.csv -text whitespace=cr-at-eol
+results/race_lfr_final_test/**/*.json -text whitespace=cr-at-eol
+results/race_lfr_final_test/**/*.csv -text whitespace=cr-at-eol
