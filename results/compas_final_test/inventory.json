@@ -1,0 +1,2047 @@
+{
+  "checkpoints": 130,
+  "outcomes": 220,
+  "models": [
+    {
+      "policy": "original_features",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 42,
+      "model_condition": "raw_sgd",
+      "source_dir": "results/compas_baselines/runs/sgd/seed_42",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/sgd/seed_42",
+      "public_parameters": null,
+      "checkpoint_sha256": "82f1a5fdc3d71c481c4bb36eaff6cc2f724a98288b9c5c6975aa8f1905767822",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 123,
+      "model_condition": "raw_sgd",
+      "source_dir": "results/compas_baselines/runs/sgd/seed_123",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/sgd/seed_123",
+      "public_parameters": null,
+      "checkpoint_sha256": "ffd0ee863bc657e583e084d7dc94335c848a923955f550347090eb9141b4fa59",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 285,
+      "model_condition": "raw_sgd",
+      "source_dir": "results/compas_baselines/runs/sgd/seed_285",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/sgd/seed_285",
+      "public_parameters": null,
+      "checkpoint_sha256": "fd8983a7fe4455922356c8e678d0ef7fe2942eabe7153822ce3f6027e2038b73",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 2026,
+      "model_condition": "raw_sgd",
+      "source_dir": "results/compas_baselines/runs/sgd/seed_2026",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/sgd/seed_2026",
+      "public_parameters": null,
+      "checkpoint_sha256": "8b2aaff356ff56c8ce045a902079a9a33215a4dabecb0f299ef4c576a7c6300c",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 2027,
+      "model_condition": "raw_sgd",
+      "source_dir": "results/compas_baselines/runs/sgd/seed_2027",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/sgd/seed_2027",
+      "public_parameters": null,
+      "checkpoint_sha256": "4dbc73f71c32ba8a5fa54ce75a01e5ee8488cecfe4235ab8fac0cc9d7a8d9f5c",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 42,
+      "model_condition": "raw_poisson_unclipped",
+      "source_dir": "results/compas_baselines/runs/poisson_unclipped/seed_42",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_unclipped/seed_42",
+      "public_parameters": null,
+      "checkpoint_sha256": "614b6df87da69e4a4b566849bac014b81b2eef47a17218bf9020e4d7e5e4dfae",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 123,
+      "model_condition": "raw_poisson_unclipped",
+      "source_dir": "results/compas_baselines/runs/poisson_unclipped/seed_123",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_unclipped/seed_123",
+      "public_parameters": null,
+      "checkpoint_sha256": "7544ca6fba126f666691577ad695b47565a1b1b4bcf042b710596b44502ab751",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 285,
+      "model_condition": "raw_poisson_unclipped",
+      "source_dir": "results/compas_baselines/runs/poisson_unclipped/seed_285",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_unclipped/seed_285",
+      "public_parameters": null,
+      "checkpoint_sha256": "67d8494791714d51b98cff8a3c1e0b41f1713af86f5f6cbcc0853b59cfc3839d",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 2026,
+      "model_condition": "raw_poisson_unclipped",
+      "source_dir": "results/compas_baselines/runs/poisson_unclipped/seed_2026",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_unclipped/seed_2026",
+      "public_parameters": null,
+      "checkpoint_sha256": "940fef825d5275086ed7f68ebd2009f9d8c8c743202aacb8df53a5d98b6f4278",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 2027,
+      "model_condition": "raw_poisson_unclipped",
+      "source_dir": "results/compas_baselines/runs/poisson_unclipped/seed_2027",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_unclipped/seed_2027",
+      "public_parameters": null,
+      "checkpoint_sha256": "ce38fead0562be8c3a7c62f202585ea5888414621193b494f3fdffb758a1ea45",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "0.5",
+      "model_seed": 42,
+      "model_condition": "raw_poisson_clipped_C0p5",
+      "source_dir": "results/compas_clipping/c_0p5/runs/poisson_clipped/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "a1662fc0c2c2fcd239cd464c36cebbc439499a9979d7b37de08bdec56e70211b",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "0.5",
+      "model_seed": 123,
+      "model_condition": "raw_poisson_clipped_C0p5",
+      "source_dir": "results/compas_clipping/c_0p5/runs/poisson_clipped/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "5b2b243ca6f7e91d918dcc5c91b792665db4286fba60f6ad6c6666a7fa6ffd81",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "0.5",
+      "model_seed": 285,
+      "model_condition": "raw_poisson_clipped_C0p5",
+      "source_dir": "results/compas_clipping/c_0p5/runs/poisson_clipped/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "b0effa15c82468b497722c9611585d7143b8c93984778e22cca76dbd57e811db",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "0.5",
+      "model_seed": 2026,
+      "model_condition": "raw_poisson_clipped_C0p5",
+      "source_dir": "results/compas_clipping/c_0p5/runs/poisson_clipped/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "1d5287e3b769b2ace18fda13f9480b5b2fd1f0571d198d2f2179fa926f460ea5",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "0.5",
+      "model_seed": 2027,
+      "model_condition": "raw_poisson_clipped_C0p5",
+      "source_dir": "results/compas_clipping/c_0p5/runs/poisson_clipped/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "7bc9429ae806b393cee4de51df11cf3c6c4aa0703e40994b0dce585d5d027703",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "1",
+      "model_seed": 42,
+      "model_condition": "raw_poisson_clipped_C1",
+      "source_dir": "results/compas_baselines/runs/poisson_clipped/seed_42",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_clipped_C1/seed_42",
+      "public_parameters": null,
+      "checkpoint_sha256": "ab64efcd96a0c11cf0aeaaa5d4acf2e975c25cdaa63ba3f9ff9c455678729f9a",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "1",
+      "model_seed": 123,
+      "model_condition": "raw_poisson_clipped_C1",
+      "source_dir": "results/compas_baselines/runs/poisson_clipped/seed_123",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_clipped_C1/seed_123",
+      "public_parameters": null,
+      "checkpoint_sha256": "d40e26de99b1828290c3a789ae569c5f6eaaef730551f8489bf96f6727024eb1",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "1",
+      "model_seed": 285,
+      "model_condition": "raw_poisson_clipped_C1",
+      "source_dir": "results/compas_baselines/runs/poisson_clipped/seed_285",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_clipped_C1/seed_285",
+      "public_parameters": null,
+      "checkpoint_sha256": "1a27bb77127b5928be900d51bdce025a47e7ee9884ff8b100a9b93f27a38f1f4",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "1",
+      "model_seed": 2026,
+      "model_condition": "raw_poisson_clipped_C1",
+      "source_dir": "results/compas_baselines/runs/poisson_clipped/seed_2026",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_clipped_C1/seed_2026",
+      "public_parameters": null,
+      "checkpoint_sha256": "963e04306c9f5a449278ccf1cbc52ac048ee1c04cb9d81d1d638afe073a16a9e",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "1",
+      "model_seed": 2027,
+      "model_condition": "raw_poisson_clipped_C1",
+      "source_dir": "results/compas_baselines/runs/poisson_clipped/seed_2027",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_clipped_C1/seed_2027",
+      "public_parameters": null,
+      "checkpoint_sha256": "ac54b6ee2585f6defb19908e021959324160fdabe09a28d29d7b6ea8bce791de",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 42,
+      "model_condition": "raw_poisson_clipped_C2",
+      "source_dir": "results/compas_clipping/c_2/runs/poisson_clipped/seed_42",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_clipped_C2/seed_42",
+      "public_parameters": null,
+      "checkpoint_sha256": "0360ce80ec181bb67ac0cd57245ae78e716fa3beb1ef263a6c5f5cc0a7504555",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 123,
+      "model_condition": "raw_poisson_clipped_C2",
+      "source_dir": "results/compas_clipping/c_2/runs/poisson_clipped/seed_123",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_clipped_C2/seed_123",
+      "public_parameters": null,
+      "checkpoint_sha256": "969b641b8d0b5dc9a0bc29ac7848ab52ca5c0d46bf2ccd46476df8063d65ba09",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 285,
+      "model_condition": "raw_poisson_clipped_C2",
+      "source_dir": "results/compas_clipping/c_2/runs/poisson_clipped/seed_285",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_clipped_C2/seed_285",
+      "public_parameters": null,
+      "checkpoint_sha256": "ae6dfe8e2304f1ee29d07348bdaf5913b0ad40fc8e16cb316fcf68afa947601c",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 2026,
+      "model_condition": "raw_poisson_clipped_C2",
+      "source_dir": "results/compas_clipping/c_2/runs/poisson_clipped/seed_2026",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_clipped_C2/seed_2026",
+      "public_parameters": null,
+      "checkpoint_sha256": "10cd924f14453c1148f1f079cf178589649097c7bdfc9e79443c3034fc87054f",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 2027,
+      "model_condition": "raw_poisson_clipped_C2",
+      "source_dir": "results/compas_clipping/c_2/runs/poisson_clipped/seed_2027",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/poisson_clipped_C2/seed_2027",
+      "public_parameters": null,
+      "checkpoint_sha256": "8e2b05d7c59b293bfbd7072f7c24ec2c00dcf6ce351cf9b6682b2e61dfd1be01",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "5",
+      "model_seed": 42,
+      "model_condition": "raw_poisson_clipped_C5",
+      "source_dir": "results/compas_clipping/c_5/runs/poisson_clipped/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "78dbfaa1e8d60747011060bd1569ae1fdfd8b8e875ba22aac7dd6716bb65e1b2",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "5",
+      "model_seed": 123,
+      "model_condition": "raw_poisson_clipped_C5",
+      "source_dir": "results/compas_clipping/c_5/runs/poisson_clipped/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "8d14ac98ebec4d382ed7bbd1e27d77b59e7255ba01157134c19404d38b078430",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "5",
+      "model_seed": 285,
+      "model_condition": "raw_poisson_clipped_C5",
+      "source_dir": "results/compas_clipping/c_5/runs/poisson_clipped/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "d4ad2c305112fd47bb3bdcc5b0becbda24018a5fe19f5181e20d15bde1f1f33c",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "5",
+      "model_seed": 2026,
+      "model_condition": "raw_poisson_clipped_C5",
+      "source_dir": "results/compas_clipping/c_5/runs/poisson_clipped/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "cc23013104e51ed493f7d787e59638b76ddcbfd616800a7e16f2ead81237749c",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "poisson_clipped",
+      "norm": "5",
+      "model_seed": 2027,
+      "model_condition": "raw_poisson_clipped_C5",
+      "source_dir": "results/compas_clipping/c_5/runs/poisson_clipped/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "f04625baf5d8532e7f530d3baf94f8e6e86f4264b394595407d2427ff26a185b",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "0.5",
+      "model_seed": 42,
+      "model_condition": "raw_dp_epsilon_1_C0p5",
+      "source_dir": "results/compas_clipping/c_0p5/runs/dp_epsilon_1/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "1ba51d65eb1d7209239bfc5ce495acf7f6c17c8a5adf5034fea3fcbe9e836e79",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "0.5",
+      "model_seed": 123,
+      "model_condition": "raw_dp_epsilon_1_C0p5",
+      "source_dir": "results/compas_clipping/c_0p5/runs/dp_epsilon_1/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "03357d17ef80d4e89eb995e6b28d7d21c68d9b674b31afbf359fe1398b80435c",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "0.5",
+      "model_seed": 285,
+      "model_condition": "raw_dp_epsilon_1_C0p5",
+      "source_dir": "results/compas_clipping/c_0p5/runs/dp_epsilon_1/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "3dbd666b1936a752d557511389a87a2e307d98d6e96a228c53b631de07b6541e",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "0.5",
+      "model_seed": 2026,
+      "model_condition": "raw_dp_epsilon_1_C0p5",
+      "source_dir": "results/compas_clipping/c_0p5/runs/dp_epsilon_1/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "b5e66f4ea2ce67fce643fc40c3dde739fc6eb337699c514bb53b1da39c383205",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "0.5",
+      "model_seed": 2027,
+      "model_condition": "raw_dp_epsilon_1_C0p5",
+      "source_dir": "results/compas_clipping/c_0p5/runs/dp_epsilon_1/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "081851e8c760557724edb5d50a70db2bdf0886a308e7531f1b4c5b45d26cfecf",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "1",
+      "model_seed": 42,
+      "model_condition": "raw_dp_epsilon_1_C1",
+      "source_dir": "results/compas_baselines/runs/dp_epsilon_1/seed_42",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/dp_epsilon_1_C1/seed_42",
+      "public_parameters": null,
+      "checkpoint_sha256": "734712ab1305fb1219d4b28a1e4c786bbea97e9f3e885ce09514ce541197ff0c",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "1",
+      "model_seed": 123,
+      "model_condition": "raw_dp_epsilon_1_C1",
+      "source_dir": "results/compas_baselines/runs/dp_epsilon_1/seed_123",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/dp_epsilon_1_C1/seed_123",
+      "public_parameters": null,
+      "checkpoint_sha256": "69a44adf1907256015fefb7c6613e22b00ee59f41006af9736eee67b23e9d433",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "1",
+      "model_seed": 285,
+      "model_condition": "raw_dp_epsilon_1_C1",
+      "source_dir": "results/compas_baselines/runs/dp_epsilon_1/seed_285",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/dp_epsilon_1_C1/seed_285",
+      "public_parameters": null,
+      "checkpoint_sha256": "3961c8350655de23bd55ce7a7840e4ee500147a38c6fd8775e19a041931d5559",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "1",
+      "model_seed": 2026,
+      "model_condition": "raw_dp_epsilon_1_C1",
+      "source_dir": "results/compas_baselines/runs/dp_epsilon_1/seed_2026",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/dp_epsilon_1_C1/seed_2026",
+      "public_parameters": null,
+      "checkpoint_sha256": "74442b12f80dd6d54e9fcfcf2331e0b819feefced1b606f7ff38b94d08f450e6",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "1",
+      "model_seed": 2027,
+      "model_condition": "raw_dp_epsilon_1_C1",
+      "source_dir": "results/compas_baselines/runs/dp_epsilon_1/seed_2027",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/dp_epsilon_1_C1/seed_2027",
+      "public_parameters": null,
+      "checkpoint_sha256": "e914af24aa2dcd74d8ad0ce08fe237c3f593f7d295567803ff64d02b0db4d2a2",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 42,
+      "model_condition": "raw_dp_epsilon_1_C2",
+      "source_dir": "results/compas_clipping/c_2/runs/dp_epsilon_1/seed_42",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/dp_epsilon_1_C2/seed_42",
+      "public_parameters": null,
+      "checkpoint_sha256": "74c39819de6db85b53705c7dfc5fe18b1b3a251ab1d42bba9be3e76fc39b3319",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 123,
+      "model_condition": "raw_dp_epsilon_1_C2",
+      "source_dir": "results/compas_clipping/c_2/runs/dp_epsilon_1/seed_123",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/dp_epsilon_1_C2/seed_123",
+      "public_parameters": null,
+      "checkpoint_sha256": "494e1b4954f409c6aeb526d65810af2e3e2259781ab0f64a6500af69c1335f94",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 285,
+      "model_condition": "raw_dp_epsilon_1_C2",
+      "source_dir": "results/compas_clipping/c_2/runs/dp_epsilon_1/seed_285",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/dp_epsilon_1_C2/seed_285",
+      "public_parameters": null,
+      "checkpoint_sha256": "c7bbb196185079b1497c660fe9504785d26b327e486e57c7c9b82134175fcd61",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 2026,
+      "model_condition": "raw_dp_epsilon_1_C2",
+      "source_dir": "results/compas_clipping/c_2/runs/dp_epsilon_1/seed_2026",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/dp_epsilon_1_C2/seed_2026",
+      "public_parameters": null,
+      "checkpoint_sha256": "6abf973515f29795f973a374747d75a23da11998005d5a8ca563ee5613dda75f",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 2027,
+      "model_condition": "raw_dp_epsilon_1_C2",
+      "source_dir": "results/compas_clipping/c_2/runs/dp_epsilon_1/seed_2027",
+      "variants": [
+        "original",
+        "global_threshold",
+        "eo_sex",
+        "eo_race"
+      ],
+      "eo_source_dir": "results/compas_eo/runs/dp_epsilon_1_C2/seed_2027",
+      "public_parameters": null,
+      "checkpoint_sha256": "02c764c4b59d3766d9e6f321ac20f9627abbb3bf71e962316a39ce1b4c494afc",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "5",
+      "model_seed": 42,
+      "model_condition": "raw_dp_epsilon_1_C5",
+      "source_dir": "results/compas_clipping/c_5/runs/dp_epsilon_1/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "550634a4a9b749b15915b60b2e48e1e4e57e1a0cdf570243cf8f60658e592eea",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "5",
+      "model_seed": 123,
+      "model_condition": "raw_dp_epsilon_1_C5",
+      "source_dir": "results/compas_clipping/c_5/runs/dp_epsilon_1/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "dfb67e866894083292098c03d53d0cd809a8b62d0589350642888e6bdd47370b",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "5",
+      "model_seed": 285,
+      "model_condition": "raw_dp_epsilon_1_C5",
+      "source_dir": "results/compas_clipping/c_5/runs/dp_epsilon_1/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "4faf69298fdac33533773169d2b126abc5bd931bfc08bf7d057b97de3e94b916",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "5",
+      "model_seed": 2026,
+      "model_condition": "raw_dp_epsilon_1_C5",
+      "source_dir": "results/compas_clipping/c_5/runs/dp_epsilon_1/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "b324f2bbf08b9c612c4fb47af67ca1c4f7aeb9ca7bd15c6d2232288a574b247f",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "original_features",
+      "method": "dp_epsilon_1",
+      "norm": "5",
+      "model_seed": 2027,
+      "model_condition": "raw_dp_epsilon_1_C5",
+      "source_dir": "results/compas_clipping/c_5/runs/dp_epsilon_1/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": null,
+      "checkpoint_sha256": "3a5f116e69cc33318a2d0c5246a245cb5039b2a14704d1d981884effcb420c84",
+      "feature_signature": "b69aa847438f64cbd109282d64fc559fcd4fbfafcff744e3faf4a63ba40acd5e"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 42,
+      "model_condition": "sex_weight0_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/sgd/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "521d3c112febb618e4de6018a54778e3a8eea8bd491d14f84fd52dd9bb70b556",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 123,
+      "model_condition": "sex_weight0_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/sgd/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "07aaddf69fc6b8cf90c03c506565ed5a7eb823670b2963bdb3d1cfde7a9d260a",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 285,
+      "model_condition": "sex_weight0_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/sgd/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "c670ee4bf6f64b09f3db3b194cd4fd76ec686cf92f656ca4bcc0988aa776f8e3",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 2026,
+      "model_condition": "sex_weight0_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/sgd/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "2f77aac0616af9087ccd0db13719952a69cbf5a8237c89ea145a77b0a6230a52",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 2027,
+      "model_condition": "sex_weight0_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/sgd/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "c928f25195edcfbf022dd76b8306ded7729fc198627e1d63aa6a1a953bca9303",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 42,
+      "model_condition": "sex_weight0_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/poisson_unclipped/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "1e691d7933b88061637dc414e7f62492198a7220b8a46b803ccc6017bd927ec0",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 123,
+      "model_condition": "sex_weight0_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/poisson_unclipped/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "86a36b529f4d1fc97da1af260fe55f05dc0b010b063ca8969df89c654ad8ea8a",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 285,
+      "model_condition": "sex_weight0_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/poisson_unclipped/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "31b8c8f409450dc4777a879a782cb37de7aa2a79e2fa111ce50c0166d4927299",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 2026,
+      "model_condition": "sex_weight0_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/poisson_unclipped/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "36dd25e403533168a04d65ffb1a668ee33d1dea529e65c544673ab270839b521",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 2027,
+      "model_condition": "sex_weight0_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/poisson_unclipped/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "41eb270a35ad93c23728d6716726ba788976b889958af6b05111524ebba4881d",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 42,
+      "model_condition": "sex_weight0_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/poisson_clipped/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "0aea017d09b3d4f24de6ef5e2de7016167cef1636005a18d9cdc0e8904776ffc",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 123,
+      "model_condition": "sex_weight0_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/poisson_clipped/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "1f09e49a2ae2596ebe51227a10b95bc3f4264715fb510b564c58af4ba5147ca9",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 285,
+      "model_condition": "sex_weight0_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/poisson_clipped/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "d8b4ee82b0101e6a3f8e6a0ef9c9593cbaca528b57b0b4aeaf9b8466d822f78a",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 2026,
+      "model_condition": "sex_weight0_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/poisson_clipped/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "b6805d316059dbb2ddbfe242b553d54c4f3b911354de708cfc9821b367fe838f",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 2027,
+      "model_condition": "sex_weight0_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/poisson_clipped/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "8832d5827ed68a2f5b5c9c63227555e16e80314dfd4775505d630c4254c839bf",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 42,
+      "model_condition": "sex_weight0_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/dp_epsilon_1/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "17f254716cbb46228604377ae1a650ca0339bc7317dcccfadcf52c654012f211",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 123,
+      "model_condition": "sex_weight0_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/dp_epsilon_1/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "1c51d34283aec434af0fcc6ceb300da154a1d26b3763f2a2c2d85f047c252fd9",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 285,
+      "model_condition": "sex_weight0_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/dp_epsilon_1/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "f6050b404a2da5b657eed8d9e8b0b237eb0474e8895d41a23a4cd591ce7f975c",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 2026,
+      "model_condition": "sex_weight0_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/dp_epsilon_1/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "0bb5d22289e2198b363ccd69d2ff5900cc6bf26bfa69f45ddb9c3b9bb268e041",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight0",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 2027,
+      "model_condition": "sex_weight0_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight0/dp_epsilon_1/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_0/parameters.npz",
+      "checkpoint_sha256": "90fdaa7af4764600f4b47fb40632b97d30eace2ed7682ee642bce8b4b5842842",
+      "feature_signature": "6821bec6216f23bd0ca5eb4e57592069d06bbba00ed244d632b07e0adf629326"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 42,
+      "model_condition": "sex_weight1_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/sgd/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "0527ca46fc516b2a9671a7a70e5979298128a1fd3468d023de626621d8a656c4",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 123,
+      "model_condition": "sex_weight1_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/sgd/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "e30dc3537ae96fb18df811c0a8638caac44ce30dd9e4448f70e19998f2e44ace",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 285,
+      "model_condition": "sex_weight1_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/sgd/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "142cc38415cc31f82ced9503c379c7535d5c6cd02efb80acd0bebcd621795d1c",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 2026,
+      "model_condition": "sex_weight1_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/sgd/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "1813cbb1b31d6c3417c9be92ccee1bdb3fddfc4a2c9de2053a8c7aff69c13a08",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 2027,
+      "model_condition": "sex_weight1_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/sgd/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "36bfd40a9dc21454bc15c11f3dfa2ee2900e529360ae9857360c58efce5dadc9",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 42,
+      "model_condition": "sex_weight1_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/poisson_unclipped/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "16888054fe53138d553b9c9c8b2ccc020e2de6b5b7ac5cb98d639a3206bb8553",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 123,
+      "model_condition": "sex_weight1_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/poisson_unclipped/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "6a5e964bec6f23020eed1086614a1c0f0cd9c51eb898c5136e3c2509998eba92",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 285,
+      "model_condition": "sex_weight1_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/poisson_unclipped/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "3ecb65a547229526e02baeb2f793128143e8cf65c366e34ae695dbdac2ad787d",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 2026,
+      "model_condition": "sex_weight1_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/poisson_unclipped/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "2bde95bdfec28bf51c7c9e5665b4ab9abf20404555b502ea74b2017d94929191",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 2027,
+      "model_condition": "sex_weight1_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/poisson_unclipped/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "336cc590dcad50cdea60e7f8cee459964741d6043e6cf4a8acaef24b82b4faab",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 42,
+      "model_condition": "sex_weight1_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/poisson_clipped/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "fae9c3a99b8d88a7baafebde9a5ffafa8b279b10349e1d2fea32e99e88c6634e",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 123,
+      "model_condition": "sex_weight1_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/poisson_clipped/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "3ccb45fa125fa9649001975b77d68d2fa60426ec6226396b305941f9d34dc507",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 285,
+      "model_condition": "sex_weight1_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/poisson_clipped/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "e7126382871d9d1d5ae786852ee61684008def0cbbd81a57e63087e4b7c1578a",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 2026,
+      "model_condition": "sex_weight1_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/poisson_clipped/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "e2be338f2a7310cc0b2a01988435e1b8fd5abcfb9daca9b964c49b65320a5a75",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 2027,
+      "model_condition": "sex_weight1_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/poisson_clipped/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "4621d7d7449250ca0f76a4f0d44664d932bdce55f16dcce046a67ff977dfcbbc",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 42,
+      "model_condition": "sex_weight1_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/dp_epsilon_1/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "b882338bbd0b13916237ee65f7d2b1d67cc04e4557de42980b457ea9c553b312",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 123,
+      "model_condition": "sex_weight1_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/dp_epsilon_1/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "99e906447d36fd6576cd118a4aa81db157c9d8a03a572649e626c9aedc20eef5",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 285,
+      "model_condition": "sex_weight1_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/dp_epsilon_1/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "bce29c27fc0c3f9de91aeb76204ff0ef9ace5554894fb4e44a48b8950c1ebb5e",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 2026,
+      "model_condition": "sex_weight1_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/dp_epsilon_1/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "9650daf0b25f5223a38397a06ee6bf3419e0e3ee1b4e03d2b240fe9ae0a89b3f",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "sex_weight1",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 2027,
+      "model_condition": "sex_weight1_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/sex_weight1/dp_epsilon_1/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/sex/az_1/parameters.npz",
+      "checkpoint_sha256": "820a70951784731e23510693acf16afd75d5cd64d468ba4c5c9c96d4c00804af",
+      "feature_signature": "ee7f1c48d0bba6b0b92a1232eaf457f50d548dd2861fbd2750885d763240e0d0"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 42,
+      "model_condition": "race_weight0_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/sgd/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "3e643fa5d872b1e88de292e14abf50aef57d798d5a336ae01535de53ad96d4cb",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 123,
+      "model_condition": "race_weight0_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/sgd/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "4741213c2c582af98bcecc5cc7d1014f63050640a8eb484fc80a8f3964d4c9b2",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 285,
+      "model_condition": "race_weight0_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/sgd/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "921bf7e0d55398e912adbd955299463981c3d55e86dd8551bbb68dfbfc719d93",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 2026,
+      "model_condition": "race_weight0_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/sgd/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "18d2e22d4796d8381dab5843cd7a62e132376f58f43bf5ab112399a09475fafe",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 2027,
+      "model_condition": "race_weight0_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/sgd/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "7316e460e6bdd56ba385b27353bebbec65b9812ddf93a925ae2ba74053e390a0",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 42,
+      "model_condition": "race_weight0_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/poisson_unclipped/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "cd0817986ef55dc9d79f45f3eddb3edd6b1af73fbfc617085dc897c8175c84b2",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 123,
+      "model_condition": "race_weight0_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/poisson_unclipped/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "9281f16c149fb6f8d15e7a95bff99a9b74e024b981d95a8458178ff4c8d8b763",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 285,
+      "model_condition": "race_weight0_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/poisson_unclipped/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "5dd941c96fa81ecd682502d8e9280bb081241ae8640abfdf9b88c54aa5d50fb6",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 2026,
+      "model_condition": "race_weight0_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/poisson_unclipped/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "62fe99019ad1ad839db0c32b52c735d25b3b408fcd61893fdd7e4b0eca13db4c",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 2027,
+      "model_condition": "race_weight0_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/poisson_unclipped/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "44d7383ab515148e1113021c3e0fd645e4e7c052d86ffd58b1da88d30093ecfd",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 42,
+      "model_condition": "race_weight0_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/poisson_clipped/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "7b1ed0482a9002c7161b2cd01e6da81c9b2cc32a1481b68cf78895fb751e8d66",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 123,
+      "model_condition": "race_weight0_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/poisson_clipped/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "462887d06731f40c467c7bb00219fc3f7da458b7a351afa5e9c93855c6a3fb06",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 285,
+      "model_condition": "race_weight0_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/poisson_clipped/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "c1eb601b4a8f6507312bc1055169776fe8e4900c17a828ce28aa434f69d4e693",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 2026,
+      "model_condition": "race_weight0_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/poisson_clipped/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "c8fdf736499ca8845c14204dc65fb7cbaeb00c235390f319cfd9907ed8ca71ed",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 2027,
+      "model_condition": "race_weight0_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/poisson_clipped/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "4db11e144b610545f46f9d6bbe1590ce250565e8c5725e0d00d6dc4915b738c2",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 42,
+      "model_condition": "race_weight0_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/dp_epsilon_1/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "7404c35af0eb2fec9a2750119e3435289e3657e7ba67f08f66a8660dfc651e71",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 123,
+      "model_condition": "race_weight0_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/dp_epsilon_1/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "7c2e8a067dc22d59db0d09014990b637b636741839b78a562c93530154bbdce3",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 285,
+      "model_condition": "race_weight0_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/dp_epsilon_1/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "1390f88ff9183690c64643523a41c3b4d3536719c09ce7907a726d8e89da2e5c",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 2026,
+      "model_condition": "race_weight0_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/dp_epsilon_1/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "53644d47b50889444e33f41fd9d9b330befe6a21d0a031e36d17d498a09081aa",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight0",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 2027,
+      "model_condition": "race_weight0_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight0/dp_epsilon_1/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_0/parameters.npz",
+      "checkpoint_sha256": "22efb149e3f0bbccf6482e4e121f8ebe16c968574c009a3f46ce32a9c46daf98",
+      "feature_signature": "20c25eff5256aabde3737eaf32eca941566b41978ee1c5c8650097faa2bc87c9"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 42,
+      "model_condition": "race_weight1_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/sgd/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "32dcc3424f785acba956f738ba4eacf3289a11383e0842d4e121e4c88f866a8a",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 123,
+      "model_condition": "race_weight1_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/sgd/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "f2bf98c615d86c8fabd23c8e5e2d7cd245db6ce1a94ecfdba6cac8d909aaa191",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 285,
+      "model_condition": "race_weight1_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/sgd/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "ff0d5663fa96618ed47c0e0b5491eb44c321d40f6c618274093af97b40d3a13e",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 2026,
+      "model_condition": "race_weight1_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/sgd/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "8e0a92c901b36e3af62bcd617d74d584f1ea0b1d0c067452971c05b336097adb",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "sgd",
+      "norm": "none",
+      "model_seed": 2027,
+      "model_condition": "race_weight1_sgd",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/sgd/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "b0c38db1e02a34c52b1d4d1d658ace74b00553e9e4930c129ea1d95fc6b29595",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 42,
+      "model_condition": "race_weight1_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/poisson_unclipped/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "638e6066434da7ef26bf80e2faf06175281ca1176d4a18688f5a7c5f9d0865f0",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 123,
+      "model_condition": "race_weight1_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/poisson_unclipped/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "b4f1beb91a7fc2c1ef2dbd31dce91759d3c3700eb210ace29527bc050815435b",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 285,
+      "model_condition": "race_weight1_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/poisson_unclipped/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "1fcf8db6f1b69ee00c23ec36a7943c1d1d0893d67af8274554dfcb2b8a7de639",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 2026,
+      "model_condition": "race_weight1_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/poisson_unclipped/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "022a1d69923f15d867de9ba9f52480b70592d82fbac708f1449fd72edc7419ac",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "poisson_unclipped",
+      "norm": "none",
+      "model_seed": 2027,
+      "model_condition": "race_weight1_poisson_unclipped",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/poisson_unclipped/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "ab2eb3b56f2537f67f62022aae2f77e66dac60198c297ea1ffe597a2200d48ca",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 42,
+      "model_condition": "race_weight1_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/poisson_clipped/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "e057298010598d5f296682c4f5d902a817f848988309b03c6acea3215e51262f",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 123,
+      "model_condition": "race_weight1_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/poisson_clipped/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "a2b2c2f033b36c1333a051fc133a68dfaeada7ff7181e7d64d26558511e5200d",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 285,
+      "model_condition": "race_weight1_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/poisson_clipped/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "edc07ab385579e8e7daf4906667f5b1f38deb106bddede3275631937331dda29",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 2026,
+      "model_condition": "race_weight1_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/poisson_clipped/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "a50b7c2302db44bae4be341d78446cfa20746d97b45841496fe3c6871d7289e1",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "poisson_clipped",
+      "norm": "2",
+      "model_seed": 2027,
+      "model_condition": "race_weight1_poisson_clipped_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/poisson_clipped/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "663974537fe36f297ecd113b05242e40d2825523e7105b25d9160cfee1bdaee2",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 42,
+      "model_condition": "race_weight1_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/dp_epsilon_1/seed_42",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "811c04c3e9e6c0e53e9c9cec117ad877a453bf7c2067c6a3dc32e363ebf8c173",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 123,
+      "model_condition": "race_weight1_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/dp_epsilon_1/seed_123",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "e6eec4f0e831cb2fc35fcec61bc5a2570be286da0fe02ae8243e769c1fa397a2",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 285,
+      "model_condition": "race_weight1_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/dp_epsilon_1/seed_285",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "27ce72946cd3b20e07dd67db33e21deb1c258b962f0e1f8562fc3d4776fb0839",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 2026,
+      "model_condition": "race_weight1_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/dp_epsilon_1/seed_2026",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "30df3f7b6eaecd7000c74ef447dba330682e397c1c9b96c53bcf00243a4d6285",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    },
+    {
+      "policy": "race_weight1",
+      "method": "dp_epsilon_1",
+      "norm": "2",
+      "model_seed": 2027,
+      "model_condition": "race_weight1_dp_epsilon_1_C2",
+      "source_dir": "results/compas_lfr_mlp/runs/race_weight1/dp_epsilon_1/seed_2027",
+      "variants": [
+        "original"
+      ],
+      "eo_source_dir": null,
+      "public_parameters": "results/compas_lfr_reference/reference_models/race/az_1/parameters.npz",
+      "checkpoint_sha256": "160cf5cadf753b85ebf5ae4e676c888feecc0acf6a11198b93d9a4a7ef41abbc",
+      "feature_signature": "32b9967b387a11f83002b1425b1018f8793c923a8567ec2bdafd39a7ed5f0c95"
+    }
+  ],
+  "test_evaluation_started": false
+}

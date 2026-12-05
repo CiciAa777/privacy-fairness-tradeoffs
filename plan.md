@@ -75,7 +75,8 @@ Freeze checkpoints/interventions/group rules before test evaluation. Report five
 - [x] Income: original 50-checkpoint/110-pipeline test study and cross-task comparison complete.
 - [x] Existing Employment/Income research-question synthesis complete in findings.md; preserve the separate frozen histories.
 - [ ] Employment + Income race LFR: review development trade-offs and freeze any later test extension before evaluation; both original test sets have already been seen.
-- [ ] COMPAS final test: review the proposed complete freeze of 130 existing checkpoints plus 90 frozen EO/global variants (220 pipeline/seed outcomes), versus a focused C=2 scope (100+60=160). Evaluate the reserved 1,235 test people once with fixed maps/rules/metrics; no fitting/tuning/retraining or new private release. Neither scope is approved yet.
+- [x] COMPAS final-test scope: user approved the complete 130-checkpoint/220-outcome study (50 raw-feature models, 80 LFR, 90 additional frozen EO/global variants), all five seeds and all original group/metric definitions. All 129 pre-evaluation tests pass. Freeze/commit model/rule/input/source hashes before reading test records; no fitting/tuning or new private release.
+- [ ] COMPAS final test: evaluate the original 1,235 test people with the frozen inventory; audit all scores/maps/rules/groups/paired rates and development-test changes, preserve previous studies/accounting, inspect report figures and update conclusions without retuning.
 - [ ] Diabetes130: apply the same freeze/evaluation process later, after its baseline/intervention development work and separate approval.
 - [ ] Extend cross-dataset synthesis when new verified results exist; account for sample size, class/base rates, target meaning, features and dataset-specific privacy schedules.
 
