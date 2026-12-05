@@ -1,0 +1,48 @@
+{
+  "no_fitting": true,
+  "new_private_training_releases": 0,
+  "later_test_extension": true,
+  "source_sha256": {
+    "results/race_lfr_final_test/aggregate/DP_cost_mean_std.csv": "307e20b45e425d92c5d654c9fc82a37b414d9177d08b082a41c1252759181eb7",
+    "results/race_lfr_final_test/aggregate/DP_cost_seed.csv": "f21f5f4bd893fbb2a5db2dd9bb48373c42ba0ea841efff04b7f30789d7470290",
+    "results/race_lfr_final_test/aggregate/group_DP_cost_mean_std.csv": "d49798d8f56e002345d8fcd3d33fbbbd5684079727ae198c72876f01b4e9a1fe",
+    "results/race_lfr_final_test/aggregate/group_DP_cost_seed.csv": "9ea7983c852f508e62862146ebd43e51e1431a3894c112a21e4f49d00bb342bc",
+    "results/race_lfr_final_test/aggregate/group_metrics_mean_std.csv": "ba14b262841ff3a50ab18bf39d5d3693000ac401c85dd4f9ecb00b8b1e010a87",
+    "results/race_lfr_final_test/aggregate/group_paired_mean_std.csv": "174ed2a2cd2ea56c997562026cd31b760b90097ed20698fef0691a8b1dae2eca",
+    "results/race_lfr_final_test/aggregate/group_paired_seed.csv": "dc0e9d1e28407d4059ae9b0693544cb563b0bc7e096acc64cc63bc734420f127",
+    "results/race_lfr_final_test/aggregate/group_seed_metrics.csv": "63ebc8e6b96f9148175f3f4c3d9b9ca451840c91d148584a84bd7818ac54cf6f",
+    "results/race_lfr_final_test/aggregate/group_test_minus_development_mean_std.csv": "a8faeb6c4b028887a81e61bb58a88f6f42b0abea5cca769f579cfdc8c538ad53",
+    "results/race_lfr_final_test/aggregate/group_test_minus_development_seed.csv": "800e8eb373a4cf631c6003790f46769f9504bf2c37e2891f52676e8e5cd9ded0",
+    "results/race_lfr_final_test/aggregate/intervention_comparison_mean_std.csv": "db425cea66a855a06eeea837a8247b508bc96cc27aeda1103dc50e4c7fb5f0ac",
+    "results/race_lfr_final_test/aggregate/intervention_comparison_seed.csv": "a0d4db8089b8651f5f4487ab5612149b4c03a5ae0c6921f846045542aaaf3e7a",
+    "results/race_lfr_final_test/aggregate/metrics_mean_std.csv": "a47cfd19be475db5be7bec9528fe31f04a753fae933e89aed070b9707b01f251",
+    "results/race_lfr_final_test/aggregate/paired_mean_std.csv": "276f5280e588cdcf50e046d4cf9604b64233584d5b40441bc408a95d4eab7a50",
+    "results/race_lfr_final_test/aggregate/paired_seed.csv": "da48c4b490937649e91c1e56924160d8dbf57e608b0606e2a2587c35fd3a6fad",
+    "results/race_lfr_final_test/aggregate/seed_metrics.csv": "bf8a05f9ee944534c6aed54efe71cf8322d3a8602b845c55e14eb636922089e3",
+    "results/race_lfr_final_test/aggregate/test_minus_development_mean_std.csv": "9c4f92a43ed72d1de1e3e3dd9c571dc3108b1aa7b826473cd20104f414c3a0b2",
+    "results/race_lfr_final_test/aggregate/test_minus_development_seed.csv": "f0f8b952cce0c65e588db62fd7800cbc2253ca2889aba74d2dcd8d4b565e8507"
+  },
+  "builder_sha256": "fc327770c7137b49173fc5c6975a5b945cc107c5ab11c51370539ebfe9fd12ef",
+  "figures": [
+    "race_LFR_test_development",
+    "race_LFR_test_group_changes",
+    "test_intervention_tradeoffs"
+  ],
+  "output_sha256": {
+    "absolute_group_rates.csv": "df5f6c0a8b4da97a0801d71d591b33e58afd7f57b6e56f738e2a9637ea5fb086",
+    "intervention_comparison.csv": "517e8bbdd5ea1bef9f90317ccee2d4733e1547f5f765b79036715a1066e7bcd2",
+    "pipeline_summary.csv": "8ef929d203053d4780da99dfb45c31d3a8d61a40ddd15be90fef28e4883bac76",
+    "race_LFR_test_development.pdf": "91b5187a42f21f2e14e4f91efdb2b79aee27f9646f9c6f599bab4b39726d1997",
+    "race_LFR_test_development.png": "1dc46bd37f0dc444db56dd404d19842dab5dd71935e1472a39b695bb5ae93eb0",
+    "race_LFR_test_group_changes.pdf": "90bd013e5905b792d0c67a8095c2543d8a1fddd147a8b02af574aacca4d612ad",
+    "race_LFR_test_group_changes.png": "04227ee126941e7862fe5b95c7a407f58a06d07cbc21fb2a8402b1f5ed02654b",
+    "test_intervention_tradeoffs.pdf": "0a7c1618fc12292339ed69ed2fe51acf34cfc5bd5cb191f97a73e524f29ccec1",
+    "test_intervention_tradeoffs.png": "fff40b5c974e6339df6c9c287eb6209efe16c96b271a4f99974263b794ef4622"
+  },
+  "formatting_driver_sha256": "e4b5d0e6e4645ee7f3a9aae552c2a20c4ca1dbb03a2bf4201d9a65395af3fe9f",
+  "numeric_tables_unchanged": true,
+  "presentation_changes": [
+    "Some Other Race is the original separate code8 group",
+    "shared fair-race legend explicitly denotes Employment weight1 / Income weight10"
+  ]
+}

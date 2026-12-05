@@ -1,0 +1,16 @@
+{
+  "completed": true,
+  "evaluated_checkpoints": 60,
+  "test_people": {
+    "employment": 60528,
+    "income": 39144
+  },
+  "model_or_rule_refits": 0,
+  "new_private_training_releases": 0,
+  "existing_test_histories_preserved": true,
+  "later_test_extension": true,
+  "test_row_ids_sha256": {
+    "employment": "28a00ae2324ed844226ac94e38132820fa3b382a852bbf86622d35a1d714c3ea",
+    "income": "f1f7ef03e9e710d1313c00e73b1feb9aeec045b25086c6c80a21bd2a419ec643"
+  }
+}

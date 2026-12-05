@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "identity": {
+    "task": "employment",
+    "feature_policy": "race_lfr_az1",
+    "method": "dp_epsilon_1",
+    "model_seed": 42
+  },
+  "protocol_sha256": "f431710650924f3287bef5008a32d51c4dcb0b43a1793d8b6c843a943a38a384",
+  "original_test_row_ids_sha256": "28a00ae2324ed844226ac94e38132820fa3b382a852bbf86622d35a1d714c3ea",
+  "n_test": 60528,
+  "source_model_sha256": "c8f2aacb4f084b4fe3fd2f52bfa5ead969b02f1150f6d02869a3082988c99bc7",
+  "parameters_sha256": "19ae68a5932e74a11bda2654865d7309307f3d889fb0770f61986d0c56cdbc07",
+  "seconds": 0.13209709990769625,
+  "models_or_rules_refitted": false,
+  "new_private_training_releases": 0,
+  "output_sha256": {
+    "metrics.csv": "91903972ea3fa2c4a0a776d92942d9fc31879d780af634f6cc58e2f9e3e3e862",
+    "group_metrics.csv": "a85949b432f20182cbb1a9dd5489e8adb6c695923daa568cae3787828cd67578",
+    "test_predictions.csv": "f0db3108f3560f1f1866a335f85b11f7a75a636bd66a39c8e623793ca72b40e1"
+  }
+}

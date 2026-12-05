@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "frozen_numeric_table_checks_retained": 36348,
+  "numeric_report_CSVs_unchanged": true,
+  "final_figure_and_table_hashes_checked": 9,
+  "formatting_driver_sha256": "e4b5d0e6e4645ee7f3a9aae552c2a20c4ca1dbb03a2bf4201d9a65395af3fe9f",
+  "figures_visually_inspected": 3,
+  "original_frozen_protocol_unchanged": true
+}

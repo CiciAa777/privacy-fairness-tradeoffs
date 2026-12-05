@@ -1,0 +1,22 @@
+{
+  "completed": true,
+  "identity": {
+    "task": "income",
+    "feature_policy": "race_lfr_az10",
+    "method": "sgd",
+    "model_seed": 285
+  },
+  "protocol_sha256": "f431710650924f3287bef5008a32d51c4dcb0b43a1793d8b6c843a943a38a384",
+  "original_test_row_ids_sha256": "f1f7ef03e9e710d1313c00e73b1feb9aeec045b25086c6c80a21bd2a419ec643",
+  "n_test": 39144,
+  "source_model_sha256": "b810b576f9501fea94a8e7456f7efdb11f9dd72cbb701586e96242476d301dcd",
+  "parameters_sha256": "d1840cdcb35b91d85de4761aa83f28f7798cf1cf6ac59b6e2b177fcc1513e5e0",
+  "seconds": 0.182881599990651,
+  "models_or_rules_refitted": false,
+  "new_private_training_releases": 0,
+  "output_sha256": {
+    "metrics.csv": "953199e7546eb911911d7a8aec23547e6d44e0810817c0d424fb60fc1546f6e3",
+    "group_metrics.csv": "12cce7229753bc479053b308c5589664f2c9724833d3225a3cfbeb6c32678afd",
+    "test_predictions.csv": "bd45a79c36cf076c7118b976866c5d1f132334ad07591fbb6e2e7c4e085e29eb"
+  }
+}

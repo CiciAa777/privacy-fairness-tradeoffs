@@ -1,5 +1,7 @@
 # Privacy-Fairness Tradeoffs
 
+**Three-dataset main experiments complete (Dec 5):** the Employment/Income race-LFR test extensions now add 60 audited existing-model evaluations. Targeted race parity improves, with matched-control accuracy losses of 0.45/1.60 pp and worse race sufficiency/sex separation. Prior tests/results and the 143-model training ledger remain unchanged. All 137 tests pass; three figures inspected. These are later extensions on previously evaluated test sets, not fresh untouched holdouts. See [findings Section 26](findings.md#26-employment-and-income-race-lfr-test-extensions-completed-december-5), [audit](results/race_lfr_final_test/delivery_validation.json), [commands](#census-race-lfr-test-extensions) and [plan](plan.md). Main reporting is next; Diabetes130 and optional extensions remain deferred.
+
 **COMPAS held-out test complete (Dec 4):** all 130 frozen checkpoints/220 outcomes are audited. DP C=2 test accuracy/separation differs from development: sex EO 64.49%/sex gap 5.18 pp; race EO 64.08%/race gap 7.88 pp; sex LFR 63.94%/sex gap 9.23 pp; race LFR 65.65%/race gap 4.46 pp. Read the matched controls and trade-offs in [findings Section 25](findings.md#25-compas-complete-held-out-test-study-completed-december-4), [audit](results/compas_final_test/delivery_validation.json), [commands](#compas-complete-held-out-test) and [plan](plan.md). All 131 tests pass; 4,586 preceding artifacts/privacy ledger unchanged, four figures inspected, resume adds no inference. No fitting/tuning or private training cost. COMPAS test is now evaluated; preserve results and prioritize final reporting.
 
 The earlier stage summaries below preserve their development-only results and original next-step context. Use the completed test study above for current COMPAS conclusions and test status.
@@ -480,3 +482,21 @@ $env:MPLCONFIGDIR = Join-Path (Get-Location) 'tmp\matplotlib'
 ```
 
 The numeric audit driver runs the unchanged frozen audit with numeric/nullable DataFrames coerced to float64 for comparison, using unchanged tolerances. The original auditor is preserved by the protocol; compatibility provenance records its hash, the driver hash and unchanged run files. The original workstation also supplies `--prior-snapshot tmp/compas_final_test_prior_artifacts.json`, an ignored preservation map for 4,586 earlier files. Individual test predictions and transformed matrices are ignored; completed summaries require their local hashed outputs and frozen upstream model/rule prerequisites. Incomplete clone/copied artifact sets fail verification rather than silently refitting. The current privacy ledger is unchanged, under the existing public-auxiliary assumptions. Historical model summaries retain their original development-only flags; this directory records the separate test evaluation. Do not tune/refit using these test results or overwrite prior studies.
+
+
+## Census race-LFR test extensions
+
+This separate study evaluates all 60 existing race-LFR checkpoints on the original test roles, reusing 30 matching raw test outcomes and the saved sex-LFR/EO/global comparisons. Employment uses weights 0/1; Income 0/10. Keep K=10, source 42, five model seeds, SGD/clipping-only/DP epsilon approximately 1, C=1 and threshold 0.5. No training/refitting/tuning is available. These are extensions after the test roles were already evaluated for other methods; preserve all earlier histories. Completed evaluations are skipped before test loading on resume.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_race_lfr_final_test.py --stage freeze
+# Commit/push the frozen protocol before the first scoring of these models.
+.\.venv\Scripts\python.exe scripts/run_race_lfr_final_test.py --stage evaluate
+.\.venv\Scripts\python.exe scripts/run_race_lfr_final_test.py --stage summarize
+$env:MPLCONFIGDIR = Join-Path (Get-Location) 'tmp\matplotlib'
+.\.venv\Scripts\python.exe scripts/run_race_lfr_final_test.py --stage report
+.\.venv\Scripts\python.exe scripts/verify_race_lfr_final_delivery.py --reports
+.\.venv\Scripts\python.exe scripts/build_race_lfr_final_assets.py
+```
+
+The delivery driver supplies the SHA-helper alias omitted from the original frozen auditor; equations/tolerances and all model/prediction/metric files stay unchanged. The plot-formatting driver clarifies the original Some Other Race category and the shared fair-weight legend; it asserts all numeric report tables remain byte-identical. Provenance records both builders and all artifact hashes. The original workstation also uses `--prior-snapshot tmp/race_lfr_final_test_prior_artifacts.json` to verify preservation of 5,144 older artifacts. All original encoded test features, four frozen race maps, 60 checkpoints, saved summaries/predictions and upstream data/model prerequisites must be present for full verification; an incomplete clone does not silently refit. Per-person predictions and transformed matrices are ignored. Historical training summaries retain their development-only scope; this new directory records the later test extension. The existing privacy ledger is unchanged under the public-auxiliary assumptions; nonprivate baselines/descriptive outputs are not an end-to-end DP release. Do not tune models using these test results.

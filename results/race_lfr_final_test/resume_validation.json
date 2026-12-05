@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "skipped_checkpoints": 60,
+  "run_files_unchanged": 240,
+  "additional_model_inferences": 0,
+  "additional_test_loading": 0,
+  "maps_or_rules_refitted": 0,
+  "new_private_training_releases": 0,
+  "inference_disabled": true
+}

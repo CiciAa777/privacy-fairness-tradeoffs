@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "change": "supply_missing_sha_helper_alias_to_original_frozen_auditor",
+  "original_auditor_sha256": "19555aba3c657a8fe08c325b4f31b3b8c2213f9e2d0dec324ab1bed5e78740f4",
+  "delivery_driver_sha256": "3ad8634522aebf7ee4bd4d35af588fbe2916e6a50eaf7a7e9601e5f56d9ee62d",
+  "original_equations_and_tolerances_unchanged": true,
+  "run_files_unchanged": 240,
+  "no_models_maps_rules_predictions_or_metric_tables_changed": true,
+  "protocol_unchanged": true,
+  "no_new_fitting_or_private_release": true
+}
