@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "checkpoints": 40,
+  "scores_exact": 1993440,
+  "decisions_exact": 1993440,
+  "per_seed_numeric_fields_exact": 21840,
+  "aggregate_fields_exact": 12480,
+  "no_tolerance_used": true,
+  "new_C_models_scored_before_gate_passed": 0,
+  "protocol_sha256": "5f051ceccc7be7c2fd59e0413076794aec0a73f1715bc58a69ab62c8687f1909"
+}

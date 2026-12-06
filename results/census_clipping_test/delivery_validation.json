@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "checkpoints": 90,
+  "raw_scores": 4592160,
+  "group_confusions": 2610,
+  "group_rates": 15660,
+  "accountants": 35,
+  "bootstrap_jobs": 630,
+  "bootstrap_draw_values": 31500000,
+  "CI_fields": 11970,
+  "report_values": 10962,
+  "prior_artifacts_unchanged": 5423,
+  "exact_C1_gate_passed": true,
+  "bootstrap_unit": "person",
+  "fixed_checkpoints_and_model_seeds": true,
+  "new_private_training_releases": 0,
+  "privacy_ledger_unchanged": true,
+  "no_C_selected_from_test": true
+}

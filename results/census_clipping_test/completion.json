@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "checkpoints": 90,
+  "C1_references": 40,
+  "extension_models": 50,
+  "expected_new_private_training_releases": 0,
+  "privacy_ledger_sha256": "957fc19d52aa860fd05e814ff4b8e093f6298a69f1205f71e7e58aab6dda767e",
+  "no_C_selected_from_test": true
+}

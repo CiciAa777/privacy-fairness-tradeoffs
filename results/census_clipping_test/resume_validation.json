@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "run_files_unchanged": 360,
+  "bootstrap_cache_files_unchanged": 630,
+  "checkpoints_skipped": 90,
+  "additional_model_inferences": 0,
+  "additional_bootstrap_sampling": 0,
+  "additional_test_feature_loading": 0,
+  "new_private_training_releases": 0,
+  "privacy_ledger_unchanged": true
+}

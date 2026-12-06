@@ -1,6 +1,6 @@
 # Findings: complete experiments, results and interpretation
 
-Updated December 5, 2026. **The main approved experiments are complete on ACS Employment, ACS Income and COMPAS.** This overview consolidates the current evidence; all detailed experiment records, tables, plots, quality failures and audit references remain in this same file below. No new training or test evaluation was performed for this document update.
+Updated December 6, 2026. **The main approved experiments are complete on ACS Employment, ACS Income and COMPAS.** This overview consolidates the current evidence; all detailed experiment records, tables, plots, quality failures and audit references remain in this same file below. December 6 adds the approved inference-only clipping tests and paired person-bootstrap CIs in Section 27; no model was retrained.
 
 **Complete group reporting:** all original race categories, both sexes and their intersections are included. Start with [group sizes by split](#group-sizes-and-label-support-for-every-dataset), [group accuracy throughout clipping](#accuracy-of-every-group-throughout-the-clipping-sweep), [group accuracy across fairness interventions](#accuracy-of-every-group-across-the-main-fairness-interventions), or [all test pipeline/group rates](#complete-group-results-for-every-evaluated-test-pipeline). Expandable tables retain the full data while keeping the overview readable. Additional reporting groups do not change the prespecified headline fairness comparisons.
 
@@ -12,7 +12,7 @@ Updated December 5, 2026. **The main approved experiments are complete on ACS Em
 - Smaller aggregate gaps can accompany substantial harm to a particular group. Income Some Other Race-alone loses 12.23 pp test accuracy under fair race LFR versus its weight-0 control.
 - Development performance does not fully transfer. COMPAS sex-LFR's accuracy penalty grows from 0.13 pp on development to 2.28 pp on test. Census race-LFR trade-off directions largely transfer, while some method rankings change.
 
-Use [definitions](#current-metric-definitions), [coverage](#complete-experiment-coverage), [all group sizes](#group-sizes-and-label-support-for-every-dataset), [per-group clipping accuracy](#accuracy-of-every-group-throughout-the-clipping-sweep), [complete group test results](#complete-group-results-for-every-evaluated-test-pipeline), [baseline tests](#current-baseline-test-results), [budget/clipping experiments](#privacy-budgets-clipping-and-feature-ablation), [intervention tests](#current-eo-and-lfr-test-results), [public LFR checks](#public-lfr-pilots-stability-and-full-reference-fits), [research answers](#answers-to-the-research-questions), or the [26-record detailed index](#detailed-experiment-index).
+Use [new Census clipping test results and CIs](#27-census-clipping-sweep-held-out-tests-and-paired-person-bootstrap-cis-completed-december-6), [definitions](#current-metric-definitions), [coverage](#complete-experiment-coverage), [all group sizes](#group-sizes-and-label-support-for-every-dataset), [per-group clipping accuracy](#accuracy-of-every-group-throughout-the-clipping-sweep), [complete group test results](#complete-group-results-for-every-evaluated-test-pipeline), [baseline tests](#current-baseline-test-results), [budget/clipping experiments](#privacy-budgets-clipping-and-feature-ablation), [intervention tests](#current-eo-and-lfr-test-results), [public LFR checks](#public-lfr-pilots-stability-and-full-reference-fits), [research answers](#answers-to-the-research-questions), or the [detailed experiment index](#detailed-experiment-index).
 
 ## Current metric definitions
 
@@ -44,9 +44,10 @@ Census headline race gaps use the fixed original White-alone, Black-alone, Asian
 | Race-LFR downstream | 30 MLPs: w0/w1 × three methods × five seeds | 30 MLPs: w0/w10 × three methods × five seeds | Sex/race targets × w0/w1 × four methods × five seeds = 80 MLPs |
 | Original frozen test study | 60 checkpoints / 150 pipeline-seed outcomes | 50 checkpoints / 110 outcomes | 130 checkpoints / 220 outcomes, including all clipping norms and LFR |
 | Later race-LFR test extension | 30 saved checkpoints / 30 additional outcomes | 30 saved checkpoints / 30 additional outcomes | Included in the complete 220-outcome study |
-| Current distinct test outcomes | 180 | 140 | 220 |
+| Later original-threshold clipping test extension (Dec 6) | 30 saved checkpoints / six additional settings | 20 saved checkpoints / four additional settings | Existing complete test grid retained |
+| Current distinct test outcomes | 210 | 160 | 220 |
 
-Test-outcome counts include reused model checkpoints with different fixed decision rules; they are not training-run or independent-population counts. Census race-LFR tests are later extensions on test roles already evaluated for other methods. The later Census clipping sweeps and C=5 EO follow-up remain development-only. Both Census tasks share people/state/year and are not independent samples.
+Test-outcome counts include reused model checkpoints with different fixed decision rules; they are not training-run or independent-population counts. Census race-LFR tests are later extensions on test roles already evaluated for other methods. Census clipping-sweep held-out tests are now complete in Section 27; the Employment C=5 EO follow-up remains development-only. Both Census tasks share people/state/year and are not independent samples.
 
 **Other completed work:** Diabetes130 preparation only (69,970 unique patients, 20 predictors/88 inputs, 8.97% recorded 30-day readmission). No Diabetes130 models, EO/LFR, or test study were run. The initial single-seed Employment pilots are [archived separately below](#archived-initial-employment-pilots); they are not pooled with controlled results. Ten-seed expansions, extra budgets, combined LFR+EO and optional additional datasets remain deferred.
 
@@ -354,7 +355,7 @@ Larger C recovers considerable Census accuracy, while different fairness criteri
 
 These tables give **each original sex/race group's accuracy at every approved C**, alongside its training size and the actual evaluation size/class counts. The DP tables retain the ordinary-SGD and unclipped-Poisson reference accuracies; the paired tables retain clipping-only/no-noise accuracies. All values are mean ± sample SD over the same five model seeds. Each model trains on the full original training split; a row is a group-specific evaluation of that shared model.
 
-Employment and Income sweeps below use **development**. COMPAS has both development and the previously frozen test sweep; test results are displayed separately and do not select C again. No new experiment is run here. Lower C can make some group decisions nearly constant; accuracy and a small fairness gap should be interpreted with group label prevalence and conditional support.
+Employment and Income sweeps below use **development**; the new matching Census **test** sweeps and person-bootstrap CIs are in [Section 27](#27-census-clipping-sweep-held-out-tests-and-paired-person-bootstrap-cis-completed-december-6). COMPAS has both development and the previously frozen test sweep; test results are displayed separately and do not select C again. No new experiment is run here. Lower C can make some group decisions nearly constant; accuracy and a small fairness gap should be interpreted with group label prevalence and conditional support.
 
 #### Employment — development clipping accuracy
 
@@ -871,7 +872,7 @@ Per-model guarantees concern training records conditional on fixed public auxili
 
 All 137 tests passed before the latest extension. Independent audits reconstruct inputs/maps/checkpoints/rules, expected EO confusions, group rates, accountants, paired effects, SDs and report tables; preservation/resume checks protect prior records. The latest extension verifies all 60 saved race-LFR models and preserves 5,144 prior artifacts. Auditor import/numeric-compatibility fixes are documented in [Sections 25–26](#25-compas-complete-held-out-test-study-completed-december-4); their frozen protocols/equations and scientific outputs are unchanged. This Markdown consolidation reads those saved results without altering any experiment artifact.
 
-Limits: one split per task; five model seeds are not population or split uncertainty; one fixed selected reference map per final pipeline; small-group conditional denominators; no full continuous-score calibration result; household dependence/Census overlap; different dataset-specific targets/groups/schedules. Census race-LFR evaluation extends previously viewed tests. Later Census clipping/C5-EO studies remain development-only. Diabetes130 training, ten seeds, additional budgets/norms, combined LFR+EO and other optional datasets remain deferred. Final report/presentation/submission remain in [plan.md](plan.md).
+Limits: one split per task; five model seeds are not population or split uncertainty; one fixed selected reference map per final pipeline; small-group conditional denominators; no full continuous-score calibration result; household dependence/Census overlap; different dataset-specific targets/groups/schedules. Census race-LFR evaluation extends previously viewed tests. Census clipping test extensions are complete in Section 27; the C=5 EO follow-up remains development-only. Diabetes130 training, ten seeds, additional budgets/norms, combined LFR+EO and other optional datasets remain deferred. Final report/presentation/submission remain in [plan.md](plan.md).
 
 ## Archived initial Employment pilots
 
@@ -918,10 +919,11 @@ The records below retain their original dates, development/reference/test scope 
 | 24 | [COMPAS LFR downstream C=2 comparison (completed December 4)](#24-compas-lfr-downstream-c2-comparison-completed-december-4) |
 | 25 | [COMPAS complete held-out test study (completed December 4)](#25-compas-complete-held-out-test-study-completed-december-4) |
 | 26 | [Employment and Income race-LFR test extensions (completed December 5)](#26-employment-and-income-race-lfr-test-extensions-completed-december-5) |
+| 27 | [Census clipping test extension and paired person-bootstrap CIs](#27-census-clipping-sweep-held-out-tests-and-paired-person-bootstrap-cis-completed-december-6) |
 
 ## Complete group results for every evaluated test pipeline
 
-The expandable sections below contain **all 108 distinct completed test pipeline settings**, summarized across their five seeds: Employment 36 settings/180 outcomes, Income 28/140 and COMPAS 44/220. Every setting includes both sexes, every original race and every race-by-sex intersection: **2,736 pipeline/group summaries**. This covers all tested methods/budgets, global/sex-EO/race-EO variants, sex/race-LFR controls and fair maps, and COMPAS's full clipping grid. It does not imply that deferred Census clipping/C5-EO follow-ups were evaluated on test.
+The expandable sections below contain **the original 108 distinct test pipeline settings through December 5**, summarized across their five seeds: Employment 36 settings/180 outcomes, Income 28/140 and COMPAS 44/220. Every setting includes both sexes, every original race and every race-by-sex intersection: **2,736 original pipeline/group summaries**. The ten new December 6 Census clipping settings and their 290 additional group summaries are fully tabulated in [Section 27](#27-census-clipping-sweep-held-out-tests-and-paired-person-bootstrap-cis-completed-december-6), bringing current coverage to 118 settings / 3,026 group summaries. This covers all tested methods/budgets, global/sex-EO/race-EO variants, sex/race-LFR controls and fair maps, and COMPAS's full clipping grid. The original appendix predates the Census clipping extension; that extension is now complete in Section 27. C=5 EO test evaluation remains deferred.
 
 **Reading support:** n and Y+/Y− come from the original fixed test metadata. Rates are % mean ± sample SD. A suffix **[k/5]** means the rate is defined in only k seeds; **— [0/5]** is undefined in every seed, not zero. A one-valid-seed SD is shown as —. Min pred+ / pred− gives the smallest predicted-positive/negative count over the seeds; EO uses expected fractional counts. Warnings flag any true/predicted denominator below 30; they identify unstable conditional-rate evidence even when accuracy itself is defined. Some rows have zero people and remain visible. Percentages are rounded here; source CSVs retain full precision, seed-specific confusion counts and paired statistics.
 
@@ -7359,3 +7361,1355 @@ The first frozen auditor completed numerical reconstruction but hit a missing SH
 No training, map/rule fitting, tuning or new private training release occurred. The current ledger remains at 143 private models/attempts with unchanged conservative basic-composition bounds. Training guarantees remain conditional on fixed public auxiliary data; nonprivate baselines and descriptive test releases prevent a whole-repository DP claim. Individual predictions, checkpoints and transformed matrices remain local/ignored. Historical training-summary flags remain development-only; this separate study records test evaluation. Main three-dataset experiments are complete for the approved scope. Next priority is final cross-dataset report/presentation and delivery; later clipping/EO test extensions, Diabetes130, more seeds and budget/norm coverage remain optional/deferred.
 
 Sources: [frozen protocol](results/race_lfr_final_test/protocol.json), [completion](results/race_lfr_final_test/completion.json), [all pipeline summaries](results/race_lfr_final_test/report_assets/pipeline_summary.csv), [all group rates](results/race_lfr_final_test/report_assets/absolute_group_rates.csv), [existing/new intervention comparison](results/race_lfr_final_test/report_assets/intervention_comparison.csv), [paired contrasts](results/race_lfr_final_test/aggregate/paired_mean_std.csv), [paired group contrasts](results/race_lfr_final_test/aggregate/group_paired_mean_std.csv), [development-test differences](results/race_lfr_final_test/aggregate/test_minus_development_mean_std.csv), [DP-cost comparisons](results/race_lfr_final_test/aggregate/DP_cost_mean_std.csv), [unchanged privacy accounting](results/race_lfr_final_test/aggregate/privacy_accounting.json), [delivery audit](results/race_lfr_final_test/delivery_validation.json), [resume audit](results/race_lfr_final_test/resume_validation.json), [plot provenance](results/race_lfr_final_test/report_assets/provenance.json). See [COMPAS test findings](#25-compas-complete-held-out-test-study-completed-december-4) for the separate C=2 study.
+
+## 27. Census clipping-sweep held-out tests and paired person-bootstrap CIs (completed December 6)
+
+**Approved scope complete:** original features, threshold 0.5, original frozen test people and preprocessing; 30 saved Employment models at C=0.5/2/5 and 20 saved Income models at C=2/5, clipped-only and DP epsilon approximately 1, five seeds. First re-score 40 existing C=1 SGD/Poisson/clipping/DP references with the same original evaluation functions. All 90 required checkpoints were present; none were retrained. Protocol `f76cb7c` was pushed before scoring. Every C is reported; no C was selected or retuned using test results. Primary fairness-intervention choices remain unchanged, and this stage does not apply/refit EO or LFR.
+
+**Exact C=1 gate:** all 40 checkpoints pass without a numeric tolerance. All 1,993,440 scores and decisions, 21,840 per-seed overall/group/count/gap/AUC/BCE/privacy fields and 12,480 aggregate mean/SD/count fields match the existing frozen tables exactly. No new-C model was scored before both datasets passed. The earlier frozen test directories remain unchanged.
+
+### Bootstrap method and interpretation
+
+Resampling unit: **the individual test person within each reported group**, sampled n times with replacement, without stratifying on Y. For a sampled person, keep both model predictions and all five matched model-seed outcomes together. Compute correctness differences within model seed, then average across the five fixed checkpoints. We use 10,000 replicates and percentile 2.5/97.5 intervals (linear quantiles), with public base seed 285 and deterministic task/group/C/contrast streams. Multinomial counts of identical five-seed person-loss vectors are mathematically equivalent to resampling person records for these mean statistics. Neither model seeds nor households are resampled.
+
+**These are different uncertainties:** the ± value is sample SD across the five paired model-seed estimates; the bracketed 95% CI describes resampling test people **conditional on those fixed models**, encoding, split and group. It does not include retraining or data-split uncertainty, and it ignores within-household dependence. Groups/contrasts receive pointwise intervals, not familywise simultaneous coverage; overlapping groups and the two overlapping Census tasks should not be treated as independent experiments. Very small groups can have discrete or zero-width bootstrap intervals that do not establish reliable population performance. Empty groups stay undefined.
+
+Contrast directions are exactly the requested accuracy differences: **SGD−DP**, **SGD−clipped-only**, and **DP−clipped-only**, in pp. Positive SGD−DP/SGD−clipped means the second method is less accurate; negative DP−clipped means DP is less accurate than the no-noise clipped model. The summaries below provide a CI for the five-seed mean; [all 3,150 per-seed paired estimates and per-seed CIs](results/census_clipping_test/aggregate/paired_group_losses_seed_CI.csv) are also saved. Source CSVs retain full precision; rounded endpoints near zero should not be interpreted as strict evidence of a nonzero effect.
+
+### Overall test accuracy at every C
+
+Accuracy is %, mean ± model-seed SD. Contrast cells are pp, mean ± paired seed SD [95% person-bootstrap CI]. The SGD and Poisson references are shared across C within each task.
+
+| Task | C | SGD acc. (%) | Poisson acc. (%) | Clipped-only acc. (%) | DP acc. (%) | SGD−DP: pp ± seed SD [95% CI] | DP−clipped: pp ± seed SD [95% CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Employment | 0.5 | 77.08 ± 0.47 | 77.21 ± 0.43 | 72.88 ± 0.13 | 72.89 ± 0.14 | 4.19 ± 0.49 [3.92, 4.47] | 0.00 ± 0.02 [-0.02, 0.02] |
+| Employment | 1 | 77.08 ± 0.47 | 77.21 ± 0.43 | 75.49 ± 0.38 | 75.50 ± 0.36 | 1.58 ± 0.67 [1.36, 1.80] | 0.01 ± 0.11 [-0.02, 0.04] |
+| Employment | 2 | 77.08 ± 0.47 | 77.21 ± 0.43 | 76.39 ± 0.05 | 76.36 ± 0.06 | 0.71 ± 0.48 [0.51, 0.92] | -0.03 ± 0.05 [-0.05, 0.00] |
+| Employment | 5 | 77.08 ± 0.47 | 77.21 ± 0.43 | 77.21 ± 0.06 | 77.13 ± 0.10 | -0.05 ± 0.38 [-0.20, 0.10] | -0.08 ± 0.10 [-0.12, -0.03] |
+| Income | 1 | 82.31 ± 0.08 | 82.37 ± 0.04 | 79.37 ± 0.03 | 79.38 ± 0.05 | 2.93 ± 0.06 [2.63, 3.23] | 0.01 ± 0.02 [-0.02, 0.04] |
+| Income | 2 | 82.31 ± 0.08 | 82.37 ± 0.04 | 80.52 ± 0.08 | 80.53 ± 0.07 | 1.78 ± 0.09 [1.54, 2.03] | 0.00 ± 0.03 [-0.04, 0.05] |
+| Income | 5 | 82.31 ± 0.08 | 82.37 ± 0.04 | 81.78 ± 0.03 | 81.68 ± 0.04 | 0.62 ± 0.06 [0.47, 0.78] | -0.09 ± 0.03 [-0.17, -0.02] |
+
+Employment DP accuracy changes 75.50→77.13% from C=1 to C=5, and Income 79.38→81.68%. The Employment C=5 SGD−DP contrast is −0.05 pp with CI [−0.20, 0.10], while Income retains 0.62 pp loss [0.47, 0.78]. Clipping-only is close to DP throughout the grid. At C=5 the small DP−clipped differences are −0.08 pp [−0.12, −0.03] and −0.09 pp [−0.17, −0.02], conditional on these fixed checkpoints; this does not support a general claim of zero noise effect.
+
+Race separation under DP changes 26.21→17.35 pp on Employment and 52.62→41.16 pp on Income between C=1 and C=5, still above their SGD gaps of 13.82/36.27 pp. Employment sex separation is nonmonotonic in C (6.05 pp at C=1 versus 6.27 at C=5), so utility recovery does not mean every fairness criterion improves. These are descriptions of the prespecified grid; they do not replace the pre-test model choices.
+
+### Per-group test accuracy by C
+
+All original sex/race codes and intersections are included, with the actual fixed test n and Y+/Y− counts on each row. Values are mean ± sample SD across five checkpoints; [k/5] marks a rate defined in only k seeds. The all-role group-size tables above supply training/reference/development/calibration sizes. Support warnings describe small actual or predicted class denominators and do not delete a group.
+
+#### Employment — DP ε≈1 accuracy by C
+
+| Attribute | Group | Test n (Y+/Y−) | C=0.5 acc. (%) | C=1 acc. (%) | C=2 acc. (%) | C=5 acc. (%) | True-label support |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 75.56 ± 0.17 | 78.93 ± 0.58 | 80.26 ± 0.04 | 81.09 ± 0.07 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 70.33 ± 0.15 | 72.23 ± 0.18 | 72.66 ± 0.10 | 73.36 ± 0.16 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 73.57 ± 0.15 | 75.93 ± 0.35 | 76.86 ± 0.07 | 77.52 ± 0.06 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 69.96 ± 0.59 | 75.24 ± 0.22 | 76.11 ± 0.25 | 77.16 ± 0.08 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 68.25 ± 0.93 | 73.43 ± 1.08 | 74.99 ± 0.35 | 75.08 ± 1.11 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 100.00 ± 0.00 | 97.50 ± 5.59 | 90.00 ± 5.59 | 95.00 ± 6.85 | Y+<30; Y−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 74.71 ± 2.18 | 74.00 ± 1.30 | 71.43 ± 0.87 | 70.43 ± 2.24 | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 72.83 ± 0.26 | 75.19 ± 0.33 | 75.82 ± 0.08 | 76.52 ± 0.12 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 70.53 ± 0.76 | 77.39 ± 1.25 | 78.16 ± 0.63 | 77.87 ± 1.50 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 71.27 ± 0.16 | 74.06 ± 0.53 | 75.05 ± 0.17 | 76.43 ± 0.39 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 71.23 ± 0.25 | 74.47 ± 0.57 | 74.95 ± 0.20 | 75.97 ± 0.30 | — |
+<details>
+<summary>Employment — DP ε≈1 accuracy by C — all race-by-sex intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | C=0.5 acc. (%) | C=1 acc. (%) | C=2 acc. (%) | C=5 acc. (%) | True-label support |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 75.77 ± 0.17 | 78.82 ± 0.58 | 80.21 ± 0.06 | 80.98 ± 0.06 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 71.43 ± 0.14 | 73.12 ± 0.13 | 73.61 ± 0.09 | 74.16 ± 0.11 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 69.12 ± 1.12 | 77.48 ± 0.27 | 78.38 ± 0.27 | 79.41 ± 0.16 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 70.77 ± 0.37 | 73.05 ± 0.28 | 73.89 ± 0.36 | 74.97 ± 0.21 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 68.68 ± 1.66 | 75.57 ± 1.40 | 78.38 ± 0.55 | 78.30 ± 0.90 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 67.81 ± 0.67 | 71.23 ± 0.91 | 71.49 ± 0.69 | 71.75 ± 1.37 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | Y+<30; Y−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 100.00 ± 0.00 | 96.67 ± 7.45 | 86.67 ± 7.45 | 93.33 ± 9.13 | Y+<30; Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 76.39 ± 2.74 | 80.00 ± 0.73 | 76.39 ± 0.90 | 77.05 ± 1.16 | Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 73.42 ± 1.79 | 69.37 ± 1.88 | 67.59 ± 1.92 | 65.32 ± 3.18 | — |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 75.74 ± 0.34 | 78.25 ± 0.47 | 79.25 ± 0.06 | 80.26 ± 0.13 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 70.34 ± 0.19 | 72.58 ± 0.30 | 72.89 ± 0.13 | 73.32 ± 0.14 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 71.30 ± 1.31 | 78.52 ± 0.41 | 78.15 ± 1.55 | 78.33 ± 1.55 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 69.70 ± 2.58 | 76.16 ± 2.43 | 78.18 ± 2.33 | 77.37 ± 2.91 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 77.97 ± 0.26 | 81.70 ± 0.78 | 83.52 ± 0.15 | 84.48 ± 0.24 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 64.62 ± 0.12 | 66.48 ± 0.30 | 66.64 ± 0.24 | 68.46 ± 0.63 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 74.52 ± 0.24 | 78.05 ± 1.01 | 78.70 ± 0.24 | 79.51 ± 0.32 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 68.19 ± 0.32 | 71.18 ± 0.24 | 71.49 ± 0.23 | 72.69 ± 0.38 | — |
+
+</details>
+
+#### Employment — Clipped-only, no noise accuracy by C
+
+| Attribute | Group | Test n (Y+/Y−) | C=0.5 acc. (%) | C=1 acc. (%) | C=2 acc. (%) | C=5 acc. (%) | True-label support |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 75.55 ± 0.15 | 78.93 ± 0.60 | 80.28 ± 0.04 | 81.13 ± 0.03 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 70.34 ± 0.15 | 72.21 ± 0.21 | 72.69 ± 0.08 | 73.46 ± 0.11 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 73.57 ± 0.13 | 75.94 ± 0.36 | 76.89 ± 0.05 | 77.57 ± 0.05 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 69.92 ± 0.52 | 75.19 ± 0.21 | 76.14 ± 0.27 | 77.11 ± 0.24 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 68.34 ± 0.99 | 73.13 ± 1.36 | 75.12 ± 0.24 | 75.85 ± 0.39 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 100.00 ± 0.00 | 95.00 ± 6.85 | 90.00 ± 5.59 | 97.50 ± 5.59 | Y+<30; Y−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 75.00 ± 1.82 | 73.86 ± 1.39 | 71.57 ± 0.60 | 69.14 ± 1.37 | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 72.85 ± 0.24 | 75.15 ± 0.36 | 75.82 ± 0.14 | 76.58 ± 0.14 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 70.63 ± 0.79 | 77.10 ± 1.43 | 78.26 ± 0.59 | 78.26 ± 1.32 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 71.26 ± 0.20 | 74.04 ± 0.55 | 75.12 ± 0.12 | 76.70 ± 0.12 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 71.20 ± 0.22 | 74.42 ± 0.61 | 74.97 ± 0.20 | 76.05 ± 0.03 | — |
+<details>
+<summary>Employment — Clipped-only, no noise accuracy by C — all race-by-sex intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | C=0.5 acc. (%) | C=1 acc. (%) | C=2 acc. (%) | C=5 acc. (%) | True-label support |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 75.77 ± 0.16 | 78.86 ± 0.59 | 80.23 ± 0.05 | 81.00 ± 0.04 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 71.42 ± 0.13 | 73.11 ± 0.16 | 73.64 ± 0.08 | 74.23 ± 0.10 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 68.94 ± 1.12 | 77.35 ± 0.28 | 78.35 ± 0.24 | 79.37 ± 0.19 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 70.86 ± 0.58 | 73.08 ± 0.26 | 73.98 ± 0.33 | 74.90 ± 0.38 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 68.68 ± 1.61 | 75.15 ± 1.64 | 78.30 ± 0.85 | 79.15 ± 0.30 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 67.98 ± 0.69 | 71.05 ± 1.35 | 71.84 ± 0.78 | 72.46 ± 0.57 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | Y+<30; Y−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 100.00 ± 0.00 | 93.33 ± 9.13 | 86.67 ± 7.45 | 96.67 ± 7.45 | Y+<30; Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 76.72 ± 1.80 | 79.34 ± 1.47 | 76.72 ± 1.37 | 76.07 ± 1.47 | Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 73.67 ± 2.08 | 69.62 ± 1.55 | 67.59 ± 0.69 | 63.80 ± 1.44 | — |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 75.77 ± 0.34 | 78.17 ± 0.51 | 79.26 ± 0.11 | 80.31 ± 0.05 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 70.35 ± 0.18 | 72.57 ± 0.32 | 72.88 ± 0.23 | 73.40 ± 0.23 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 71.30 ± 1.31 | 78.33 ± 0.83 | 78.15 ± 1.55 | 78.89 ± 1.01 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 69.90 ± 2.98 | 75.76 ± 2.58 | 78.38 ± 2.43 | 77.58 ± 3.30 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 77.97 ± 0.26 | 81.70 ± 0.93 | 83.66 ± 0.16 | 84.71 ± 0.06 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 64.60 ± 0.24 | 66.45 ± 0.28 | 66.66 ± 0.20 | 68.76 ± 0.22 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 74.34 ± 0.20 | 78.07 ± 1.08 | 78.68 ± 0.17 | 79.33 ± 0.18 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 68.31 ± 0.33 | 71.06 ± 0.29 | 71.54 ± 0.25 | 73.03 ± 0.11 | — |
+
+</details>
+
+#### Income — DP ε≈1 accuracy by C
+
+| Attribute | Group | Test n (Y+/Y−) | C=1 acc. (%) | C=2 acc. (%) | C=5 acc. (%) | True-label support |
+| --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 20,638 (9,730/10,908) | 78.47 ± 0.04 | 79.75 ± 0.12 | 80.88 ± 0.10 | — |
+| SEX | Female | 18,506 (6,349/12,157) | 80.40 ± 0.05 | 81.39 ± 0.05 | 82.58 ± 0.09 | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 79.44 ± 0.05 | 80.38 ± 0.05 | 81.42 ± 0.07 | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 75.67 ± 0.21 | 77.19 ± 0.18 | 78.74 ± 0.40 | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 80.46 ± 0.17 | 83.46 ± 0.82 | 86.08 ± 1.07 | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 80.00 ± 0.00 | 80.00 ± 0.00 | 96.00 ± 8.94 | Y+<30; Y−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 79.79 ± 0.92 | 81.24 ± 1.98 | 84.54 ± 1.03 | Y+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 77.17 ± 0.12 | 79.16 ± 0.20 | 80.84 ± 0.13 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 80.28 ± 0.59 | 82.55 ± 0.95 | 86.38 ± 2.32 | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 82.82 ± 0.03 | 83.69 ± 0.21 | 84.59 ± 0.17 | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 81.54 ± 0.18 | 82.33 ± 0.20 | 82.77 ± 0.26 | — |
+<details>
+<summary>Income — DP ε≈1 accuracy by C — all race-by-sex intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | C=1 acc. (%) | C=2 acc. (%) | C=5 acc. (%) | True-label support |
+| --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 78.74 ± 0.04 | 79.71 ± 0.08 | 80.75 ± 0.12 | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 80.25 ± 0.08 | 81.15 ± 0.04 | 82.20 ± 0.09 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 75.09 ± 0.06 | 77.63 ± 0.56 | 79.33 ± 0.44 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 76.22 ± 0.38 | 76.77 ± 0.19 | 78.18 ± 0.43 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 80.40 ± 0.56 | 84.30 ± 0.77 | 85.64 ± 1.47 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 80.54 ± 0.81 | 82.34 ± 1.03 | 86.67 ± 0.99 | Y+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | Y+<30; Y−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 75.00 ± 0.00 | 75.00 ± 0.00 | 95.00 ± 11.18 | Y+<30; Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 74.67 ± 1.22 | 80.44 ± 3.30 | 85.78 ± 2.53 | Y+<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 84.23 ± 0.86 | 81.92 ± 1.05 | 83.46 ± 1.05 | Y+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 77.57 ± 0.20 | 79.63 ± 0.21 | 81.01 ± 0.16 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 76.78 ± 0.11 | 78.70 ± 0.22 | 80.67 ± 0.24 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 79.47 ± 0.73 | 82.40 ± 1.46 | 84.53 ± 2.76 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 81.21 ± 0.83 | 82.73 ± 1.36 | 88.48 ± 2.54 | Y+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 78.42 ± 0.07 | 79.57 ± 0.29 | 80.74 ± 0.26 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 88.18 ± 0.06 | 88.71 ± 0.17 | 89.28 ± 0.28 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 80.92 ± 0.22 | 82.42 ± 0.28 | 82.89 ± 0.27 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 82.15 ± 0.32 | 82.24 ± 0.20 | 82.66 ± 0.32 | — |
+
+</details>
+
+#### Income — Clipped-only, no noise accuracy by C
+
+| Attribute | Group | Test n (Y+/Y−) | C=1 acc. (%) | C=2 acc. (%) | C=5 acc. (%) | True-label support |
+| --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 20,638 (9,730/10,908) | 78.48 ± 0.05 | 79.73 ± 0.12 | 81.00 ± 0.06 | — |
+| SEX | Female | 18,506 (6,349/12,157) | 80.36 ± 0.04 | 81.41 ± 0.05 | 82.64 ± 0.05 | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 79.42 ± 0.03 | 80.37 ± 0.09 | 81.46 ± 0.05 | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 75.65 ± 0.18 | 76.98 ± 0.32 | 79.11 ± 0.35 | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 80.69 ± 0.63 | 83.77 ± 0.92 | 85.31 ± 0.69 | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 80.00 ± 0.00 | 80.00 ± 0.00 | 88.00 ± 10.95 | Y+<30; Y−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 80.41 ± 0.00 | 82.06 ± 0.56 | 85.15 ± 0.92 | Y+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 77.21 ± 0.14 | 79.24 ± 0.11 | 81.08 ± 0.09 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 79.43 ± 0.71 | 82.70 ± 0.39 | 86.81 ± 1.08 | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 82.80 ± 0.09 | 83.67 ± 0.13 | 84.55 ± 0.07 | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 81.58 ± 0.16 | 82.18 ± 0.12 | 83.22 ± 0.14 | — |
+<details>
+<summary>Income — Clipped-only, no noise accuracy by C — all race-by-sex intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | C=1 acc. (%) | C=2 acc. (%) | C=5 acc. (%) | True-label support |
+| --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 78.75 ± 0.05 | 79.69 ± 0.10 | 80.83 ± 0.07 | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 80.18 ± 0.03 | 81.17 ± 0.09 | 82.20 ± 0.07 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 75.23 ± 0.28 | 77.60 ± 0.36 | 79.95 ± 0.28 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 76.04 ± 0.27 | 76.41 ± 0.46 | 78.32 ± 0.60 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 80.67 ± 0.56 | 84.43 ± 1.10 | 84.83 ± 0.37 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 80.72 ± 0.81 | 82.88 ± 1.10 | 85.95 ± 1.21 | Y+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | Y+<30; Y−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 75.00 ± 0.00 | 75.00 ± 0.00 | 85.00 ± 13.69 | Y+<30; Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 76.00 ± 0.99 | 80.44 ± 0.99 | 86.67 ± 1.57 | Y+<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 84.23 ± 0.86 | 83.46 ± 1.05 | 83.85 ± 1.05 | Y+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 77.62 ± 0.26 | 79.70 ± 0.20 | 81.17 ± 0.16 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 76.81 ± 0.12 | 78.78 ± 0.06 | 80.99 ± 0.08 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 77.87 ± 1.19 | 82.13 ± 0.73 | 86.40 ± 1.98 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 81.21 ± 0.83 | 83.33 ± 1.07 | 87.27 ± 0.83 | Y+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 78.38 ± 0.17 | 79.53 ± 0.33 | 80.74 ± 0.15 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 88.18 ± 0.10 | 88.72 ± 0.11 | 89.19 ± 0.06 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 81.00 ± 0.21 | 82.17 ± 0.27 | 83.41 ± 0.27 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 82.15 ± 0.18 | 82.20 ± 0.39 | 83.02 ± 0.13 | — |
+
+</details>
+
+
+Among supported races, DP accuracy increases from C=1 to C=5 include Employment Black-alone 75.24→77.16% and Some Other Race-alone 74.06→76.43%; Income Black-alone 75.67→78.74% and Asian-alone 77.17→80.84%. The gains differ across groups. Use the full paired tables and sample sizes rather than assuming a common improvement or drawing conclusions from a tiny group.
+
+### Complete per-group absolute rates at every evaluated setting
+
+The following 522 pipeline/group summaries cover the full test grid plus SGD/Poisson references. The format matches the existing complete-group tables: accuracy, positive-prediction/selection rate, TPR, FPR, PPV and NPV, with n/class support, seed SD, valid-seed counts and minimum predicted denominators. **Positive predictions** means selection rate; actual positive-label prevalence is represented by Y+/Y−. The intervals below concern paired accuracy contrasts, not these conditional rates. [Complete rate CSV](results/census_clipping_test/report_assets/complete_group_rates.csv).
+
+<details>
+<summary>Employment · sgd · shared reference</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 81.04 ± 0.35 | 65.10 ± 3.85 | 87.13 ± 3.36 | 28.95 ± 4.65 | 83.24 ± 1.73 | 77.40 ± 3.43 | 17959.00 / 9015.00 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 73.30 ± 0.60 | 55.97 ± 5.91 | 77.83 ± 6.16 | 31.72 ± 5.63 | 73.30 ± 1.97 | 73.92 ± 3.82 | 15184.00 / 11556.00 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 77.35 ± 0.46 | 59.27 ± 4.92 | 82.38 ± 4.73 | 29.19 ± 5.17 | 78.74 ± 2.04 | 75.88 ± 3.61 | 20390.00 / 13255.00 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 77.33 ± 0.44 | 48.39 ± 4.71 | 77.49 ± 5.47 | 22.80 ± 4.05 | 75.08 ± 2.08 | 79.81 ± 3.06 | 1271.00 / 1386.00 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 73.17 ± 1.74 | 46.39 ± 5.53 | 70.31 ± 7.46 | 24.17 ± 3.82 | 73.10 ± 1.21 | 73.65 ± 3.95 | 187.00 / 221.00 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 100.00 ± 0.00 | 37.50 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 3.00 / 5.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 65.57 ± 4.08 | 56.57 ± 9.36 | 67.42 ± 10.57 | 37.65 ± 7.26 | 75.85 ± 0.77 | 53.18 ± 5.13 | 61.00 / 48.00 | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 76.71 ± 0.43 | 64.36 ± 4.81 | 84.08 ± 4.31 | 34.46 ± 5.58 | 78.83 ± 1.87 | 73.48 ± 3.69 | 5878.00 / 2988.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 73.91 ± 1.90 | 65.60 ± 3.70 | 82.20 ± 4.37 | 39.25 ± 3.14 | 76.89 ± 0.88 | 68.62 ± 4.51 | 126.00 / 64.00 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 76.95 ± 0.37 | 66.40 ± 4.88 | 85.81 ± 4.29 | 36.63 ± 5.80 | 78.34 ± 1.88 | 74.90 ± 3.98 | 4035.00 / 1886.00 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 75.90 ± 1.09 | 63.58 ± 4.96 | 82.44 ± 4.96 | 34.26 ± 4.98 | 79.01 ± 1.44 | 71.12 ± 4.32 | 1332.00 / 718.00 | — |
+
+<details>
+<summary>Employment · sgd · shared reference — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 80.81 ± 0.35 | 64.38 ± 4.01 | 86.61 ± 3.48 | 28.53 ± 4.87 | 83.13 ± 1.85 | 77.10 ± 3.41 | 11243.00 / 5770.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 73.99 ± 0.59 | 54.31 ± 5.84 | 77.45 ± 6.22 | 29.70 ± 5.44 | 73.67 ± 2.06 | 74.96 ± 3.77 | 9108.00 / 7485.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 80.10 ± 0.23 | 45.47 ± 4.18 | 79.07 ± 4.57 | 19.10 ± 3.88 | 76.67 ± 2.72 | 83.27 ± 2.35 | 598.00 / 746.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 74.63 ± 1.03 | 51.24 ± 5.35 | 76.11 ± 6.37 | 26.82 ± 4.38 | 73.72 ± 1.61 | 76.07 ± 3.78 | 666.00 / 640.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 77.53 ± 2.22 | 53.87 ± 5.75 | 78.60 ± 6.90 | 23.77 ± 4.78 | 80.24 ± 2.10 | 75.02 ± 5.06 | 110.00 / 93.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 68.68 ± 1.41 | 38.68 ± 5.59 | 58.94 ± 8.46 | 24.48 ± 3.59 | 62.82 ± 0.38 | 72.62 ± 3.15 | 72.00 / 127.00 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 1.00 / 1.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 100.00 ± 0.00 | 33.33 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 2.00 / 4.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 71.80 ± 4.24 | 61.97 ± 7.28 | 73.95 ± 8.12 | 33.33 ± 5.56 | 84.19 ± 0.98 | 52.58 ± 5.71 | 33.00 / 19.00 | Y−<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 60.76 ± 4.56 | 52.41 ± 11.38 | 61.30 ± 13.61 | 40.00 ± 8.41 | 68.07 ± 0.98 | 53.65 ± 5.47 | 28.00 / 29.00 | pred+<30; pred−<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 80.34 ± 0.48 | 68.78 ± 3.73 | 87.35 ± 3.18 | 33.12 ± 4.81 | 83.57 ± 1.52 | 73.70 ± 3.47 | 2929.00 / 1252.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 73.60 ± 0.46 | 60.58 ± 5.80 | 80.76 ± 5.53 | 35.34 ± 6.15 | 74.23 ± 2.04 | 73.34 ± 3.87 | 2894.00 / 1736.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 77.78 ± 0.65 | 69.26 ± 2.88 | 88.48 ± 2.30 | 39.05 ± 3.98 | 78.12 ± 1.32 | 77.29 ± 2.57 | 72.00 / 29.00 | pred−<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 69.70 ± 3.64 | 61.62 ± 4.95 | 75.41 ± 6.86 | 39.47 ± 2.63 | 75.36 ± 1.25 | 61.11 ± 6.00 | 54.00 / 33.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 84.88 ± 0.28 | 73.57 ± 2.76 | 93.24 ± 2.18 | 32.56 ± 3.97 | 85.69 ± 1.22 | 83.01 ± 3.71 | 2306.00 / 770.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 69.09 ± 0.51 | 59.28 ± 7.05 | 76.51 ± 6.99 | 39.44 ± 7.12 | 69.27 ± 1.97 | 69.64 ± 3.84 | 1696.00 / 1116.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 79.20 ± 1.11 | 65.06 ± 4.50 | 85.17 ± 4.44 | 30.93 ± 4.62 | 82.46 ± 1.44 | 73.76 ± 4.57 | 667.00 / 333.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 72.86 ± 1.14 | 62.22 ± 5.47 | 79.75 ± 5.57 | 37.03 ± 5.36 | 75.67 ± 1.42 | 68.87 ± 4.17 | 664.00 / 385.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Employment · poisson_unclipped · shared reference</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 81.10 ± 0.30 | 66.81 ± 3.76 | 88.56 ± 3.25 | 31.13 ± 4.59 | 82.43 ± 1.69 | 78.89 ± 3.40 | 17987.00 / 8963.00 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 73.51 ± 0.57 | 57.15 ± 5.18 | 79.15 ± 5.43 | 32.74 ± 4.92 | 72.97 ± 1.73 | 74.73 ± 3.33 | 15232.00 / 11793.00 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 77.45 ± 0.43 | 60.74 ± 4.53 | 83.76 ± 4.35 | 30.76 ± 4.77 | 78.11 ± 1.87 | 76.92 ± 3.33 | 20376.00 / 13355.00 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 77.41 ± 0.41 | 49.57 ± 4.50 | 78.84 ± 5.19 | 23.84 ± 3.90 | 74.56 ± 2.08 | 80.57 ± 2.87 | 1253.00 / 1402.00 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 73.74 ± 1.20 | 48.34 ± 5.26 | 72.91 ± 6.67 | 25.50 ± 3.97 | 72.78 ± 1.45 | 75.03 ± 3.43 | 185.00 / 220.00 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 97.50 ± 5.59 | 40.00 ± 5.59 | 100.00 ± 0.00 | 4.00 ± 8.94 | 95.00 ± 11.18 | 100.00 ± 0.00 | 3.00 / 4.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 67.00 ± 4.98 | 57.71 ± 11.75 | 69.44 ± 13.14 | 37.25 ± 9.40 | 76.70 ± 1.47 | 55.49 ± 6.58 | 57.00 / 47.00 | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 76.88 ± 0.41 | 65.73 ± 3.97 | 85.36 ± 3.63 | 35.98 ± 4.49 | 78.31 ± 1.46 | 74.55 ± 3.22 | 5914.00 / 3065.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 74.49 ± 1.65 | 67.54 ± 3.57 | 84.25 ± 4.17 | 41.00 ± 2.85 | 76.55 ± 0.64 | 70.64 ± 4.77 | 129.00 / 58.00 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 77.16 ± 0.35 | 67.82 ± 4.76 | 87.16 ± 4.08 | 38.17 ± 5.82 | 77.89 ± 1.93 | 76.28 ± 3.73 | 3981.00 / 1869.00 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 76.13 ± 0.97 | 65.02 ± 4.75 | 83.81 ± 4.67 | 35.81 ± 4.89 | 78.53 ± 1.46 | 72.24 ± 3.89 | 1321.00 / 719.00 | — |
+
+<details>
+<summary>Employment · poisson_unclipped · shared reference — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 80.87 ± 0.30 | 66.18 ± 3.98 | 88.11 ± 3.44 | 30.81 ± 4.85 | 82.27 ± 1.81 | 78.62 ± 3.47 | 11219.00 / 5732.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 74.13 ± 0.55 | 55.45 ± 5.08 | 78.70 ± 5.42 | 30.73 ± 4.73 | 73.27 ± 1.78 | 75.66 ± 3.25 | 9157.00 / 7623.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 79.88 ± 0.35 | 47.22 ± 4.14 | 80.80 ± 4.56 | 20.85 ± 3.83 | 75.44 ± 2.66 | 84.16 ± 2.41 | 592.00 / 731.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 75.01 ± 0.84 | 51.87 ± 4.91 | 77.13 ± 5.79 | 27.08 ± 4.05 | 73.78 ± 1.59 | 76.73 ± 3.32 | 661.00 / 659.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 77.79 ± 1.71 | 56.34 ± 5.10 | 81.09 ± 6.07 | 26.23 ± 4.08 | 79.10 ± 1.59 | 76.65 ± 4.77 | 115.00 / 92.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 69.56 ± 1.22 | 40.09 ± 5.70 | 61.70 ± 8.31 | 24.93 ± 3.90 | 63.52 ± 0.78 | 73.87 ± 3.00 | 70.00 / 125.00 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 1.00 / 1.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 96.67 ± 7.45 | 36.67 ± 7.45 | 100.00 ± 0.00 | 5.00 ± 11.18 | 93.33 ± 14.91 | 100.00 ± 0.00 | 2.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 71.80 ± 4.69 | 63.28 ± 9.10 | 74.88 ± 9.64 | 35.56 ± 8.43 | 83.60 ± 2.04 | 52.96 ± 6.64 | 30.00 / 18.00 | Y−<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 63.29 ± 5.37 | 53.42 ± 13.88 | 64.35 ± 16.53 | 38.18 ± 10.19 | 70.19 ± 0.27 | 57.08 ± 6.92 | 27.00 / 29.00 | pred+<30; pred−<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 80.53 ± 0.38 | 70.40 ± 3.10 | 88.73 ± 2.64 | 35.21 ± 3.98 | 82.91 ± 1.22 | 75.22 ± 3.10 | 2996.00 / 1215.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 73.75 ± 0.45 | 61.75 ± 4.78 | 81.95 ± 4.69 | 36.49 ± 4.88 | 73.83 ± 1.56 | 74.12 ± 3.37 | 2918.00 / 1800.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 77.22 ± 0.51 | 71.30 ± 3.27 | 89.70 ± 2.49 | 42.38 ± 4.58 | 76.94 ± 1.48 | 78.31 ± 2.80 | 72.00 / 27.00 | pred−<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 71.52 ± 3.74 | 63.43 ± 4.00 | 78.36 ± 6.07 | 39.47 ± 2.63 | 76.07 ± 1.69 | 64.06 ± 6.71 | 57.00 / 31.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 84.80 ± 0.12 | 74.76 ± 2.79 | 94.06 ± 2.07 | 34.52 ± 4.31 | 85.08 ± 1.35 | 84.39 ± 3.48 | 2307.00 / 758.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 69.59 ± 0.61 | 60.95 ± 6.73 | 78.52 ± 6.62 | 40.70 ± 6.89 | 69.14 ± 1.99 | 71.06 ± 3.62 | 1674.00 / 1111.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 79.58 ± 1.01 | 67.00 ± 4.92 | 87.01 ± 4.69 | 33.02 ± 5.35 | 81.83 ± 1.72 | 75.80 ± 4.79 | 655.00 / 322.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 72.94 ± 0.97 | 63.20 ± 4.62 | 80.65 ± 4.68 | 38.13 ± 4.56 | 75.32 ± 1.24 | 69.32 ± 3.25 | 666.00 / 397.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Employment · poisson_clipped · C=0.5</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 75.55 ± 0.15 | 77.22 ± 0.30 | 92.48 ± 0.24 | 52.20 ± 0.50 | 74.40 ± 0.16 | 79.49 ± 0.43 | 22679.00 / 6613.00 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 70.34 ± 0.15 | 68.19 ± 0.53 | 86.63 ± 0.63 | 47.74 ± 0.42 | 66.82 ± 0.07 | 77.90 ± 0.68 | 20925.00 / 9654.00 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 73.57 ± 0.13 | 69.96 ± 0.24 | 88.48 ± 0.29 | 45.85 ± 0.24 | 71.53 ± 0.09 | 78.31 ± 0.38 | 26398.00 / 11296.00 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 69.92 ± 0.52 | 61.59 ± 2.09 | 83.66 ± 1.93 | 42.17 ± 2.30 | 63.58 ± 0.82 | 80.15 ± 1.28 | 1728.00 / 1095.00 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 68.34 ± 0.99 | 68.94 ± 1.73 | 88.70 ± 0.86 | 50.58 ± 2.60 | 61.99 ± 1.02 | 82.49 ± 0.54 | 307.00 / 138.00 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 100.00 ± 0.00 | 37.50 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 3.00 / 5.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 75.00 ± 1.82 | 79.43 ± 1.55 | 92.81 ± 1.00 | 56.08 ± 4.30 | 74.30 ± 1.51 | 77.70 ± 3.44 | 108.00 / 26.00 | pred−<30 |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 72.85 ± 0.24 | 77.65 ± 0.52 | 91.90 ± 0.53 | 56.04 ± 0.61 | 71.32 ± 0.17 | 78.19 ± 0.99 | 7620.00 / 2138.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 70.63 ± 0.79 | 80.29 ± 2.09 | 91.50 ± 2.32 | 62.50 ± 1.77 | 69.92 ± 0.17 | 73.90 ± 4.46 | 160.00 / 35.00 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 71.26 ± 0.20 | 82.80 ± 1.02 | 94.65 ± 0.77 | 64.62 ± 1.44 | 69.20 ± 0.32 | 81.26 ± 1.61 | 5384.00 / 1052.00 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 71.20 ± 0.22 | 79.10 ± 0.29 | 91.32 ± 0.25 | 60.09 ± 0.51 | 70.27 ± 0.17 | 74.72 ± 0.53 | 1818.00 / 471.00 | — |
+
+<details>
+<summary>Employment · poisson_clipped · C=0.5 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 75.77 ± 0.16 | 75.13 ± 0.27 | 91.24 ± 0.21 | 49.16 ± 0.47 | 74.96 ± 0.16 | 78.25 ± 0.35 | 14002.00 / 4579.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 71.42 ± 0.13 | 64.93 ± 0.32 | 85.26 ± 0.42 | 43.30 ± 0.21 | 67.67 ± 0.04 | 78.35 ± 0.43 | 12396.00 / 6683.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 68.94 ± 1.12 | 64.57 ± 2.07 | 88.11 ± 1.21 | 46.10 ± 2.82 | 60.03 ± 1.22 | 85.27 ± 0.72 | 896.00 / 501.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 70.86 ± 0.58 | 58.67 ± 2.16 | 79.81 ± 2.57 | 37.92 ± 1.84 | 67.39 ± 0.52 | 75.88 ± 1.82 | 832.00 / 592.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 68.68 ± 1.61 | 78.55 ± 1.61 | 93.02 ± 0.00 | 60.94 ± 3.57 | 65.03 ± 1.34 | 82.06 ± 1.31 | 180.00 / 47.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 67.98 ± 0.69 | 59.04 ± 1.98 | 82.77 ± 2.05 | 42.39 ± 2.07 | 57.82 ± 0.79 | 82.70 ± 1.29 | 127.00 / 90.00 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 1.00 / 1.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 100.00 ± 0.00 | 33.33 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 2.00 / 4.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 76.72 ± 1.80 | 81.31 ± 2.20 | 91.16 ± 1.04 | 57.78 ± 6.33 | 79.07 ± 1.77 | 66.51 ± 3.94 | 48.00 / 10.00 | Y−<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 73.67 ± 2.08 | 77.97 ± 1.44 | 94.35 ± 1.19 | 55.15 ± 3.95 | 70.47 ± 1.63 | 84.99 ± 3.44 | 60.00 / 16.00 | pred−<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 75.77 ± 0.34 | 83.18 ± 0.36 | 94.83 ± 0.43 | 60.82 ± 0.61 | 74.96 ± 0.20 | 79.80 ± 1.37 | 3765.00 / 748.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 70.35 ± 0.18 | 72.93 ± 0.68 | 88.95 ± 0.65 | 52.90 ± 0.77 | 67.76 ± 0.20 | 77.33 ± 0.80 | 3855.00 / 1390.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 71.30 ± 1.31 | 82.41 ± 1.31 | 93.94 ± 0.00 | 64.29 ± 3.37 | 69.68 ± 1.11 | 78.85 ± 1.59 | 87.00 / 17.00 | pred−<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 69.90 ± 2.98 | 77.98 ± 2.98 | 88.85 ± 4.84 | 60.53 ± 0.00 | 70.17 ± 1.15 | 69.82 ± 9.43 | 73.00 / 18.00 | pred−<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 77.97 ± 0.26 | 84.68 ± 0.67 | 96.34 ± 0.41 | 60.36 ± 1.31 | 76.90 ± 0.33 | 83.90 ± 1.16 | 2753.00 / 480.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 64.60 ± 0.24 | 80.94 ± 1.38 | 92.54 ± 1.24 | 67.57 ± 1.59 | 61.21 ± 0.27 | 79.16 ± 2.00 | 2631.00 / 572.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 74.34 ± 0.20 | 81.65 ± 0.26 | 94.48 ± 0.08 | 59.85 ± 0.61 | 72.82 ± 0.19 | 81.08 ± 0.18 | 899.00 / 199.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 68.31 ± 0.33 | 76.75 ± 0.35 | 88.20 ± 0.46 | 60.28 ± 0.49 | 67.77 ± 0.21 | 70.09 ± 0.86 | 917.00 / 272.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Employment · dp_epsilon_1 · C=0.5</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 75.56 ± 0.17 | 77.14 ± 0.39 | 92.42 ± 0.23 | 52.08 ± 0.69 | 74.43 ± 0.21 | 79.40 ± 0.33 | 22658.00 / 6589.00 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 70.33 ± 0.15 | 68.05 ± 0.52 | 86.48 ± 0.57 | 47.59 ± 0.51 | 66.85 ± 0.13 | 77.76 ± 0.58 | 20927.00 / 9687.00 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 73.57 ± 0.15 | 69.85 ± 0.39 | 88.39 ± 0.31 | 45.72 ± 0.55 | 71.57 ± 0.19 | 78.21 ± 0.33 | 26344.00 / 11230.00 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 69.96 ± 0.59 | 61.12 ± 1.95 | 83.20 ± 1.61 | 41.69 ± 2.31 | 63.72 ± 0.91 | 79.82 ± 0.94 | 1717.00 / 1118.00 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 68.25 ± 0.93 | 68.60 ± 1.72 | 88.25 ± 0.86 | 50.33 ± 2.54 | 61.98 ± 0.99 | 81.99 ± 0.43 | 305.00 / 139.00 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 100.00 ± 0.00 | 37.50 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 3.00 / 5.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 74.71 ± 2.18 | 78.86 ± 1.30 | 92.13 ± 1.12 | 55.69 ± 4.51 | 74.29 ± 1.70 | 76.23 ± 4.18 | 108.00 / 27.00 | pred−<30 |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 72.83 ± 0.26 | 77.64 ± 0.60 | 91.88 ± 0.52 | 56.05 ± 0.84 | 71.31 ± 0.24 | 78.13 ± 0.91 | 7586.00 / 2152.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 70.53 ± 0.76 | 80.19 ± 1.84 | 91.34 ± 2.01 | 62.50 ± 1.77 | 69.88 ± 0.33 | 73.42 ± 3.62 | 160.00 / 37.00 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 71.27 ± 0.16 | 82.68 ± 1.01 | 94.56 ± 0.74 | 64.45 ± 1.43 | 69.23 ± 0.31 | 81.06 ± 1.51 | 5387.00 / 1067.00 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 71.23 ± 0.25 | 78.97 ± 0.28 | 91.23 ± 0.23 | 59.89 ± 0.57 | 70.32 ± 0.20 | 74.63 ± 0.52 | 1810.00 / 479.00 | — |
+
+<details>
+<summary>Employment · dp_epsilon_1 · C=0.5 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 75.77 ± 0.17 | 75.05 ± 0.43 | 91.17 ± 0.26 | 49.05 ± 0.75 | 74.99 ± 0.24 | 78.15 ± 0.32 | 13955.00 / 4570.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 71.43 ± 0.14 | 64.80 ± 0.38 | 85.15 ± 0.40 | 43.16 ± 0.41 | 67.72 ± 0.14 | 78.26 ± 0.37 | 12389.00 / 6660.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 69.12 ± 1.12 | 64.23 ± 2.01 | 87.93 ± 1.15 | 45.64 ± 2.76 | 60.22 ± 1.21 | 85.17 ± 0.66 | 892.00 / 504.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 70.77 ± 0.37 | 58.07 ± 1.92 | 79.12 ± 2.05 | 37.42 ± 1.87 | 67.50 ± 0.62 | 75.37 ± 1.28 | 825.00 / 609.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 68.68 ± 1.66 | 78.55 ± 1.66 | 93.02 ± 0.00 | 60.94 ± 3.69 | 65.03 ± 1.39 | 82.06 ± 1.34 | 179.00 / 47.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 67.81 ± 0.67 | 58.33 ± 1.89 | 81.70 ± 2.05 | 41.94 ± 1.93 | 57.76 ± 0.73 | 81.93 ± 1.28 | 126.00 / 91.00 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 1.00 / 1.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 100.00 ± 0.00 | 33.33 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 2.00 / 4.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 76.39 ± 2.74 | 80.33 ± 1.64 | 90.23 ± 1.95 | 56.67 ± 6.09 | 79.20 ± 1.95 | 64.94 ± 7.10 | 48.00 / 11.00 | Y−<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 73.42 ± 1.79 | 77.72 ± 1.70 | 93.91 ± 0.97 | 55.15 ± 3.95 | 70.38 ± 1.52 | 84.05 ± 2.66 | 60.00 / 16.00 | pred−<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 75.74 ± 0.34 | 83.24 ± 0.46 | 94.85 ± 0.33 | 60.95 ± 1.00 | 74.92 ± 0.29 | 79.80 ± 0.97 | 3758.00 / 750.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 70.34 ± 0.19 | 72.85 ± 0.80 | 88.87 ± 0.74 | 52.83 ± 0.92 | 67.77 ± 0.23 | 77.25 ± 0.88 | 3828.00 / 1401.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 71.30 ± 1.31 | 82.41 ± 1.31 | 93.94 ± 0.00 | 64.29 ± 3.37 | 69.68 ± 1.11 | 78.85 ± 1.59 | 87.00 / 17.00 | pred−<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 69.70 ± 2.58 | 77.78 ± 2.58 | 88.52 ± 4.18 | 60.53 ± 0.00 | 70.10 ± 1.01 | 68.87 ± 7.42 | 73.00 / 20.00 | pred−<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 77.97 ± 0.26 | 84.57 ± 0.67 | 96.26 ± 0.36 | 60.19 ± 1.38 | 76.94 ± 0.35 | 83.66 ± 0.92 | 2755.00 / 481.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 64.62 ± 0.12 | 80.80 ± 1.36 | 92.42 ± 1.22 | 67.40 ± 1.52 | 61.24 ± 0.23 | 78.99 ± 1.96 | 2632.00 / 581.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 74.52 ± 0.24 | 81.50 ± 0.35 | 94.51 ± 0.12 | 59.41 ± 0.78 | 72.98 ± 0.24 | 81.33 ± 0.24 | 895.00 / 201.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 68.19 ± 0.32 | 76.63 ± 0.36 | 88.01 ± 0.47 | 60.28 ± 0.47 | 67.72 ± 0.20 | 69.74 ± 0.84 | 915.00 / 274.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Employment · poisson_clipped · C=1</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 78.93 ± 0.60 | 73.08 ± 0.66 | 91.86 ± 0.11 | 42.28 ± 1.66 | 78.09 ± 0.67 | 81.22 ± 0.39 | 21271.00 / 7741.00 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 72.21 ± 0.21 | 65.62 ± 0.52 | 85.96 ± 0.67 | 43.04 ± 0.39 | 68.91 ± 0.09 | 78.53 ± 0.69 | 20077.00 / 10497.00 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 75.94 ± 0.36 | 67.19 ± 0.29 | 88.13 ± 0.26 | 39.92 ± 0.68 | 74.19 ± 0.34 | 79.54 ± 0.44 | 25292.00 / 12380.00 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 75.19 ± 0.21 | 54.85 ± 0.88 | 82.10 ± 0.99 | 30.89 ± 0.82 | 70.04 ± 0.35 | 81.46 ± 0.67 | 1597.00 / 1308.00 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 73.13 ± 1.36 | 62.51 ± 1.77 | 87.00 ± 2.15 | 39.75 ± 2.29 | 67.05 ± 1.27 | 83.34 ± 2.23 | 276.00 / 165.00 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 95.00 ± 6.85 | 42.50 ± 6.85 | 100.00 ± 0.00 | 8.00 ± 10.95 | 90.00 ± 13.69 | 100.00 ± 0.00 | 3.00 / 4.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 73.86 ± 1.39 | 75.71 ± 1.89 | 88.99 ± 2.16 | 52.55 ± 2.56 | 74.72 ± 0.87 | 71.33 ± 3.62 | 102.00 / 31.00 | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 75.15 ± 0.36 | 74.21 ± 0.38 | 90.95 ± 0.61 | 48.81 ± 0.09 | 73.85 ± 0.12 | 78.88 ± 1.10 | 7278.00 / 2522.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 77.10 ± 1.43 | 74.20 ± 1.79 | 91.81 ± 2.53 | 46.25 ± 1.25 | 75.91 ± 0.55 | 80.77 ± 4.63 | 148.00 / 50.00 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 74.04 ± 0.55 | 79.37 ± 0.27 | 94.12 ± 0.25 | 56.75 ± 1.02 | 71.78 ± 0.42 | 82.74 ± 0.93 | 5214.00 / 1343.00 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 74.42 ± 0.61 | 72.36 ± 1.04 | 88.42 ± 0.62 | 47.36 ± 1.96 | 74.39 ± 0.72 | 74.52 ± 0.82 | 1626.00 / 617.00 | — |
+
+<details>
+<summary>Employment · poisson_clipped · C=1 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 78.86 ± 0.59 | 71.54 ± 0.69 | 90.82 ± 0.15 | 40.44 ± 1.66 | 78.37 ± 0.68 | 80.09 ± 0.37 | 13179.00 / 5181.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 73.11 ± 0.16 | 62.95 ± 0.40 | 84.99 ± 0.51 | 39.52 ± 0.32 | 69.57 ± 0.10 | 79.13 ± 0.48 | 11985.00 / 7031.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 77.35 ± 0.28 | 55.09 ± 0.39 | 86.87 ± 0.32 | 30.13 ± 0.55 | 69.35 ± 0.36 | 87.15 ± 0.25 | 803.00 / 651.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 73.08 ± 0.26 | 54.62 ± 1.41 | 77.96 ± 1.58 | 31.71 ± 1.28 | 70.71 ± 0.45 | 75.97 ± 0.98 | 794.00 / 657.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 75.15 ± 1.64 | 70.55 ± 1.55 | 91.63 ± 0.85 | 44.91 ± 3.38 | 71.32 ± 1.58 | 84.37 ± 1.62 | 162.00 / 65.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 71.05 ± 1.35 | 54.21 ± 2.78 | 80.64 ± 4.01 | 35.67 ± 2.44 | 61.34 ± 1.34 | 82.68 ± 2.69 | 114.00 / 98.00 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 1.00 / 1.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 93.33 ± 9.13 | 40.00 ± 9.13 | 100.00 ± 0.00 | 10.00 ± 13.69 | 86.67 ± 18.26 | 100.00 ± 0.00 | 2.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 79.34 ± 1.47 | 80.00 ± 1.80 | 92.09 ± 2.08 | 51.11 ± 2.48 | 81.15 ± 0.73 | 72.40 ± 4.64 | 47.00 / 11.00 | Y−<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 69.62 ± 1.55 | 72.41 ± 2.08 | 86.09 ± 2.48 | 53.33 ± 2.71 | 69.24 ± 1.05 | 70.77 ± 3.49 | 55.00 / 20.00 | pred−<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 78.17 ± 0.51 | 79.41 ± 0.36 | 93.78 ± 0.18 | 51.81 ± 1.23 | 77.66 ± 0.43 | 80.13 ± 0.79 | 3603.00 / 917.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 72.57 ± 0.32 | 69.76 ± 0.91 | 88.10 ± 1.05 | 46.84 ± 0.80 | 70.16 ± 0.18 | 78.16 ± 1.25 | 3637.00 / 1573.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 78.33 ± 0.83 | 75.00 ± 0.93 | 93.64 ± 0.68 | 45.71 ± 1.99 | 76.30 ± 0.78 | 84.45 ± 1.37 | 80.00 / 26.00 | pred−<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 75.76 ± 2.58 | 73.33 ± 3.24 | 89.84 ± 4.69 | 46.84 ± 1.18 | 75.46 ± 0.69 | 77.28 ± 7.99 | 68.00 / 23.00 | pred−<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 81.70 ± 0.93 | 80.43 ± 1.08 | 95.96 ± 0.14 | 48.04 ± 3.10 | 80.65 ± 1.00 | 86.02 ± 0.43 | 2586.00 / 609.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 66.45 ± 0.28 | 78.33 ± 0.57 | 91.83 ± 0.71 | 62.78 ± 0.52 | 62.76 ± 0.15 | 79.84 ± 1.27 | 2580.00 / 686.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 78.07 ± 1.08 | 75.17 ± 1.88 | 92.30 ± 0.78 | 46.10 ± 3.93 | 77.29 ± 1.40 | 80.50 ± 0.89 | 797.00 / 258.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 71.06 ± 0.29 | 69.76 ± 0.64 | 84.61 ± 0.65 | 48.41 ± 0.78 | 71.52 ± 0.25 | 70.00 ± 0.72 | 829.00 / 351.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Employment · dp_epsilon_1 · C=1</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 78.93 ± 0.58 | 72.93 ± 0.62 | 91.74 ± 0.16 | 42.07 ± 1.56 | 78.15 ± 0.63 | 81.04 ± 0.45 | 21287.00 / 7825.00 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 72.23 ± 0.18 | 65.32 ± 0.73 | 85.69 ± 0.86 | 42.71 ± 0.60 | 69.01 ± 0.10 | 78.31 ± 0.84 | 19853.00 / 10576.00 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 75.93 ± 0.35 | 66.95 ± 0.30 | 87.91 ± 0.41 | 39.66 ± 0.52 | 74.26 ± 0.28 | 79.31 ± 0.59 | 25252.00 / 12412.00 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 75.24 ± 0.22 | 54.38 ± 0.89 | 81.65 ± 1.05 | 30.40 ± 0.80 | 70.26 ± 0.33 | 81.19 ± 0.71 | 1575.00 / 1334.00 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 73.43 ± 1.08 | 61.86 ± 1.91 | 86.64 ± 2.32 | 38.83 ± 2.07 | 67.47 ± 1.00 | 83.19 ± 2.19 | 277.00 / 167.00 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 97.50 ± 5.59 | 40.00 ± 5.59 | 100.00 ± 0.00 | 4.00 ± 8.94 | 95.00 ± 11.18 | 100.00 ± 0.00 | 3.00 / 4.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 74.00 ± 1.30 | 75.29 ± 1.93 | 88.76 ± 1.78 | 51.76 ± 3.28 | 74.97 ± 1.09 | 71.19 ± 3.07 | 102.00 / 32.00 | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 75.19 ± 0.33 | 74.00 ± 0.58 | 90.82 ± 0.70 | 48.50 ± 0.53 | 73.95 ± 0.16 | 78.75 ± 1.15 | 7236.00 / 2528.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 77.39 ± 1.25 | 74.30 ± 1.91 | 92.13 ± 2.49 | 46.00 ± 1.37 | 76.07 ± 0.43 | 81.45 ± 4.38 | 147.00 / 50.00 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 74.06 ± 0.53 | 79.27 ± 0.40 | 94.05 ± 0.35 | 56.61 ± 1.06 | 71.82 ± 0.41 | 82.63 ± 1.00 | 5212.00 / 1323.00 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 74.47 ± 0.57 | 72.20 ± 1.01 | 88.34 ± 0.49 | 47.10 ± 1.96 | 74.48 ± 0.72 | 74.47 ± 0.53 | 1629.00 / 620.00 | — |
+
+<details>
+<summary>Employment · dp_epsilon_1 · C=1 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 78.82 ± 0.58 | 71.40 ± 0.63 | 90.68 ± 0.15 | 40.31 ± 1.56 | 78.40 ± 0.65 | 79.88 ± 0.43 | 13190.00 / 5245.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 73.12 ± 0.13 | 62.62 ± 0.70 | 84.67 ± 0.80 | 39.17 ± 0.60 | 69.68 ± 0.13 | 78.88 ± 0.69 | 11822.00 / 7075.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 77.48 ± 0.27 | 54.79 ± 0.53 | 86.69 ± 0.55 | 29.74 ± 0.62 | 69.58 ± 0.37 | 87.05 ± 0.40 | 793.00 / 654.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 73.05 ± 0.28 | 53.98 ± 1.31 | 77.29 ± 1.49 | 31.11 ± 1.16 | 70.93 ± 0.42 | 75.58 ± 0.91 | 782.00 / 677.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 75.57 ± 1.40 | 69.79 ± 1.35 | 91.32 ± 1.01 | 43.58 ± 2.78 | 71.85 ± 1.33 | 84.23 ± 1.67 | 161.00 / 66.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 71.23 ± 0.91 | 53.68 ± 3.23 | 80.21 ± 4.16 | 35.07 ± 2.79 | 61.63 ± 1.09 | 82.52 ± 2.51 | 114.00 / 98.00 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 1.00 / 1.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 96.67 ± 7.45 | 36.67 ± 7.45 | 100.00 ± 0.00 | 5.00 ± 11.18 | 93.33 ± 14.91 | 100.00 ± 0.00 | 2.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 80.00 ± 0.73 | 79.34 ± 2.20 | 92.09 ± 1.27 | 48.89 ± 4.65 | 81.84 ± 1.23 | 73.12 ± 1.80 | 47.00 / 11.00 | Y−<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 69.37 ± 1.88 | 72.15 ± 1.79 | 85.65 ± 2.48 | 53.33 ± 2.71 | 69.13 ± 1.25 | 70.10 ± 3.96 | 55.00 / 21.00 | pred−<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 78.25 ± 0.47 | 79.21 ± 0.42 | 93.69 ± 0.27 | 51.40 ± 1.20 | 77.78 ± 0.41 | 80.05 ± 0.84 | 3579.00 / 930.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 72.58 ± 0.30 | 69.55 ± 1.03 | 87.92 ± 1.16 | 46.59 ± 0.89 | 70.23 ± 0.17 | 78.00 ± 1.34 | 3617.00 / 1585.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 78.52 ± 0.41 | 74.81 ± 1.01 | 93.64 ± 0.68 | 45.24 ± 1.68 | 76.49 ± 0.57 | 84.59 ± 1.05 | 79.00 / 26.00 | pred−<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 76.16 ± 2.43 | 73.74 ± 3.19 | 90.49 ± 4.55 | 46.84 ± 1.18 | 75.60 ± 0.59 | 78.42 ± 7.62 | 68.00 / 23.00 | pred−<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 81.70 ± 0.78 | 80.38 ± 0.94 | 95.92 ± 0.18 | 47.96 ± 2.65 | 80.67 ± 0.85 | 85.94 ± 0.45 | 2595.00 / 612.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 66.48 ± 0.30 | 78.18 ± 0.62 | 91.71 ± 0.79 | 62.58 ± 0.53 | 62.80 ± 0.15 | 79.70 ± 1.38 | 2563.00 / 697.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 78.05 ± 1.01 | 74.97 ± 2.02 | 92.13 ± 0.83 | 45.85 ± 4.08 | 77.36 ± 1.43 | 80.23 ± 0.61 | 797.00 / 258.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 71.18 ± 0.24 | 69.64 ± 0.46 | 84.61 ± 0.53 | 48.13 ± 0.46 | 71.64 ± 0.15 | 70.12 ± 0.61 | 827.00 / 358.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Employment · poisson_clipped · C=2</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 80.28 ± 0.04 | 70.89 ± 0.38 | 91.19 ± 0.31 | 37.61 ± 0.52 | 79.91 ± 0.17 | 81.19 ± 0.41 | 20849.00 / 8406.00 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 72.69 ± 0.08 | 65.17 ± 0.37 | 85.99 ± 0.35 | 42.07 ± 0.41 | 69.40 ± 0.14 | 78.84 ± 0.31 | 20078.00 / 10613.00 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 76.89 ± 0.05 | 65.83 ± 0.38 | 87.76 ± 0.33 | 37.27 ± 0.44 | 75.41 ± 0.15 | 79.74 ± 0.34 | 24891.00 / 12714.00 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 76.14 ± 0.27 | 55.56 ± 0.66 | 83.88 ± 0.67 | 30.66 ± 0.75 | 70.64 ± 0.40 | 83.03 ± 0.48 | 1632.00 / 1291.00 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 75.12 ± 0.24 | 60.09 ± 1.17 | 86.55 ± 1.31 | 35.50 ± 1.08 | 69.38 ± 0.37 | 83.79 ± 1.08 | 269.00 / 180.00 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 90.00 ± 5.59 | 47.50 ± 5.59 | 100.00 ± 0.00 | 16.00 ± 8.94 | 80.00 ± 11.18 | 100.00 ± 0.00 | 3.00 / 4.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 71.57 ± 0.60 | 75.14 ± 1.55 | 86.74 ± 1.67 | 54.90 ± 1.39 | 73.39 ± 0.17 | 66.20 ± 2.14 | 102.00 / 32.00 | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 75.82 ± 0.14 | 73.44 ± 0.20 | 90.88 ± 0.17 | 47.00 ± 0.35 | 74.56 ± 0.13 | 79.31 ± 0.29 | 7241.00 / 2604.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 78.26 ± 0.59 | 74.98 ± 1.91 | 93.39 ± 1.90 | 45.75 ± 2.09 | 76.43 ± 0.54 | 83.98 ± 3.39 | 150.00 / 48.00 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 75.12 ± 0.12 | 76.75 ± 0.41 | 92.85 ± 0.36 | 52.06 ± 0.53 | 73.23 ± 0.14 | 81.39 ± 0.62 | 5042.00 / 1505.00 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 74.97 ± 0.20 | 71.03 ± 0.79 | 87.78 ± 0.55 | 44.97 ± 1.21 | 75.23 ± 0.39 | 74.34 ± 0.49 | 1622.00 / 636.00 | — |
+
+<details>
+<summary>Employment · poisson_clipped · C=2 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 80.23 ± 0.05 | 69.37 ± 0.41 | 90.18 ± 0.34 | 35.82 ± 0.52 | 80.24 ± 0.17 | 80.21 ± 0.44 | 12921.00 / 5598.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 73.64 ± 0.08 | 62.38 ± 0.36 | 84.94 ± 0.34 | 38.38 ± 0.40 | 70.18 ± 0.15 | 79.38 ± 0.28 | 11933.00 / 7116.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 78.35 ± 0.24 | 54.59 ± 0.37 | 87.46 ± 0.24 | 28.80 ± 0.52 | 70.45 ± 0.34 | 87.86 ± 0.17 | 796.00 / 660.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 73.98 ± 0.33 | 56.51 ± 0.99 | 80.78 ± 1.05 | 32.68 ± 1.04 | 70.82 ± 0.47 | 78.12 ± 0.75 | 834.00 / 631.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 78.30 ± 0.85 | 65.70 ± 1.11 | 90.08 ± 1.77 | 36.04 ± 0.42 | 75.26 ± 0.27 | 84.18 ± 2.31 | 151.00 / 77.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 71.84 ± 0.78 | 54.30 ± 1.47 | 81.70 ± 1.39 | 35.07 ± 1.75 | 62.05 ± 0.99 | 83.51 ± 0.85 | 118.00 / 102.00 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 1.00 / 1.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 86.67 ± 7.45 | 46.67 ± 7.45 | 100.00 ± 0.00 | 20.00 ± 11.18 | 73.33 ± 14.91 | 100.00 ± 0.00 | 2.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 76.72 ± 1.37 | 76.72 ± 1.37 | 87.91 ± 1.95 | 50.00 ± 0.00 | 80.76 ± 0.34 | 63.56 ± 3.83 | 46.00 / 13.00 | Y−<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 67.59 ± 0.69 | 73.92 ± 1.92 | 85.65 ± 1.94 | 57.58 ± 2.14 | 67.47 ± 0.51 | 68.06 ± 2.10 | 56.00 / 19.00 | pred−<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 79.26 ± 0.11 | 77.99 ± 0.32 | 93.54 ± 0.20 | 48.15 ± 0.58 | 78.86 ± 0.17 | 80.70 ± 0.35 | 3538.00 / 984.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 72.88 ± 0.23 | 69.55 ± 0.21 | 88.19 ± 0.23 | 46.25 ± 0.41 | 70.45 ± 0.19 | 78.45 ± 0.36 | 3693.00 / 1613.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 78.15 ± 1.55 | 75.56 ± 1.55 | 93.94 ± 0.00 | 46.67 ± 3.98 | 76.01 ± 1.58 | 84.80 ± 0.93 | 79.00 / 25.00 | pred−<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 78.38 ± 2.43 | 74.34 ± 2.43 | 92.79 ± 3.95 | 44.74 ± 0.00 | 76.88 ± 0.76 | 83.26 ± 7.70 | 71.00 / 23.00 | pred−<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 83.66 ± 0.16 | 76.79 ± 0.44 | 94.71 ± 0.41 | 39.40 ± 0.57 | 83.37 ± 0.16 | 84.62 ± 0.91 | 2506.00 / 744.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 66.66 ± 0.20 | 76.72 ± 0.51 | 90.52 ± 0.48 | 60.82 ± 0.64 | 63.16 ± 0.17 | 78.21 ± 0.67 | 2518.00 / 751.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 78.68 ± 0.17 | 71.81 ± 0.66 | 90.11 ± 0.41 | 40.73 ± 1.10 | 78.98 ± 0.37 | 77.94 ± 0.42 | 789.00 / 299.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 71.54 ± 0.25 | 70.31 ± 0.92 | 85.49 ± 0.70 | 48.50 ± 1.30 | 71.70 ± 0.40 | 71.19 ± 0.59 | 833.00 / 337.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Employment · dp_epsilon_1 · C=2</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 80.26 ± 0.04 | 70.94 ± 0.31 | 91.21 ± 0.26 | 37.70 ± 0.42 | 79.87 ± 0.14 | 81.21 ± 0.35 | 20826.00 / 8466.00 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 72.66 ± 0.10 | 65.21 ± 0.24 | 85.99 ± 0.28 | 42.14 ± 0.21 | 69.36 ± 0.07 | 78.83 ± 0.29 | 20156.00 / 10664.00 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 76.86 ± 0.07 | 65.84 ± 0.23 | 87.75 ± 0.25 | 37.31 ± 0.21 | 75.38 ± 0.05 | 79.72 ± 0.29 | 24887.00 / 12820.00 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 76.11 ± 0.25 | 55.68 ± 0.49 | 83.97 ± 0.63 | 30.80 ± 0.47 | 70.56 ± 0.25 | 83.08 ± 0.50 | 1638.00 / 1300.00 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 74.99 ± 0.35 | 60.73 ± 1.33 | 87.09 ± 1.36 | 36.25 ± 1.38 | 69.07 ± 0.55 | 84.19 ± 1.16 | 274.00 / 174.00 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 90.00 ± 5.59 | 47.50 ± 5.59 | 100.00 ± 0.00 | 16.00 ± 8.94 | 80.00 ± 11.18 | 100.00 ± 0.00 | 3.00 / 4.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 71.43 ± 0.87 | 75.00 ± 1.68 | 86.52 ± 1.38 | 54.90 ± 2.77 | 73.34 ± 0.86 | 65.75 ± 1.79 | 102.00 / 33.00 | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 75.82 ± 0.08 | 73.58 ± 0.23 | 90.99 ± 0.23 | 47.18 ± 0.24 | 74.52 ± 0.06 | 79.47 ± 0.36 | 7255.00 / 2580.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 78.16 ± 0.63 | 74.88 ± 1.84 | 93.23 ± 1.81 | 45.75 ± 2.09 | 76.40 ± 0.58 | 83.64 ± 3.26 | 150.00 / 48.00 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 75.05 ± 0.17 | 76.81 ± 0.35 | 92.83 ± 0.28 | 52.23 ± 0.55 | 73.16 ± 0.18 | 81.30 ± 0.50 | 5043.00 / 1509.00 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 74.95 ± 0.20 | 70.98 ± 0.56 | 87.73 ± 0.37 | 44.92 ± 0.91 | 75.23 ± 0.31 | 74.26 ± 0.34 | 1624.00 / 653.00 | — |
+
+<details>
+<summary>Employment · dp_epsilon_1 · C=2 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 80.21 ± 0.06 | 69.39 ± 0.29 | 90.18 ± 0.25 | 35.86 ± 0.37 | 80.22 ± 0.12 | 80.20 ± 0.33 | 12904.00 / 5661.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 73.61 ± 0.09 | 62.38 ± 0.23 | 84.92 ± 0.29 | 38.42 ± 0.18 | 70.15 ± 0.06 | 79.34 ± 0.28 | 11952.00 / 7159.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 78.38 ± 0.27 | 54.73 ± 0.46 | 87.65 ± 0.35 | 28.89 ± 0.62 | 70.43 ± 0.40 | 88.00 ± 0.25 | 799.00 / 655.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 73.89 ± 0.36 | 56.60 ± 0.59 | 80.78 ± 0.89 | 32.87 ± 0.41 | 70.69 ± 0.22 | 78.07 ± 0.73 | 839.00 / 645.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 78.38 ± 0.55 | 66.30 ± 1.33 | 90.70 ± 1.64 | 36.60 ± 1.03 | 75.10 ± 0.29 | 84.91 ± 2.08 | 152.00 / 76.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 71.49 ± 0.69 | 55.00 ± 1.41 | 82.13 ± 1.17 | 35.97 ± 1.70 | 61.58 ± 0.88 | 83.64 ± 0.66 | 122.00 / 98.00 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 1.00 / 1.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 86.67 ± 7.45 | 46.67 ± 7.45 | 100.00 ± 0.00 | 20.00 ± 11.18 | 73.33 ± 14.91 | 100.00 ± 0.00 | 2.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 76.39 ± 0.90 | 76.39 ± 0.90 | 87.44 ± 1.27 | 50.00 ± 0.00 | 80.68 ± 0.23 | 62.57 ± 2.35 | 46.00 / 14.00 | Y−<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 67.59 ± 1.92 | 73.92 ± 2.30 | 85.65 ± 1.94 | 57.58 ± 4.29 | 67.49 ± 1.63 | 67.96 ± 3.14 | 56.00 / 19.00 | pred−<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 79.25 ± 0.06 | 78.11 ± 0.37 | 93.62 ± 0.30 | 48.33 ± 0.53 | 78.81 ± 0.13 | 80.85 ± 0.58 | 3537.00 / 974.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 72.89 ± 0.13 | 69.71 ± 0.19 | 88.34 ± 0.19 | 46.42 ± 0.27 | 70.41 ± 0.12 | 78.61 ± 0.27 | 3704.00 / 1606.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 78.15 ± 1.55 | 75.56 ± 1.55 | 93.94 ± 0.00 | 46.67 ± 3.98 | 76.01 ± 1.58 | 84.80 ± 0.93 | 79.00 / 25.00 | pred−<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 78.18 ± 2.33 | 74.14 ± 2.33 | 92.46 ± 3.77 | 44.74 ± 0.00 | 76.82 ± 0.73 | 82.56 ± 7.37 | 71.00 / 23.00 | pred−<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 83.52 ± 0.15 | 76.87 ± 0.50 | 94.68 ± 0.36 | 39.74 ± 0.85 | 83.25 ± 0.25 | 84.46 ± 0.75 | 2507.00 / 739.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 66.64 ± 0.24 | 76.74 ± 0.27 | 90.52 ± 0.28 | 60.87 ± 0.46 | 63.14 ± 0.18 | 78.18 ± 0.52 | 2531.00 / 758.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 78.70 ± 0.24 | 71.83 ± 0.47 | 90.14 ± 0.26 | 40.73 ± 0.91 | 78.98 ± 0.34 | 77.99 ± 0.31 | 790.00 / 305.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 71.49 ± 0.23 | 70.19 ± 0.65 | 85.35 ± 0.53 | 48.41 ± 0.91 | 71.70 ± 0.29 | 71.02 ± 0.51 | 834.00 / 348.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Employment · poisson_clipped · C=5</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 81.13 ± 0.03 | 69.58 ± 0.51 | 90.82 ± 0.42 | 34.76 ± 0.66 | 81.08 ± 0.22 | 81.26 ± 0.54 | 20401.00 / 8784.00 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 73.46 ± 0.11 | 62.38 ± 0.70 | 84.07 ± 0.71 | 38.31 ± 0.70 | 70.89 ± 0.21 | 77.74 ± 0.58 | 19070.00 / 11395.00 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 77.57 ± 0.05 | 64.07 ± 0.61 | 86.81 ± 0.57 | 34.47 ± 0.67 | 76.63 ± 0.23 | 79.25 ± 0.55 | 24051.00 / 13308.00 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 77.11 ± 0.24 | 54.33 ± 0.65 | 83.59 ± 0.78 | 28.59 ± 0.62 | 72.00 ± 0.32 | 83.20 ± 0.58 | 1594.00 / 1331.00 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 75.85 ± 0.39 | 57.28 ± 1.35 | 84.39 ± 1.20 | 32.08 ± 1.56 | 70.98 ± 0.75 | 82.43 ± 0.81 | 256.00 / 191.00 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 97.50 ± 5.59 | 40.00 ± 5.59 | 100.00 ± 0.00 | 4.00 ± 8.94 | 95.00 ± 11.18 | 100.00 ± 0.00 | 3.00 / 4.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 69.14 ± 1.37 | 70.14 ± 3.09 | 80.90 ± 3.37 | 51.37 ± 2.91 | 73.33 ± 0.63 | 59.57 ± 3.22 | 93.00 / 36.00 | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 76.58 ± 0.14 | 71.31 ± 0.61 | 89.74 ± 0.60 | 43.37 ± 0.64 | 75.83 ± 0.16 | 78.47 ± 0.81 | 6979.00 / 2772.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 78.26 ± 1.32 | 72.66 ± 1.95 | 91.50 ± 2.64 | 42.75 ± 1.05 | 77.26 ± 0.31 | 81.17 ± 4.44 | 144.00 / 52.00 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 76.70 ± 0.12 | 72.55 ± 0.57 | 90.68 ± 0.44 | 44.74 ± 0.79 | 75.66 ± 0.25 | 79.46 ± 0.55 | 4735.00 / 1767.00 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 76.05 ± 0.03 | 69.42 ± 0.78 | 87.36 ± 0.64 | 41.53 ± 0.99 | 76.59 ± 0.30 | 74.84 ± 0.64 | 1580.00 / 682.00 | — |
+
+<details>
+<summary>Employment · poisson_clipped · C=5 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 81.00 ± 0.04 | 68.23 ± 0.57 | 89.88 ± 0.46 | 33.32 ± 0.74 | 81.31 ± 0.26 | 80.35 ± 0.55 | 12656.00 / 5801.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 74.23 ± 0.10 | 60.02 ± 0.71 | 83.24 ± 0.73 | 35.35 ± 0.70 | 71.46 ± 0.24 | 78.40 ± 0.56 | 11378.00 / 7507.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 79.37 ± 0.19 | 52.62 ± 0.37 | 86.38 ± 0.31 | 26.12 ± 0.46 | 72.19 ± 0.31 | 87.36 ± 0.21 | 765.00 / 691.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 74.90 ± 0.38 | 55.99 ± 1.04 | 81.18 ± 1.27 | 31.26 ± 0.93 | 71.83 ± 0.40 | 78.83 ± 0.94 | 823.00 / 640.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 79.15 ± 0.30 | 62.98 ± 1.68 | 88.37 ± 1.45 | 32.08 ± 2.00 | 77.04 ± 0.84 | 82.81 ± 1.35 | 142.00 / 83.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 72.46 ± 0.57 | 51.40 ± 1.56 | 78.94 ± 1.39 | 32.09 ± 1.75 | 63.33 ± 0.91 | 82.14 ± 0.66 | 114.00 / 107.00 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 1.00 / 1.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 96.67 ± 7.45 | 36.67 ± 7.45 | 100.00 ± 0.00 | 5.00 ± 11.18 | 93.33 ± 14.91 | 100.00 ± 0.00 | 2.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 76.07 ± 1.47 | 74.75 ± 2.20 | 86.05 ± 2.33 | 47.78 ± 3.04 | 81.15 ± 0.88 | 61.23 ± 3.57 | 44.00 / 14.00 | Y−<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 63.80 ± 1.44 | 66.58 ± 4.06 | 76.09 ± 4.61 | 53.33 ± 3.46 | 66.54 ± 0.55 | 58.63 ± 3.30 | 49.00 / 22.00 | pred−<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 80.31 ± 0.05 | 75.71 ± 0.39 | 92.60 ± 0.33 | 43.29 ± 0.50 | 80.42 ± 0.12 | 79.97 ± 0.58 | 3430.00 / 1088.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 73.40 ± 0.23 | 67.55 ± 0.80 | 86.85 ± 0.88 | 43.42 ± 0.74 | 71.44 ± 0.18 | 77.50 ± 0.95 | 3549.00 / 1684.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 78.89 ± 1.01 | 74.81 ± 1.01 | 93.94 ± 0.00 | 44.76 ± 2.61 | 76.74 ± 1.04 | 85.27 ± 0.60 | 80.00 / 26.00 | pred−<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 77.58 ± 3.30 | 70.30 ± 3.54 | 88.85 ± 5.49 | 40.53 ± 1.44 | 77.84 ± 1.11 | 77.64 ± 8.34 | 64.00 / 26.00 | pred−<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 84.71 ± 0.06 | 76.31 ± 0.27 | 95.14 ± 0.21 | 37.03 ± 0.42 | 84.27 ± 0.13 | 86.13 ± 0.44 | 2497.00 / 766.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 68.76 ± 0.22 | 68.83 ± 1.09 | 85.11 ± 0.88 | 50.08 ± 1.36 | 66.19 ± 0.39 | 74.44 ± 0.64 | 2233.00 / 987.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 79.33 ± 0.18 | 70.36 ± 0.94 | 89.48 ± 0.85 | 37.90 ± 1.14 | 80.03 ± 0.34 | 77.70 ± 1.08 | 764.00 / 314.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 73.03 ± 0.11 | 68.56 ± 0.71 | 85.26 ± 0.57 | 44.55 ± 0.92 | 73.34 ± 0.28 | 72.37 ± 0.46 | 811.00 / 368.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Employment · dp_epsilon_1 · C=5</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 29,533 (18,347/11,186) | 81.09 ± 0.07 | 69.84 ± 0.77 | 90.99 ± 0.60 | 35.16 ± 1.05 | 80.94 ± 0.36 | 81.45 ± 0.76 | 20339.00 / 8650.00 | — |
+| SEX | Female | 30,995 (16,303/14,692) | 73.36 ± 0.16 | 63.16 ± 0.99 | 84.72 ± 0.81 | 39.24 ± 1.20 | 70.55 ± 0.44 | 78.19 ± 0.57 | 19161.00 / 11068.00 | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 77.52 ± 0.06 | 64.54 ± 0.78 | 87.18 ± 0.65 | 35.06 ± 0.96 | 76.41 ± 0.36 | 79.56 ± 0.58 | 24076.00 / 13179.00 | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 77.16 ± 0.08 | 54.69 ± 0.91 | 84.04 ± 0.92 | 28.88 ± 0.91 | 71.90 ± 0.42 | 83.53 ± 0.61 | 1587.00 / 1316.00 | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 75.08 ± 1.11 | 58.66 ± 3.09 | 85.02 ± 2.26 | 34.17 ± 3.95 | 69.89 ± 1.99 | 82.62 ± 1.35 | 250.00 / 180.00 | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 95.00 ± 6.85 | 42.50 ± 6.85 | 100.00 ± 0.00 | 8.00 ± 10.95 | 90.00 ± 13.69 | 100.00 ± 0.00 | 3.00 / 4.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | 70.43 ± 2.24 | 73.71 ± 3.05 | 84.72 ± 4.10 | 54.51 ± 1.64 | 73.05 ± 0.71 | 63.55 ± 5.67 | 97.00 / 31.00 | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 76.52 ± 0.12 | 71.86 ± 0.41 | 90.15 ± 0.38 | 44.15 ± 0.48 | 75.58 ± 0.14 | 78.90 ± 0.53 | 7058.00 / 2746.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 77.87 ± 1.50 | 72.46 ± 2.58 | 91.02 ± 3.18 | 43.00 ± 2.09 | 77.07 ± 0.62 | 80.38 ± 5.27 | 144.00 / 50.00 | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 76.43 ± 0.39 | 73.31 ± 1.93 | 91.09 ± 1.29 | 46.04 ± 2.91 | 75.23 ± 0.92 | 79.88 ± 1.51 | 4698.00 / 1629.00 | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 75.97 ± 0.30 | 70.15 ± 1.20 | 87.88 ± 0.79 | 42.57 ± 1.87 | 76.26 ± 0.64 | 75.31 ± 0.64 | 1587.00 / 656.00 | — |
+
+<details>
+<summary>Employment · dp_epsilon_1 · C=5 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 80.98 ± 0.06 | 68.51 ± 0.77 | 90.09 ± 0.63 | 33.72 ± 1.02 | 81.17 ± 0.36 | 80.58 ± 0.75 | 12639.00 / 5722.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 74.16 ± 0.11 | 60.67 ± 0.85 | 83.79 ± 0.73 | 36.08 ± 0.98 | 71.18 ± 0.38 | 78.77 ± 0.50 | 11437.00 / 7367.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 79.41 ± 0.16 | 52.85 ± 1.20 | 86.69 ± 1.25 | 26.29 ± 1.17 | 72.14 ± 0.62 | 87.60 ± 0.85 | 751.00 / 674.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 74.97 ± 0.21 | 56.48 ± 0.73 | 81.74 ± 0.79 | 31.68 ± 0.72 | 71.69 ± 0.31 | 79.23 ± 0.57 | 836.00 / 642.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 78.30 ± 0.90 | 64.00 ± 2.67 | 88.53 ± 1.68 | 34.15 ± 3.91 | 75.99 ± 1.81 | 82.58 ± 1.26 | 141.00 / 79.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 71.75 ± 1.37 | 53.16 ± 3.54 | 80.21 ± 3.16 | 34.18 ± 4.00 | 62.31 ± 2.05 | 82.66 ± 1.56 | 109.00 / 100.00 | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 1.00 / 1.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 93.33 ± 9.13 | 40.00 ± 9.13 | 100.00 ± 0.00 | 10.00 ± 13.69 | 86.67 ± 18.26 | 100.00 ± 0.00 | 2.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | 77.05 ± 1.16 | 77.05 ± 1.16 | 88.37 ± 1.64 | 50.00 ± 0.00 | 80.85 ± 0.29 | 64.42 ± 3.27 | 46.00 / 13.00 | Y−<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | 65.32 ± 3.18 | 71.14 ± 4.51 | 81.30 ± 6.45 | 56.97 ± 2.54 | 66.50 ± 1.40 | 63.14 ± 7.24 | 51.00 / 18.00 | pred−<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 80.26 ± 0.13 | 75.98 ± 0.61 | 92.77 ± 0.53 | 43.75 ± 0.79 | 80.28 ± 0.20 | 80.22 ± 0.95 | 3430.00 / 1068.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 73.32 ± 0.14 | 68.34 ± 0.24 | 87.50 ± 0.27 | 44.40 ± 0.28 | 71.13 ± 0.11 | 78.06 ± 0.34 | 3628.00 / 1678.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 78.33 ± 1.55 | 74.26 ± 1.66 | 93.03 ± 1.36 | 44.76 ± 3.53 | 76.58 ± 1.41 | 83.49 ± 2.67 | 79.00 / 25.00 | pred−<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 77.37 ± 2.91 | 70.51 ± 3.74 | 88.85 ± 5.36 | 41.05 ± 1.44 | 77.63 ± 0.71 | 77.56 ± 8.46 | 65.00 / 25.00 | pred−<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 84.48 ± 0.24 | 76.29 ± 0.87 | 94.96 ± 0.49 | 37.37 ± 1.68 | 84.13 ± 0.53 | 85.65 ± 0.89 | 2484.00 / 740.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 68.46 ± 0.63 | 70.35 ± 3.08 | 86.25 ± 2.34 | 52.04 ± 3.94 | 65.66 ± 1.12 | 75.31 ± 1.73 | 2212.00 / 875.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 79.51 ± 0.32 | 70.83 ± 1.07 | 90.00 ± 0.85 | 38.29 ± 1.56 | 79.97 ± 0.54 | 78.45 ± 1.11 | 766.00 / 309.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 72.69 ± 0.38 | 69.52 ± 1.44 | 85.80 ± 0.92 | 46.14 ± 2.20 | 72.78 ± 0.74 | 72.54 ± 0.51 | 813.00 / 347.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Income · sgd · shared reference</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 20,638 (9,730/10,908) | 81.51 ± 0.09 | 49.21 ± 0.94 | 82.58 ± 1.01 | 19.44 ± 0.88 | 79.13 ± 0.56 | 83.84 ± 0.63 | 9826.00 / 10333.00 | — |
+| SEX | Female | 18,506 (6,349/12,157) | 83.20 ± 0.07 | 34.59 ± 0.80 | 75.92 ± 1.07 | 13.00 ± 0.66 | 75.31 ± 0.69 | 87.38 ± 0.40 | 6166.00 / 11988.00 | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 81.85 ± 0.09 | 46.82 ± 0.73 | 82.45 ± 0.79 | 18.63 ± 0.69 | 77.80 ± 0.48 | 85.43 ± 0.45 | 11136.00 / 12696.00 | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 80.02 ± 0.19 | 33.04 ± 0.32 | 68.03 ± 0.19 | 13.16 ± 0.40 | 74.61 ± 0.53 | 82.70 ± 0.04 | 547.00 / 1116.00 | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 85.77 ± 0.82 | 21.23 ± 0.63 | 63.58 ± 1.70 | 6.53 ± 0.79 | 77.21 ± 2.31 | 88.09 ± 0.52 | 54.00 / 202.00 | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 100.00 ± 0.00 | 60.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 3.00 / 2.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 85.15 ± 0.56 | 21.03 ± 0.56 | 63.64 ± 0.00 | 8.53 ± 0.73 | 68.67 ± 1.83 | 89.56 ± 0.07 | 20.00 / 76.00 | Y+<30; pred+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 81.85 ± 0.15 | 50.30 ± 0.96 | 83.93 ± 0.88 | 20.01 ± 1.03 | 79.08 ± 0.69 | 84.68 ± 0.54 | 3233.00 / 3224.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 86.24 ± 1.08 | 29.08 ± 1.66 | 71.60 ± 3.58 | 5.71 ± 0.92 | 87.36 ± 1.58 | 85.83 ± 1.46 | 37.00 / 98.00 | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 85.34 ± 0.16 | 13.71 ± 0.48 | 47.65 ± 1.28 | 5.21 ± 0.32 | 69.65 ± 0.88 | 87.84 ± 0.23 | 578.00 / 3826.00 | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 83.93 ± 0.21 | 35.96 ± 0.50 | 77.73 ± 0.66 | 12.60 ± 0.47 | 77.52 ± 0.55 | 87.53 ± 0.29 | 574.00 / 1031.00 | — |
+
+<details>
+<summary>Income · sgd · shared reference — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 81.27 ± 0.09 | 54.55 ± 1.14 | 85.14 ± 1.13 | 22.76 ± 1.17 | 79.56 ± 0.64 | 83.36 ± 0.83 | 6849.00 / 5798.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 82.52 ± 0.09 | 37.88 ± 0.82 | 78.08 ± 1.03 | 14.95 ± 0.71 | 74.88 ± 0.66 | 87.19 ± 0.43 | 4112.00 / 6898.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 80.69 ± 0.43 | 37.06 ± 1.03 | 73.57 ± 1.28 | 15.01 ± 1.00 | 74.77 ± 1.07 | 84.20 ± 0.54 | 287.00 / 500.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 79.40 ± 0.38 | 29.29 ± 0.87 | 62.44 ± 1.27 | 11.50 ± 0.77 | 74.45 ± 1.03 | 81.46 ± 0.43 | 247.00 / 601.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 85.64 ± 1.12 | 24.70 ± 1.20 | 67.91 ± 3.45 | 7.17 ± 0.84 | 79.36 ± 1.99 | 87.71 ± 1.15 | 34.00 / 111.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 85.95 ± 1.64 | 16.58 ± 1.87 | 55.83 ± 2.28 | 5.75 ± 2.15 | 73.43 ± 7.18 | 88.55 ± 0.52 | 16.00 / 90.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | — [0/5] | 100.00 ± 0.00 | — [0/5] | 1.00 / 0.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 2.00 / 2.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 87.11 ± 0.99 | 24.89 ± 0.99 | 74.55 ± 4.07 | 8.82 ± 0.00 | 73.18 ± 1.02 | 91.73 ± 1.24 | 11.00 / 33.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 83.46 ± 1.05 | 17.69 ± 1.61 | 52.73 ± 4.07 | 8.29 ± 1.34 | 63.17 ± 3.35 | 87.86 ± 0.85 | 8.00 / 42.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 81.75 ± 0.08 | 58.79 ± 0.67 | 87.57 ± 0.62 | 25.07 ± 0.73 | 80.37 ± 0.35 | 83.72 ± 0.56 | 1908.00 / 1322.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 81.96 ± 0.27 | 41.90 ± 1.47 | 79.17 ± 1.56 | 16.12 ± 1.42 | 77.30 ± 1.22 | 85.36 ± 0.72 | 1320.00 / 1873.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 83.47 ± 2.02 | 34.67 ± 3.13 | 72.67 ± 5.96 | 9.33 ± 1.86 | 83.93 ± 2.32 | 83.36 ± 2.83 | 22.00 / 47.00 | pred+<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 89.39 ± 0.00 | 22.73 ± 0.00 | 70.00 ± 0.00 | 2.17 ± 0.00 | 93.33 ± 0.00 | 88.24 ± 0.00 | 15.00 / 51.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 81.60 ± 0.21 | 16.72 ± 0.86 | 46.64 ± 1.93 | 6.71 ± 0.54 | 69.96 ± 0.97 | 83.95 ± 0.41 | 374.00 / 2023.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 89.91 ± 0.14 | 10.05 ± 0.39 | 49.86 ± 1.03 | 3.62 ± 0.30 | 69.08 ± 1.34 | 92.24 ± 0.13 | 196.00 / 1796.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 83.74 ± 0.54 | 41.97 ± 1.01 | 82.45 ± 1.43 | 15.42 ± 0.96 | 77.82 ± 0.95 | 88.03 ± 0.80 | 325.00 / 456.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 84.12 ± 0.16 | 30.07 ± 0.55 | 72.05 ± 1.05 | 10.14 ± 0.33 | 77.13 ± 0.35 | 87.13 ± 0.38 | 240.00 / 569.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Income · poisson_unclipped · shared reference</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 20,638 (9,730/10,908) | 81.53 ± 0.11 | 48.38 ± 0.76 | 81.73 ± 0.76 | 18.64 ± 0.77 | 79.64 ± 0.52 | 83.32 ± 0.45 | 9812.00 / 10457.00 | — |
+| SEX | Female | 18,506 (6,349/12,157) | 83.30 ± 0.07 | 33.55 ± 1.06 | 74.56 ± 1.55 | 12.14 ± 0.80 | 76.26 ± 0.83 | 86.87 ± 0.59 | 5927.00 / 12108.00 | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 81.97 ± 0.07 | 45.80 ± 0.71 | 81.43 ± 0.85 | 17.60 ± 0.59 | 78.55 ± 0.39 | 84.87 ± 0.50 | 10881.00 / 12918.00 | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 80.24 ± 0.33 | 31.85 ± 1.21 | 66.68 ± 1.76 | 12.06 ± 0.96 | 75.89 ± 1.03 | 82.29 ± 0.64 | 514.00 / 1110.00 | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 85.00 ± 0.67 | 20.15 ± 1.80 | 60.00 ± 3.24 | 6.32 ± 1.44 | 76.93 ± 3.37 | 87.10 ± 0.77 | 46.00 / 203.00 | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 100.00 ± 0.00 | 60.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 3.00 / 2.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 84.54 ± 1.63 | 20.00 ± 1.18 | 60.00 ± 5.93 | 8.27 ± 0.60 | 67.93 ± 3.21 | 88.68 ± 1.53 | 18.00 / 76.00 | Y+<30; pred+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 81.86 ± 0.21 | 49.62 ± 1.47 | 83.22 ± 1.35 | 19.36 ± 1.58 | 79.50 ± 1.10 | 84.24 ± 0.79 | 3115.00 / 3230.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 85.53 ± 1.19 | 27.23 ± 1.85 | 68.00 ± 4.00 | 4.84 ± 0.98 | 88.60 ± 1.88 | 84.43 ± 1.55 | 34.00 / 101.00 | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 85.17 ± 0.11 | 12.92 ± 0.54 | 45.23 ± 1.17 | 4.82 ± 0.39 | 70.20 ± 1.19 | 87.40 ± 0.19 | 543.00 / 3851.00 | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 83.96 ± 0.37 | 35.54 ± 0.71 | 77.18 ± 1.12 | 12.26 ± 0.63 | 77.89 ± 0.76 | 87.31 ± 0.50 | 559.00 / 1034.00 | — |
+
+<details>
+<summary>Income · poisson_unclipped · shared reference — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 81.34 ± 0.09 | 53.66 ± 0.69 | 84.35 ± 0.70 | 21.78 ± 0.68 | 80.11 ± 0.37 | 82.79 ± 0.52 | 6896.00 / 5935.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 82.70 ± 0.13 | 36.69 ± 1.06 | 76.70 ± 1.46 | 13.88 ± 0.85 | 75.94 ± 0.78 | 86.64 ± 0.61 | 3985.00 / 6983.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 80.86 ± 0.29 | 36.10 ± 1.71 | 72.52 ± 2.01 | 14.10 ± 1.55 | 75.70 ± 1.45 | 83.83 ± 0.78 | 284.00 / 493.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 79.65 ± 0.46 | 27.88 ± 1.13 | 60.79 ± 2.03 | 10.23 ± 0.76 | 76.14 ± 0.96 | 81.03 ± 0.69 | 228.00 / 617.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 84.56 ± 0.67 | 23.36 ± 1.92 | 63.72 ± 4.22 | 6.98 ± 1.08 | 78.83 ± 1.67 | 86.36 ± 1.25 | 31.00 / 111.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 85.59 ± 1.42 | 15.86 ± 1.87 | 53.33 ± 1.86 | 5.52 ± 2.06 | 73.38 ± 7.10 | 88.01 ± 0.34 | 15.00 / 91.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | — [0/5] | 100.00 ± 0.00 | — [0/5] | 1.00 / 0.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 100.00 ± 0.00 | 50.00 ± 0.00 | 100.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | 2.00 / 2.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 86.67 ± 2.22 | 24.44 ± 2.22 | 72.73 ± 9.09 | 8.82 ± 0.00 | 72.55 ± 2.50 | 91.24 ± 2.68 | 10.00 / 33.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 82.69 ± 1.36 | 16.15 ± 1.05 | 47.27 ± 4.07 | 7.80 ± 1.09 | 61.94 ± 4.00 | 86.70 ± 0.94 | 8.00 / 43.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 81.74 ± 0.25 | 58.27 ± 1.44 | 87.07 ± 1.13 | 24.51 ± 1.82 | 80.65 ± 0.97 | 83.30 ± 0.88 | 1847.00 / 1311.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 81.99 ± 0.22 | 41.07 ± 1.68 | 78.20 ± 1.82 | 15.39 ± 1.59 | 77.89 ± 1.45 | 84.89 ± 0.81 | 1268.00 / 1919.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 84.27 ± 1.46 | 32.27 ± 3.04 | 70.67 ± 4.94 | 6.67 ± 2.22 | 87.79 ± 3.19 | 82.75 ± 2.18 | 21.00 / 48.00 | pred+<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 86.97 ± 1.36 | 21.52 ± 2.71 | 64.00 ± 5.48 | 3.04 ± 1.94 | 90.52 ± 4.59 | 86.14 ± 1.70 | 13.00 / 49.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 81.38 ± 0.16 | 15.76 ± 0.59 | 44.30 ± 1.16 | 6.22 ± 0.42 | 70.45 ± 0.96 | 83.43 ± 0.24 | 373.00 / 2041.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 89.79 ± 0.10 | 9.46 ± 0.77 | 47.29 ± 2.51 | 3.34 ± 0.49 | 69.75 ± 2.11 | 91.90 ± 0.32 | 170.00 / 1805.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 83.79 ± 0.49 | 41.72 ± 0.88 | 82.20 ± 0.57 | 15.18 ± 1.12 | 78.05 ± 1.14 | 87.91 ± 0.23 | 329.00 / 457.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 84.12 ± 0.38 | 29.49 ± 1.04 | 71.14 ± 2.17 | 9.71 ± 0.52 | 77.68 ± 0.47 | 86.83 ± 0.80 | 230.00 / 567.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Income · poisson_clipped · C=1</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 20,638 (9,730/10,908) | 78.48 ± 0.05 | 48.70 ± 0.30 | 78.83 ± 0.33 | 21.83 ± 0.28 | 76.31 ± 0.16 | 80.54 ± 0.19 | 9982.00 / 10535.00 | — |
+| SEX | Female | 18,506 (6,349/12,157) | 80.36 ± 0.04 | 33.04 ± 0.12 | 69.53 ± 0.18 | 13.99 ± 0.09 | 72.19 ± 0.09 | 84.39 ± 0.07 | 6089.00 / 12365.00 | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 79.42 ± 0.03 | 45.48 ± 0.21 | 78.17 ± 0.22 | 19.60 ± 0.21 | 75.94 ± 0.14 | 82.32 ± 0.11 | 10972.00 / 13186.00 | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 75.65 ± 0.18 | 34.27 ± 0.68 | 63.68 ± 1.00 | 17.55 ± 0.54 | 67.34 ± 0.41 | 79.98 ± 0.35 | 560.00 / 1092.00 | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 80.69 ± 0.63 | 27.85 ± 1.04 | 66.57 ± 2.91 | 14.40 ± 0.57 | 61.60 ± 0.97 | 88.07 ± 0.88 | 69.00 / 185.00 | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 80.00 ± 0.00 | 40.00 ± 0.00 | 66.67 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 66.67 ± 0.00 | 2.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 80.41 ± 0.00 | 27.01 ± 1.84 | 66.36 ± 4.07 | 15.47 ± 1.19 | 55.75 ± 0.43 | 89.57 ± 0.97 | 23.00 / 70.00 | Y+<30; pred+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 77.21 ± 0.14 | 52.47 ± 0.31 | 81.32 ± 0.35 | 26.49 ± 0.33 | 73.44 ± 0.20 | 81.38 ± 0.24 | 3439.00 / 3114.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 79.43 ± 0.71 | 29.36 ± 1.38 | 62.40 ± 1.67 | 11.21 ± 1.43 | 75.43 ± 2.06 | 81.13 ± 0.55 | 39.00 / 97.00 | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 82.80 ± 0.09 | 8.62 ± 0.26 | 28.59 ± 0.81 | 3.62 ± 0.13 | 66.46 ± 0.42 | 84.34 ± 0.13 | 366.00 / 4064.00 | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 81.58 ± 0.16 | 34.49 ± 0.20 | 72.41 ± 0.20 | 13.29 ± 0.26 | 75.28 ± 0.35 | 84.89 ± 0.09 | 556.00 / 1059.00 | — |
+
+<details>
+<summary>Income · poisson_clipped · C=1 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 78.75 ± 0.05 | 53.62 ± 0.32 | 81.76 ± 0.29 | 24.38 ± 0.35 | 77.71 ± 0.19 | 79.96 ± 0.18 | 6928.00 / 6004.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 80.18 ± 0.03 | 36.05 ± 0.11 | 72.35 ± 0.15 | 15.35 ± 0.10 | 72.89 ± 0.09 | 84.30 ± 0.06 | 4044.00 / 7182.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 75.23 ± 0.28 | 39.51 ± 0.85 | 69.57 ± 1.02 | 21.35 ± 0.81 | 66.32 ± 0.60 | 81.06 ± 0.39 | 310.00 / 483.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 76.04 ± 0.27 | 29.38 ± 0.58 | 57.76 ± 1.09 | 14.16 ± 0.38 | 68.63 ± 0.40 | 79.12 ± 0.38 | 250.00 / 607.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 80.67 ± 0.56 | 33.42 ± 1.60 | 74.42 ± 3.29 | 16.79 ± 1.03 | 64.27 ± 0.86 | 88.93 ± 1.16 | 46.00 / 97.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 80.72 ± 0.81 | 20.36 ± 0.81 | 52.50 ± 3.73 | 11.49 ± 0.00 | 55.69 ± 1.85 | 87.11 ± 0.87 | 21.00 / 88.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | — [0/5] | 100.00 ± 0.00 | — [0/5] | 1.00 / 0.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 75.00 ± 0.00 | 25.00 ± 0.00 | 50.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 66.67 ± 0.00 | 1.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 76.00 ± 0.99 | 38.67 ± 2.98 | 80.00 ± 4.07 | 25.29 ± 2.63 | 50.67 ± 1.49 | 92.07 ± 1.16 | 15.00 / 27.00 | Y+<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 84.23 ± 0.86 | 16.92 ± 0.86 | 52.73 ± 4.07 | 7.32 ± 0.00 | 65.83 ± 1.86 | 87.97 ± 0.90 | 8.00 / 43.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 77.62 ± 0.26 | 62.49 ± 0.41 | 87.17 ± 0.39 | 33.57 ± 0.59 | 75.27 ± 0.30 | 81.55 ± 0.41 | 2033.00 / 1217.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 76.81 ± 0.12 | 42.57 ± 0.23 | 73.69 ± 0.31 | 21.04 ± 0.22 | 70.78 ± 0.18 | 81.27 ± 0.16 | 1404.00 / 1897.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 77.87 ± 1.19 | 37.60 ± 1.98 | 69.33 ± 1.49 | 16.44 ± 2.53 | 73.87 ± 2.69 | 80.35 ± 0.55 | 26.00 / 45.00 | pred+<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 81.21 ± 0.83 | 20.00 ± 1.27 | 52.00 ± 2.74 | 6.09 ± 0.97 | 78.86 ± 2.63 | 81.83 ± 0.80 | 12.00 / 52.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 78.38 ± 0.17 | 10.70 ± 0.32 | 28.21 ± 0.84 | 4.85 ± 0.20 | 66.06 ± 0.72 | 79.85 ± 0.17 | 249.00 / 2180.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 88.18 ± 0.10 | 6.09 ± 0.21 | 29.43 ± 1.09 | 2.31 ± 0.07 | 67.32 ± 0.40 | 89.54 ± 0.14 | 117.00 / 1884.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 81.00 ± 0.21 | 42.17 ± 0.21 | 79.25 ± 0.22 | 17.86 ± 0.31 | 74.43 ± 0.34 | 85.79 ± 0.14 | 337.00 / 462.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 82.15 ± 0.18 | 26.98 ± 0.20 | 64.17 ± 0.34 | 9.32 ± 0.23 | 76.58 ± 0.45 | 84.20 ± 0.13 | 219.00 / 597.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Income · dp_epsilon_1 · C=1</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 20,638 (9,730/10,908) | 78.47 ± 0.04 | 48.87 ± 0.28 | 78.99 ± 0.32 | 22.00 ± 0.24 | 76.20 ± 0.12 | 80.63 ± 0.19 | 10030.00 / 10473.00 | — |
+| SEX | Female | 18,506 (6,349/12,157) | 80.40 ± 0.05 | 33.30 ± 0.07 | 69.96 ± 0.11 | 14.16 ± 0.08 | 72.08 ± 0.11 | 84.55 ± 0.05 | 6155.00 / 12320.00 | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 79.44 ± 0.05 | 45.71 ± 0.13 | 78.46 ± 0.15 | 19.79 ± 0.13 | 75.83 ± 0.09 | 82.48 ± 0.08 | 11060.00 / 13132.00 | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 75.67 ± 0.21 | 34.34 ± 1.24 | 63.82 ± 1.99 | 17.59 ± 0.81 | 67.35 ± 0.34 | 80.04 ± 0.72 | 548.00 / 1085.00 | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 80.46 ± 0.17 | 27.92 ± 0.93 | 66.27 ± 1.70 | 14.61 ± 0.68 | 61.17 ± 0.56 | 87.94 ± 0.46 | 70.00 / 184.00 | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 80.00 ± 0.00 | 40.00 ± 0.00 | 66.67 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 66.67 ± 0.00 | 2.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 79.79 ± 0.92 | 27.22 ± 0.92 | 65.45 ± 4.07 | 16.00 ± 0.00 | 54.50 ± 1.58 | 89.25 ± 1.12 | 25.00 / 70.00 | Y+<30; pred+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 77.17 ± 0.12 | 52.77 ± 0.19 | 81.59 ± 0.15 | 26.81 ± 0.27 | 73.27 ± 0.18 | 81.53 ± 0.11 | 3468.00 / 3099.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 80.28 ± 0.59 | 28.51 ± 1.69 | 62.40 ± 2.61 | 9.89 ± 1.35 | 77.68 ± 1.79 | 81.36 ± 0.89 | 38.00 / 97.00 | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 82.82 ± 0.03 | 8.75 ± 0.41 | 28.97 ± 1.06 | 3.68 ± 0.25 | 66.37 ± 0.70 | 84.40 ± 0.16 | 364.00 / 4050.00 | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 81.54 ± 0.18 | 34.55 ± 0.21 | 72.44 ± 0.26 | 13.37 ± 0.27 | 75.18 ± 0.37 | 84.90 ± 0.12 | 557.00 / 1057.00 | — |
+
+<details>
+<summary>Income · dp_epsilon_1 · C=1 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 78.74 ± 0.04 | 53.80 ± 0.26 | 81.93 ± 0.26 | 24.57 ± 0.27 | 77.61 ± 0.14 | 80.06 ± 0.18 | 6973.00 / 5962.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 80.25 ± 0.08 | 36.35 ± 0.08 | 72.84 ± 0.06 | 15.53 ± 0.12 | 72.79 ± 0.15 | 84.50 ± 0.03 | 4082.00 / 7154.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 75.09 ± 0.06 | 39.56 ± 1.43 | 69.44 ± 1.93 | 21.50 ± 1.13 | 66.12 ± 0.56 | 80.98 ± 0.75 | 307.00 / 479.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 76.22 ± 0.38 | 29.47 ± 1.11 | 58.15 ± 2.11 | 14.09 ± 0.59 | 68.89 ± 0.28 | 79.30 ± 0.71 | 241.00 / 605.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 80.40 ± 0.56 | 33.69 ± 1.29 | 74.42 ± 1.64 | 17.17 ± 1.23 | 63.78 ± 1.26 | 88.87 ± 0.52 | 48.00 / 96.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 80.54 ± 0.81 | 20.18 ± 0.81 | 51.67 ± 3.73 | 11.49 ± 0.00 | 55.30 ± 1.84 | 86.91 ± 0.87 | 21.00 / 88.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | — [0/5] | 100.00 ± 0.00 | — [0/5] | 1.00 / 0.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 75.00 ± 0.00 | 25.00 ± 0.00 | 50.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 66.67 ± 0.00 | 1.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 74.67 ± 1.22 | 39.11 ± 1.22 | 78.18 ± 4.98 | 26.47 ± 0.00 | 48.82 ± 1.61 | 91.27 ± 1.81 | 17.00 / 27.00 | Y+<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 84.23 ± 0.86 | 16.92 ± 0.86 | 52.73 ± 4.07 | 7.32 ± 0.00 | 65.83 ± 1.86 | 87.97 ± 0.90 | 8.00 / 43.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 77.57 ± 0.20 | 62.71 ± 0.07 | 87.32 ± 0.23 | 33.86 ± 0.19 | 75.14 ± 0.15 | 81.65 ± 0.31 | 2056.00 / 1220.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 76.78 ± 0.11 | 42.95 ± 0.37 | 74.12 ± 0.35 | 21.39 ± 0.39 | 70.56 ± 0.29 | 81.45 ± 0.14 | 1412.00 / 1875.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 79.47 ± 0.73 | 37.07 ± 1.74 | 70.67 ± 1.49 | 14.67 ± 1.99 | 76.33 ± 2.06 | 81.36 ± 0.51 | 27.00 / 45.00 | pred+<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 81.21 ± 0.83 | 18.79 ± 2.30 | 50.00 ± 5.00 | 5.22 ± 1.19 | 80.82 ± 2.15 | 81.37 ± 1.35 | 11.00 / 52.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 78.42 ± 0.07 | 10.83 ± 0.53 | 28.57 ± 1.07 | 4.90 ± 0.36 | 66.12 ± 0.88 | 79.92 ± 0.18 | 245.00 / 2171.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 88.18 ± 0.06 | 6.22 ± 0.28 | 29.86 ± 1.15 | 2.39 ± 0.15 | 66.90 ± 0.64 | 89.59 ± 0.14 | 119.00 / 1879.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 80.92 ± 0.22 | 42.29 ± 0.24 | 79.31 ± 0.14 | 18.02 ± 0.37 | 74.27 ± 0.39 | 85.80 ± 0.09 | 337.00 / 461.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 82.15 ± 0.32 | 26.98 ± 0.22 | 64.17 ± 0.63 | 9.32 ± 0.27 | 76.58 ± 0.60 | 84.20 ± 0.25 | 220.00 / 596.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Income · poisson_clipped · C=2</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 20,638 (9,730/10,908) | 79.73 ± 0.12 | 47.65 ± 0.60 | 79.04 ± 0.67 | 19.65 ± 0.55 | 78.20 ± 0.35 | 81.12 ± 0.40 | 9656.00 / 10698.00 | — |
+| SEX | Female | 18,506 (6,349/12,157) | 81.41 ± 0.05 | 32.63 ± 0.34 | 70.46 ± 0.47 | 12.87 ± 0.27 | 74.08 ± 0.29 | 84.96 ± 0.17 | 5944.00 / 12417.00 | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 80.37 ± 0.09 | 45.08 ± 0.48 | 78.81 ± 0.53 | 18.39 ± 0.45 | 77.23 ± 0.33 | 82.96 ± 0.28 | 10761.00 / 13240.00 | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 76.98 ± 0.32 | 31.60 ± 0.72 | 61.84 ± 1.21 | 14.41 ± 0.53 | 70.92 ± 0.57 | 79.79 ± 0.45 | 517.00 / 1135.00 | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 83.77 ± 0.92 | 23.23 ± 0.80 | 63.58 ± 3.09 | 9.22 ± 0.43 | 70.51 ± 1.54 | 87.78 ± 0.92 | 58.00 / 197.00 | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 80.00 ± 0.00 | 40.00 ± 0.00 | 66.67 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 66.67 ± 0.00 | 2.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 82.06 ± 0.56 | 24.12 ± 0.56 | 63.64 ± 0.00 | 12.53 ± 0.73 | 59.86 ± 1.39 | 89.13 ± 0.08 | 23.00 / 73.00 | Y+<30; pred+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 79.24 ± 0.11 | 50.19 ± 0.46 | 81.05 ± 0.52 | 22.39 ± 0.43 | 76.53 ± 0.25 | 81.97 ± 0.33 | 3263.00 / 3261.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 82.70 ± 0.39 | 25.82 ± 2.16 | 62.00 ± 3.16 | 5.93 ± 1.67 | 85.36 ± 2.93 | 81.86 ± 1.00 | 33.00 / 101.00 | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 83.67 ± 0.13 | 9.04 ± 0.48 | 31.81 ± 1.53 | 3.33 ± 0.22 | 70.55 ± 0.39 | 84.98 ± 0.26 | 371.00 / 4032.00 | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 82.18 ± 0.12 | 34.50 ± 0.67 | 73.26 ± 0.99 | 12.83 ± 0.51 | 76.15 ± 0.50 | 85.37 ± 0.39 | 544.00 / 1052.00 | — |
+
+<details>
+<summary>Income · poisson_clipped · C=2 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 79.69 ± 0.10 | 52.93 ± 0.61 | 82.00 ± 0.63 | 22.72 ± 0.61 | 78.96 ± 0.33 | 80.51 ± 0.43 | 6774.00 / 6060.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 81.17 ± 0.09 | 35.99 ± 0.34 | 73.63 ± 0.39 | 14.53 ± 0.33 | 74.30 ± 0.34 | 85.04 ± 0.14 | 3987.00 / 7177.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 77.60 ± 0.36 | 36.89 ± 0.89 | 69.25 ± 1.24 | 17.35 ± 0.79 | 70.69 ± 0.73 | 81.66 ± 0.51 | 291.00 / 502.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 76.41 ± 0.46 | 26.66 ± 0.59 | 54.39 ± 1.31 | 11.79 ± 0.41 | 71.22 ± 0.73 | 78.29 ± 0.47 | 226.00 / 631.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 84.43 ± 1.10 | 27.52 ± 1.06 | 70.70 ± 3.12 | 10.00 ± 0.84 | 74.15 ± 1.82 | 88.34 ± 1.10 | 39.00 / 106.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 82.88 ± 1.10 | 17.48 ± 0.49 | 50.83 ± 3.49 | 8.28 ± 0.51 | 62.84 ± 2.92 | 87.12 ± 0.85 | 19.00 / 91.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | — [0/5] | 100.00 ± 0.00 | — [0/5] | 1.00 / 0.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 75.00 ± 0.00 | 25.00 ± 0.00 | 50.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 66.67 ± 0.00 | 1.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 80.44 ± 0.99 | 30.67 ± 0.99 | 72.73 ± 0.00 | 17.06 ± 1.32 | 58.02 ± 1.97 | 90.38 ± 0.14 | 13.00 / 31.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 83.46 ± 1.05 | 18.46 ± 1.05 | 54.55 ± 0.00 | 8.78 ± 1.34 | 62.67 ± 3.65 | 88.21 ± 0.15 | 9.00 / 42.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 79.70 ± 0.20 | 59.62 ± 0.56 | 86.44 ± 0.54 | 28.19 ± 0.67 | 78.23 ± 0.33 | 81.88 ± 0.49 | 1925.00 / 1314.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 78.78 ± 0.06 | 40.86 ± 0.39 | 74.02 ± 0.51 | 17.92 ± 0.32 | 74.07 ± 0.21 | 82.04 ± 0.23 | 1338.00 / 1947.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 82.13 ± 0.73 | 32.80 ± 2.42 | 68.67 ± 2.98 | 8.89 ± 2.22 | 83.90 ± 2.94 | 81.38 ± 1.18 | 23.00 / 48.00 | pred+<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 83.33 ± 1.07 | 17.88 ± 1.98 | 52.00 ± 4.47 | 3.04 ± 1.19 | 88.36 ± 3.47 | 82.31 ± 1.24 | 10.00 / 53.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 79.53 ± 0.33 | 11.10 ± 0.64 | 31.30 ± 1.93 | 4.35 ± 0.21 | 70.65 ± 0.29 | 80.64 ± 0.40 | 249.00 / 2160.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 88.72 ± 0.11 | 6.52 ± 0.30 | 32.93 ± 0.81 | 2.25 ± 0.23 | 70.34 ± 1.74 | 90.01 ± 0.09 | 122.00 / 1872.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 82.17 ± 0.27 | 41.49 ± 0.86 | 79.87 ± 0.80 | 16.33 ± 0.92 | 76.24 ± 0.85 | 86.38 ± 0.35 | 323.00 / 465.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 82.20 ± 0.39 | 27.66 ± 0.55 | 65.30 ± 1.43 | 9.78 ± 0.16 | 76.01 ± 0.26 | 84.56 ± 0.52 | 221.00 / 587.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Income · dp_epsilon_1 · C=2</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 20,638 (9,730/10,908) | 79.75 ± 0.12 | 47.87 ± 0.38 | 79.29 ± 0.45 | 19.84 ± 0.34 | 78.10 ± 0.22 | 81.27 ± 0.28 | 9801.00 / 10633.00 | — |
+| SEX | Female | 18,506 (6,349/12,157) | 81.39 ± 0.05 | 32.72 ± 0.14 | 70.56 ± 0.25 | 12.96 ± 0.09 | 73.99 ± 0.09 | 84.99 ± 0.10 | 6025.00 / 12424.00 | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 80.38 ± 0.05 | 45.22 ± 0.13 | 78.98 ± 0.15 | 18.51 ± 0.13 | 77.15 ± 0.10 | 83.05 ± 0.08 | 10944.00 / 13250.00 | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 77.19 ± 0.18 | 31.70 ± 0.53 | 62.27 ± 0.55 | 14.34 ± 0.53 | 71.17 ± 0.60 | 79.98 ± 0.15 | 519.00 / 1135.00 | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 83.46 ± 0.82 | 23.38 ± 1.07 | 63.28 ± 3.09 | 9.53 ± 0.70 | 69.74 ± 1.57 | 87.66 ± 0.88 | 56.00 / 197.00 | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 80.00 ± 0.00 | 40.00 ± 0.00 | 66.67 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 66.67 ± 0.00 | 2.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 81.24 ± 1.98 | 25.77 ± 1.26 | 65.45 ± 2.49 | 14.13 ± 2.02 | 57.74 ± 4.06 | 89.44 ± 0.85 | 24.00 / 70.00 | Y+<30; pred+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 79.16 ± 0.20 | 50.40 ± 0.41 | 81.19 ± 0.37 | 22.66 ± 0.51 | 76.34 ± 0.36 | 82.03 ± 0.23 | 3297.00 / 3240.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 82.55 ± 0.95 | 25.67 ± 1.77 | 61.60 ± 2.61 | 5.93 ± 1.67 | 85.24 ± 3.45 | 81.69 ± 0.89 | 33.00 / 103.00 | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 83.69 ± 0.21 | 9.18 ± 0.45 | 32.21 ± 1.57 | 3.41 ± 0.19 | 70.32 ± 0.68 | 85.04 ± 0.27 | 393.00 / 4018.00 | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 82.33 ± 0.20 | 34.65 ± 0.26 | 73.68 ± 0.54 | 12.83 ± 0.21 | 76.25 ± 0.29 | 85.56 ± 0.25 | 557.00 / 1055.00 | — |
+
+<details>
+<summary>Income · dp_epsilon_1 · C=2 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 79.71 ± 0.08 | 53.13 ± 0.32 | 82.22 ± 0.33 | 22.90 ± 0.34 | 78.87 ± 0.19 | 80.67 ± 0.23 | 6877.00 / 6039.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 81.15 ± 0.04 | 36.08 ± 0.12 | 73.71 ± 0.22 | 14.61 ± 0.07 | 74.21 ± 0.04 | 85.06 ± 0.10 | 4044.00 / 7173.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 77.63 ± 0.56 | 37.11 ± 0.77 | 69.57 ± 0.75 | 17.50 ± 0.99 | 70.61 ± 1.10 | 81.78 ± 0.34 | 294.00 / 503.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 76.77 ± 0.19 | 26.66 ± 0.54 | 54.92 ± 0.95 | 11.50 ± 0.35 | 71.91 ± 0.39 | 78.54 ± 0.30 | 225.00 / 632.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 84.30 ± 0.77 | 27.92 ± 1.55 | 71.16 ± 3.53 | 10.38 ± 0.94 | 73.58 ± 1.33 | 88.47 ± 1.16 | 38.00 / 105.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 82.34 ± 1.03 | 17.30 ± 1.17 | 49.17 ± 4.56 | 8.51 ± 0.63 | 61.40 ± 2.53 | 86.72 ± 1.03 | 18.00 / 90.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | — [0/5] | 100.00 ± 0.00 | — [0/5] | 1.00 / 0.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 75.00 ± 0.00 | 25.00 ± 0.00 | 50.00 ± 0.00 | 0.00 ± 0.00 | 100.00 ± 0.00 | 66.67 ± 0.00 | 1.00 / 3.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 80.44 ± 3.30 | 32.44 ± 1.99 | 76.36 ± 4.98 | 18.24 ± 3.22 | 57.71 ± 5.21 | 91.44 ± 1.85 | 14.00 / 29.00 | Y+<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 81.92 ± 1.05 | 20.00 ± 1.05 | 54.55 ± 0.00 | 10.73 ± 1.34 | 57.82 ± 2.99 | 87.98 ± 0.16 | 10.00 / 41.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 79.63 ± 0.21 | 59.90 ± 0.54 | 86.63 ± 0.52 | 28.56 ± 0.64 | 78.05 ± 0.32 | 82.01 ± 0.49 | 1947.00 / 1292.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 78.70 ± 0.22 | 41.00 ± 0.53 | 74.09 ± 0.55 | 18.11 ± 0.57 | 73.89 ± 0.50 | 82.05 ± 0.24 | 1345.00 / 1934.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 82.40 ± 1.46 | 33.07 ± 2.39 | 69.33 ± 2.79 | 8.89 ± 2.72 | 84.08 ± 4.17 | 81.69 ± 1.22 | 22.00 / 49.00 | pred+<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 82.73 ± 1.36 | 17.27 ± 1.36 | 50.00 ± 3.54 | 3.04 ± 1.19 | 87.85 ± 4.16 | 81.69 ± 1.07 | 10.00 / 54.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 79.57 ± 0.29 | 11.27 ± 0.66 | 31.73 ± 1.85 | 4.43 ± 0.28 | 70.53 ± 0.57 | 80.72 ± 0.38 | 262.00 / 2148.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 88.71 ± 0.17 | 6.63 ± 0.22 | 33.29 ± 1.22 | 2.32 ± 0.12 | 69.87 ± 1.12 | 90.05 ± 0.16 | 130.00 / 1870.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 82.42 ± 0.28 | 41.74 ± 0.33 | 80.50 ± 0.50 | 16.33 ± 0.40 | 76.37 ± 0.43 | 86.75 ± 0.29 | 331.00 / 465.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 82.24 ± 0.20 | 27.71 ± 0.41 | 65.45 ± 0.90 | 9.78 ± 0.21 | 76.06 ± 0.25 | 84.62 ± 0.32 | 225.00 / 587.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Income · poisson_clipped · C=5</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 20,638 (9,730/10,908) | 81.00 ± 0.06 | 47.57 ± 0.63 | 80.30 ± 0.68 | 18.37 ± 0.60 | 79.59 ± 0.40 | 82.29 ± 0.40 | 9609.00 / 10677.00 | — |
+| SEX | Female | 18,506 (6,349/12,157) | 82.64 ± 0.05 | 32.76 ± 0.38 | 72.44 ± 0.48 | 12.03 ± 0.33 | 75.88 ± 0.38 | 85.94 ± 0.16 | 5967.00 / 12373.00 | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 81.46 ± 0.05 | 44.99 ± 0.40 | 79.94 ± 0.42 | 17.33 ± 0.39 | 78.50 ± 0.30 | 83.89 ± 0.22 | 10764.00 / 13248.00 | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 79.11 ± 0.35 | 30.64 ± 0.96 | 63.45 ± 1.60 | 12.00 ± 0.67 | 75.04 ± 0.74 | 80.91 ± 0.59 | 487.00 / 1148.00 | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 85.31 ± 0.69 | 19.54 ± 1.10 | 59.40 ± 3.24 | 5.70 ± 0.52 | 78.36 ± 1.26 | 87.01 ± 0.87 | 47.00 / 206.00 | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 88.00 ± 10.95 | 48.00 ± 10.95 | 80.00 ± 18.26 | 0.00 ± 0.00 | 100.00 ± 0.00 | 80.00 ± 18.26 | 2.00 / 2.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 85.15 ± 0.92 | 22.68 ± 1.03 | 67.27 ± 2.03 | 9.60 ± 1.12 | 67.34 ± 2.59 | 90.40 ± 0.53 | 21.00 / 74.00 | Y+<30; pred+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 81.08 ± 0.09 | 49.24 ± 0.74 | 81.99 ± 0.79 | 19.75 ± 0.70 | 78.91 ± 0.44 | 83.20 ± 0.50 | 3204.00 / 3287.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 86.81 ± 1.08 | 25.39 ± 2.09 | 67.20 ± 4.38 | 2.42 ± 0.92 | 93.97 ± 1.96 | 84.45 ± 1.62 | 31.00 / 102.00 | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 84.55 ± 0.07 | 11.56 ± 0.58 | 40.29 ± 1.56 | 4.36 ± 0.33 | 69.89 ± 0.79 | 86.47 ± 0.27 | 480.00 / 3912.00 | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 83.22 ± 0.14 | 34.78 ± 1.08 | 75.09 ± 1.46 | 12.24 ± 0.87 | 77.45 ± 0.94 | 86.31 ± 0.58 | 538.00 / 1040.00 | — |
+
+<details>
+<summary>Income · poisson_clipped · C=5 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 80.83 ± 0.07 | 52.73 ± 0.55 | 82.93 ± 0.53 | 21.35 ± 0.59 | 80.15 ± 0.34 | 81.59 ± 0.36 | 6749.00 / 6095.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 82.20 ± 0.07 | 36.04 ± 0.30 | 75.10 ± 0.36 | 13.75 ± 0.27 | 75.70 ± 0.28 | 85.86 ± 0.14 | 4015.00 / 7153.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 79.95 ± 0.28 | 35.38 ± 1.41 | 70.36 ± 2.11 | 14.26 ± 1.02 | 74.90 ± 0.85 | 82.74 ± 0.84 | 268.00 / 511.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 78.32 ± 0.60 | 26.22 ± 0.59 | 56.50 ± 1.20 | 9.98 ± 0.65 | 75.23 ± 1.27 | 79.42 ± 0.47 | 219.00 / 637.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 84.83 ± 0.37 | 23.09 ± 1.22 | 63.72 ± 2.65 | 6.60 ± 0.67 | 79.69 ± 1.05 | 86.40 ± 0.79 | 32.00 / 112.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 85.95 ± 1.21 | 14.77 ± 1.21 | 51.67 ± 4.75 | 4.60 ± 0.81 | 75.63 ± 3.71 | 87.75 ± 1.07 | 15.00 / 93.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | — [0/5] | 100.00 ± 0.00 | — [0/5] | 1.00 / 0.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 85.00 ± 13.69 | 35.00 ± 13.69 | 70.00 ± 27.39 | 0.00 ± 0.00 | 100.00 ± 0.00 | 80.00 ± 18.26 | 1.00 / 2.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 86.67 ± 1.57 | 28.00 ± 1.22 | 80.00 ± 4.07 | 11.18 ± 1.32 | 69.87 ± 3.07 | 93.22 ± 1.29 | 12.00 / 32.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 83.85 ± 1.05 | 18.08 ± 1.05 | 54.55 ± 0.00 | 8.29 ± 1.34 | 64.00 ± 3.65 | 88.26 ± 0.15 | 9.00 / 42.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 81.17 ± 0.16 | 58.36 ± 0.67 | 86.63 ± 0.64 | 25.23 ± 0.75 | 80.10 ± 0.37 | 82.68 ± 0.57 | 1894.00 / 1333.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 80.99 ± 0.08 | 40.23 ± 0.85 | 75.95 ± 1.04 | 15.52 ± 0.73 | 77.20 ± 0.60 | 83.55 ± 0.48 | 1302.00 / 1954.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 86.40 ± 1.98 | 31.73 ± 3.04 | 72.67 ± 5.96 | 4.44 ± 1.57 | 91.73 ± 2.50 | 84.08 ± 2.75 | 20.00 / 49.00 | pred+<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 87.27 ± 0.83 | 18.18 ± 1.07 | 59.00 ± 2.24 | 0.43 ± 0.97 | 98.46 ± 3.44 | 84.82 ± 0.67 | 11.00 / 53.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 80.74 ± 0.15 | 14.10 ± 0.77 | 39.71 ± 1.76 | 5.53 ± 0.46 | 70.62 ± 0.85 | 82.41 ± 0.35 | 318.00 / 2080.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 89.19 ± 0.06 | 8.46 ± 0.35 | 41.57 ± 1.28 | 3.11 ± 0.20 | 68.41 ± 0.82 | 91.11 ± 0.16 | 162.00 / 1832.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 83.41 ± 0.27 | 41.15 ± 1.41 | 81.01 ± 1.76 | 15.01 ± 1.22 | 77.99 ± 1.10 | 87.24 ± 0.88 | 313.00 / 459.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 83.02 ± 0.13 | 28.54 ± 0.81 | 67.95 ± 1.24 | 9.82 ± 0.62 | 76.68 ± 0.83 | 85.57 ± 0.40 | 225.00 / 580.00 | — |
+
+</details>
+
+
+</details>
+
+<details>
+<summary>Income · dp_epsilon_1 · C=5</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| SEX | Male | 20,638 (9,730/10,908) | 80.88 ± 0.10 | 47.73 ± 0.39 | 80.34 ± 0.36 | 18.64 ± 0.43 | 79.36 ± 0.31 | 82.27 ± 0.20 | 9775.00 / 10676.00 | — |
+| SEX | Female | 18,506 (6,349/12,157) | 82.58 ± 0.09 | 32.68 ± 0.65 | 72.24 ± 0.95 | 12.01 ± 0.51 | 75.85 ± 0.54 | 85.86 ± 0.35 | 5927.00 / 12313.00 | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 81.42 ± 0.07 | 45.00 ± 0.54 | 79.90 ± 0.59 | 17.38 ± 0.51 | 78.44 ± 0.37 | 83.86 ± 0.31 | 10799.00 / 13182.00 | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 78.74 ± 0.40 | 30.35 ± 0.79 | 62.53 ± 1.50 | 12.06 ± 0.49 | 74.67 ± 0.55 | 80.51 ± 0.57 | 498.00 / 1152.00 | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 86.08 ± 1.07 | 21.38 ± 2.25 | 64.48 ± 5.52 | 6.42 ± 1.40 | 77.86 ± 3.03 | 88.39 ± 1.51 | 51.00 / 198.00 | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 96.00 ± 8.94 | 56.00 ± 8.94 | 93.33 ± 14.91 | 0.00 ± 0.00 | 100.00 ± 0.00 | 93.33 ± 14.91 | 2.00 / 2.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 84.54 ± 1.03 | 22.89 ± 1.53 | 66.36 ± 4.07 | 10.13 ± 1.19 | 65.82 ± 2.41 | 90.12 ± 1.02 | 20.00 / 73.00 | Y+<30; pred+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 80.84 ± 0.13 | 49.32 ± 0.90 | 81.83 ± 0.90 | 20.05 ± 0.91 | 78.62 ± 0.58 | 83.02 ± 0.55 | 3198.00 / 3254.00 | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 86.38 ± 2.32 | 26.10 ± 2.21 | 67.60 ± 6.23 | 3.30 ± 0.78 | 91.82 ± 2.06 | 84.51 ± 2.62 | 34.00 / 99.00 | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 84.59 ± 0.17 | 11.67 ± 0.25 | 40.67 ± 0.48 | 4.40 ± 0.24 | 69.86 ± 1.03 | 86.54 ± 0.09 | 504.00 / 3926.00 | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 82.77 ± 0.26 | 35.10 ± 0.52 | 74.91 ± 0.94 | 12.83 ± 0.36 | 76.55 ± 0.40 | 86.14 ± 0.42 | 557.00 / 1046.00 | — |
+
+<details>
+<summary>Income · dp_epsilon_1 · C=5 — intersections</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | Accuracy (%) | Positive predictions (%) | TPR (%) | FPR (%) | PPV (%) | NPV (%) | Min pred+ / pred− | Support warning |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 80.75 ± 0.12 | 52.88 ± 0.44 | 82.99 ± 0.43 | 21.58 ± 0.49 | 79.99 ± 0.29 | 81.60 ± 0.30 | 6837.00 / 6046.00 | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 82.20 ± 0.09 | 35.89 ± 0.68 | 74.90 ± 0.88 | 13.63 ± 0.58 | 75.81 ± 0.57 | 85.78 ± 0.35 | 3954.00 / 7136.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 79.33 ± 0.44 | 35.21 ± 0.61 | 69.31 ± 1.26 | 14.61 ± 0.38 | 74.12 ± 0.49 | 82.17 ± 0.58 | 279.00 / 519.00 | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 78.18 ± 0.43 | 25.81 ± 1.09 | 55.71 ± 1.81 | 9.77 ± 0.81 | 75.39 ± 1.15 | 79.17 ± 0.58 | 213.00 / 633.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 85.64 ± 1.47 | 25.23 ± 2.21 | 68.84 ± 5.35 | 7.55 ± 1.49 | 78.83 ± 3.04 | 88.01 ± 1.78 | 34.00 / 108.00 | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 86.67 ± 0.99 | 16.22 ± 2.70 | 56.67 ± 6.97 | 5.06 ± 1.74 | 76.05 ± 4.72 | 88.85 ± 1.44 | 14.00 / 90.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 100.00 ± 0.00 | 100.00 ± 0.00 | 100.00 ± 0.00 | — [0/5] | 100.00 ± 0.00 | — [0/5] | 1.00 / 0.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 95.00 ± 11.18 | 45.00 ± 11.18 | 90.00 ± 22.36 | 0.00 ± 0.00 | 100.00 ± 0.00 | 93.33 ± 14.91 | 1.00 / 2.00 | Y+<30; Y−<30; pred+<30; pred−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 85.78 ± 2.53 | 28.00 ± 2.53 | 78.18 ± 8.13 | 11.76 ± 2.08 | 68.28 ± 4.60 | 92.64 ± 2.47 | 11.00 / 31.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 83.46 ± 1.05 | 18.46 ± 1.05 | 54.55 ± 0.00 | 8.78 ± 1.34 | 62.67 ± 3.65 | 88.21 ± 0.15 | 9.00 / 42.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 81.01 ± 0.16 | 58.57 ± 0.75 | 86.67 ± 0.61 | 25.63 ± 0.92 | 79.86 ± 0.47 | 82.65 ± 0.50 | 1894.00 / 1328.00 | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 80.67 ± 0.24 | 40.18 ± 1.14 | 75.50 ± 1.40 | 15.75 ± 1.01 | 76.85 ± 0.84 | 83.27 ± 0.65 | 1296.00 / 1926.00 | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 84.53 ± 2.76 | 32.00 ± 3.40 | 70.67 ± 7.60 | 6.22 ± 0.99 | 88.34 ± 1.54 | 82.89 ± 3.65 | 21.00 / 48.00 | pred+<30 |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 88.48 ± 2.54 | 19.39 ± 2.25 | 63.00 ± 7.58 | 0.43 ± 0.97 | 98.46 ± 3.44 | 86.14 ± 2.53 | 11.00 / 51.00 | Y+<30; pred+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 80.74 ± 0.26 | 14.18 ± 0.39 | 39.87 ± 0.90 | 5.59 ± 0.33 | 70.48 ± 1.12 | 82.44 ± 0.20 | 332.00 / 2092.00 | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 89.28 ± 0.28 | 8.61 ± 0.12 | 42.43 ± 0.81 | 3.14 ± 0.21 | 68.60 ± 1.79 | 91.23 ± 0.13 | 171.00 / 1834.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 82.89 ± 0.27 | 41.67 ± 0.50 | 81.01 ± 0.93 | 15.88 ± 0.25 | 76.99 ± 0.18 | 87.11 ± 0.52 | 328.00 / 465.00 | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 82.66 ± 0.32 | 28.66 ± 0.76 | 67.58 ± 1.22 | 10.18 ± 0.63 | 75.93 ± 0.92 | 85.37 ± 0.41 | 229.00 / 577.00 | — |
+
+</details>
+
+
+</details>
+
+
+### Complete paired group accuracy losses and 95% CIs
+
+Every cell is **mean ± paired model-seed SD [95% paired person-bootstrap CI]**, in pp. The same test people and same model seed are used on both sides of each contrast. These tables include all people overall, both sexes, all nine race codes and all 18 race-by-sex groups at every C. The full table has 630 aggregate contrasts, including empty groups with undefined estimates; [full-precision summary CSV](results/census_clipping_test/aggregate/paired_group_losses_mean_CI.csv).
+
+#### Employment — C=0.5 paired accuracy contrasts
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| overall | All test people | 60,528 (34,650/25,878) | 4.19 ± 0.49 [3.92, 4.47] | 4.20 ± 0.49 [3.93, 4.47] | 0.00 ± 0.02 [-0.02, 0.02] | — |
+| SEX | Male | 29,533 (18,347/11,186) | 5.48 ± 0.37 [5.09, 5.87] | 5.49 ± 0.35 [5.10, 5.87] | 0.01 ± 0.04 [-0.02, 0.04] | — |
+| SEX | Female | 30,995 (16,303/14,692) | 2.97 ± 0.66 [2.59, 3.35] | 2.97 ± 0.66 [2.58, 3.35] | -0.01 ± 0.02 [-0.04, 0.03] | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 3.78 ± 0.49 [3.46, 4.10] | 3.79 ± 0.49 [3.46, 4.12] | 0.00 ± 0.03 [-0.02, 0.03] | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 7.37 ± 0.62 [6.06, 8.73] | 7.42 ± 0.58 [6.08, 8.75] | 0.04 ± 0.13 [-0.09, 0.17] | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | 4.92 ± 1.14 [0.78, 8.98] | 4.84 ± 1.06 [0.78, 8.90] | -0.09 ± 0.25 [-0.35, 0.17] | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | -9.14 ± 5.83 [-16.43, -2.14] | -9.43 ± 5.47 [-16.14, -2.43] | -0.29 ± 0.39 [-1.00, 0.29] | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 3.88 ± 0.58 [3.20, 4.56] | 3.86 ± 0.56 [3.17, 4.55] | -0.02 ± 0.04 [-0.07, 0.03] | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | 3.38 ± 2.16 [-1.93, 8.70] | 3.29 ± 2.09 [-1.93, 8.50] | -0.10 ± 0.53 [-0.29, 0.00] | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 5.68 ± 0.31 [4.77, 6.61] | 5.69 ± 0.29 [4.77, 6.61] | 0.01 ± 0.07 [-0.05, 0.06] | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 4.68 ± 1.24 [3.11, 6.26] | 4.70 ± 1.17 [3.12, 6.30] | 0.03 ± 0.11 [-0.06, 0.11] | — |
+
+<details>
+<summary>Employment C=0.5 — intersection losses/CIs</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 5.04 ± 0.41 [4.57, 5.51] | 5.04 ± 0.39 [4.57, 5.50] | 0.00 ± 0.04 [-0.03, 0.03] | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 2.56 ± 0.63 [2.11, 3.02] | 2.57 ± 0.65 [2.12, 3.03] | 0.01 ± 0.04 [-0.03, 0.05] | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 10.97 ± 1.33 [8.90, 12.97] | 11.15 ± 1.32 [9.07, 13.18] | 0.18 ± 0.20 [0.03, 0.34] | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 3.86 ± 1.13 [2.20, 5.56] | 3.77 ± 1.28 [2.08, 5.47] | -0.09 ± 0.30 [-0.31, 0.11] | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 8.85 ± 1.33 [3.06, 14.64] | 8.85 ± 1.52 [3.06, 14.89] | 0.00 ± 0.30 [-0.26, 0.26] | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | 0.88 ± 1.24 [-4.74, 6.58] | 0.70 ± 0.91 [-5.00, 6.32] | -0.18 ± 0.39 [-0.70, 0.26] | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | -4.59 ± 5.84 [-14.75, 5.57] | -4.92 ± 4.64 [-15.41, 5.25] | -0.33 ± 1.37 [-1.97, 0.98] | Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | -12.66 ± 6.20 [-22.28, -2.78] | -12.91 ± 6.35 [-22.53, -3.29] | -0.25 ± 0.57 [-0.76, 0.00] | — |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 4.60 ± 0.71 [3.54, 5.64] | 4.57 ± 0.72 [3.54, 5.59] | -0.03 ± 0.04 [-0.10, 0.04] | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 3.27 ± 0.52 [2.35, 4.18] | 3.25 ± 0.52 [2.34, 4.17] | -0.01 ± 0.11 [-0.09, 0.06] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | 6.48 ± 1.46 [0.00, 13.33] | 6.48 ± 1.46 [-0.19, 13.33] | 0.00 ± 0.00 [0.00, 0.00] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | 0.00 ± 4.90 [-8.08, 8.28] | -0.20 ± 4.97 [-8.28, 7.88] | -0.20 ± 1.11 [-0.61, 0.00] | — |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 6.91 ± 0.34 [5.80, 8.06] | 6.91 ± 0.34 [5.82, 8.02] | 0.00 ± 0.04 [-0.08, 0.07] | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 4.47 ± 0.49 [3.01, 5.96] | 4.49 ± 0.47 [3.04, 5.97] | 0.02 ± 0.15 [-0.06, 0.09] | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 4.68 ± 1.29 [2.41, 6.94] | 4.86 ± 1.27 [2.60, 7.14] | 0.18 ± 0.17 [0.05, 0.33] | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 4.67 ± 1.29 [2.50, 6.86] | 4.55 ± 1.18 [2.37, 6.74] | -0.12 ± 0.16 [-0.23, -0.02] | — |
+
+</details>
+
+#### Employment — C=1 paired accuracy contrasts
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| overall | All test people | 60,528 (34,650/25,878) | 1.58 ± 0.67 [1.36, 1.80] | 1.59 ± 0.74 [1.37, 1.80] | 0.01 ± 0.11 [-0.02, 0.04] | — |
+| SEX | Male | 29,533 (18,347/11,186) | 2.11 ± 0.80 [1.81, 2.41] | 2.11 ± 0.87 [1.81, 2.41] | 0.00 ± 0.16 [-0.04, 0.04] | — |
+| SEX | Female | 30,995 (16,303/14,692) | 1.07 ± 0.68 [0.76, 1.39] | 1.09 ± 0.72 [0.77, 1.41] | 0.02 ± 0.06 [-0.02, 0.05] | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 1.42 ± 0.63 [1.16, 1.68] | 1.41 ± 0.70 [1.15, 1.68] | -0.01 ± 0.11 [-0.05, 0.02] | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 2.09 ± 0.63 [1.14, 3.02] | 2.14 ± 0.59 [1.20, 3.09] | 0.05 ± 0.12 [-0.09, 0.19] | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | -0.26 ± 1.92 [-3.59, 3.02] | 0.04 ± 2.25 [-3.28, 3.33] | 0.30 ± 0.62 [-0.13, 0.73] | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 2.50 ± 5.59 [0.00, 7.50] | 5.00 ± 6.85 [0.00, 15.00] | 2.50 ± 5.59 [0.00, 7.50] | Y+<30; Y−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | -8.43 ± 4.96 [-14.57, -2.43] | -8.29 ± 4.91 [-14.43, -2.14] | 0.14 ± 0.78 [-0.57, 1.00] | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 1.51 ± 0.65 [0.96, 2.09] | 1.56 ± 0.70 [0.99, 2.13] | 0.05 ± 0.07 [-0.01, 0.10] | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | -3.48 ± 2.17 [-7.34, 0.29] | -3.19 ± 2.43 [-6.96, 0.48] | 0.29 ± 0.26 [-0.10, 0.77] | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 2.89 ± 0.83 [2.09, 3.70] | 2.91 ± 0.88 [2.12, 3.71] | 0.02 ± 0.14 [-0.06, 0.09] | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 1.43 ± 1.36 [0.33, 2.56] | 1.48 ± 1.42 [0.38, 2.62] | 0.05 ± 0.19 [-0.07, 0.18] | — |
+
+<details>
+<summary>Employment C=1 — intersection losses/CIs</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 1.99 ± 0.79 [1.64, 2.36] | 1.96 ± 0.86 [1.60, 2.33] | -0.04 ± 0.17 [-0.08, 0.01] | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 0.87 ± 0.63 [0.50, 1.25] | 0.88 ± 0.67 [0.49, 1.26] | 0.01 ± 0.06 [-0.04, 0.06] | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 2.61 ± 0.30 [1.20, 4.06] | 2.75 ± 0.30 [1.28, 4.19] | 0.14 ± 0.25 [-0.01, 0.29] | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 1.58 ± 1.22 [0.40, 2.83] | 1.55 ± 1.13 [0.36, 2.75] | -0.03 ± 0.10 [-0.28, 0.21] | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | 1.96 ± 2.73 [-2.55, 6.55] | 2.38 ± 3.03 [-2.13, 7.06] | 0.43 ± 0.90 [-0.26, 1.11] | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | -2.54 ± 1.43 [-7.11, 2.11] | -2.37 ± 1.66 [-7.02, 2.37] | 0.18 ± 0.80 [-0.35, 0.70] | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 3.33 ± 7.45 [0.00, 10.00] | 6.67 ± 9.13 [0.00, 20.00] | 3.33 ± 7.45 [0.00, 10.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | -8.20 ± 4.49 [-17.38, 0.66] | -7.54 ± 5.26 [-16.72, 1.31] | 0.66 ± 1.47 [-0.66, 2.30] | Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | -8.61 ± 5.62 [-16.96, -0.51] | -8.86 ± 5.22 [-17.22, -0.76] | -0.25 ± 0.57 [-0.76, 0.00] | — |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 2.09 ± 0.75 [1.23, 2.94] | 2.18 ± 0.84 [1.31, 3.02] | 0.08 ± 0.17 [0.01, 0.16] | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 1.02 ± 0.64 [0.28, 1.76] | 1.03 ± 0.62 [0.28, 1.81] | 0.01 ± 0.05 [-0.06, 0.09] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | -0.74 ± 0.41 [-5.19, 3.52] | -0.56 ± 1.06 [-5.19, 3.89] | 0.19 ± 0.77 [-0.37, 0.74] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | -6.46 ± 4.32 [-12.73, -0.61] | -6.06 ± 4.16 [-12.32, -0.20] | 0.40 ± 0.55 [0.00, 1.01] | — |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 3.18 ± 1.04 [2.35, 4.01] | 3.18 ± 1.20 [2.33, 3.99] | 0.00 ± 0.16 [-0.11, 0.10] | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 2.61 ± 0.67 [1.26, 3.96] | 2.64 ± 0.73 [1.30, 3.99] | 0.03 ± 0.26 [-0.07, 0.13] | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 1.16 ± 1.63 [-0.45, 2.82] | 1.14 ± 1.71 [-0.52, 2.79] | -0.02 ± 0.27 [-0.22, 0.18] | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 1.68 ± 1.29 [0.20, 3.22] | 1.80 ± 1.33 [0.28, 3.30] | 0.12 ± 0.13 [-0.05, 0.30] | — |
+
+</details>
+
+#### Employment — C=2 paired accuracy contrasts
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| overall | All test people | 60,528 (34,650/25,878) | 0.71 ± 0.48 [0.51, 0.92] | 0.69 ± 0.48 [0.49, 0.89] | -0.03 ± 0.05 [-0.05, 0.00] | — |
+| SEX | Male | 29,533 (18,347/11,186) | 0.78 ± 0.38 [0.52, 1.05] | 0.76 ± 0.38 [0.50, 1.02] | -0.02 ± 0.06 [-0.06, 0.01] | — |
+| SEX | Female | 30,995 (16,303/14,692) | 0.65 ± 0.58 [0.34, 0.95] | 0.62 ± 0.59 [0.31, 0.92] | -0.03 ± 0.05 [-0.07, 0.01] | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | 0.49 ± 0.47 [0.26, 0.72] | 0.47 ± 0.47 [0.24, 0.71] | -0.02 ± 0.04 [-0.06, 0.01] | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 1.22 ± 0.35 [0.31, 2.12] | 1.19 ± 0.34 [0.32, 2.09] | -0.03 ± 0.15 [-0.15, 0.09] | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | -1.81 ± 1.78 [-5.01, 1.30] | -1.94 ± 1.83 [-5.01, 1.17] | -0.13 ± 0.25 [-0.52, 0.26] | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 10.00 ± 5.59 [0.00, 30.00] | 10.00 ± 5.59 [0.00, 30.00] | 0.00 ± 8.84 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | -5.86 ± 4.21 [-12.43, 0.43] | -6.00 ± 3.83 [-12.43, 0.43] | -0.14 ± 0.93 [-0.57, 0.29] | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 0.89 ± 0.43 [0.36, 1.42] | 0.89 ± 0.46 [0.35, 1.40] | 0.00 ± 0.08 [-0.06, 0.06] | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | -4.25 ± 2.33 [-7.92, -0.68] | -4.35 ± 2.16 [-8.02, -0.68] | -0.10 ± 0.22 [-0.48, 0.19] | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 1.91 ± 0.40 [1.18, 2.64] | 1.83 ± 0.35 [1.09, 2.56] | -0.08 ± 0.19 [-0.16, 0.00] | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | 0.95 ± 1.08 [-0.05, 1.94] | 0.94 ± 1.16 [-0.06, 1.93] | -0.02 ± 0.12 [-0.16, 0.12] | — |
+
+<details>
+<summary>Employment C=2 — intersection losses/CIs</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | 0.60 ± 0.39 [0.30, 0.90] | 0.59 ± 0.38 [0.28, 0.89] | -0.01 ± 0.03 [-0.06, 0.03] | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | 0.38 ± 0.59 [0.02, 0.75] | 0.35 ± 0.60 [-0.01, 0.71] | -0.03 ± 0.04 [-0.08, 0.01] | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 1.72 ± 0.43 [0.29, 3.19] | 1.74 ± 0.35 [0.35, 3.14] | 0.03 ± 0.16 [-0.14, 0.20] | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | 0.74 ± 0.96 [-0.33, 1.85] | 0.65 ± 0.88 [-0.41, 1.75] | -0.09 ± 0.30 [-0.28, 0.08] | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | -0.85 ± 2.74 [-5.11, 3.40] | -0.77 ± 3.04 [-4.94, 3.40] | 0.09 ± 0.36 [-0.43, 0.60] | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | -2.81 ± 1.06 [-7.46, 1.67] | -3.16 ± 0.90 [-7.81, 1.40] | -0.35 ± 0.57 [-0.96, 0.26] | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 13.33 ± 7.45 [0.00, 40.00] | 13.33 ± 7.45 [0.00, 40.00] | 0.00 ± 11.79 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | -4.59 ± 4.24 [-13.77, 4.59] | -4.92 ± 4.02 [-14.10, 4.26] | -0.33 ± 0.73 [-0.98, 0.00] | Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | -6.84 ± 4.79 [-15.70, 1.52] | -6.84 ± 4.35 [-15.44, 1.77] | 0.00 ± 1.55 [-0.76, 0.76] | — |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 1.09 ± 0.54 [0.29, 1.88] | 1.08 ± 0.52 [0.29, 1.87] | -0.01 ± 0.09 [-0.10, 0.08] | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 0.71 ± 0.36 [0.00, 1.44] | 0.72 ± 0.42 [0.00, 1.45] | 0.01 ± 0.13 [-0.08, 0.10] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | -0.37 ± 1.92 [-4.44, 3.70] | -0.37 ± 1.92 [-4.26, 3.70] | 0.00 ± 0.00 [-0.56, 0.56] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | -8.48 ± 4.88 [-14.75, -2.42] | -8.69 ± 4.66 [-14.95, -2.42] | -0.20 ± 0.45 [-0.61, 0.00] | — |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 1.35 ± 0.39 [0.72, 1.98] | 1.22 ± 0.36 [0.59, 1.86] | -0.13 ± 0.22 [-0.23, -0.04] | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 2.46 ± 0.46 [1.16, 3.76] | 2.43 ± 0.43 [1.10, 3.75] | -0.02 ± 0.19 [-0.14, 0.10] | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | 0.51 ± 1.20 [-0.87, 1.92] | 0.52 ± 1.23 [-0.85, 1.93] | 0.02 ± 0.13 [-0.18, 0.20] | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 1.37 ± 1.03 [-0.07, 2.82] | 1.32 ± 1.13 [-0.15, 2.75] | -0.05 ± 0.13 [-0.25, 0.15] | — |
+
+</details>
+
+#### Employment — C=5 paired accuracy contrasts
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| overall | All test people | 60,528 (34,650/25,878) | -0.05 ± 0.38 [-0.20, 0.10] | -0.13 ± 0.45 [-0.28, 0.02] | -0.08 ± 0.10 [-0.12, -0.03] | — |
+| SEX | Male | 29,533 (18,347/11,186) | -0.04 ± 0.30 [-0.24, 0.16] | -0.09 ± 0.33 [-0.29, 0.11] | -0.05 ± 0.05 [-0.10, 0.01] | — |
+| SEX | Female | 30,995 (16,303/14,692) | -0.06 ± 0.45 [-0.29, 0.18] | -0.16 ± 0.57 [-0.38, 0.07] | -0.10 ± 0.16 [-0.18, -0.03] | — |
+| RAC1P | [1] White alone | 37,937 (21,457/16,480) | -0.17 ± 0.40 [-0.35, 0.02] | -0.22 ± 0.45 [-0.39, -0.05] | -0.05 ± 0.09 [-0.11, 0.01] | — |
+| RAC1P | [2] Black/African American alone | 2,975 (1,392/1,583) | 0.17 ± 0.39 [-0.56, 0.89] | 0.22 ± 0.23 [-0.52, 0.97] | 0.05 ± 0.23 [-0.14, 0.24] | — |
+| RAC1P | [3] American Indian alone | 463 (223/240) | -1.90 ± 0.67 [-4.54, 0.69] | -2.68 ± 1.79 [-5.23, -0.13] | -0.78 ± 1.23 [-1.64, 0.00] | — |
+| RAC1P | [4] Alaska Native alone | 8 (3/5) | 5.00 ± 6.85 [0.00, 15.00] | 2.50 ± 5.59 [0.00, 7.50] | -2.50 ± 5.59 [-7.50, 0.00] | Y+<30; Y−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 140 (89/51) | -4.86 ± 3.69 [-10.29, 0.71] | -3.57 ± 3.35 [-8.29, 1.29] | 1.29 ± 1.92 [-0.57, 3.29] | — |
+| RAC1P | [6] Asian alone | 9,893 (5,961/3,932) | 0.19 ± 0.38 [-0.25, 0.65] | 0.13 ± 0.35 [-0.30, 0.56] | -0.06 ± 0.17 [-0.18, 0.05] | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 207 (127/80) | -3.96 ± 2.72 [-6.96, -1.06] | -4.35 ± 2.75 [-7.34, -1.45] | -0.39 ± 0.40 [-1.16, 0.29] | — |
+| RAC1P | [8] Some Other Race alone | 6,600 (3,995/2,605) | 0.52 ± 0.34 [0.04, 1.02] | 0.25 ± 0.42 [-0.21, 0.75] | -0.27 ± 0.35 [-0.45, -0.09] | — |
+| RAC1P | [9] Two or More Races | 2,305 (1,403/902) | -0.06 ± 0.80 [-0.89, 0.78] | -0.15 ± 1.11 [-0.96, 0.63] | -0.09 ± 0.32 [-0.36, 0.19] | — |
+
+<details>
+<summary>Employment C=5 — intersection losses/CIs</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 18,708 (11,548/7,160) | -0.16 ± 0.33 [-0.38, 0.06] | -0.19 ± 0.31 [-0.41, 0.03] | -0.02 ± 0.06 [-0.09, 0.05] | — |
+| RAC1P_SEX | [1] White alone × Female | 19,229 (9,909/9,320) | -0.17 ± 0.48 [-0.44, 0.10] | -0.24 ± 0.60 [-0.50, 0.02] | -0.07 ± 0.17 [-0.16, 0.02] | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 1,469 (646/823) | 0.68 ± 0.26 [-0.45, 1.80] | 0.72 ± 0.30 [-0.42, 1.88] | 0.04 ± 0.11 [-0.23, 0.31] | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 1,506 (746/760) | -0.33 ± 0.99 [-1.29, 0.64] | -0.27 ± 0.72 [-1.17, 0.66] | 0.07 ± 0.44 [-0.20, 0.33] | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 235 (129/106) | -0.77 ± 1.33 [-3.91, 2.55] | -1.62 ± 2.32 [-4.85, 1.70] | -0.85 ± 1.04 [-1.96, 0.17] | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 228 (94/134) | -3.07 ± 0.54 [-7.19, 0.96] | -3.77 ± 1.51 [-7.72, 0.09] | -0.70 ± 1.57 [-2.02, 0.61] | — |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 2 (1/1) | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 6 (2/4) | 6.67 ± 9.13 [0.00, 20.00] | 3.33 ± 7.45 [0.00, 10.00] | -3.33 ± 7.45 [-10.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 61 (43/18) | -5.25 ± 4.55 [-13.44, 2.95] | -4.26 ± 3.95 [-11.80, 3.28] | 0.98 ± 1.47 [-0.98, 2.95] | Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 79 (46/33) | -4.56 ± 3.42 [-11.65, 2.53] | -3.04 ± 3.65 [-9.11, 3.04] | 1.52 ± 2.89 [-1.27, 4.81] | — |
+| RAC1P_SEX | [6] Asian alone × Male | 4,558 (2,997/1,561) | 0.08 ± 0.50 [-0.57, 0.74] | 0.04 ± 0.46 [-0.61, 0.69] | -0.05 ± 0.12 [-0.18, 0.08] | — |
+| RAC1P_SEX | [6] Asian alone × Female | 5,335 (2,964/2,371) | 0.28 ± 0.38 [-0.34, 0.90] | 0.21 ± 0.29 [-0.39, 0.78] | -0.08 ± 0.24 [-0.25, 0.10] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 108 (66/42) | -0.56 ± 1.40 [-4.07, 3.15] | -1.11 ± 1.52 [-5.00, 2.59] | -0.56 ± 2.03 [-1.85, 0.56] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 99 (61/38) | -7.68 ± 5.92 [-12.73, -3.23] | -7.88 ± 5.60 [-12.53, -3.43] | -0.20 ± 1.66 [-1.01, 0.40] | — |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 3,286 (2,221/1,065) | 0.40 ± 0.18 [-0.04, 0.83] | 0.16 ± 0.28 [-0.29, 0.61] | -0.23 ± 0.24 [-0.40, -0.08] | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 3,314 (1,774/1,540) | 0.64 ± 0.59 [-0.22, 1.51] | 0.34 ± 0.60 [-0.48, 1.16] | -0.30 ± 0.49 [-0.62, 0.01] | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 1,106 (696/410) | -0.31 ± 0.83 [-1.46, 0.83] | -0.13 ± 1.18 [-1.25, 1.01] | 0.18 ± 0.38 [-0.16, 0.54] | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 1,199 (707/492) | 0.17 ± 0.80 [-1.08, 1.40] | -0.17 ± 1.07 [-1.30, 0.97] | -0.33 ± 0.32 [-0.77, 0.10] | — |
+
+</details>
+
+#### Income — C=1 paired accuracy contrasts
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| overall | All test people | 39,144 (16,079/23,065) | 2.93 ± 0.06 [2.63, 3.23] | 2.94 ± 0.06 [2.64, 3.24] | 0.01 ± 0.02 [-0.02, 0.04] | — |
+| SEX | Male | 20,638 (9,730/10,908) | 3.05 ± 0.08 [2.63, 3.46] | 3.03 ± 0.08 [2.61, 3.44] | -0.02 ± 0.03 [-0.06, 0.03] | — |
+| SEX | Female | 18,506 (6,349/12,157) | 2.80 ± 0.05 [2.38, 3.23] | 2.84 ± 0.06 [2.42, 3.26] | 0.04 ± 0.06 [-0.01, 0.09] | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 2.41 ± 0.09 [2.03, 2.78] | 2.43 ± 0.07 [2.06, 2.81] | 0.02 ± 0.04 [-0.02, 0.07] | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 4.35 ± 0.29 [2.79, 5.90] | 4.37 ± 0.25 [2.80, 5.95] | 0.02 ± 0.31 [-0.18, 0.23] | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 5.31 ± 0.74 [1.31, 9.38] | 5.08 ± 0.57 [1.00, 9.23] | -0.23 ± 0.64 [-0.62, 0.08] | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 20.00 ± 0.00 [0.00, 60.00] | 20.00 ± 0.00 [0.00, 60.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 5.36 ± 1.13 [-0.41, 11.55] | 4.74 ± 0.56 [-0.82, 10.93] | -0.62 ± 0.92 [-1.44, 0.00] | Y+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 4.68 ± 0.17 [3.90, 5.48] | 4.64 ± 0.18 [3.85, 5.44] | -0.04 ± 0.09 [-0.13, 0.05] | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 5.96 ± 1.63 [0.14, 11.91] | 6.81 ± 1.08 [0.71, 12.91] | 0.85 ± 0.92 [0.00, 1.84] | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 2.52 ± 0.17 [1.74, 3.34] | 2.55 ± 0.16 [1.74, 3.36] | 0.02 ± 0.06 [-0.05, 0.09] | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 2.39 ± 0.29 [0.96, 3.86] | 2.35 ± 0.22 [0.94, 3.78] | -0.04 ± 0.17 [-0.16, 0.07] | — |
+
+<details>
+<summary>Income C=1 — intersection losses/CIs</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 2.53 ± 0.07 [2.02, 3.04] | 2.52 ± 0.09 [2.01, 3.03] | -0.01 ± 0.03 [-0.07, 0.05] | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 2.27 ± 0.12 [1.73, 2.81] | 2.33 ± 0.07 [1.80, 2.88] | 0.06 ± 0.09 [-0.01, 0.13] | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 5.60 ± 0.43 [3.38, 7.93] | 5.46 ± 0.69 [3.14, 7.78] | -0.15 ± 0.32 [-0.47, 0.15] | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 3.18 ± 0.65 [1.06, 5.30] | 3.36 ± 0.46 [1.22, 5.55] | 0.18 ± 0.37 [-0.09, 0.48] | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 5.23 ± 1.45 [-0.40, 10.87] | 4.97 ± 1.22 [-0.40, 10.60] | -0.27 ± 1.02 [-0.81, 0.27] | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 5.41 ± 1.69 [-0.18, 11.53] | 5.23 ± 1.48 [-0.54, 11.18] | -0.18 ± 0.40 [-0.54, 0.00] | Y+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 25.00 ± 0.00 [0.00, 75.00] | 25.00 ± 0.00 [0.00, 75.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 12.44 ± 1.22 [2.22, 23.56] | 11.11 ± 1.57 [0.89, 22.22] | -1.33 ± 1.99 [-3.11, 0.00] | Y+<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | -0.77 ± 1.72 [-6.54, 4.62] | -0.77 ± 1.72 [-6.15, 5.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 4.18 ± 0.18 [3.07, 5.32] | 4.13 ± 0.25 [3.01, 5.27] | -0.05 ± 0.07 [-0.18, 0.07] | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 5.18 ± 0.25 [4.04, 6.33] | 5.15 ± 0.21 [4.03, 6.31] | -0.03 ± 0.14 [-0.17, 0.10] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 4.00 ± 2.67 [-4.01, 12.27] | 5.60 ± 2.39 [-2.67, 14.13] | 1.60 ± 1.12 [0.27, 3.20] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 8.18 ± 0.83 [0.00, 16.97] | 8.18 ± 0.83 [-0.30, 16.97] | 0.00 ± 1.07 [-1.21, 1.21] | Y+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 3.18 ± 0.19 [1.94, 4.40] | 3.22 ± 0.14 [1.96, 4.43] | 0.05 ± 0.11 [-0.07, 0.16] | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 1.73 ± 0.16 [0.78, 2.73] | 1.72 ± 0.21 [0.75, 2.71] | -0.01 ± 0.05 [-0.09, 0.07] | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 2.81 ± 0.63 [0.57, 5.11] | 2.74 ± 0.47 [0.45, 5.03] | -0.07 ± 0.24 [-0.20, 0.05] | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 1.98 ± 0.43 [0.20, 3.85] | 1.98 ± 0.23 [0.20, 3.83] | 0.00 ± 0.31 [-0.20, 0.20] | — |
+
+</details>
+
+#### Income — C=2 paired accuracy contrasts
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| overall | All test people | 39,144 (16,079/23,065) | 1.78 ± 0.09 [1.54, 2.03] | 1.79 ± 0.08 [1.54, 2.03] | 0.00 ± 0.03 [-0.04, 0.05] | — |
+| SEX | Male | 20,638 (9,730/10,908) | 1.76 ± 0.12 [1.41, 2.11] | 1.78 ± 0.13 [1.44, 2.13] | 0.02 ± 0.06 [-0.04, 0.08] | — |
+| SEX | Female | 18,506 (6,349/12,157) | 1.81 ± 0.09 [1.47, 2.16] | 1.79 ± 0.05 [1.44, 2.14] | -0.02 ± 0.06 [-0.08, 0.04] | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 1.47 ± 0.09 [1.16, 1.78] | 1.47 ± 0.07 [1.17, 1.79] | 0.00 ± 0.05 [-0.05, 0.06] | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 2.84 ± 0.32 [1.54, 4.17] | 3.04 ± 0.32 [1.74, 4.31] | 0.20 ± 0.42 [-0.01, 0.42] | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | 2.31 ± 0.86 [-0.92, 5.54] | 2.00 ± 0.88 [-1.23, 5.31] | -0.31 ± 0.32 [-0.85, 0.23] | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 20.00 ± 0.00 [0.00, 60.00] | 20.00 ± 0.00 [0.00, 60.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 3.92 ± 1.53 [-0.21, 8.45] | 3.09 ± 0.00 [-1.44, 8.04] | -0.82 ± 1.53 [-2.47, 0.62] | Y+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 2.69 ± 0.25 [2.06, 3.32] | 2.61 ± 0.21 [1.98, 3.26] | -0.08 ± 0.15 [-0.18, 0.03] | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | 3.69 ± 1.54 [-1.13, 8.65] | 3.55 ± 1.00 [-1.28, 8.51] | -0.14 ± 1.05 [-0.71, 0.43] | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 1.65 ± 0.25 [0.98, 2.33] | 1.67 ± 0.19 [1.01, 2.35] | 0.02 ± 0.30 [-0.08, 0.12] | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 1.60 ± 0.38 [0.41, 2.85] | 1.75 ± 0.20 [0.54, 2.98] | 0.15 ± 0.29 [-0.07, 0.38] | — |
+
+<details>
+<summary>Income C=2 — intersection losses/CIs</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 1.56 ± 0.10 [1.12, 1.99] | 1.58 ± 0.12 [1.16, 2.01] | 0.03 ± 0.05 [-0.05, 0.10] | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 1.37 ± 0.12 [0.93, 1.81] | 1.35 ± 0.03 [0.90, 1.79] | -0.02 ± 0.11 [-0.10, 0.06] | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 3.06 ± 0.89 [1.16, 5.04] | 3.09 ± 0.36 [1.16, 5.09] | 0.02 ± 0.81 [-0.27, 0.32] | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 2.63 ± 0.38 [0.90, 4.38] | 3.00 ± 0.67 [1.27, 4.77] | 0.37 ± 0.46 [0.07, 0.67] | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 1.34 ± 1.26 [-2.82, 5.64] | 1.21 ± 1.74 [-3.09, 5.64] | -0.13 ± 0.56 [-0.81, 0.54] | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | 3.60 ± 1.69 [-1.26, 8.65] | 3.06 ± 1.76 [-1.62, 7.93] | -0.54 ± 0.49 [-1.44, 0.00] | Y+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 25.00 ± 0.00 [0.00, 75.00] | 25.00 ± 0.00 [0.00, 75.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 6.67 ± 2.72 [-0.89, 15.56] | 6.67 ± 0.00 [-1.33, 16.00] | 0.00 ± 2.72 [-1.78, 2.22] | Y+<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 1.54 ± 0.86 [-1.15, 5.77] | 0.00 ± 0.00 [-3.85, 5.00] | -1.54 ± 0.86 [-3.85, 0.00] | Y+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 2.11 ± 0.22 [1.22, 3.03] | 2.05 ± 0.19 [1.15, 2.93] | -0.07 ± 0.15 [-0.23, 0.09] | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 3.26 ± 0.32 [2.37, 4.19] | 3.18 ± 0.26 [2.25, 4.11] | -0.08 ± 0.17 [-0.24, 0.06] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | 1.07 ± 2.56 [-5.33, 7.73] | 1.33 ± 2.11 [-5.07, 8.00] | 0.27 ± 1.74 [-0.53, 1.33] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 6.67 ± 1.36 [-0.91, 14.55] | 6.06 ± 1.07 [-1.21, 13.64] | -0.61 ± 0.83 [-1.52, 0.00] | Y+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 2.03 ± 0.34 [1.03, 3.04] | 2.07 ± 0.30 [1.06, 3.09] | 0.04 ± 0.51 [-0.12, 0.20] | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 1.19 ± 0.16 [0.35, 2.09] | 1.18 ± 0.16 [0.34, 2.06] | -0.01 ± 0.08 [-0.12, 0.09] | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 1.32 ± 0.72 [-0.52, 3.24] | 1.57 ± 0.45 [-0.27, 3.49] | 0.25 ± 0.38 [-0.12, 0.65] | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 1.88 ± 0.18 [0.32, 3.44] | 1.93 ± 0.40 [0.39, 3.51] | 0.05 ± 0.48 [-0.22, 0.32] | — |
+
+</details>
+
+#### Income — C=5 paired accuracy contrasts
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| overall | All test people | 39,144 (16,079/23,065) | 0.62 ± 0.06 [0.47, 0.78] | 0.53 ± 0.08 [0.38, 0.69] | -0.09 ± 0.03 [-0.17, -0.02] | — |
+| SEX | Male | 20,638 (9,730/10,908) | 0.63 ± 0.08 [0.41, 0.86] | 0.51 ± 0.13 [0.29, 0.73] | -0.12 ± 0.11 [-0.23, -0.02] | — |
+| SEX | Female | 18,506 (6,349/12,157) | 0.61 ± 0.13 [0.40, 0.83] | 0.55 ± 0.02 [0.33, 0.78] | -0.06 ± 0.12 [-0.17, 0.06] | — |
+| RAC1P | [1] White alone | 24,278 (10,725/13,553) | 0.43 ± 0.06 [0.23, 0.63] | 0.38 ± 0.09 [0.18, 0.59] | -0.04 ± 0.07 [-0.14, 0.06] | — |
+| RAC1P | [2] Black/African American alone | 1,678 (608/1,070) | 1.29 ± 0.28 [0.49, 2.12] | 0.92 ± 0.34 [0.14, 1.69] | -0.37 ± 0.53 [-0.82, 0.07] | — |
+| RAC1P | [3] American Indian alone | 260 (67/193) | -0.31 ± 1.20 [-2.31, 1.62] | 0.46 ± 0.83 [-1.77, 2.69] | 0.77 ± 1.09 [-0.38, 2.00] | — |
+| RAC1P | [4] Alaska Native alone | 5 (3/2) | 4.00 ± 8.94 [0.00, 12.00] | 12.00 ± 10.95 [0.00, 36.00] | 8.00 ± 10.95 [0.00, 24.00] | Y+<30; Y−<30 |
+| RAC1P | [5] American Indian/Alaska Native specified or unspecified | 97 (22/75) | 0.62 ± 1.38 [-1.65, 3.30] | 0.00 ± 0.73 [-2.47, 2.47] | -0.62 ± 1.18 [-1.86, 0.62] | Y+<30 |
+| RAC1P | [6] Asian alone | 6,601 (3,128/3,473) | 1.01 ± 0.28 [0.62, 1.39] | 0.78 ± 0.14 [0.38, 1.17] | -0.24 ± 0.18 [-0.43, -0.04] | — |
+| RAC1P | [7] Native Hawaiian/Other Pacific Islander alone | 141 (50/91) | -0.14 ± 3.03 [-2.70, 2.41] | -0.57 ± 1.90 [-3.26, 2.13] | -0.43 ± 1.85 [-1.99, 1.28] | — |
+| RAC1P | [8] Some Other Race alone | 4,461 (894/3,567) | 0.75 ± 0.10 [0.36, 1.15] | 0.79 ± 0.13 [0.37, 1.21] | 0.04 ± 0.18 [-0.12, 0.21] | — |
+| RAC1P | [9] Two or More Races | 1,623 (582/1,041) | 1.16 ± 0.46 [0.41, 1.91] | 0.71 ± 0.24 [-0.01, 1.43] | -0.44 ± 0.31 [-0.89, 0.00] | — |
+
+<details>
+<summary>Income C=5 — intersection losses/CIs</summary>
+
+| Attribute | Group | Test n (Y+/Y−) | SGD−DP | SGD−clipped-only | DP−clipped-only | Support warning |
+| --- | --- | --- | --- | --- | --- | --- |
+| RAC1P_SEX | [1] White alone × Male | 13,023 (6,637/6,386) | 0.52 ± 0.08 [0.24, 0.80] | 0.44 ± 0.13 [0.16, 0.73] | -0.08 ± 0.14 [-0.21, 0.05] | — |
+| RAC1P_SEX | [1] White alone × Female | 11,255 (4,088/7,167) | 0.32 ± 0.13 [0.03, 0.60] | 0.32 ± 0.09 [0.04, 0.59] | 0.00 ± 0.13 [-0.15, 0.15] | — |
+| RAC1P_SEX | [2] Black/African American alone × Male | 810 (305/505) | 1.36 ± 0.34 [0.20, 2.52] | 0.74 ± 0.34 [-0.27, 1.80] | -0.62 ± 0.44 [-1.26, 0.02] | — |
+| RAC1P_SEX | [2] Black/African American alone × Female | 868 (303/565) | 1.22 ± 0.47 [0.07, 2.40] | 1.08 ± 0.83 [-0.07, 2.26] | -0.14 ± 0.71 [-0.74, 0.46] | — |
+| RAC1P_SEX | [3] American Indian alone × Male | 149 (43/106) | 0.00 ± 2.12 [-2.55, 2.68] | 0.81 ± 0.88 [-2.15, 3.89] | 0.81 ± 1.45 [-0.67, 2.42] | — |
+| RAC1P_SEX | [3] American Indian alone × Female | 111 (24/87) | -0.72 ± 1.48 [-3.78, 1.98] | 0.00 ± 1.91 [-3.42, 3.06] | 0.72 ± 1.48 [-1.08, 2.70] | Y+<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Male | 1 (1/0) | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | 0.00 ± 0.00 [0.00, 0.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [4] Alaska Native alone × Female | 4 (2/2) | 5.00 ± 11.18 [0.00, 15.00] | 15.00 ± 13.69 [0.00, 45.00] | 10.00 ± 13.69 [0.00, 30.00] | Y+<30; Y−<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Male | 45 (11/34) | 1.33 ± 1.99 [-3.11, 6.22] | 0.44 ± 0.99 [-4.89, 5.78] | -0.89 ± 1.99 [-2.67, 0.89] | Y+<30 |
+| RAC1P_SEX | [5] American Indian/Alaska Native specified or unspecified × Female | 52 (11/41) | 0.00 ± 1.36 [-1.54, 1.92] | -0.38 ± 0.86 [-1.15, 0.00] | -0.38 ± 1.61 [-2.31, 1.15] | Y+<30 |
+| RAC1P_SEX | [6] Asian alone × Male | 3,282 (1,771/1,511) | 0.74 ± 0.18 [0.21, 1.27] | 0.58 ± 0.13 [0.02, 1.13] | -0.16 ± 0.15 [-0.43, 0.11] | — |
+| RAC1P_SEX | [6] Asian alone × Female | 3,319 (1,357/1,962) | 1.28 ± 0.47 [0.72, 1.86] | 0.97 ± 0.23 [0.39, 1.55] | -0.31 ± 0.29 [-0.60, -0.04] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Male | 75 (30/45) | -1.07 ± 3.93 [-4.53, 2.40] | -2.93 ± 3.18 [-6.40, 0.00] | -1.87 ± 1.79 [-4.27, 0.27] | — |
+| RAC1P_SEX | [7] Native Hawaiian/Other Pacific Islander alone × Female | 66 (20/46) | 0.91 ± 2.54 [-3.03, 4.85] | 2.12 ± 0.83 [-2.12, 6.97] | 1.21 ± 1.98 [-0.61, 3.64] | Y+<30 |
+| RAC1P_SEX | [8] Some Other Race alone × Male | 2,450 (614/1,836) | 0.86 ± 0.34 [0.28, 1.44] | 0.86 ± 0.18 [0.27, 1.47] | 0.00 ± 0.39 [-0.24, 0.24] | — |
+| RAC1P_SEX | [8] Some Other Race alone × Female | 2,011 (280/1,731) | 0.63 ± 0.23 [0.13, 1.13] | 0.72 ± 0.14 [0.18, 1.28] | 0.09 ± 0.29 [-0.13, 0.31] | — |
+| RAC1P_SEX | [9] Two or More Races × Male | 803 (318/485) | 0.85 ± 0.80 [-0.25, 1.94] | 0.32 ± 0.70 [-0.77, 1.44] | -0.52 ± 0.37 [-1.10, 0.05] | — |
+| RAC1P_SEX | [9] Two or More Races × Female | 820 (264/556) | 1.46 ± 0.27 [0.46, 2.49] | 1.10 ± 0.23 [0.17, 2.07] | -0.37 ± 0.34 [-1.07, 0.34] | — |
+
+</details>
+
+
+### Verification, privacy and current status
+
+All 147 tests passed before scoring. Independent audit reconstructs 90 saved checkpoints, 4,592,160 scores, 2,610 native-group confusion matrices, 15,660 group rates and 35 inherited RDP accountants. It independently replays all 630 bootstrap jobs / 31,500,000 per-seed bootstrap draw values and verifies 11,970 paired CI/point/SD fields plus 10,962 rate-report values. All 5,423 preceding artifacts are unchanged. Resume reuses all 90 checkpoint outcomes and all 630 cached bootstrap jobs without model inference, test-feature loading or bootstrap resampling.
+
+**Privacy ledger unchanged:** its exact file SHA remains the pre-evaluation value, with 143 private models/attempts and the same conservative composition bounds. There is no retraining, new private training release, threshold fitting or C selection. The bootstrap resamples public-auxiliary test evaluations, not training releases. Nonprivate baselines and descriptive outputs still prevent an end-to-end repository DP claim. Per-person predictions and bootstrap caches stay local/ignored. The original C=1 tables and other datasets' prior studies remain unchanged.
+
+This adds 30 Employment and 20 Income pipeline/seed outcomes (six/four settings), without double-counting the C=1 re-scores. Current distinct test coverage is Employment 210, Income 160 and COMPAS 220 = 590 outcomes across 118 settings; all-group support/rate coverage is 3,026 setting/group summaries. Employment C=5 EO test and other deferred grids remain unrun; final reporting is next.
+
+Sources: [frozen extension protocol](results/census_clipping_test/protocol.json), [checkpoint inventory](results/census_clipping_test/inventory.json), [exact C=1 gate](results/census_clipping_test/C1_parity.json), [completion](results/census_clipping_test/completion.json), [group accuracy by C](results/census_clipping_test/report_assets/group_accuracy_by_C.csv), [complete group rates](results/census_clipping_test/report_assets/complete_group_rates.csv), [paired means/CIs](results/census_clipping_test/aggregate/paired_group_losses_mean_CI.csv), [per-seed paired estimates/CIs](results/census_clipping_test/aggregate/paired_group_losses_seed_CI.csv), [bootstrap specification/jobs](results/census_clipping_test/aggregate/bootstrap_jobs.json), [unchanged privacy accounting](results/census_clipping_test/aggregate/privacy_accounting.json), [independent audit](results/census_clipping_test/delivery_validation.json), [resume audit](results/census_clipping_test/resume_validation.json).

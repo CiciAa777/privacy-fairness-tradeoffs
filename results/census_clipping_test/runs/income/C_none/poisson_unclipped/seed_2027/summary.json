@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "identity": {
+    "task": "income",
+    "method": "poisson_unclipped",
+    "C": "none",
+    "model_seed": 2027
+  },
+  "protocol_sha256": "5f051ceccc7be7c2fd59e0413076794aec0a73f1715bc58a69ab62c8687f1909",
+  "n_test": 39144,
+  "source_model_sha256": "70dff1b86835c70a1667c34c269d07465deae5a19adb9748171069b62eb676ed",
+  "source_summary_sha256": "7e9ee10059cce0f58fef763ee8410f126378b623924be0c19d1ad22560cde4d1",
+  "new_private_training_releases": 0,
+  "outputs": {
+    "metrics.csv": "06c5a0c23ccb3c1a6d4336dfdd4cba2abaa5775e7e13ba3aefd1c1dc424ce5ad",
+    "group_metrics.csv": "4ae9f9248d5b9474c793a17fb4255c46a5d28650f0453c1b8b15dc5f48f0fcf0",
+    "test_predictions.csv": "b1794219672bbb12b6a3133cb53a5302e7e4f2f28339125ec4356c2c99490257"
+  }
+}

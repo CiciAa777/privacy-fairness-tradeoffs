@@ -1,0 +1,21 @@
+{
+  "builder_sha256": "875be4c7f246c6907fbf388535e94259499e82ef99c4eec54fdc103eaf1f45d6",
+  "source_sha256": {
+    "results/census_clipping_test/aggregate/bootstrap_jobs.json": "85a810d55c3e88c68022d4e0d1f680492c8ef7b0940941ce2b4bbf5a48b9b4ad",
+    "results/census_clipping_test/aggregate/group_metrics_mean_std.csv": "0818336e3000c013c71a9ab304a39ccadd282aa3a76ab1472cab38cedc49b7ed",
+    "results/census_clipping_test/aggregate/group_seed_metrics.csv": "a63b7997f671f4ed7faf811e38eb7f6b7ae93dc4ac8a6a1d968189d3d5eeffbf",
+    "results/census_clipping_test/aggregate/metrics_mean_std.csv": "b99daf7dd282f34d6cbe1377890e3a77036a085f4060fdf31ae0c6bb10e30512",
+    "results/census_clipping_test/aggregate/paired_group_losses_mean_CI.csv": "3612a6287df2f986fb1b7d320ddbd5cfac514b874a7f7e834c2c491b84b7ec48",
+    "results/census_clipping_test/aggregate/paired_group_losses_seed_CI.csv": "3ccbb3e84cc6e5f5e466cc59cde7c33211fce5f3e9c9a4d34a3d033d89f9d7fa",
+    "results/census_clipping_test/aggregate/privacy_accounting.json": "1bf6dbd3b6d0eb629dc45d8644990748be50e258fbc2d0cf52b8c1213689e58d",
+    "results/census_clipping_test/aggregate/seed_metrics.csv": "3073f5c6ad09ce39ac5b276c502dfaf287c71b558552008d41ce34050186b1cc"
+  },
+  "output_sha256": {
+    "complete_group_rates.csv": "dd1daaf29e55dd3d986a90e551f24b7b66cf176a53b3ecb225e54df46364849d",
+    "group_accuracy_by_C.csv": "ceafe310dba57f4a0075172e989cfbf321a446bf8c85f093d57a8423a1c7318c",
+    "paired_group_losses_95CI.csv": "3612a6287df2f986fb1b7d320ddbd5cfac514b874a7f7e834c2c491b84b7ec48"
+  },
+  "all_norms_prespecified": true,
+  "C_selected_from_test": false,
+  "new_private_training_releases": 0
+}

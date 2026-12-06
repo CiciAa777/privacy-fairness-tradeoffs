@@ -1,5 +1,7 @@
 # Privacy-Fairness Tradeoffs
 
+**Census clipping tests and bootstrap CIs complete (Dec 6):** all 50 saved extension models evaluated after exact C=1 parity for 40 references. Every original sex/race/intersection group has accuracy/rates, accuracy by C and paired SGD−DP/SGD−clipped/DP−clipped contrasts with 10,000-replicate person-bootstrap CIs. Models/seeds are fixed for the bootstrap; seed SD is separate. No checkpoint missing, retraining, new private release or test-based C selection. [Findings Section 27](findings.md#27-census-clipping-sweep-held-out-tests-and-paired-person-bootstrap-cis-completed-december-6), [exact gate](results/census_clipping_test/C1_parity.json), [audit](results/census_clipping_test/delivery_validation.json), [commands](#census-clipping-test-extension-and-bootstrap).
+
 **Three-dataset main experiments complete (Dec 5):** the Employment/Income race-LFR test extensions now add 60 audited existing-model evaluations. Targeted race parity improves, with matched-control accuracy losses of 0.45/1.60 pp and worse race sufficiency/sex separation. Prior tests/results and the 143-model training ledger remain unchanged. All 137 tests pass; three figures inspected. These are later extensions on previously evaluated test sets, not fresh untouched holdouts. See [findings Section 26](findings.md#26-employment-and-income-race-lfr-test-extensions-completed-december-5), [audit](results/race_lfr_final_test/delivery_validation.json), [commands](#census-race-lfr-test-extensions) and [plan](plan.md). Main reporting is next; Diabetes130 and optional extensions remain deferred.
 
 **COMPAS held-out test complete (Dec 4):** all 130 frozen checkpoints/220 outcomes are audited. DP C=2 test accuracy/separation differs from development: sex EO 64.49%/sex gap 5.18 pp; race EO 64.08%/race gap 7.88 pp; sex LFR 63.94%/sex gap 9.23 pp; race LFR 65.65%/race gap 4.46 pp. Read the matched controls and trade-offs in [findings Section 25](findings.md#25-compas-complete-held-out-test-study-completed-december-4), [audit](results/compas_final_test/delivery_validation.json), [commands](#compas-complete-held-out-test) and [plan](plan.md). All 131 tests pass; 4,586 preceding artifacts/privacy ledger unchanged, four figures inspected, resume adds no inference. No fitting/tuning or private training cost. COMPAS test is now evaluated; preserve results and prioritize final reporting.
@@ -500,3 +502,20 @@ $env:MPLCONFIGDIR = Join-Path (Get-Location) 'tmp\matplotlib'
 ```
 
 The delivery driver supplies the SHA-helper alias omitted from the original frozen auditor; equations/tolerances and all model/prediction/metric files stay unchanged. The plot-formatting driver clarifies the original Some Other Race category and the shared fair-weight legend; it asserts all numeric report tables remain byte-identical. Provenance records both builders and all artifact hashes. The original workstation also uses `--prior-snapshot tmp/race_lfr_final_test_prior_artifacts.json` to verify preservation of 5,144 older artifacts. All original encoded test features, four frozen race maps, 60 checkpoints, saved summaries/predictions and upstream data/model prerequisites must be present for full verification; an incomplete clone does not silently refit. Per-person predictions and transformed matrices are ignored. Historical training summaries retain their development-only scope; this new directory records the later test extension. The existing privacy ledger is unchanged under the public-auxiliary assumptions; nonprivate baselines/descriptive outputs are not an end-to-end DP release. Do not tune models using these test results.
+
+
+## Census clipping test extension and bootstrap
+
+Inference only on the fixed original test roles/features at threshold 0.5. The old evaluation functions are reused. The exact C=1 gate must pass before any extension scoring; a missing saved model stops the process without retraining. The complete grid contains Employment C=0.5/1/2/5 and Income C=1/2/5, clipped-only/DP epsilon approximately 1 and the original SGD/Poisson references; five seeds. Source hashes and the unchanged training ledger are checked at each stage.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_census_clipping_test.py --stage freeze
+# Commit/push the frozen protocol before scoring.
+.\.venv\Scripts\python.exe scripts/run_census_clipping_test.py --stage parity
+.\.venv\Scripts\python.exe scripts/run_census_clipping_test.py --stage evaluate
+.\.venv\Scripts\python.exe scripts/run_census_clipping_test.py --stage summarize
+.\.venv\Scripts\python.exe scripts/run_census_clipping_test.py --stage report
+.\.venv\Scripts\python.exe scripts/verify_census_clipping_test.py
+```
+
+The original workstation adds `--prior-snapshot tmp/census_clipping_test_prior_artifacts.json` to verify preservation of all 5,423 earlier files. Full verification needs the original ignored checkpoints, encoders, raw test inputs and local per-person predictions/bootstrap caches; an incomplete clone cannot silently refit. Bootstrap is paired resampling of individual test people within each group, retaining the five model-seed outcomes together. Ten thousand percentile replicates provide per-seed and five-fixed-seed-mean CIs. No household/seed resampling, multiplicity correction or new private training is implied; small-group warnings and undefined values stay visible. Predictions and bootstrap caches remain ignored. Every C is prespecified and reported without test-based selection. Historic model summaries retain their original development-only flags; the separate extension directory records this held-out evaluation.

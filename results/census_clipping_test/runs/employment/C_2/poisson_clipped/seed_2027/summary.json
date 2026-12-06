@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "identity": {
+    "task": "employment",
+    "method": "poisson_clipped",
+    "C": "2",
+    "model_seed": 2027
+  },
+  "protocol_sha256": "5f051ceccc7be7c2fd59e0413076794aec0a73f1715bc58a69ab62c8687f1909",
+  "n_test": 60528,
+  "source_model_sha256": "92e1f6bded9be2b6ac325192c6ad3fa7adda1b93c56192a070a2227e5b0effc2",
+  "source_summary_sha256": "eb5662b7cca6f25b7baf47746a8a0d8250cebf2e9a2ca52f2edbb8e7ce201773",
+  "new_private_training_releases": 0,
+  "outputs": {
+    "metrics.csv": "d66ea30e55b592a124d77f861f9f53ce21f608fe3c60fe1a6c92fbb77cdb0da8",
+    "group_metrics.csv": "d82a72283cd8908e81b17c342fa296d198298c71b08d903d26f4e67db498f7f7",
+    "test_predictions.csv": "f4af8e399d762128dc4f44ff3d0e763df4982a29ef43ef883387ea890cca6a9b"
+  }
+}

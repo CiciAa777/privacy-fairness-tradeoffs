@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "identity": {
+    "task": "employment",
+    "method": "dp_epsilon_1",
+    "C": "5",
+    "model_seed": 123
+  },
+  "protocol_sha256": "5f051ceccc7be7c2fd59e0413076794aec0a73f1715bc58a69ab62c8687f1909",
+  "n_test": 60528,
+  "source_model_sha256": "692abad64a9d392c892655e7a52715bbac824b2cda68800bcded65d5bdeb6540",
+  "source_summary_sha256": "8b3782c4b67f2f1ed3834f5ad72584f4bf21f42d2443a0fd0184c917894e35d6",
+  "new_private_training_releases": 0,
+  "outputs": {
+    "metrics.csv": "9f95572432d711bc8d2815d28ea32be6d6a59ac06db3ef02a4ae4ab221d8ec70",
+    "group_metrics.csv": "61a3cd3bc7001a551d23fba3b6f078e3457fd5f1f0152373058266b28465b2c5",
+    "test_predictions.csv": "cda3a6ae013adf7aee4b2ebbc3085169d9d1b07a09a7f1856ef279b52287b308"
+  }
+}
