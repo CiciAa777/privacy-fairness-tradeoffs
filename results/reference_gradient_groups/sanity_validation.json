@@ -1,0 +1,7 @@
+{
+  "passed": true,
+  "Employment_C1_percent": 89.49246629659001,
+  "Employment_C5_percent": 45.872984403912234,
+  "all_five_model_hashes_match_original_audit": true,
+  "all_per_seed_threshold_fractions_match_original_audit": true
+}

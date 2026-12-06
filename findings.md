@@ -1,6 +1,6 @@
 # Findings: complete experiments, results and interpretation
 
-Updated December 6, 2026. **The main approved experiments are complete on ACS Employment, ACS Income and COMPAS.** This overview consolidates the current evidence; all detailed experiment records, tables, plots, quality failures and audit references remain in this same file below. December 6 adds the approved inference-only clipping tests and paired person-bootstrap CIs in Section 27; no model was retrained.
+Updated December 6, 2026. **The main approved experiments are complete on ACS Employment, ACS Income and COMPAS.** This overview consolidates the current evidence; all detailed experiment records, tables, plots, quality failures and audit references remain in this same file below. December 6 adds the approved inference-only clipping tests and paired person-bootstrap CIs in Section 27, and public-reference per-group SGD gradient diagnostics in Section 28; no model was retrained. The proposed LR-matched/80-epoch training was canceled before any model ran.
 
 **Complete group reporting:** all original race categories, both sexes and their intersections are included. Start with [group sizes by split](#group-sizes-and-label-support-for-every-dataset), [group accuracy throughout clipping](#accuracy-of-every-group-throughout-the-clipping-sweep), [group accuracy across fairness interventions](#accuracy-of-every-group-across-the-main-fairness-interventions), or [all test pipeline/group rates](#complete-group-results-for-every-evaluated-test-pipeline). Expandable tables retain the full data while keeping the overview readable. Additional reporting groups do not change the prespecified headline fairness comparisons.
 
@@ -12,7 +12,7 @@ Updated December 6, 2026. **The main approved experiments are complete on ACS Em
 - Smaller aggregate gaps can accompany substantial harm to a particular group. Income Some Other Race-alone loses 12.23 pp test accuracy under fair race LFR versus its weight-0 control.
 - Development performance does not fully transfer. COMPAS sex-LFR's accuracy penalty grows from 0.13 pp on development to 2.28 pp on test. Census race-LFR trade-off directions largely transfer, while some method rankings change.
 
-Use [new Census clipping test results and CIs](#27-census-clipping-sweep-held-out-tests-and-paired-person-bootstrap-cis-completed-december-6), [definitions](#current-metric-definitions), [coverage](#complete-experiment-coverage), [all group sizes](#group-sizes-and-label-support-for-every-dataset), [per-group clipping accuracy](#accuracy-of-every-group-throughout-the-clipping-sweep), [complete group test results](#complete-group-results-for-every-evaluated-test-pipeline), [baseline tests](#current-baseline-test-results), [budget/clipping experiments](#privacy-budgets-clipping-and-feature-ablation), [intervention tests](#current-eo-and-lfr-test-results), [public LFR checks](#public-lfr-pilots-stability-and-full-reference-fits), [research answers](#answers-to-the-research-questions), or the [detailed experiment index](#detailed-experiment-index).
+Use [public-reference gradient diagnostics and test-loss alignment](#28-public-reference-per-group-sgd-gradient-diagnostics-completed-december-6), [new Census clipping test results and CIs](#27-census-clipping-sweep-held-out-tests-and-paired-person-bootstrap-cis-completed-december-6), [definitions](#current-metric-definitions), [coverage](#complete-experiment-coverage), [all group sizes](#group-sizes-and-label-support-for-every-dataset), [per-group clipping accuracy](#accuracy-of-every-group-throughout-the-clipping-sweep), [complete group test results](#complete-group-results-for-every-evaluated-test-pipeline), [baseline tests](#current-baseline-test-results), [budget/clipping experiments](#privacy-budgets-clipping-and-feature-ablation), [intervention tests](#current-eo-and-lfr-test-results), [public LFR checks](#public-lfr-pilots-stability-and-full-reference-fits), [research answers](#answers-to-the-research-questions), or the [detailed experiment index](#detailed-experiment-index).
 
 ## Current metric definitions
 
@@ -8713,3 +8713,419 @@ All 147 tests passed before scoring. Independent audit reconstructs 90 saved che
 This adds 30 Employment and 20 Income pipeline/seed outcomes (six/four settings), without double-counting the C=1 re-scores. Current distinct test coverage is Employment 210, Income 160 and COMPAS 220 = 590 outcomes across 118 settings; all-group support/rate coverage is 3,026 setting/group summaries. Employment C=5 EO test and other deferred grids remain unrun; final reporting is next.
 
 Sources: [frozen extension protocol](results/census_clipping_test/protocol.json), [checkpoint inventory](results/census_clipping_test/inventory.json), [exact C=1 gate](results/census_clipping_test/C1_parity.json), [completion](results/census_clipping_test/completion.json), [group accuracy by C](results/census_clipping_test/report_assets/group_accuracy_by_C.csv), [complete group rates](results/census_clipping_test/report_assets/complete_group_rates.csv), [paired means/CIs](results/census_clipping_test/aggregate/paired_group_losses_mean_CI.csv), [per-seed paired estimates/CIs](results/census_clipping_test/aggregate/paired_group_losses_seed_CI.csv), [bootstrap specification/jobs](results/census_clipping_test/aggregate/bootstrap_jobs.json), [unchanged privacy accounting](results/census_clipping_test/aggregate/privacy_accounting.json), [independent audit](results/census_clipping_test/delivery_validation.json), [resume audit](results/census_clipping_test/resume_validation.json).
+
+## 28. Public-reference per-group SGD gradient diagnostics (completed December 6)
+
+The requested LR-matched/80-epoch controls were canceled before any training began. This replacement study uses **all 15 existing original-feature, nonprivate SGD final-epoch-20 checkpoints**, five per dataset (seeds 42/123/285/2026/2027). No checkpoint is missing; none was retrained. No development/test model scoring or private training-gradient access occurred. Existing test-loss summaries are joined only for interpretation.
+
+| Dataset | Reference people | Encoded inputs | Saved SGD models | Gradient passes (seconds) |
+| --- | --- | --- | --- | --- |
+| Employment | 30,264 | 87 | 5 | 10.79 |
+| Income | 19,622 | 771 | 5 | 22.09 |
+| Compas | 617 | 15 | 5 | 0.19 |
+
+**What is measured:** differentiate the same unweighted per-person binary cross-entropy-with-logits training loss, then compute one global L2 norm across every weight and bias. These are Float32 gradients at fixed final SGD models. No batch-size division, survey weighting or class weighting is added. For each hypothetical C, report the fraction with norm strictly greater than C and the mean per-example clipping multiplier `min(1, C/norm)` (defined as 1 at zero norm). Larger norms exceed a fixed C more often; a smaller multiplier means greater shrinkage of individual contributions, not necessarily the same shrinkage of the net batch gradient.
+
+**Uncertainty:** each point is the mean of five fixed-model statistics; the median point is the **mean of five separate model medians**. Brackets show pointwise 95% percentile CIs from **2,000 bootstrap samples of reference people within that exact group/Y subset**, carrying each sampled person’s five model outcomes together. Models/seeds and fitted encoders are held fixed; there is no refitting, seed/household resampling or multiple-comparison adjustment. Model-seed sample SD is separately available in the CSV. Small n can make bootstrap coverage unreliable; every n<30 subset is flagged, and n=0 is undefined.
+
+**Population:** Census audits retain sex codes 1/2 and all nine race codes. COMPAS sex/overall summaries use all 617 reference people; its race summaries use only African-American/Caucasian, as requested. Y is the original true target: employed for Employment, income >$50,000 for Income, recorded two-year recidivism for COMPAS. Y-specific rows condition on the original label, not on model predictions.
+
+### Sanity check against the existing Employment audit
+
+The identical five checkpoints and gradient algorithm reproduce **89.49% above C=1** and **45.87% above C=5**, matching 89.49%/45.87%. Each seed’s overall fractions at all four C values also match the original audit. The seed-42 pilot alone was 88.83%/42.93%; a single seed is not the five-seed aggregate.
+
+### Requested alignment with existing test accuracy losses
+
+C=1 below. Fractions are percentages and mean scales lie in [0,1]. Positive loss means SGD is more accurate than the matched DP/clipped model. Gradient intervals resample **reference people**; loss intervals are the already completed 10,000-replicate **test-person** bootstrap, with five model seeds fixed in both cases. They are distinct samples, not a person-paired gradient/loss analysis.
+
+| Dataset / race | Reference n / test n | Mean norm [CI] | Median norm [CI] | Above C=1 (%) [CI] | Mean scale C=1 [CI] | SGD − DP test loss (pp) [CI] | SGD − clipped test loss (pp) [CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Employment — Some Other Race alone | 3,388/6,600 | 5.73 [5.60, 5.86] | 5.02 [4.86, 5.21] | 91.25 [90.34, 92.07] | 0.319 [0.310, 0.328] | 2.89 [2.09, 3.70] | 2.91 [2.12, 3.71] |
+| Employment — White alone | 18,887/37,937 | 5.56 [5.51, 5.62] | 4.47 [4.40, 4.54] | 89.59 [89.19, 89.99] | 0.345 [0.340, 0.349] | 1.42 [1.16, 1.68] | 1.41 [1.15, 1.68] |
+| Income — Asian alone | 3,270/6,601 | 5.02 [4.87, 5.18] | 3.40 [3.22, 3.62] | 78.06 [76.61, 79.44] | 0.443 [0.430, 0.455] | 4.68 [3.90, 5.48] | 4.64 [3.85, 5.44] |
+| Income — Some Other Race alone | 2,289/4,461 | 3.91 [3.72, 4.12] | 1.73 [1.57, 1.91] | 60.48 [58.54, 62.44] | 0.583 [0.567, 0.600] | 2.52 [1.74, 3.34] | 2.55 [1.74, 3.36] |
+
+**What this suggests:** Employment Some Other Race has a slightly larger mean norm and more hypothetical clipping than White alone (5.73 vs 5.56; 91.25% vs 89.59% above C=1), alongside a larger test loss (2.89 vs 1.42 pp). Income Asian has larger overall norms/more clipping than Some Other Race (5.02 vs 3.91; 78.06% vs 60.48%), alongside a larger test loss (4.68 vs 2.52 pp). These selected group comparisons point in a compatible direction, but do not explain the size of the losses. The near-equal SGD-minus-clipped and SGD-minus-DP losses support the earlier matched-control evidence that clipping is important at C=1.
+
+**The label-conditional detail changes the Income interpretation:** Some Other Race has 438/2,289 Y=1 reference people (19.14%), versus 1,592/3,270 (48.69%) for Asian. Within Some Other Race, Y=1 mean norm is 10.30 (98.36% above C=1; mean scale 0.159), while Y=0 mean norm is 2.40 (51.52% above C=1; scale 0.684). Asian Y=1 has mean norm 5.20 (86.75%; scale 0.394). Thus a lower group-average norm hides substantially stronger hypothetical clipping of Some Other Race positive-label examples. The full tables below include CIs and support for each of these conditional estimates.
+
+**Interpretation limits:** these are diagnostic associations across different reference and test people. They do not identify a causal effect, describe the gradient states of a DP/clipped model during training, or measure actual private per-step clipping rates. A final SGD model may have large gradients on examples it predicts incorrectly or with low confidence. Group label composition, feature geometry and training dynamics can change both gradients and accuracy losses. Inspect the label-conditional rows before attributing a difference to group identity or group size.
+
+<details>
+<summary>All four C values aligned with the requested groups and existing test losses</summary>
+
+The Income C=0.5 test models were not part of the completed grid: those cells remain **not evaluated**, with no model creation or test scoring. Gradient statistics at C=0.5 are still available.
+
+| Dataset | Race | C | Above C (%) [CI] | Mean scale [CI] | SGD − DP (pp) [CI] | SGD − clipped (pp) [CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| Employment | Some Other Race alone | 0.5 | 94.65 [93.89, 95.34] | 0.192 [0.185, 0.200] | 5.68 [4.77, 6.61] | 5.69 [4.77, 6.61] |
+| Employment | Some Other Race alone | 1 | 91.25 [90.34, 92.07] | 0.319 [0.310, 0.328] | 2.89 [2.09, 3.70] | 2.91 [2.12, 3.71] |
+| Employment | Some Other Race alone | 2 | 80.18 [79.00, 81.36] | 0.509 [0.499, 0.519] | 1.91 [1.18, 2.64] | 1.83 [1.09, 2.56] |
+| Employment | Some Other Race alone | 5 | 50.13 [48.63, 51.67] | 0.807 [0.799, 0.814] | 0.52 [0.04, 1.02] | 0.25 [-0.21, 0.75] |
+| Employment | White alone | 0.5 | 94.46 [94.15, 94.76] | 0.208 [0.205, 0.212] | 3.78 [3.46, 4.10] | 3.79 [3.46, 4.12] |
+| Employment | White alone | 1 | 89.59 [89.19, 89.99] | 0.345 [0.340, 0.349] | 1.42 [1.16, 1.68] | 1.41 [1.15, 1.68] |
+| Employment | White alone | 2 | 76.94 [76.37, 77.50] | 0.538 [0.534, 0.543] | 0.49 [0.26, 0.72] | 0.47 [0.24, 0.71] |
+| Employment | White alone | 5 | 45.36 [44.72, 45.99] | 0.816 [0.813, 0.819] | -0.17 [-0.35, 0.02] | -0.22 [-0.39, -0.05] |
+| Income | Asian alone | 0.5 | 86.20 [84.99, 87.30] | 0.307 [0.296, 0.318] | not evaluated | not evaluated |
+| Income | Asian alone | 1 | 78.06 [76.61, 79.44] | 0.443 [0.430, 0.455] | 4.68 [3.90, 5.48] | 4.64 [3.85, 5.44] |
+| Income | Asian alone | 2 | 64.11 [62.49, 65.74] | 0.611 [0.598, 0.622] | 2.69 [2.06, 3.32] | 2.61 [1.98, 3.26] |
+| Income | Asian alone | 5 | 38.23 [36.62, 39.87] | 0.833 [0.824, 0.841] | 1.01 [0.62, 1.39] | 0.78 [0.38, 1.17] |
+| Income | Some Other Race alone | 0.5 | 72.79 [71.02, 74.61] | 0.455 [0.439, 0.471] | not evaluated | not evaluated |
+| Income | Some Other Race alone | 1 | 60.48 [58.54, 62.44] | 0.583 [0.567, 0.600] | 2.52 [1.74, 3.34] | 2.55 [1.74, 3.36] |
+| Income | Some Other Race alone | 2 | 47.13 [45.22, 49.15] | 0.715 [0.701, 0.729] | 1.65 [0.98, 2.33] | 1.67 [1.01, 2.35] |
+| Income | Some Other Race alone | 5 | 28.36 [26.47, 30.26] | 0.872 [0.862, 0.881] | 0.75 [0.36, 1.15] | 0.79 [0.37, 1.21] |
+
+</details>
+
+### Complete group and true-label diagnostics
+
+Every group appears three times: all labels, Y=0 and Y=1. Norms are in gradient L2 units; fractions are percentages; scales are dimensionless. Brackets are 95% reference-person bootstrap CIs. **LOW n** flags fewer than 30 people.
+
+#### Employment — complete public-reference diagnostics
+
+<details>
+<summary>Employment: Mean and median norms — every group and true label</summary>
+
+| Attribute | Group | True label | n | Support | Mean norm [CI] | Median norm [CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| overall | All people | All | 30,264 | — | 5.56 [5.51, 5.60] | 4.53 [4.48, 4.59] |
+| overall | All people | Y=0 | 12,974 | — | 5.87 [5.78, 5.94] | 4.78 [4.64, 4.92] |
+| overall | All people | Y=1 | 17,290 | — | 5.33 [5.28, 5.38] | 4.47 [4.41, 4.53] |
+| SEX | Male | All | 14,919 | — | 5.12 [5.05, 5.19] | 3.55 [3.48, 3.62] |
+| SEX | Male | Y=0 | 5,743 | — | 5.94 [5.81, 6.07] | 4.32 [4.13, 4.51] |
+| SEX | Male | Y=1 | 9,176 | — | 4.61 [4.53, 4.68] | 3.29 [3.21, 3.36] |
+| SEX | Female | All | 15,345 | — | 5.99 [5.93, 6.04] | 5.32 [5.25, 5.39] |
+| SEX | Female | Y=0 | 7,231 | — | 5.81 [5.71, 5.90] | 5.21 [5.02, 5.42] |
+| SEX | Female | Y=1 | 8,114 | — | 6.15 [6.08, 6.21] | 5.40 [5.33, 5.48] |
+| RAC1P | [1] White alone | All | 18,887 | — | 5.56 [5.51, 5.62] | 4.47 [4.40, 4.54] |
+| RAC1P | [1] White alone | Y=0 | 8,267 | — | 5.78 [5.67, 5.87] | 4.52 [4.36, 4.67] |
+| RAC1P | [1] White alone | Y=1 | 10,620 | — | 5.40 [5.33, 5.47] | 4.49 [4.40, 4.58] |
+| RAC1P | [2] Black alone | All | 1,467 | — | 5.27 [5.06, 5.49] | 4.31 [4.09, 4.56] |
+| RAC1P | [2] Black alone | Y=0 | 742 | — | 4.43 [4.08, 4.75] | 2.58 [2.26, 2.93] |
+| RAC1P | [2] Black alone | Y=1 | 725 | — | 6.14 [5.88, 6.39] | 5.24 [4.96, 5.50] |
+| RAC1P | [3] American Indian alone | All | 223 | — | 5.65 [5.12, 6.20] | 4.90 [4.14, 6.01] |
+| RAC1P | [3] American Indian alone | Y=0 | 113 | — | 4.66 [3.86, 5.43] | 3.19 [2.19, 5.37] |
+| RAC1P | [3] American Indian alone | Y=1 | 110 | — | 6.67 [5.97, 7.36] | 5.81 [4.83, 6.98] |
+| RAC1P | [4] Alaska Native alone | All | 0 | LOW n | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=0 | 0 | LOW n | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=1 | 0 | LOW n | undefined | undefined |
+| RAC1P | [5] American Indian and Alaska Native specified | All | 69 | — | 5.53 [4.65, 6.45] | 5.24 [3.98, 6.18] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=0 | 30 | — | 3.81 [2.52, 5.18] | 3.12 [0.81, 4.76] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=1 | 39 | — | 6.86 [5.91, 7.86] | 6.31 [5.42, 7.61] |
+| RAC1P | [6] Asian alone | All | 4,926 | — | 5.49 [5.38, 5.60] | 4.45 [4.32, 4.58] |
+| RAC1P | [6] Asian alone | Y=0 | 1,951 | — | 6.20 [6.00, 6.41] | 5.78 [5.28, 6.22] |
+| RAC1P | [6] Asian alone | Y=1 | 2,975 | — | 5.03 [4.91, 5.15] | 4.16 [4.03, 4.29] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | All | 92 | — | 6.08 [5.14, 7.05] | 5.14 [4.23, 6.42] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=0 | 41 | — | 6.30 [4.65, 7.92] | 5.91 [1.55, 8.68] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=1 | 51 | — | 5.91 [4.89, 6.92] | 4.99 [3.93, 6.23] |
+| RAC1P | [8] Some Other Race alone | All | 3,388 | — | 5.73 [5.60, 5.86] | 5.02 [4.86, 5.21] |
+| RAC1P | [8] Some Other Race alone | Y=0 | 1,350 | — | 6.70 [6.47, 6.96] | 6.62 [6.20, 7.10] |
+| RAC1P | [8] Some Other Race alone | Y=1 | 2,038 | — | 5.08 [4.94, 5.21] | 4.51 [4.33, 4.71] |
+| RAC1P | [9] Two or More Races | All | 1,212 | — | 5.56 [5.35, 5.77] | 4.59 [4.38, 4.83] |
+| RAC1P | [9] Two or More Races | Y=0 | 480 | — | 6.26 [5.86, 6.69] | 5.27 [4.66, 6.13] |
+| RAC1P | [9] Two or More Races | Y=1 | 732 | — | 5.09 [4.86, 5.32] | 4.31 [4.10, 4.57] |
+
+</details>
+
+<details>
+<summary>Employment: Fraction above C (%) — every group and true label</summary>
+
+| Attribute | Group | True label | n | Support | C=0.5 [CI] | C=1 [CI] | C=2 [CI] | C=5 [CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| overall | All people | All | 30,264 | — | 94.23 [93.97, 94.47] | 89.49 [89.16, 89.80] | 77.29 [76.84, 77.70] | 45.87 [45.35, 46.37] |
+| overall | All people | Y=0 | 12,974 | — | 86.62 [86.08, 87.18] | 80.27 [79.65, 80.93] | 70.62 [69.89, 71.34] | 48.44 [47.60, 49.22] |
+| overall | All people | Y=1 | 17,290 | — | 99.93 [99.91, 99.95] | 96.42 [96.20, 96.62] | 82.29 [81.79, 82.79] | 43.95 [43.27, 44.59] |
+| SEX | Male | All | 14,919 | — | 93.96 [93.58, 94.33] | 87.49 [87.02, 87.96] | 69.76 [69.08, 70.41] | 38.32 [37.61, 39.08] |
+| SEX | Male | Y=0 | 5,743 | — | 84.50 [83.60, 85.39] | 78.27 [77.27, 79.29] | 68.56 [67.46, 69.72] | 45.50 [44.34, 46.69] |
+| SEX | Male | Y=1 | 9,176 | — | 99.88 [99.83, 99.92] | 93.26 [92.86, 93.64] | 70.51 [69.68, 71.31] | 33.82 [32.92, 34.68] |
+| SEX | Female | All | 15,345 | — | 94.49 [94.13, 94.83] | 91.44 [91.01, 91.87] | 84.61 [84.08, 85.13] | 53.22 [52.51, 53.94] |
+| SEX | Female | Y=0 | 7,231 | — | 88.31 [87.61, 89.00] | 81.85 [80.98, 82.69] | 72.26 [71.27, 73.28] | 50.76 [49.68, 51.86] |
+| SEX | Female | Y=1 | 8,114 | — | 100.00 [100.00, 100.00] | 99.99 [99.97, 100.00] | 95.61 [95.26, 95.93] | 55.41 [54.47, 56.35] |
+| RAC1P | [1] White alone | All | 18,887 | — | 94.46 [94.15, 94.76] | 89.59 [89.19, 89.99] | 76.94 [76.37, 77.50] | 45.36 [44.72, 45.99] |
+| RAC1P | [1] White alone | Y=0 | 8,267 | — | 87.42 [86.73, 88.08] | 80.49 [79.67, 81.30] | 70.00 [69.03, 70.94] | 46.63 [45.62, 47.61] |
+| RAC1P | [1] White alone | Y=1 | 10,620 | — | 99.93 [99.90, 99.96] | 96.68 [96.43, 96.93] | 82.34 [81.72, 82.95] | 44.37 [43.51, 45.25] |
+| RAC1P | [2] Black alone | All | 1,467 | — | 86.39 [84.61, 88.11] | 82.82 [80.90, 84.69] | 74.38 [72.27, 76.56] | 43.53 [41.21, 45.85] |
+| RAC1P | [2] Black alone | Y=0 | 742 | — | 73.10 [69.95, 76.28] | 66.36 [63.15, 69.78] | 55.07 [51.64, 58.54] | 35.12 [31.75, 38.33] |
+| RAC1P | [2] Black alone | Y=1 | 725 | — | 100.00 [100.00, 100.00] | 99.67 [99.34, 99.92] | 94.15 [92.66, 95.48] | 52.14 [48.94, 55.26] |
+| RAC1P | [3] American Indian alone | All | 223 | — | 88.34 [84.22, 92.38] | 83.95 [79.28, 88.52] | 76.32 [71.03, 81.52] | 49.96 [43.95, 56.50] |
+| RAC1P | [3] American Indian alone | Y=0 | 113 | — | 76.99 [69.03, 84.08] | 68.85 [60.18, 76.81] | 58.76 [49.91, 67.43] | 42.12 [33.27, 50.62] |
+| RAC1P | [3] American Indian alone | Y=1 | 110 | — | 100.00 [100.00, 100.00] | 99.45 [98.73, 100.00] | 94.36 [90.36, 97.46] | 58.00 [49.27, 66.00] |
+| RAC1P | [4] Alaska Native alone | All | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=0 | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=1 | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [5] American Indian and Alaska Native specified | All | 69 | — | 89.57 [81.74, 95.65] | 84.06 [75.07, 91.88] | 80.00 [70.14, 88.12] | 51.01 [40.58, 60.87] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=0 | 30 | — | 76.00 [60.67, 89.33] | 63.33 [45.98, 80.00] | 57.33 [39.33, 74.00] | 28.67 [16.00, 42.00] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=1 | 39 | — | 100.00 [100.00, 100.00] | 100.00 [100.00, 100.00] | 97.44 [95.38, 99.49] | 68.21 [55.38, 79.50] |
+| RAC1P | [6] Asian alone | All | 4,926 | — | 95.57 [94.98, 96.11] | 89.86 [89.07, 90.60] | 76.83 [75.75, 77.85] | 45.23 [43.95, 46.56] |
+| RAC1P | [6] Asian alone | Y=0 | 1,951 | — | 88.90 [87.56, 90.19] | 83.36 [81.87, 84.90] | 74.04 [72.25, 75.83] | 53.21 [51.12, 55.33] |
+| RAC1P | [6] Asian alone | Y=1 | 2,975 | — | 99.94 [99.89, 99.99] | 94.12 [93.46, 94.72] | 78.66 [77.36, 79.99] | 39.99 [38.48, 41.48] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | All | 92 | — | 89.35 [83.04, 95.00] | 86.09 [79.13, 92.40] | 76.96 [68.91, 84.57] | 52.17 [43.04, 61.31] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=0 | 41 | — | 76.10 [62.44, 87.80] | 70.24 [56.57, 82.93] | 63.41 [48.78, 78.05] | 55.61 [40.49, 69.27] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=1 | 51 | — | 100.00 [100.00, 100.00] | 98.82 [96.47, 100.00] | 87.84 [80.39, 94.12] | 49.41 [37.25, 61.57] |
+| RAC1P | [8] Some Other Race alone | All | 3,388 | — | 94.65 [93.89, 95.34] | 91.25 [90.34, 92.07] | 80.18 [79.00, 81.36] | 50.13 [48.63, 51.67] |
+| RAC1P | [8] Some Other Race alone | Y=0 | 1,350 | — | 86.74 [84.86, 88.46] | 82.62 [80.62, 84.61] | 77.27 [75.08, 79.42] | 59.41 [57.01, 61.85] |
+| RAC1P | [8] Some Other Race alone | Y=1 | 2,038 | — | 99.89 [99.80, 99.96] | 96.96 [96.37, 97.52] | 82.11 [80.70, 83.45] | 43.98 [42.07, 45.95] |
+| RAC1P | [9] Two or More Races | All | 1,212 | — | 95.21 [94.06, 96.37] | 91.20 [89.64, 92.69] | 80.07 [78.05, 82.11] | 45.86 [43.47, 48.45] |
+| RAC1P | [9] Two or More Races | Y=0 | 480 | — | 88.00 [85.12, 90.71] | 83.21 [79.92, 86.29] | 77.12 [73.54, 80.42] | 51.92 [47.87, 56.04] |
+| RAC1P | [9] Two or More Races | Y=1 | 732 | — | 99.95 [99.86, 100.00] | 96.45 [95.36, 97.46] | 81.99 [79.37, 84.37] | 41.89 [38.80, 45.00] |
+
+</details>
+
+<details>
+<summary>Employment: Mean clipping scale — every group and true label</summary>
+
+| Attribute | Group | True label | n | Support | C=0.5 [CI] | C=1 [CI] | C=2 [CI] | C=5 [CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| overall | All people | All | 30,264 | — | 0.208 [0.206, 0.211] | 0.343 [0.339, 0.346] | 0.535 [0.531, 0.538] | 0.816 [0.813, 0.819] |
+| overall | All people | Y=0 | 12,974 | — | 0.274 [0.269, 0.280] | 0.388 [0.382, 0.394] | 0.540 [0.535, 0.546] | 0.780 [0.776, 0.784] |
+| overall | All people | Y=1 | 17,290 | — | 0.159 [0.157, 0.161] | 0.308 [0.305, 0.312] | 0.531 [0.527, 0.535] | 0.843 [0.840, 0.846] |
+| SEX | Male | All | 14,919 | — | 0.238 [0.234, 0.242] | 0.395 [0.390, 0.399] | 0.596 [0.591, 0.601] | 0.837 [0.833, 0.841] |
+| SEX | Male | Y=0 | 5,743 | — | 0.294 [0.285, 0.302] | 0.406 [0.396, 0.414] | 0.555 [0.546, 0.564] | 0.781 [0.774, 0.788] |
+| SEX | Male | Y=1 | 9,176 | — | 0.203 [0.200, 0.206] | 0.388 [0.382, 0.393] | 0.622 [0.616, 0.629] | 0.873 [0.868, 0.877] |
+| SEX | Female | All | 15,345 | — | 0.180 [0.176, 0.184] | 0.292 [0.288, 0.296] | 0.475 [0.471, 0.480] | 0.795 [0.792, 0.799] |
+| SEX | Female | Y=0 | 7,231 | — | 0.259 [0.252, 0.267] | 0.374 [0.366, 0.383] | 0.529 [0.521, 0.537] | 0.779 [0.774, 0.785] |
+| SEX | Female | Y=1 | 8,114 | — | 0.109 [0.108, 0.111] | 0.219 [0.216, 0.222] | 0.427 [0.423, 0.432] | 0.810 [0.805, 0.814] |
+| RAC1P | [1] White alone | All | 18,887 | — | 0.208 [0.205, 0.212] | 0.345 [0.340, 0.349] | 0.538 [0.534, 0.543] | 0.816 [0.813, 0.819] |
+| RAC1P | [1] White alone | Y=0 | 8,267 | — | 0.274 [0.267, 0.281] | 0.394 [0.386, 0.401] | 0.550 [0.542, 0.557] | 0.787 [0.782, 0.792] |
+| RAC1P | [1] White alone | Y=1 | 10,620 | — | 0.157 [0.155, 0.160] | 0.306 [0.302, 0.310] | 0.529 [0.524, 0.535] | 0.838 [0.834, 0.843] |
+| RAC1P | [2] Black alone | All | 1,467 | — | 0.264 [0.248, 0.281] | 0.378 [0.361, 0.395] | 0.554 [0.537, 0.570] | 0.827 [0.815, 0.838] |
+| RAC1P | [2] Black alone | Y=0 | 742 | — | 0.408 [0.380, 0.438] | 0.521 [0.492, 0.548] | 0.659 [0.633, 0.685] | 0.842 [0.825, 0.859] |
+| RAC1P | [2] Black alone | Y=1 | 725 | — | 0.117 [0.111, 0.122] | 0.233 [0.222, 0.243] | 0.446 [0.429, 0.464] | 0.811 [0.794, 0.827] |
+| RAC1P | [3] American Indian alone | All | 223 | — | 0.245 [0.204, 0.286] | 0.356 [0.312, 0.399] | 0.522 [0.478, 0.564] | 0.797 [0.765, 0.828] |
+| RAC1P | [3] American Indian alone | Y=0 | 113 | — | 0.375 [0.305, 0.449] | 0.486 [0.415, 0.562] | 0.618 [0.553, 0.685] | 0.825 [0.783, 0.867] |
+| RAC1P | [3] American Indian alone | Y=1 | 110 | — | 0.111 [0.098, 0.126] | 0.222 [0.196, 0.251] | 0.423 [0.380, 0.470] | 0.769 [0.726, 0.815] |
+| RAC1P | [4] Alaska Native alone | All | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=0 | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=1 | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [5] American Indian and Alaska Native specified | All | 69 | — | 0.233 [0.167, 0.311] | 0.338 [0.269, 0.419] | 0.502 [0.434, 0.576] | 0.817 [0.767, 0.864] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=0 | 30 | — | 0.413 [0.281, 0.557] | 0.533 [0.401, 0.677] | 0.668 [0.557, 0.778] | 0.893 [0.822, 0.956] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=1 | 39 | — | 0.094 [0.080, 0.110] | 0.189 [0.160, 0.221] | 0.373 [0.318, 0.434] | 0.758 [0.693, 0.822] |
+| RAC1P | [6] Asian alone | All | 4,926 | — | 0.204 [0.198, 0.211] | 0.345 [0.337, 0.353] | 0.538 [0.530, 0.547] | 0.820 [0.813, 0.826] |
+| RAC1P | [6] Asian alone | Y=0 | 1,951 | — | 0.246 [0.233, 0.259] | 0.357 [0.342, 0.371] | 0.512 [0.496, 0.526] | 0.761 [0.749, 0.772] |
+| RAC1P | [6] Asian alone | Y=1 | 2,975 | — | 0.177 [0.172, 0.182] | 0.337 [0.328, 0.346] | 0.556 [0.545, 0.566] | 0.859 [0.851, 0.866] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | All | 92 | — | 0.227 [0.171, 0.288] | 0.336 [0.276, 0.401] | 0.507 [0.443, 0.576] | 0.786 [0.732, 0.838] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=0 | 41 | — | 0.343 [0.224, 0.469] | 0.427 [0.304, 0.551] | 0.528 [0.417, 0.648] | 0.747 [0.667, 0.828] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=1 | 51 | — | 0.133 [0.109, 0.161] | 0.264 [0.218, 0.318] | 0.490 [0.416, 0.571] | 0.817 [0.752, 0.880] |
+| RAC1P | [8] Some Other Race alone | All | 3,388 | — | 0.192 [0.185, 0.200] | 0.319 [0.310, 0.328] | 0.509 [0.499, 0.519] | 0.807 [0.799, 0.814] |
+| RAC1P | [8] Some Other Race alone | Y=0 | 1,350 | — | 0.240 [0.223, 0.258] | 0.331 [0.314, 0.349] | 0.466 [0.448, 0.483] | 0.732 [0.718, 0.745] |
+| RAC1P | [8] Some Other Race alone | Y=1 | 2,038 | — | 0.160 [0.155, 0.166] | 0.311 [0.302, 0.321] | 0.538 [0.526, 0.550] | 0.856 [0.848, 0.865] |
+| RAC1P | [9] Two or More Races | All | 1,212 | — | 0.194 [0.181, 0.207] | 0.326 [0.310, 0.341] | 0.524 [0.507, 0.539] | 0.823 [0.810, 0.835] |
+| RAC1P | [9] Two or More Races | Y=0 | 480 | — | 0.243 [0.215, 0.272] | 0.344 [0.316, 0.374] | 0.500 [0.471, 0.529] | 0.766 [0.742, 0.787] |
+| RAC1P | [9] Two or More Races | Y=1 | 732 | — | 0.162 [0.153, 0.172] | 0.314 [0.299, 0.331] | 0.539 [0.520, 0.560] | 0.860 [0.847, 0.874] |
+
+</details>
+
+#### Income — complete public-reference diagnostics
+
+<details>
+<summary>Income: Mean and median norms — every group and true label</summary>
+
+| Attribute | Group | True label | n | Support | Mean norm [CI] | Median norm [CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| overall | All people | All | 19,622 | — | 4.77 [4.71, 4.84] | 3.03 [2.95, 3.11] |
+| overall | All people | Y=0 | 11,620 | — | 4.15 [4.07, 4.23] | 2.15 [2.06, 2.26] |
+| overall | All people | Y=1 | 8,002 | — | 5.67 [5.57, 5.78] | 4.04 [3.92, 4.15] |
+| SEX | Male | All | 10,448 | — | 4.89 [4.79, 4.98] | 3.07 [2.97, 3.18] |
+| SEX | Male | Y=0 | 5,605 | — | 4.65 [4.52, 4.77] | 2.70 [2.55, 2.85] |
+| SEX | Male | Y=1 | 4,843 | — | 5.16 [5.03, 5.29] | 3.43 [3.29, 3.56] |
+| SEX | Female | All | 9,174 | — | 4.65 [4.55, 4.75] | 2.98 [2.87, 3.09] |
+| SEX | Female | Y=0 | 6,015 | — | 3.69 [3.58, 3.81] | 1.69 [1.57, 1.82] |
+| SEX | Female | Y=1 | 3,159 | — | 6.46 [6.29, 6.62] | 4.94 [4.73, 5.14] |
+| RAC1P | [1] White alone | All | 12,134 | — | 4.92 [4.83, 5.00] | 3.21 [3.11, 3.31] |
+| RAC1P | [1] White alone | Y=0 | 6,808 | — | 4.60 [4.48, 4.72] | 2.65 [2.49, 2.80] |
+| RAC1P | [1] White alone | Y=1 | 5,326 | — | 5.32 [5.20, 5.44] | 3.70 [3.57, 3.82] |
+| RAC1P | [2] Black alone | All | 842 | — | 4.75 [4.45, 5.06] | 3.34 [2.96, 3.75] |
+| RAC1P | [2] Black alone | Y=0 | 539 | — | 3.56 [3.24, 3.89] | 1.85 [1.47, 2.42] |
+| RAC1P | [2] Black alone | Y=1 | 303 | — | 6.87 [6.38, 7.39] | 6.00 [5.11, 6.78] |
+| RAC1P | [3] American Indian alone | All | 136 | — | 4.18 [3.36, 5.00] | 1.89 [1.19, 2.89] |
+| RAC1P | [3] American Indian alone | Y=0 | 100 | — | 2.62 [1.94, 3.39] | 0.84 [0.52, 1.51] |
+| RAC1P | [3] American Indian alone | Y=1 | 36 | — | 8.50 [6.86, 10.23] | 7.14 [4.97, 11.26] |
+| RAC1P | [4] Alaska Native alone | All | 0 | LOW n | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=0 | 0 | LOW n | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=1 | 0 | LOW n | undefined | undefined |
+| RAC1P | [5] American Indian and Alaska Native specified | All | 46 | — | 3.56 [2.37, 4.77] | 1.98 [0.65, 3.19] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=0 | 37 | — | 2.50 [1.47, 3.63] | 1.08 [0.32, 2.14] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=1 | 9 | LOW n | 7.92 [4.95, 11.00] | 6.61 [3.19, 14.54] |
+| RAC1P | [6] Asian alone | All | 3,270 | — | 5.02 [4.87, 5.18] | 3.40 [3.22, 3.62] |
+| RAC1P | [6] Asian alone | Y=0 | 1,678 | — | 4.86 [4.64, 5.09] | 3.06 [2.78, 3.43] |
+| RAC1P | [6] Asian alone | Y=1 | 1,592 | — | 5.20 [4.98, 5.43] | 3.65 [3.43, 3.92] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | All | 58 | — | 4.83 [3.67, 6.10] | 3.28 [2.09, 5.26] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=0 | 43 | — | 3.67 [2.61, 4.86] | 2.67 [1.02, 4.54] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=1 | 15 | LOW n | 8.16 [5.59, 10.84] | 7.99 [3.17, 11.24] |
+| RAC1P | [8] Some Other Race alone | All | 2,289 | — | 3.91 [3.72, 4.12] | 1.73 [1.57, 1.91] |
+| RAC1P | [8] Some Other Race alone | Y=0 | 1,851 | — | 2.40 [2.27, 2.55] | 1.08 [0.96, 1.21] |
+| RAC1P | [8] Some Other Race alone | Y=1 | 438 | — | 10.30 [9.82, 10.77] | 10.62 [9.70, 11.35] |
+| RAC1P | [9] Two or More Races | All | 847 | — | 4.26 [3.96, 4.55] | 2.37 [2.01, 2.74] |
+| RAC1P | [9] Two or More Races | Y=0 | 564 | — | 3.39 [3.05, 3.76] | 1.19 [0.86, 1.49] |
+| RAC1P | [9] Two or More Races | Y=1 | 283 | — | 5.99 [5.45, 6.51] | 4.82 [4.10, 5.63] |
+
+</details>
+
+<details>
+<summary>Income: Fraction above C (%) — every group and true label</summary>
+
+| Attribute | Group | True label | n | Support | C=0.5 [CI] | C=1 [CI] | C=2 [CI] | C=5 [CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| overall | All people | All | 19,622 | — | 82.06 [81.51, 82.59] | 73.40 [72.77, 74.02] | 60.17 [59.53, 60.82] | 36.21 [35.55, 36.86] |
+| overall | All people | Y=0 | 11,620 | — | 72.90 [72.16, 73.68] | 62.99 [62.20, 63.85] | 51.36 [50.52, 52.23] | 31.92 [31.12, 32.74] |
+| overall | All people | Y=1 | 8,002 | — | 95.35 [94.95, 95.77] | 88.52 [87.84, 89.22] | 72.98 [72.08, 73.92] | 42.43 [41.37, 43.45] |
+| SEX | Male | All | 10,448 | — | 84.56 [83.85, 85.24] | 75.59 [74.75, 76.36] | 61.17 [60.24, 62.03] | 36.83 [35.92, 37.69] |
+| SEX | Male | Y=0 | 5,605 | — | 77.02 [75.94, 78.07] | 67.83 [66.64, 68.99] | 56.04 [54.80, 57.27] | 35.96 [34.73, 37.24] |
+| SEX | Male | Y=1 | 4,843 | — | 93.27 [92.63, 93.88] | 84.56 [83.60, 85.52] | 67.11 [65.83, 68.42] | 37.83 [36.57, 39.14] |
+| SEX | Female | All | 9,174 | — | 79.21 [78.40, 80.01] | 70.92 [70.02, 71.83] | 59.04 [58.03, 60.00] | 35.50 [34.57, 36.49] |
+| SEX | Female | Y=0 | 6,015 | — | 69.06 [68.00, 70.15] | 58.49 [57.31, 59.71] | 46.99 [45.79, 48.25] | 28.16 [27.05, 29.30] |
+| SEX | Female | Y=1 | 3,159 | — | 98.54 [98.18, 98.89] | 94.57 [93.81, 95.30] | 81.98 [80.74, 83.18] | 49.47 [47.83, 51.09] |
+| RAC1P | [1] White alone | All | 12,134 | — | 83.46 [82.81, 84.08] | 75.40 [74.64, 76.13] | 62.09 [61.29, 62.90] | 37.21 [36.36, 37.99] |
+| RAC1P | [1] White alone | Y=0 | 6,808 | — | 74.34 [73.33, 75.40] | 65.85 [64.74, 66.98] | 55.09 [53.98, 56.25] | 35.70 [34.59, 36.85] |
+| RAC1P | [1] White alone | Y=1 | 5,326 | — | 95.11 [94.53, 95.59] | 87.62 [86.71, 88.40] | 71.04 [69.90, 72.17] | 39.15 [37.90, 40.41] |
+| RAC1P | [2] Black alone | All | 842 | — | 81.38 [78.76, 83.82] | 73.04 [70.17, 75.89] | 61.85 [58.65, 65.01] | 38.46 [35.32, 41.85] |
+| RAC1P | [2] Black alone | Y=0 | 539 | — | 71.61 [68.05, 75.29] | 60.11 [56.18, 64.01] | 48.65 [44.67, 52.76] | 28.35 [24.82, 32.13] |
+| RAC1P | [2] Black alone | Y=1 | 303 | — | 98.75 [97.43, 99.74] | 96.04 [93.86, 97.89] | 85.35 [81.52, 89.17] | 56.44 [51.42, 61.59] |
+| RAC1P | [3] American Indian alone | All | 136 | — | 70.59 [62.65, 77.94] | 60.00 [51.76, 67.79] | 48.38 [40.44, 56.33] | 30.59 [23.24, 38.09] |
+| RAC1P | [3] American Indian alone | Y=0 | 100 | — | 60.00 [50.60, 69.00] | 46.60 [37.40, 56.40] | 33.40 [24.80, 42.80] | 18.60 [11.80, 26.20] |
+| RAC1P | [3] American Indian alone | Y=1 | 36 | — | 100.00 [100.00, 100.00] | 97.22 [91.67, 100.00] | 90.00 [80.00, 98.33] | 63.89 [48.89, 77.78] |
+| RAC1P | [4] Alaska Native alone | All | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=0 | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=1 | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [5] American Indian and Alaska Native specified | All | 46 | — | 64.35 [50.43, 77.83] | 60.00 [45.65, 73.91] | 49.57 [35.65, 62.62] | 26.96 [15.22, 40.00] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=0 | 37 | — | 55.68 [39.46, 71.36] | 50.27 [34.59, 65.95] | 37.30 [22.69, 52.43] | 19.46 [8.11, 32.43] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=1 | 9 | LOW n | 100.00 [100.00, 100.00] | 100.00 [100.00, 100.00] | 100.00 [100.00, 100.00] | 57.78 [24.44, 88.89] |
+| RAC1P | [6] Asian alone | All | 3,270 | — | 86.20 [84.99, 87.30] | 78.06 [76.61, 79.44] | 64.11 [62.49, 65.74] | 38.23 [36.62, 39.87] |
+| RAC1P | [6] Asian alone | Y=0 | 1,678 | — | 78.67 [76.79, 80.55] | 69.81 [67.76, 71.87] | 58.63 [56.41, 61.05] | 38.12 [35.89, 40.45] |
+| RAC1P | [6] Asian alone | Y=1 | 1,592 | — | 94.15 [93.10, 95.14] | 86.75 [85.15, 88.38] | 69.89 [67.66, 72.12] | 38.34 [36.04, 40.67] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | All | 58 | — | 78.97 [68.28, 89.31] | 71.72 [60.00, 82.76] | 62.76 [50.00, 74.49] | 39.31 [27.59, 51.72] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=0 | 43 | — | 72.09 [58.14, 83.72] | 64.19 [49.30, 77.67] | 54.88 [39.53, 69.77] | 29.77 [17.67, 43.26] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=1 | 15 | LOW n | 98.67 [96.00, 100.00] | 93.33 [80.00, 100.00] | 85.33 [65.33, 100.00] | 66.67 [40.00, 86.67] |
+| RAC1P | [8] Some Other Race alone | All | 2,289 | — | 72.79 [71.02, 74.61] | 60.48 [58.54, 62.44] | 47.13 [45.22, 49.15] | 28.36 [26.47, 30.26] |
+| RAC1P | [8] Some Other Race alone | Y=0 | 1,851 | — | 66.48 [64.41, 68.62] | 51.52 [49.27, 53.91] | 35.90 [33.73, 37.97] | 15.99 [14.39, 17.67] |
+| RAC1P | [8] Some Other Race alone | Y=1 | 438 | — | 99.45 [98.77, 99.95] | 98.36 [97.12, 99.41] | 94.57 [92.37, 96.58] | 80.64 [77.08, 84.11] |
+| RAC1P | [9] Two or More Races | All | 847 | — | 74.76 [71.95, 77.59] | 65.05 [61.91, 68.22] | 53.41 [50.15, 56.55] | 34.10 [31.03, 37.14] |
+| RAC1P | [9] Two or More Races | Y=0 | 564 | — | 64.18 [60.32, 68.05] | 52.34 [48.19, 56.31] | 41.81 [37.87, 45.92] | 26.91 [23.44, 30.50] |
+| RAC1P | [9] Two or More Races | Y=1 | 283 | — | 95.83 [93.64, 97.81] | 90.39 [86.78, 93.43] | 76.54 [71.73, 81.13] | 48.41 [42.76, 53.85] |
+
+</details>
+
+<details>
+<summary>Income: Mean clipping scale — every group and true label</summary>
+
+| Attribute | Group | True label | n | Support | C=0.5 [CI] | C=1 [CI] | C=2 [CI] | C=5 [CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| overall | All people | All | 19,622 | — | 0.346 [0.341, 0.351] | 0.477 [0.472, 0.482] | 0.634 [0.629, 0.639] | 0.841 [0.838, 0.845] |
+| overall | All people | Y=0 | 11,620 | — | 0.432 [0.425, 0.439] | 0.551 [0.544, 0.558] | 0.683 [0.677, 0.689] | 0.860 [0.856, 0.864] |
+| overall | All people | Y=1 | 8,002 | — | 0.221 [0.215, 0.226] | 0.368 [0.362, 0.375] | 0.562 [0.555, 0.569] | 0.814 [0.808, 0.819] |
+| SEX | Male | All | 10,448 | — | 0.328 [0.322, 0.335] | 0.466 [0.459, 0.473] | 0.629 [0.622, 0.636] | 0.837 [0.832, 0.841] |
+| SEX | Male | Y=0 | 5,605 | — | 0.389 [0.379, 0.399] | 0.510 [0.500, 0.520] | 0.649 [0.640, 0.658] | 0.839 [0.832, 0.845] |
+| SEX | Male | Y=1 | 4,843 | — | 0.258 [0.250, 0.266] | 0.415 [0.405, 0.424] | 0.605 [0.596, 0.615] | 0.834 [0.827, 0.841] |
+| SEX | Female | All | 9,174 | — | 0.365 [0.358, 0.373] | 0.489 [0.481, 0.497] | 0.640 [0.632, 0.647] | 0.846 [0.841, 0.851] |
+| SEX | Female | Y=0 | 6,015 | — | 0.472 [0.462, 0.481] | 0.590 [0.580, 0.599] | 0.715 [0.706, 0.724] | 0.880 [0.874, 0.885] |
+| SEX | Female | Y=1 | 3,159 | — | 0.163 [0.157, 0.169] | 0.297 [0.289, 0.306] | 0.495 [0.485, 0.506] | 0.782 [0.773, 0.791] |
+| RAC1P | [1] White alone | All | 12,134 | — | 0.329 [0.323, 0.336] | 0.461 [0.455, 0.467] | 0.622 [0.617, 0.629] | 0.836 [0.832, 0.841] |
+| RAC1P | [1] White alone | Y=0 | 6,808 | — | 0.405 [0.396, 0.414] | 0.519 [0.509, 0.528] | 0.651 [0.643, 0.660] | 0.839 [0.833, 0.845] |
+| RAC1P | [1] White alone | Y=1 | 5,326 | — | 0.232 [0.226, 0.239] | 0.387 [0.379, 0.395] | 0.586 [0.577, 0.595] | 0.833 [0.826, 0.839] |
+| RAC1P | [2] Black alone | All | 842 | — | 0.344 [0.320, 0.368] | 0.467 [0.442, 0.492] | 0.619 [0.595, 0.642] | 0.840 [0.824, 0.856] |
+| RAC1P | [2] Black alone | Y=0 | 539 | — | 0.455 [0.423, 0.487] | 0.579 [0.547, 0.611] | 0.710 [0.681, 0.738] | 0.890 [0.873, 0.906] |
+| RAC1P | [2] Black alone | Y=1 | 303 | — | 0.146 [0.128, 0.165] | 0.267 [0.240, 0.295] | 0.456 [0.422, 0.489] | 0.751 [0.722, 0.779] |
+| RAC1P | [3] American Indian alone | All | 136 | — | 0.453 [0.388, 0.521] | 0.569 [0.508, 0.634] | 0.694 [0.637, 0.753] | 0.859 [0.819, 0.899] |
+| RAC1P | [3] American Indian alone | Y=0 | 100 | — | 0.576 [0.497, 0.654] | 0.697 [0.623, 0.765] | 0.809 [0.748, 0.866] | 0.923 [0.885, 0.956] |
+| RAC1P | [3] American Indian alone | Y=1 | 36 | — | 0.112 [0.076, 0.161] | 0.214 [0.152, 0.290] | 0.374 [0.289, 0.463] | 0.683 [0.588, 0.774] |
+| RAC1P | [4] Alaska Native alone | All | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=0 | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [4] Alaska Native alone | Y=1 | 0 | LOW n | undefined | undefined | undefined | undefined |
+| RAC1P | [5] American Indian and Alaska Native specified | All | 46 | — | 0.478 [0.362, 0.599] | 0.584 [0.476, 0.692] | 0.721 [0.625, 0.817] | 0.886 [0.826, 0.942] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=0 | 37 | — | 0.571 [0.441, 0.707] | 0.681 [0.561, 0.795] | 0.806 [0.712, 0.896] | 0.928 [0.874, 0.976] |
+| RAC1P | [5] American Indian and Alaska Native specified | Y=1 | 9 | LOW n | 0.093 [0.058, 0.132] | 0.186 [0.117, 0.265] | 0.373 [0.234, 0.529] | 0.712 [0.527, 0.898] |
+| RAC1P | [6] Asian alone | All | 3,270 | — | 0.307 [0.296, 0.318] | 0.443 [0.430, 0.455] | 0.611 [0.598, 0.622] | 0.833 [0.824, 0.841] |
+| RAC1P | [6] Asian alone | Y=0 | 1,678 | — | 0.370 [0.352, 0.387] | 0.489 [0.471, 0.507] | 0.629 [0.611, 0.645] | 0.830 [0.817, 0.841] |
+| RAC1P | [6] Asian alone | Y=1 | 1,592 | — | 0.241 [0.228, 0.253] | 0.394 [0.378, 0.410] | 0.592 [0.575, 0.608] | 0.836 [0.824, 0.848] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | All | 58 | — | 0.347 [0.252, 0.444] | 0.465 [0.366, 0.563] | 0.610 [0.519, 0.700] | 0.842 [0.779, 0.901] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=0 | 43 | — | 0.417 [0.303, 0.541] | 0.541 [0.424, 0.658] | 0.683 [0.583, 0.779] | 0.898 [0.838, 0.949] |
+| RAC1P | [7] Native Hawaiian and Other Pacific Islander alone | Y=1 | 15 | LOW n | 0.145 [0.068, 0.262] | 0.249 [0.136, 0.397] | 0.402 [0.264, 0.565] | 0.683 [0.546, 0.824] |
+| RAC1P | [8] Some Other Race alone | All | 2,289 | — | 0.455 [0.439, 0.471] | 0.583 [0.567, 0.600] | 0.715 [0.701, 0.729] | 0.872 [0.862, 0.881] |
+| RAC1P | [8] Some Other Race alone | Y=0 | 1,851 | — | 0.542 [0.524, 0.560] | 0.684 [0.667, 0.699] | 0.816 [0.802, 0.829] | 0.942 [0.935, 0.949] |
+| RAC1P | [8] Some Other Race alone | Y=1 | 438 | — | 0.085 [0.074, 0.096] | 0.159 [0.143, 0.176] | 0.288 [0.266, 0.311] | 0.575 [0.550, 0.599] |
+| RAC1P | [9] Two or More Races | All | 847 | — | 0.414 [0.389, 0.440] | 0.534 [0.509, 0.560] | 0.669 [0.646, 0.693] | 0.855 [0.840, 0.869] |
+| RAC1P | [9] Two or More Races | Y=0 | 564 | — | 0.521 [0.488, 0.554] | 0.632 [0.599, 0.664] | 0.741 [0.711, 0.768] | 0.886 [0.867, 0.902] |
+| RAC1P | [9] Two or More Races | Y=1 | 283 | — | 0.201 [0.174, 0.229] | 0.339 [0.305, 0.375] | 0.525 [0.487, 0.564] | 0.795 [0.766, 0.824] |
+
+</details>
+
+#### Compas — complete public-reference diagnostics
+
+<details>
+<summary>Compas: Mean and median norms — every group and true label</summary>
+
+| Attribute | Group | True label | n | Support | Mean norm [CI] | Median norm [CI] |
+| --- | --- | --- | --- | --- | --- | --- |
+| overall | All people | All | 617 | — | 1.60 [1.53, 1.69] | 1.52 [1.43, 1.61] |
+| overall | All people | Y=0 | 336 | — | 1.48 [1.37, 1.63] | 1.23 [1.15, 1.33] |
+| overall | All people | Y=1 | 281 | — | 1.75 [1.68, 1.82] | 1.82 [1.75, 1.89] |
+| sex | Female | All | 131 | — | 1.35 [1.24, 1.45] | 1.26 [1.13, 1.42] |
+| sex | Female | Y=0 | 87 | — | 1.13 [1.03, 1.24] | 1.05 [0.86, 1.17] |
+| sex | Female | Y=1 | 44 | — | 1.78 [1.63, 1.94] | 1.84 [1.65, 1.96] |
+| sex | Male | All | 486 | — | 1.67 [1.58, 1.78] | 1.60 [1.51, 1.69] |
+| sex | Male | Y=0 | 249 | — | 1.61 [1.45, 1.80] | 1.34 [1.22, 1.46] |
+| sex | Male | Y=1 | 237 | — | 1.74 [1.66, 1.82] | 1.82 [1.73, 1.91] |
+| race | African-American | All | 312 | — | 1.67 [1.58, 1.77] | 1.64 [1.52, 1.72] |
+| race | African-American | Y=0 | 138 | — | 1.74 [1.56, 1.91] | 1.52 [1.31, 1.69] |
+| race | African-American | Y=1 | 174 | — | 1.62 [1.53, 1.71] | 1.70 [1.57, 1.79] |
+| race | Caucasian | All | 216 | — | 1.53 [1.38, 1.71] | 1.43 [1.26, 1.56] |
+| race | Caucasian | Y=0 | 142 | — | 1.30 [1.12, 1.57] | 1.06 [0.92, 1.25] |
+| race | Caucasian | Y=1 | 74 | — | 1.95 [1.82, 2.08] | 2.04 [1.90, 2.16] |
+
+</details>
+
+<details>
+<summary>Compas: Fraction above C (%) — every group and true label</summary>
+
+| Attribute | Group | True label | n | Support | C=0.5 [CI] | C=1 [CI] | C=2 [CI] | C=5 [CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| overall | All people | All | 617 | — | 99.48 [99.09, 99.84] | 72.12 [68.69, 75.43] | 26.39 [23.44, 29.53] | 1.00 [0.32, 1.91] |
+| overall | All people | Y=0 | 336 | — | 99.94 [99.82, 100.00] | 62.98 [57.97, 67.98] | 17.44 [13.99, 21.43] | 1.85 [0.60, 3.39] |
+| overall | All people | Y=1 | 281 | — | 98.93 [98.01, 99.64] | 83.06 [78.93, 87.05] | 37.08 [32.17, 41.78] | 0.00 [0.00, 0.00] |
+| sex | Female | All | 131 | — | 99.85 [99.54, 100.00] | 65.50 [57.40, 73.29] | 13.89 [9.01, 18.93] | 0.00 [0.00, 0.00] |
+| sex | Female | Y=0 | 87 | — | 100.00 [100.00, 100.00] | 53.10 [42.30, 62.30] | 4.14 [1.15, 7.82] | 0.00 [0.00, 0.00] |
+| sex | Female | Y=1 | 44 | — | 99.55 [98.64, 100.00] | 90.00 [81.36, 97.27] | 33.18 [22.73, 44.55] | 0.00 [0.00, 0.00] |
+| sex | Male | All | 486 | — | 99.38 [98.89, 99.79] | 73.91 [69.96, 77.57] | 29.75 [26.30, 33.62] | 1.28 [0.41, 2.43] |
+| sex | Male | Y=0 | 249 | — | 99.92 [99.76, 100.00] | 66.43 [60.80, 72.05] | 22.09 [17.51, 26.75] | 2.49 [0.80, 4.42] |
+| sex | Male | Y=1 | 237 | — | 98.82 [97.81, 99.66] | 81.77 [77.22, 86.33] | 37.81 [32.66, 43.04] | 0.00 [0.00, 0.00] |
+| race | African-American | All | 312 | — | 99.23 [98.53, 99.81] | 78.33 [73.84, 82.56] | 27.95 [23.65, 32.44] | 1.35 [0.32, 2.56] |
+| race | African-American | Y=0 | 138 | — | 100.00 [100.00, 100.00] | 78.84 [72.32, 85.22] | 26.96 [20.72, 33.48] | 3.04 [0.72, 6.09] |
+| race | African-American | Y=1 | 174 | — | 98.62 [97.36, 99.66] | 77.93 [72.07, 83.45] | 28.74 [23.33, 34.48] | 0.00 [0.00, 0.00] |
+| race | Caucasian | All | 216 | — | 99.91 [99.72, 100.00] | 66.11 [60.19, 72.13] | 24.26 [19.17, 29.54] | 0.46 [0.00, 1.39] |
+| race | Caucasian | Y=0 | 142 | — | 99.86 [99.58, 100.00] | 53.10 [45.07, 60.70] | 10.00 [5.92, 14.37] | 0.70 [0.00, 2.11] |
+| race | Caucasian | Y=1 | 74 | — | 100.00 [100.00, 100.00] | 91.08 [84.59, 96.49] | 51.62 [41.62, 61.63] | 0.00 [0.00, 0.00] |
+
+</details>
+
+<details>
+<summary>Compas: Mean clipping scale — every group and true label</summary>
+
+| Attribute | Group | True label | n | Support | C=0.5 [CI] | C=1 [CI] | C=2 [CI] | C=5 [CI] |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| overall | All people | All | 617 | — | 0.405 [0.388, 0.420] | 0.700 [0.681, 0.719] | 0.951 [0.942, 0.960] | 0.997 [0.994, 0.999] |
+| overall | All people | Y=0 | 336 | — | 0.457 [0.432, 0.480] | 0.764 [0.737, 0.789] | 0.956 [0.940, 0.968] | 0.995 [0.989, 0.999] |
+| overall | All people | Y=1 | 281 | — | 0.343 [0.324, 0.363] | 0.624 [0.600, 0.648] | 0.946 [0.937, 0.956] | 1.000 [1.000, 1.000] |
+| sex | Female | All | 131 | — | 0.456 [0.422, 0.493] | 0.767 [0.730, 0.804] | 0.978 [0.966, 0.988] | 1.000 [1.000, 1.000] |
+| sex | Female | Y=0 | 87 | — | 0.522 [0.484, 0.566] | 0.850 [0.813, 0.887] | 0.993 [0.980, 0.999] | 1.000 [1.000, 1.000] |
+| sex | Female | Y=1 | 44 | — | 0.326 [0.283, 0.372] | 0.603 [0.552, 0.656] | 0.949 [0.925, 0.970] | 1.000 [1.000, 1.000] |
+| sex | Male | All | 486 | — | 0.391 [0.373, 0.410] | 0.682 [0.660, 0.704] | 0.944 [0.933, 0.954] | 0.996 [0.992, 0.999] |
+| sex | Male | Y=0 | 249 | — | 0.434 [0.407, 0.460] | 0.734 [0.703, 0.764] | 0.943 [0.923, 0.959] | 0.993 [0.985, 0.998] |
+| sex | Male | Y=1 | 237 | — | 0.346 [0.324, 0.369] | 0.628 [0.601, 0.656] | 0.946 [0.936, 0.956] | 1.000 [1.000, 1.000] |
+| race | African-American | All | 312 | — | 0.375 [0.355, 0.396] | 0.675 [0.648, 0.700] | 0.948 [0.934, 0.960] | 0.997 [0.994, 0.999] |
+| race | African-American | Y=0 | 138 | — | 0.373 [0.346, 0.403] | 0.684 [0.645, 0.724] | 0.932 [0.907, 0.956] | 0.994 [0.987, 0.999] |
+| race | African-American | Y=1 | 174 | — | 0.376 [0.347, 0.403] | 0.667 [0.635, 0.699] | 0.960 [0.949, 0.970] | 1.000 [1.000, 1.000] |
+| race | Caucasian | All | 216 | — | 0.438 [0.408, 0.469] | 0.728 [0.695, 0.759] | 0.960 [0.946, 0.972] | 0.997 [0.990, 1.000] |
+| race | Caucasian | Y=0 | 142 | — | 0.516 [0.480, 0.552] | 0.817 [0.781, 0.852] | 0.979 [0.962, 0.992] | 0.995 [0.985, 1.000] |
+| race | Caucasian | Y=1 | 74 | — | 0.289 [0.263, 0.320] | 0.557 [0.516, 0.603] | 0.923 [0.901, 0.943] | 1.000 [1.000, 1.000] |
+
+</details>
+
+### Support, validation and privacy
+
+8 of the 87 group/Y subsets have n<30. These are: Employment [4] Alaska Native alone, all labels (n=0); Employment [4] Alaska Native alone, Y=0 (n=0); Employment [4] Alaska Native alone, Y=1 (n=0); Income [4] Alaska Native alone, all labels (n=0); Income [4] Alaska Native alone, Y=0 (n=0); Income [4] Alaska Native alone, Y=1 (n=0); Income [5] American Indian and Alaska Native specified, Y=1 (n=9); Income [7] Native Hawaiian and Other Pacific Islander alone, Y=1 (n=15).
+
+All **154 tests** pass. Independent delivery validation checks all 15 models, 60 scalar-autograd gradients, 435 per-seed summaries, 87 group/Y summaries, all 1,740,000 saved bootstrap values/CI reductions and 1215 direct repeated-person median checks, plus the 16 alignment rows. Source/checkpoint/reference/audit/test-loss-file hashes and the training privacy ledger remain unchanged. Per-person norms and bootstrap caches are local and ignored; tracked outputs contain aggregate tables and receipts only.
+
+**Privacy:** zero new training runs/private training releases. The existing 143-model/attempt ledger is byte-identical. This is a nonprivate diagnostic on the designated public reference role; it does not extend the DP guarantee to the repository’s descriptive results.
+
+Sources: [frozen protocol and all checkpoint paths](results/reference_gradient_groups/protocol.json), [inventory](results/reference_gradient_groups/inventory.json), [complete five-seed means/CIs](results/reference_gradient_groups/aggregate/group_summary_CI.csv), [per-seed metrics](results/reference_gradient_groups/aggregate/per_seed_statistics.csv), [test-loss alignment](results/reference_gradient_groups/aggregate/gradient_test_loss_alignment.csv), [gradient timings](results/reference_gradient_groups/aggregate/gradient_timings.csv), [bootstrap jobs](results/reference_gradient_groups/aggregate/bootstrap_jobs.json), [sanity check](results/reference_gradient_groups/sanity_validation.json), [completion](results/reference_gradient_groups/completion.json), [independent validation](results/reference_gradient_groups/validation.json).

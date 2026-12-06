@@ -1,0 +1,18 @@
+{
+  "completed": true,
+  "models": 15,
+  "per_seed_rows": 435,
+  "group_label_rows": 87,
+  "new_training_runs": 0,
+  "new_private_training_releases": 0,
+  "private_training_gradients_accessed": false,
+  "test_gradients_or_model_scoring": false,
+  "privacy_ledger_unchanged": true,
+  "outputs": {
+    "bootstrap_jobs.json": "cd090fb2a40250a969a9cd3aaa8f043f756fce2d4e9f503b0851effbf77bf0a4",
+    "gradient_test_loss_alignment.csv": "43735a86dc3b9fbfc272f8470173b7563df9f212ff6747a514d4487c75cabcb4",
+    "gradient_timings.csv": "32d587be3de1d550fe1df57feafc131be547bd0277dc60fd75aab3c670726367",
+    "group_summary_CI.csv": "0cc2ebad0544d72bdae6136659d179525461c4975a94b599e8c82d70d0f45e04",
+    "per_seed_statistics.csv": "b6c5a71f4a69169dc282fb450a9fe7a4ffda651f6bd94a86d90d24a78d2a208e"
+  }
+}

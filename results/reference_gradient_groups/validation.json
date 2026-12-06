@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "models": 15,
+  "scalar_autograd_examples": 60,
+  "per_seed_rows": 435,
+  "group_label_summaries": 87,
+  "bootstrap_draw_fields": 1740000,
+  "explicit_resampled_median_checks": 1215,
+  "alignment_rows": 16,
+  "seconds": 14.648994199931622,
+  "all_source_and_checkpoint_hashes_unchanged": true,
+  "original_Employment_threshold_rates_match": true,
+  "privacy_ledger_unchanged": true,
+  "new_training_runs": 0,
+  "new_private_training_releases": 0,
+  "public_reference_only": true,
+  "test_inference": false,
+  "auditor_sha256": "a0106def69191a93b630af71b003e228d26f97bca9fd5842426893c2ff716fef"
+}
