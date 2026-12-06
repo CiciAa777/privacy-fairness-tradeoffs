@@ -1,6 +1,6 @@
 # Project plan
 
-Updated December 5, 2026. Progress report: November 18. **Final deadline: December 7.**
+Updated December 6, 2026. Progress report: November 18. **Final deadline: December 7.**
 
 Use the same phases below for every dataset. Tick only completed work; postponement does not cancel a task. Exact settings/history belong in [project_log.md](project_log.md), numerical conclusions in [findings.md](findings.md), and commands in [README.md](README.md).
 
@@ -80,7 +80,9 @@ Freeze checkpoints/interventions/group rules before test evaluation. Report five
 - [x] COMPAS final test: 130 checkpoints/220 outcomes on the original 1,235 test people, frozen protocol `5985da6` pushed before test access. Full input/score/rule/expected-count/group/accountant/paired/SD/report audits pass; 4,586 prior artifacts and 143-model training ledger unchanged. All 131 tests pass (129 pre-freeze plus two numeric-audit compatibility tests); four inspected figures, resume skips 130/preserves 520 files with inference disabled. No fitting/tuning/new private release. [Findings Section 25](findings.md#25-compas-complete-held-out-test-study-completed-december-4).
 - [ ] Diabetes130: apply the same freeze/evaluation process later, after its baseline/intervention development work and separate approval.
 - [x] Extend saved cross-dataset findings to all three completed datasets: matched race-LFR controls, EO comparisons, development-test changes, DP-specific versus absolute utility effects, and dataset/target/group/C/auxiliary-data limitations. Section 26 records the updated conclusions; integrate them into the final report next.
-- [ ] Optional later Census clipping/EO test extensions: existing follow-ups remain development-only; freeze a separate approved scope before any extra scoring. Do not label them test-complete.
+- [x] December 6 Census clipping-test scope approved: Employment C=0.5/2/5 and Income C=2/5, clipped-only/DP epsilon approximately 1, five seeds, original features/threshold 0.5, 50 saved models. Re-score 40 C=1 baseline/control references first and require exact scores, decisions, group rates/counts and mean/SD tables before extension scoring. Missing checkpoints stop the run; never retrain. Freeze sources/model/input hashes before scoring. All 147 tests pass. Bootstrap 10,000 paired test-person samples per group/contrast, retaining all five model-seed outcomes per person; report per-seed and five-seed-mean percentile CIs separately from model-seed SD. No fitting, C selection or new private training release.
+- [ ] Complete the approved Census clipping test extension and independent inference/bootstrap/preservation audits; save all-group rates, group accuracy by C and paired SGD−DP/SGD−clipped/DP−clipped CIs. Keep the existing 143-model training ledger unchanged.
+- [ ] Optional later Employment C=5 EO test follow-up: remains development-only and is outside the December 6 original-threshold clipping-test approval.
 
 ## Phase 5. Final report and delivery
 
