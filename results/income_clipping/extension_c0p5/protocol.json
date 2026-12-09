@@ -1,0 +1,597 @@
+{
+  "config": {
+    "status": "approved_Income_missing_C0p5_matched_extension",
+    "approved_date": "2026-12-09",
+    "output_dir": "results/income_clipping/extension_c0p5",
+    "base_config": "configs/income.json",
+    "prior_privacy_ledger": "results/compas_lfr_mlp/aggregate/privacy_composition.json",
+    "methods": [
+      "poisson_clipped",
+      "dp_epsilon_1"
+    ],
+    "seeds": [
+      42,
+      123,
+      285,
+      2026,
+      2027
+    ],
+    "C": 0.5,
+    "epsilon": 1.0,
+    "expected_new_models": 10,
+    "expected_new_private_releases": 5,
+    "train_people": 97789,
+    "development_people": 19594,
+    "test_people": 39144,
+    "input_dimension": 771,
+    "threshold": 0.5,
+    "training_authorized": true,
+    "test_evaluation_authorized": true,
+    "test_selection_of_C_authorized": false,
+    "EO_or_LFR_fitting_authorized": false,
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 285,
+    "bootstrap_unit": "test_person;five_fixed_model_seed_outcomes_kept_together",
+    "noise_rule": "unchanged_sigma_epsilon_delta_sampling_steps;absolute_Gaussian_SD_equals_sigma_times_C",
+    "history": "Later fixed-C extension after existing tests were evaluated;no_tuning_or_C_selection",
+    "private_rng_exported": false
+  },
+  "base_training_config": {
+    "status": "approved_Income_preparation_and_initial_baselines",
+    "approved_date": "2026-11-30",
+    "preprocessing_approved": true,
+    "initial_model_grid_approved": true,
+    "state": "CA",
+    "year": "2018",
+    "horizon": "1-Year",
+    "survey": "person",
+    "task": "ACSIncome",
+    "standard_filters": [
+      "AGEP > 16",
+      "PINCP > 100",
+      "WKHP > 0",
+      "PWGTP >= 1"
+    ],
+    "extra_age_restriction": [
+      17,
+      89
+    ],
+    "target": "Y = 1 if PINCP > 50000, else 0",
+    "features": [
+      "AGEP",
+      "COW",
+      "SCHL",
+      "MAR",
+      "OCCP",
+      "POBP",
+      "RELP",
+      "WKHP",
+      "SEX",
+      "RAC1P"
+    ],
+    "numeric_features": [
+      "AGEP",
+      "WKHP"
+    ],
+    "protected_attributes": [
+      "SEX",
+      "RAC1P"
+    ],
+    "protected_attributes_included_as_predictors": true,
+    "categorical_encoding": "One-hot; explicit missing category; unknown categories map to all zero; reference-fitted only",
+    "numeric_encoding": "StandardScaler fit on reference only",
+    "weighted_training_or_metrics": false,
+    "split_policy": "inherit_Employment_person_roles_extend_to_remaining_raw_people_before_Income_filtering",
+    "split_seed": 285,
+    "split_ratios": {
+      "reference": 0.1,
+      "train": 0.5,
+      "development": 0.1,
+      "calibration": 0.1,
+      "test": 0.2
+    },
+    "split_ratio_note": "Preserving existing person roles gives approximate task-specific ratios; do not reshuffle overlapping people",
+    "cohort_filters_and_target_follow_official_Folktables": false,
+    "preprocessing_note": "Retain standard Income filters/target with Employment ages17-89; reference-only one-hot/scaling replaces Folktables raw-code numeric conversion",
+    "model_seeds": [
+      42,
+      123,
+      285,
+      2026,
+      2027
+    ],
+    "baseline_methods": [
+      "sgd",
+      "poisson_unclipped",
+      "poisson_clipped",
+      "dp_epsilon_1"
+    ],
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "epochs": 20,
+    "batch_size": 512,
+    "learning_rate": 0.05,
+    "momentum": 0.0,
+    "threshold": 0.5,
+    "max_grad_norm": 1.0,
+    "accountant": "rdp",
+    "delta_rule": "1 / (10 * n_train)",
+    "secure_mode": false,
+    "cpu_threads": 4,
+    "minimum_headline_race_n": 500,
+    "minimum_conditional_n": 30,
+    "expected_initial_models": 20,
+    "expected_initial_private_releases": 5,
+    "preparation_authorized": true,
+    "training_authorized": true,
+    "test_evaluation_authorized": false,
+    "next_stages": [
+      "Review baselines",
+      "extend epsilon/clipping coverage",
+      "Income-specific EO calibration",
+      "Income public LFR pilot/refits and downstream comparison"
+    ],
+    "execution_gate": "User approved Income-specific filters plus Employment ages17-89, matched preprocessing/person roles and20 initial models. Prepare/audit before private training; stop for unexpected audit failures. Income final-test evaluation and EO/LFR fitting are not authorized in this stage."
+  },
+  "privacy_plan": {
+    "epsilon": 1.000020998153662,
+    "target_epsilon": 1.0,
+    "delta": 1.0226099049995398e-06,
+    "noise_multiplier": 1.654052734375,
+    "sample_rate": 0.005235602094240838,
+    "steps": 3820,
+    "expected_batch_normalizer": 511,
+    "clipping_norm": 0.5,
+    "noise_std_on_clipped_sum": 0.8270263671875,
+    "noise_std_on_normalized_gradient": 0.0016184469025195694
+  },
+  "reused_references": [
+    {
+      "C": 1.0,
+      "method": "poisson_clipped",
+      "model_seed": 42,
+      "source_folder": "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_42"
+    },
+    {
+      "C": 1.0,
+      "method": "poisson_clipped",
+      "model_seed": 123,
+      "source_folder": "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_123"
+    },
+    {
+      "C": 1.0,
+      "method": "poisson_clipped",
+      "model_seed": 285,
+      "source_folder": "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_285"
+    },
+    {
+      "C": 1.0,
+      "method": "poisson_clipped",
+      "model_seed": 2026,
+      "source_folder": "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_2026"
+    },
+    {
+      "C": 1.0,
+      "method": "poisson_clipped",
+      "model_seed": 2027,
+      "source_folder": "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_2027"
+    },
+    {
+      "C": 1.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 42,
+      "source_folder": "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_42"
+    },
+    {
+      "C": 1.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 123,
+      "source_folder": "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_123"
+    },
+    {
+      "C": 1.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 285,
+      "source_folder": "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_285"
+    },
+    {
+      "C": 1.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 2026,
+      "source_folder": "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_2026"
+    },
+    {
+      "C": 1.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 2027,
+      "source_folder": "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_2027"
+    },
+    {
+      "C": 1.0,
+      "method": "sgd",
+      "model_seed": 42,
+      "source_folder": "results/income_baselines/runs/include_sensitive/sgd/seed_42"
+    },
+    {
+      "C": 1.0,
+      "method": "sgd",
+      "model_seed": 123,
+      "source_folder": "results/income_baselines/runs/include_sensitive/sgd/seed_123"
+    },
+    {
+      "C": 1.0,
+      "method": "sgd",
+      "model_seed": 285,
+      "source_folder": "results/income_baselines/runs/include_sensitive/sgd/seed_285"
+    },
+    {
+      "C": 1.0,
+      "method": "sgd",
+      "model_seed": 2026,
+      "source_folder": "results/income_baselines/runs/include_sensitive/sgd/seed_2026"
+    },
+    {
+      "C": 1.0,
+      "method": "sgd",
+      "model_seed": 2027,
+      "source_folder": "results/income_baselines/runs/include_sensitive/sgd/seed_2027"
+    },
+    {
+      "C": 1.0,
+      "method": "poisson_unclipped",
+      "model_seed": 42,
+      "source_folder": "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_42"
+    },
+    {
+      "C": 1.0,
+      "method": "poisson_unclipped",
+      "model_seed": 123,
+      "source_folder": "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_123"
+    },
+    {
+      "C": 1.0,
+      "method": "poisson_unclipped",
+      "model_seed": 285,
+      "source_folder": "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_285"
+    },
+    {
+      "C": 1.0,
+      "method": "poisson_unclipped",
+      "model_seed": 2026,
+      "source_folder": "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_2026"
+    },
+    {
+      "C": 1.0,
+      "method": "poisson_unclipped",
+      "model_seed": 2027,
+      "source_folder": "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_2027"
+    },
+    {
+      "C": 2.0,
+      "method": "poisson_clipped",
+      "model_seed": 42,
+      "source_folder": "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_42"
+    },
+    {
+      "C": 2.0,
+      "method": "poisson_clipped",
+      "model_seed": 123,
+      "source_folder": "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_123"
+    },
+    {
+      "C": 2.0,
+      "method": "poisson_clipped",
+      "model_seed": 285,
+      "source_folder": "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_285"
+    },
+    {
+      "C": 2.0,
+      "method": "poisson_clipped",
+      "model_seed": 2026,
+      "source_folder": "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_2026"
+    },
+    {
+      "C": 2.0,
+      "method": "poisson_clipped",
+      "model_seed": 2027,
+      "source_folder": "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_2027"
+    },
+    {
+      "C": 2.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 42,
+      "source_folder": "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_42"
+    },
+    {
+      "C": 2.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 123,
+      "source_folder": "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_123"
+    },
+    {
+      "C": 2.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 285,
+      "source_folder": "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_285"
+    },
+    {
+      "C": 2.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 2026,
+      "source_folder": "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_2026"
+    },
+    {
+      "C": 2.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 2027,
+      "source_folder": "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_2027"
+    },
+    {
+      "C": 5.0,
+      "method": "poisson_clipped",
+      "model_seed": 42,
+      "source_folder": "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_42"
+    },
+    {
+      "C": 5.0,
+      "method": "poisson_clipped",
+      "model_seed": 123,
+      "source_folder": "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_123"
+    },
+    {
+      "C": 5.0,
+      "method": "poisson_clipped",
+      "model_seed": 285,
+      "source_folder": "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_285"
+    },
+    {
+      "C": 5.0,
+      "method": "poisson_clipped",
+      "model_seed": 2026,
+      "source_folder": "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_2026"
+    },
+    {
+      "C": 5.0,
+      "method": "poisson_clipped",
+      "model_seed": 2027,
+      "source_folder": "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_2027"
+    },
+    {
+      "C": 5.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 42,
+      "source_folder": "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_42"
+    },
+    {
+      "C": 5.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 123,
+      "source_folder": "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_123"
+    },
+    {
+      "C": 5.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 285,
+      "source_folder": "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_285"
+    },
+    {
+      "C": 5.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 2026,
+      "source_folder": "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_2026"
+    },
+    {
+      "C": 5.0,
+      "method": "dp_epsilon_1",
+      "model_seed": 2027,
+      "source_folder": "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_2027"
+    }
+  ],
+  "config_sha256": "eb81a086ade3769612adedc0337fd75b07438c017e50f922332000a56f5c413d",
+  "source_sha256": {
+    "configs/income.json": "b8875586f45a5bd83c36237778e77488bd42444bb451be5f3a8d108b4a9c427a",
+    "configs/income_clipping_c0p5.json": "eb81a086ade3769612adedc0337fd75b07438c017e50f922332000a56f5c413d",
+    "data/income/processed/local_validation.json": "87ceff7c74f17a48b042f10d48c6081c1275c0c46e65a0ce072c758253010713",
+    "data/income/processed/manifest.json": "d2f96aac100535767b4f2cd79ab83a67d240fccf5fc2527a0e0968af41dffb5f",
+    "data/income/processed/metadata_development.csv": "206043c93a19a6b62818805a405f2bccf49e5ebea34d22b9209a7c653d69721e",
+    "data/income/processed/metadata_train.csv": "b0fb11411ea4e4a5df65ed45d399d820b4ca404e8142e187adfe2c3d1676822f",
+    "data/income/processed/preprocessor.joblib": "2eb76cf68906f281c4238da2339b14dff77ae51f418d2c7073f7a8adf69129a3",
+    "data/income/processed/X_development.npz": "986812bd6b9ee478f78fb0e9ff64ccea324e4ae3129689d9c72603c26c92e5cd",
+    "data/income/processed/X_train.npz": "559040a89995759964cd7e614fb46aae0ee8250847fe57f8d3af51aaf416f1d9",
+    "results/compas_lfr_mlp/aggregate/privacy_composition.json": "957fc19d52aa860fd05e814ff4b8e093f6298a69f1205f71e7e58aab6dda767e",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_123/development_predictions.csv": "92c27c15c8b683f286d53302222e588118e409593373ed1ca3bd71a73af396de",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_123/group_metrics.csv": "a13ef5e1ba240b4b211de1eab81ff9b0a6f799d15edcd953cf460e0fbd949ea2",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_123/model.pt": "07e31d2de423a433aa57835f85bd9534a7eb77fe77694484a47e5892bbb628bc",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_123/summary.json": "55821b8ac9748c3685ca235f5e47e8503d0cb5f36ea1243391f740339911f544",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_2026/development_predictions.csv": "8c43cf487c539ea3a8dc39d9358a42906bc33eea359e730cdc630c67b46d4cdd",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_2026/group_metrics.csv": "60387155b1997ebb4c6ec2ffd6446abe1c5201935c0dce36df73f8248e52cc1d",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_2026/model.pt": "ebb48df465c2b064cbfb5b30481ff6c46189b590bc75d7a0aaf68998d756a477",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_2026/summary.json": "ae15ce247a63483bb4f4dc28547262a3d25f468abc22651330dc5376ef0a048d",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_2027/development_predictions.csv": "ae8371366d31f066f55720f0ae8c6ca32eacd43f53006fc2b4a873006bb365a1",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_2027/group_metrics.csv": "95e7a2d24e4ac4c16e2f09d5fe7735a3f0bd4cb2bc2b2cb3b1f1789349c4280a",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_2027/model.pt": "002338634ba4b7c434abdf2036bee3bf14585b5340a2c88e6af378f704fe021a",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_2027/summary.json": "b141ba3fa2704666fa24b4d873c204982488c97e16e836a0e78e942e15d7fa00",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_285/development_predictions.csv": "b8d1c08221a4bd2f2efa8d10215974d2d98e63f54502fbf1fb4dbf6518ba6a2f",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_285/group_metrics.csv": "10fea430798df5979fb3f3cc8dedfc875c2cf75c3f58cdc5efd0bdaa6df3e186",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_285/model.pt": "5392d1e5ad0c130468244f3e3f90df416ee9ffb04bdf992874e239f17011fffd",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_285/summary.json": "7bd4c9680a631783ff793728222eda37a4431d19afb37c7ee8a0c1e9b330fa62",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_42/development_predictions.csv": "8f3123a3e2ef11c5458c37a444b571443be3c8648a40a69549aec1c6303ba74c",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_42/group_metrics.csv": "06de708b690360173e1f0c7fdcb2746d79b90cc3a3d03a0ea0d210113c4c98f2",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_42/model.pt": "aa9a76347074225f1fbaa1c879003593f6873c01056d76712f87f32289d35e65",
+    "results/income_baselines/runs/include_sensitive/dp_epsilon_1/seed_42/summary.json": "e67ec027df4f626270a86a934becf7b40b9d3d85c6a711e07506d7151dd2aec9",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_123/development_predictions.csv": "2d2b177f2760cba0ad91e0d07fdbfec8af3a62f1da214938ad0a62a7bd9b1431",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_123/group_metrics.csv": "81048b4d39fb8104e1be1e9eb29190db402bf096b0d3590a078a9b813a3b5440",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_123/model.pt": "9ba297bad44aa3a9c0a4606b12c9d1866de16c492689b87ea3bebafc9582b31a",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_123/summary.json": "9c344f93e8b85c5f8ceab56d88fd1f33935fdc44cdf2e0642fcd99b165ad0047",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_2026/development_predictions.csv": "9e2dc25de678a3ec27585a720720e1ce16d84400277bff7ae77d0cdffa85b3d4",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_2026/group_metrics.csv": "80c10ae016ff045520053a07e74162ff8dbc26743630576cf0b264c73b284f5e",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_2026/model.pt": "76c5ba4d7f9f4848d08ab2025ddc4b59464c25380e79a5cec0048f075e489703",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_2026/summary.json": "ccca6131ce1f6a8e90e66a77773ad789c45a0cc7dd16b89d33e7f5319ebe860d",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_2027/development_predictions.csv": "aa04822563248ff6a1127a7d130d56dbb4ab212ef792affe1e1d71e43866f688",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_2027/group_metrics.csv": "121d3c8b1485b8ab03def86ea23182979b52c0931f21facfb8d09f96629d3cc7",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_2027/model.pt": "0ac107d91e42228f5af65ed8eb273eaf023174f29a5d99e2535de051c0271076",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_2027/summary.json": "c3b0792f8e943fab9f274b8441d106298d7ebecbe740d5fb62bd9b69ed90262a",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_285/development_predictions.csv": "cfd3af5997e894cbf1948ee7ade620075b16a04663d9a62c441e382d1594234e",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_285/group_metrics.csv": "da961efef2ef06d1cfbea9d2b558ddf30f97dbdfe430412f53e989976d84e802",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_285/model.pt": "e7506f6fe205b5bb8bc94c82d48f669a624d819810b5ece649472b2d1b2370ae",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_285/summary.json": "bf195ffc38d0fae653fa4607da4260fe873d33bef039828b43fbb5975d4e5d94",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_42/development_predictions.csv": "69c7950cf317f3ffd419134589bb6536219d13f18f43aa0689ae2074cbae99fd",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_42/group_metrics.csv": "1a31f97a7f35d261b2ef7a6ea4230234e27ad8ddae736182bcd5c00fa8493ca8",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_42/model.pt": "6b0615f6749a99581fd58c00a0547e39fd67c0716f96a35361d9e840cb30a695",
+    "results/income_baselines/runs/include_sensitive/poisson_clipped/seed_42/summary.json": "66ce15c42a1625d2df7a77419350dc4d6e0e732ad34768bd48169280a4242022",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_123/development_predictions.csv": "d5b85e5a67222602f8f3583d158a3c2b1c0cb76767a4c5f5ed3bd332c7b9c72c",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_123/group_metrics.csv": "a38a09cc2c3b308699ed6b222d9172cff467bf2752f334aa181699a3b36ed041",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_123/model.pt": "769a565b8d56dccc5813608f87738d50b4a3b165b09747062d95ce5dab4ff481",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_123/summary.json": "290df99113e4eedc8760ca882f308b3ee8f052f09321762d9c01acbf532ad11c",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_2026/development_predictions.csv": "bf42c780f80ccf93b6a55dafa0958f57c49022adc841b77d289e1d643997207e",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_2026/group_metrics.csv": "7eb45bd1166d3b009e232a1250c9355dd061a44a11dfa1456d8abd3eae389893",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_2026/model.pt": "c38635d1152906f2c531eb86c8c9f1944d74982cc9f8828343362b65991a9579",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_2026/summary.json": "1bf0d3cb4beb5d4f7ef9f425bcfb4ecd0c874fb0d5a97b0e1086b9708b4b59ea",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_2027/development_predictions.csv": "66632b877ca4a70bb7edb76099d7abf2a8ac42a28c79865cc620910f4694a1b8",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_2027/group_metrics.csv": "1f63cef543dc3e22cbde61b54029729aaad68d3ce8e20b61d119f793302fe904",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_2027/model.pt": "70dff1b86835c70a1667c34c269d07465deae5a19adb9748171069b62eb676ed",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_2027/summary.json": "7e9ee10059cce0f58fef763ee8410f126378b623924be0c19d1ad22560cde4d1",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_285/development_predictions.csv": "25bb75bdae79dfdda82778ddeb1aa50dc09bb6dfe9744746f98e8ac3a14be8b2",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_285/group_metrics.csv": "d0f9f9c073aab6699c3ceb7fcf3c4b6718342a4b318c8aab22c1f1ba8af91bf6",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_285/model.pt": "93df6056331e27db640cde80ea1c8d6121539d41897299f095ccb8360379fdd6",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_285/summary.json": "6947a8ff5546e3b504126eb35e1f9be65c0cb53a438427b338986a21bdae4ace",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_42/development_predictions.csv": "031f876cbbd36c078bffd1a1893e4a0133b579f74b08643aadc6a5687b872a14",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_42/group_metrics.csv": "342bbb9233b5529a74f712c5714ef8643d73e4d6107d07790db19f4d67686413",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_42/model.pt": "b672a4d605e7312acf3998c7150bf57a3143d05610b432f71c19b674a50f2a6e",
+    "results/income_baselines/runs/include_sensitive/poisson_unclipped/seed_42/summary.json": "6c390dbe4263e9d98f8dda27ba0587a1561b477c8c4ed16e21543930110cafe9",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_123/development_predictions.csv": "a5c18cba800ff2573b1e0f721114d2d2176ba82b22f4c88b13d139c11422d8bf",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_123/group_metrics.csv": "c75db488479d9096a8a0a17d3d038326fb00005877358331755ef0e047d70ec2",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_123/model.pt": "7800dc7f039ee609234ed95cb6f1d8d24898ceb62bb71fa257c5bb93ba07104f",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_123/summary.json": "ef82f675ff16cea335c150c8eb7acb47ef6bf087a6c603c38ec0470fc3bd050d",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_2026/development_predictions.csv": "2499b3d7b64cdeac357f1e08c915f725d1f7e353fa9c1ff9fa8a6e3fb56a1a29",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_2026/group_metrics.csv": "a016eb88c35a9d53f6080a70cfb80a55149ddc9e57283202587f40f9372a3027",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_2026/model.pt": "ea95265e842f7da9c90fb00803fd395c5700d7f0863197c8781fc700591e6da0",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_2026/summary.json": "30356509fde27257832bca5eb7ebf10a03db4515e40d9c204a7b59ab4e83d461",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_2027/development_predictions.csv": "1412a576d91c5dec74d41e9a49ac270148541844dc08fcc8c429cddb64207353",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_2027/group_metrics.csv": "4a15feaa04b4fbb00450d9bda3d4017940a4d7afb9db1aca70829eb60d7ac593",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_2027/model.pt": "864f9604c4778d7456836d5354f4537cbb78ea21bf9df0fc11368675d3a14bbe",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_2027/summary.json": "d0702914e32acab58e33fa3ed56244a03166998a456269bc673abbe91857f031",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_285/development_predictions.csv": "b866f7d643889b3697378ce8e28ab81d2506360dde8504fe9f7edf394f58861c",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_285/group_metrics.csv": "e883773de9b3592cfaf1d80ca3ba241354126de659ffea26bbeeaa6573abe4b0",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_285/model.pt": "627d9bdd8b301b4e9ad740df829aadf916a45a4df7deded00f6ee692a39dc16b",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_285/summary.json": "a7daf306267abb27bac734dae7a400374b71bb40148f1a1a63d490b830862c4b",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_42/development_predictions.csv": "13598be118c68e02f8d277eb192b80d0b4794546cec94a3dcc56e91d704d7598",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_42/group_metrics.csv": "6159fd3342110e6efa47386621d411405c96cc50ed889bc9d0d9e9ad50999695",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_42/model.pt": "d5340edcce6df7790b57c93711ce7a1296caac62957a63048df9fa0f5c6487db",
+    "results/income_baselines/runs/include_sensitive/sgd/seed_42/summary.json": "adf54d7eb1b38253bd5f9062af927c9e2573615fd600abeb12cddc28713bb2f2",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_123/development_predictions.csv": "0d8affdc718f5b0fd46af3001f61d507ba603334d9a70402df90ceb8faea54cc",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_123/group_metrics.csv": "49d080a86ea0ac4f97f22c88eed588bb17ff04624d88951767cba83fea7099e0",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_123/model.pt": "213db988de5e2481ad1d55d05d61b1cf5524035a6ca182f39b83739115ac6f24",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_123/summary.json": "a44f1b88b0854a241473f9cb9c38de503c1447a6014e4b1d3cef66ed62979dee",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_2026/development_predictions.csv": "82ae3c5420d33339ed5356e4350922d9f4017d79a85edc80e2a0c26fda020379",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_2026/group_metrics.csv": "b077b5de698cac05a4a2211f6367a860c7c1697f977cf683a36bcf508693c972",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_2026/model.pt": "d599f7a0e79942c53ca6a36d885e74da780d8bd9599b44f3546b3ad95433fd15",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_2026/summary.json": "a745f136e3b4b189e494b86b8a7b44f797a7a9641a8e6c776ebe866805b97928",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_2027/development_predictions.csv": "586c34fc2c69ce6699596d6b17ac1831cef6b7396a1bfcc3a407d0d80593ce36",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_2027/group_metrics.csv": "d36efb4e8c837b25aa49ce17f29f75d3872474c7ad64032f3a4c5e091a19ac76",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_2027/model.pt": "72979ef8f996357f13f693861dca23b06e20365a3cea59b84b0837d3a956a866",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_2027/summary.json": "013f99c1369ccc8869f2c15030a7bc0addb2eeeeb08eef4eaf0b87a82a417df2",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_285/development_predictions.csv": "99630df7e478711ca3a36dc3f6a959a14664f3d17f0b8725de8d541f41fdb29e",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_285/group_metrics.csv": "75e6d9a6bee8120ff2660130bd6e852f26da4ecfdd06c391651a339951204f37",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_285/model.pt": "c99aa334be79413d4e4c48c09ccf15dfcf546e64a4e62410f9dea9a2f6a6a2cd",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_285/summary.json": "406d9775f2f3dad83df0142b57d0a902d67a8852c2ad7d6686fddc4fb557cffc",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_42/development_predictions.csv": "1c49e1e430367b853c486ce97519132efce8568e9c51770e817d96ed0482f30f",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_42/group_metrics.csv": "8d761ff75520d12c74ee321ecd415f96ebf6775d6dfc12c8174313e96519698a",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_42/model.pt": "fd2b23d43a2fcc756721209e754e49f2e95a8af91ec94668810042f410c1ed34",
+    "results/income_clipping/c_2/runs/include_sensitive/dp_epsilon_1/seed_42/summary.json": "10a5ae130c4ea927abcb0741f4055099643f80d533a92cf7735317435d096c39",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_123/development_predictions.csv": "111407a1673e85a6f0a9322f16cbfbc33fdfc02f52fb7fac71c4f60dadce63c0",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_123/group_metrics.csv": "d9ecd288e56ed270d2db578fa98a767ead8209f92ffbfee85dff01fff2e6636c",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_123/model.pt": "7d37231965ee9be32348a546da95db5221d1f030145654d64a3bf79293f65af7",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_123/summary.json": "d59a39c41bb71338cd7d97ef6737a047e1b8b4b47b045df44709fc1c9a294d01",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_2026/development_predictions.csv": "47dca6e15b211f63e8905eb3dbd2dcb539a6dc7230388f54c3eec64047ae4f39",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_2026/group_metrics.csv": "8087323cc9cbdcafaba3d3d429f940330c6078a016c165b4060fec8233581048",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_2026/model.pt": "ae0fdb52548a78064eea1890e4d556d2808aa838ece1654be5875afe3c0e4bbd",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_2026/summary.json": "4456efc1ef0e9df9a7eb690c3792ba756b9da06c47841eb9e1766d20b7b4a86b",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_2027/development_predictions.csv": "e49ffa71a6a9783aa804e7c0eeccb08c96fa65c90565ce728e0eae05f82a0548",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_2027/group_metrics.csv": "05d27aefdf344226360a5922c6d497ad799dee28bb47f2e56829b2b7bf1e2304",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_2027/model.pt": "8e78ae352a02d2c0c78e77eaf59bba5d2a1d0595e4a24141f73dc04e10b0e620",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_2027/summary.json": "5115cd739dda8e0f2c2055f352898ab94ba34d36577adb0e90271c787c546c06",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_285/development_predictions.csv": "2054d5af5d2e2c0c9d5ef6ea7c4d0af215aec976cd042692f4a1ad5f2ccd7496",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_285/group_metrics.csv": "5520b03d8b5f10594dce11a922d80bca774f6db018eef8db7b0c490c6f6a74cb",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_285/model.pt": "a2782cc015f810d24d47fb3e087efd7067d4511cc39a18317f27b0d235bfdf40",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_285/summary.json": "1df9bb2c783262c22049708c3f84da9a8c1c9ae8b3f59c84aa4c3752928edb82",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_42/development_predictions.csv": "b0fa995563d61e372ec3452e0c4aa1875d5e6166c00764fba265e23333a98681",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_42/group_metrics.csv": "0eefa82e729f1b8545795e212b19c430460074fa26c53a493a9d85b198eb60aa",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_42/model.pt": "f4f29a216cfe2917bfc3b7c7650809591828d3619553332bbbb3150a3d351615",
+    "results/income_clipping/c_2/runs/include_sensitive/poisson_clipped/seed_42/summary.json": "449f83dde0aaa9ddd586f129927a96f33484b975293ab1f990f7067ccfeee8d8",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_123/development_predictions.csv": "ce101fe7a1b541fedff936a6db12f2d44490df806e2d9ae768e618ab93498d9e",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_123/group_metrics.csv": "ef1c9201f37de45c0f6c8a42e1b2346d2e5637f727d553546bb5c674d57a62a1",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_123/model.pt": "e42fcaf175c2eb875b4a101cc08ba9483fed914f86a5f013cc7b3a936e9d484e",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_123/summary.json": "8fe87435ade1c61ccbaa7fae03c1765123fc44b6fe7662cee490e866b04121bf",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_2026/development_predictions.csv": "3e5279956869a3e429431955c79108d55d0207546adb3d1fbfce80a6bfa677c6",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_2026/group_metrics.csv": "7f5e420fd8fcafd4b7ae95c55125f3a0e92f045aba4ffc9ced010ad43fe8626e",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_2026/model.pt": "881a668658234a02dc343b9be34dac8c46f8e6986fc8cc514e033e6befd60c21",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_2026/summary.json": "15b32982e2f52fe8ca4aa8902d7026da66a1265375db3bc4fe90c9720016d1c6",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_2027/development_predictions.csv": "9056ae6b0dd1d7fb4c26ea5e643562ac94098a573a0bfbfe883de0eaab4f6e40",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_2027/group_metrics.csv": "d43cf897d1af25287a6b218f6e75155de639bb646f2bf1c1dd59121f9b6b90c5",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_2027/model.pt": "c0f7889160f71bb34521375b81a173e46d7590bd8dd46eea251ad6afea34ce72",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_2027/summary.json": "9465576bcf7f2cb3db4a2b37428befd417f057013a27168ec02abf11024e76f5",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_285/development_predictions.csv": "d5059778f93b370510d97ec440d9a3c8fe141e4f1276f8af9472ab0ed06414d5",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_285/group_metrics.csv": "0558f6f9006ece3a4de9d08ffe97fa1b828a5157f2657bd624df284fb49c99d1",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_285/model.pt": "e6fc766bd55e75f3d6f7f04e32d4399633044c767e7a2bf902b7e03a524951d0",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_285/summary.json": "ef9b1b68f67e70897862e049fc2164db394cdedd07e91c0b84b35a8020dd4633",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_42/development_predictions.csv": "973fe40b64594c94e789057001d97a4b1d7f98eec1d037a9556831edadca5c6c",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_42/group_metrics.csv": "890c4c8433e42f2fefe3e3fab4d4188c9b1db7d3b0dfb1b408f9c2da6ae308de",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_42/model.pt": "7028084174e4a0a468c92f3ef8a445869423070c0be6bcca09b35202aba6adae",
+    "results/income_clipping/c_5/runs/include_sensitive/dp_epsilon_1/seed_42/summary.json": "92fd8b47a1ed14b10376f5f5927ba02a6774263dc6a89326289e1d5deb80efc4",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_123/development_predictions.csv": "2d251b637dbd43c99072b36ab67604862aa6f52b693d002c7e2d36182584dded",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_123/group_metrics.csv": "6bdccf91a7c4e0bf6c12c6315a82b06a60a44dbdc176d93acad08da5f881e7ca",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_123/model.pt": "d4bf2423e2f9e2d62a36c1c487f0aa807021041e48e5f41f178c858559a39832",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_123/summary.json": "0a9e203a25eaeb5becc310ceca20958e2ec6c2825facb9bc6d6fb2dec1e5d65b",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_2026/development_predictions.csv": "f5b70b265eddabb2c75fff5bcec634d448b9f5906163e7621130c009140a0419",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_2026/group_metrics.csv": "b445e5d4db1233c623e5cc7bebb32cddab9c4af69a0c146c1415d2a83252734b",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_2026/model.pt": "7986ba343c4d126da488db24f642e67ea129b62ca0d7e9d223bf3ad3143941c5",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_2026/summary.json": "b2b9285d672538af81f8eaca7535611038fd6cc6ab7658a5719249e919eb9a10",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_2027/development_predictions.csv": "be253fe7dcad602a0e3d9f97b62a676e6a841acb12645785900eca58ac8f3b05",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_2027/group_metrics.csv": "6d569498c4e24184fece5bf3d5fe3b5292c552d5e12dd0532b28871a6f7cdd04",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_2027/model.pt": "e2e9b5b40c6bb8395913edf65e98c0455a189110ec4df6efca0a26b83e083b80",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_2027/summary.json": "3ced404faff3947debf47495420b47ef533a91f772ef9531b41de917ea12f1f2",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_285/development_predictions.csv": "9c68b79e200979a2f04dffa0a7b7140e715e35659ff761b532603cc0b1d1a87e",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_285/group_metrics.csv": "ea74a5fb61fb58a3b200eb2d2718994d964103faac097a340c4fbcaa134a0dc0",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_285/model.pt": "1f5246ec117602e239ce93de7db69083730e9a61993c3936dfdada465f6e3677",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_285/summary.json": "631d6ca5166c9319551de96a933ea14fd50e3f0a8c8020a526eb30786ef682cb",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_42/development_predictions.csv": "05665cecc924586dbc22d6dc95b669bee39cedb787739ae8c9b77e6a199125e1",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_42/group_metrics.csv": "44910e1b7a9d036fc470602689281d49f9e86c8be3b19c4315a6ec72a6f64e4f",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_42/model.pt": "a26a972dd4efe73d13b13f9e1559453a0a464f4c91fc5eec1eba740482c8f1b4",
+    "results/income_clipping/c_5/runs/include_sensitive/poisson_clipped/seed_42/summary.json": "7f7414aae9c2b4c2014f4c26c54e4cd35d0533b4fe63f3ae9afc00b35583575d",
+    "scripts/run_income_clipping_c0p5.py": "eba56e56ba50e1f772fca4dce63f7ec1dbefa17b85821742e40bc7471c96697a",
+    "src/baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390",
+    "src/controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "src/controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "src/income_clipping.py": "2a466d25efa10be21bdd4aad949bd13378342c67113ed55c805fed58c3b21ccd",
+    "src/income_clipping_c0p5.py": "a44179feb7c5eeb036efb848544af7da61ad2010351b64922690b721a013a2ba",
+    "src/income_data.py": "5e2a1122e792f1a75ff4c051a5780911bd5c1a6ee2c3f189f064920fe293317d",
+    "src/income_training.py": "3d6e26fe5138fb95a61603c71d94b83f624e45df9331f33ec54b19905f582de6",
+    "src/lfr_mlp.py": "41239e39273764a0866c83709881deb4ae3cd6e3e2fb1b417bef655998233e37",
+    "src/metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d"
+  },
+  "prior_artifacts": 6544,
+  "prior_privacy_ledger": {
+    "new_private_attempts": 20,
+    "new_completed_private_models": 20,
+    "prior_private_models": 123,
+    "total_private_models_or_attempts": 143,
+    "new_basic_composition_epsilon": 19.998297547042178,
+    "new_basic_composition_delta": 0.0006480881399870382,
+    "with_all_prior_training_epsilon": 252.94835301130433,
+    "with_all_prior_training_delta": 0.0013769055066384867,
+    "all_reserved_or_failed_attempts_included": true,
+    "reused_private_models_not_charged_again": true,
+    "whole_repository_private": false,
+    "public_auxiliary_assumption": true,
+    "private_rng_exported": false,
+    "interpretation": "Conservative joint-release sum across populations; not every person incurs every dataset cost",
+    "test_evaluated": false,
+    "diabetes130_training": false
+  },
+  "selection": "fixed_final_epoch20;no_early_stopping;no_test_tuning",
+  "training_core": "unchanged_src.controlled_training.run_one",
+  "C_is_only_changed_training_hyperparameter": true
+}

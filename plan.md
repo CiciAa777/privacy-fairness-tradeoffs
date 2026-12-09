@@ -2,6 +2,8 @@
 
 Updated December 6, 2026. Progress report: November 18. **Final deadline: December 7.**
 
+**December 9 approved follow-up (in progress):** fill the missing Income C=0.5 using clipping-only and DP epsilon approximately 1, the same five seeds and unchanged Income settings. Ten models/five private releases; development first, then the existing frozen test/paired-bootstrap procedure. No C selection or EO/LFR fitting. Preserve C=1/2/5 results and publish a new cumulative ledger including the five releases.
+
 Use the same phases below for every dataset. Tick only completed work; postponement does not cancel a task. Exact settings/history belong in [project_log.md](project_log.md), numerical conclusions in [findings.md](findings.md), and commands in [README.md](README.md).
 
 **Latest completed work: public-reference gradient diagnostics (Dec 6).** All 15 saved final-epoch SGD checkpoints exist; complete sex/race/Y summaries, C={0.5,1,2,5} fractions/scales and 2,000-person-bootstrap CIs are audited. Employment reproduces 89.49%/45.87% above C=1/5. [Findings Section 28](findings.md#28-public-reference-per-group-sgd-gradient-diagnostics-completed-december-6) aligns reference gradients with existing test losses. No training, test scoring or new private release; the 143-model ledger is unchanged. The LR-matched/80-epoch controls were canceled before training. Census clipping tests/CIs remain complete in Section 27. Next: finalize report/presentation and submit by Dec 7.

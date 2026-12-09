@@ -18,6 +18,7 @@ configs/compas_final_test.json text eol=lf
 configs/race_lfr_final_test.json text eol=lf
 configs/census_clipping_test.json text eol=lf
 configs/reference_gradient_groups.json text eol=lf
+configs/income_clipping_c0p5.json text eol=lf
 # Preserve verified table bytes and their SHA-256 provenance on every platform.
 results/final_test/aggregate/*.csv -text whitespace=cr-at-eol
 results/clipping_sensitivity/aggregate/*.csv -text whitespace=cr-at-eol
@@ -71,3 +72,5 @@ results/census_clipping_test/**/*.json -text whitespace=cr-at-eol
 results/census_clipping_test/**/*.csv -text whitespace=cr-at-eol
 results/reference_gradient_groups/**/*.json -text whitespace=cr-at-eol
 results/reference_gradient_groups/**/*.csv -text whitespace=cr-at-eol
+results/income_clipping/extension_c0p5/**/*.json -text whitespace=cr-at-eol
+results/income_clipping/extension_c0p5/**/*.csv -text whitespace=cr-at-eol

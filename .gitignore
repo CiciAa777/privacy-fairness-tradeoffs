@@ -68,3 +68,6 @@ results/race_lfr_final_test/**/*_predictions.csv
 results/census_clipping_test/cache/
 results/census_clipping_test/**/*_predictions.csv
 results/reference_gradient_groups/cache/
+results/income_clipping/extension_c0p5/cache/
+results/income_clipping/extension_c0p5/runs/include_sensitive/sgd/
+results/income_clipping/extension_c0p5/**/*_predictions.csv
