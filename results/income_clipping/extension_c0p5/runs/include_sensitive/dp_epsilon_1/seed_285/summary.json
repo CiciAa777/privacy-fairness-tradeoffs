@@ -1,0 +1,131 @@
+{
+  "completed": true,
+  "feature_policy": "include_sensitive",
+  "method": "dp_epsilon_1",
+  "model_seed": 285,
+  "is_smoke": false,
+  "training_population": "fixed original training partition",
+  "run_signature": "69e91e18eaa7704cd2cf79fad95d6580ea0591f8130b051efb0cccd9bfb956c5",
+  "code_sha256": {
+    "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390"
+  },
+  "protocol": {
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "epochs": 20,
+    "batch_size": 512,
+    "learning_rate": 0.05,
+    "momentum": 0.0,
+    "threshold": 0.5,
+    "max_grad_norm": 0.5,
+    "accountant": "rdp",
+    "delta_rule": "1 / (10 * n_train)",
+    "secure_mode": false,
+    "cpu_threads": 4
+  },
+  "initialization_sha256": "0e84c038f9ee5667ab96f295bd637c4d60090fe187053946f8ecf967019f78cc",
+  "data_signature": "19ad4e34d726614f1412142352b7f8c7d87d6632f81051094dd625850922ba4e",
+  "feature_signature": "66974a0768e2b04ff7ac09e71e25fb3aacf243126ea1f8002df9c7004359fc8a",
+  "input_dimension": 771,
+  "n_train": 97789,
+  "n_development": 19594,
+  "target_epsilon": 1.0,
+  "epsilon": 1.000020998153662,
+  "delta": 1.0226099049995398e-06,
+  "noise_multiplier": 1.654052734375,
+  "clipping_norm": 0.5,
+  "private_training_mechanism": true,
+  "secure_mode": false,
+  "privacy_scope": "Per-run individual training records conditional on fixed public auxiliary data; releases compose",
+  "non_private_control": false,
+  "epochs": 20,
+  "steps": 3820,
+  "accounted_steps": 3820,
+  "sampling": "Poisson",
+  "sample_rate": 0.005235602094240838,
+  "expected_batch_normalizer": 511,
+  "gradient_normalization": "clipped/unclipped gradient sum divided by expected batch normalizer",
+  "private_sampling_noise_rng_exported": false,
+  "nonprivate_sampler_seed": null,
+  "selection": "fixed final epoch",
+  "test_evaluated": false,
+  "overall": {
+    "n": 19594,
+    "tp": 5980,
+    "tn": 9323,
+    "fp": 2208,
+    "fn": 2083,
+    "accuracy": 0.7810043890987037,
+    "balanced_accuracy": 0.7750878028827983,
+    "positive_rate": 0.41150352148616925,
+    "selection_rate": 0.41788302541594363,
+    "tpr": 0.7416594319732109,
+    "fpr": 0.19148382620761425,
+    "ppv": 0.7303370786516854,
+    "npv": 0.8173768192179555,
+    "min_conditional_count": 8063,
+    "bce": 0.7236794829368591,
+    "roc_auc": 0.8578869670790104
+  },
+  "gaps": {
+    "RAC1P": {
+      "accuracy_gap": null,
+      "independence": null,
+      "tpr_gap": null,
+      "fpr_gap": null,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": null,
+      "sufficiency": null
+    },
+    "RAC1P_SEX": {
+      "accuracy_gap": null,
+      "independence": null,
+      "tpr_gap": null,
+      "fpr_gap": null,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": null,
+      "sufficiency": null
+    },
+    "SEX": {
+      "accuracy_gap": 0.012586833964314259,
+      "independence": 0.1507700615809675,
+      "tpr_gap": 0.10389194464023144,
+      "fpr_gap": 0.07855906209216604,
+      "separation": 0.10389194464023144,
+      "ppv_gap": 0.04136175095400474,
+      "npv_gap": 0.027385801931257392,
+      "sufficiency": 0.04136175095400474
+    }
+  },
+  "headline_race_groups": [
+    "1",
+    "2",
+    "6",
+    "8",
+    "9"
+  ],
+  "headline_race_min_n": 500,
+  "headline_race_gaps": {
+    "accuracy_gap": 0.09093833590048328,
+    "independence": 0.4421963075316019,
+    "tpr_gap": 0.4789197570196678,
+    "fpr_gap": 0.25309585774917187,
+    "separation": 0.4789197570196678,
+    "ppv_gap": 0.1502516175413372,
+    "npv_gap": 0.08127621713433753,
+    "sufficiency": 0.1502516175413372
+  },
+  "seconds": 286.37565619999805,
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "opacus": "1.6.0"
+  }
+}

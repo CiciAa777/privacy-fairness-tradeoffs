@@ -1,0 +1,131 @@
+{
+  "completed": true,
+  "feature_policy": "include_sensitive",
+  "method": "dp_epsilon_1",
+  "model_seed": 123,
+  "is_smoke": false,
+  "training_population": "fixed original training partition",
+  "run_signature": "c6d02b29e20c2b7a78af65310a8f389652fe6108b41a780ab8b1dd1aa16191ea",
+  "code_sha256": {
+    "controlled_data.py": "8d96cd9ff57ea6d98f58a2b5a63561838db70173036efc4479b7e1c0dd986b9e",
+    "controlled_training.py": "3fa262f2b0c778250d8f5c1785fd331a665a61e8ff0da9b6865133068313384f",
+    "metrics.py": "d43e317029fd39ad7263c1fea4b890c96e43deea583a5e110480015bebb4844d",
+    "baseline.py": "5a668447727b4c8e2c03c747b02d0a86af81591bf2a1a71ef3a15b95a2e01390"
+  },
+  "protocol": {
+    "hidden_sizes": [
+      64,
+      32
+    ],
+    "epochs": 20,
+    "batch_size": 512,
+    "learning_rate": 0.05,
+    "momentum": 0.0,
+    "threshold": 0.5,
+    "max_grad_norm": 0.5,
+    "accountant": "rdp",
+    "delta_rule": "1 / (10 * n_train)",
+    "secure_mode": false,
+    "cpu_threads": 4
+  },
+  "initialization_sha256": "5444da0792d5c75f21f9f2161e72cf37e6c74f5d29e9d45d332bdf0971dd3c72",
+  "data_signature": "19ad4e34d726614f1412142352b7f8c7d87d6632f81051094dd625850922ba4e",
+  "feature_signature": "66974a0768e2b04ff7ac09e71e25fb3aacf243126ea1f8002df9c7004359fc8a",
+  "input_dimension": 771,
+  "n_train": 97789,
+  "n_development": 19594,
+  "target_epsilon": 1.0,
+  "epsilon": 1.000020998153662,
+  "delta": 1.0226099049995398e-06,
+  "noise_multiplier": 1.654052734375,
+  "clipping_norm": 0.5,
+  "private_training_mechanism": true,
+  "secure_mode": false,
+  "privacy_scope": "Per-run individual training records conditional on fixed public auxiliary data; releases compose",
+  "non_private_control": false,
+  "epochs": 20,
+  "steps": 3820,
+  "accounted_steps": 3820,
+  "sampling": "Poisson",
+  "sample_rate": 0.005235602094240838,
+  "expected_batch_normalizer": 511,
+  "gradient_normalization": "clipped/unclipped gradient sum divided by expected batch normalizer",
+  "private_sampling_noise_rng_exported": false,
+  "nonprivate_sampler_seed": null,
+  "selection": "fixed final epoch",
+  "test_evaluated": false,
+  "overall": {
+    "n": 19594,
+    "tp": 5964,
+    "tn": 9344,
+    "fp": 2187,
+    "fn": 2099,
+    "accuracy": 0.7812595692558947,
+    "balanced_accuracy": 0.7750062051991852,
+    "positive_rate": 0.41150352148616925,
+    "selection_rate": 0.41599469225273045,
+    "tpr": 0.7396750589110753,
+    "fpr": 0.1896626485127049,
+    "ppv": 0.7316893632683107,
+    "npv": 0.8165690815345626,
+    "min_conditional_count": 8063,
+    "bce": 0.7249342203140259,
+    "roc_auc": 0.8584713695492244
+  },
+  "gaps": {
+    "RAC1P": {
+      "accuracy_gap": null,
+      "independence": null,
+      "tpr_gap": null,
+      "fpr_gap": null,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": null,
+      "sufficiency": null
+    },
+    "RAC1P_SEX": {
+      "accuracy_gap": null,
+      "independence": null,
+      "tpr_gap": null,
+      "fpr_gap": null,
+      "separation": null,
+      "ppv_gap": null,
+      "npv_gap": null,
+      "sufficiency": null
+    },
+    "SEX": {
+      "accuracy_gap": 0.016193371709698146,
+      "independence": 0.14471546682012953,
+      "tpr_gap": 0.09232267781470083,
+      "fpr_gap": 0.07612399123425148,
+      "separation": 0.09232267781470083,
+      "ppv_gap": 0.03989704218006629,
+      "npv_gap": 0.03387217749260474,
+      "sufficiency": 0.03989704218006629
+    }
+  },
+  "headline_race_groups": [
+    "1",
+    "2",
+    "6",
+    "8",
+    "9"
+  ],
+  "headline_race_min_n": 500,
+  "headline_race_gaps": {
+    "accuracy_gap": 0.08969969460121219,
+    "independence": 0.449128362267465,
+    "tpr_gap": 0.49182277728218854,
+    "fpr_gap": 0.2570270384714355,
+    "separation": 0.49182277728218854,
+    "ppv_gap": 0.14279708544777625,
+    "npv_gap": 0.0759983560630001,
+    "sufficiency": 0.14279708544777625
+  },
+  "seconds": 296.5277418000005,
+  "environment": {
+    "python": "3.14.6",
+    "torch": "2.13.0+cpu",
+    "opacus": "1.6.0"
+  }
+}

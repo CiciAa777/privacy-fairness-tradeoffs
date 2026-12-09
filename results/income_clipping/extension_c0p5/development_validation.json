@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "checks": {
+    "models": 10,
+    "predictions": 195940,
+    "group_confusions": 290,
+    "accountants": 5
+  },
+  "unchanged_training_core": true,
+  "all_initializations_features_splits_match": true,
+  "C_only_changed_hyperparameter": true,
+  "original_target_and_threshold_preserved": true,
+  "final_epoch_selection": true,
+  "test_not_evaluated_in_this_stage": true,
+  "source_sha256": "c21810652d399931c83301dde9574e82f6f6fd39f17cd7558e2965ca0ec6ffec"
+}

@@ -1,0 +1,23 @@
+{
+  "status": "completed",
+  "task": "ACSIncome",
+  "model_seed": 2027,
+  "C": 0.5,
+  "private_rng_exported": false,
+  "planned_full_schedule_bound": {
+    "epsilon": 1.000020998153662,
+    "target_epsilon": 1.0,
+    "delta": 1.0226099049995398e-06,
+    "noise_multiplier": 1.654052734375,
+    "sample_rate": 0.005235602094240838,
+    "steps": 3820,
+    "expected_batch_normalizer": 511,
+    "clipping_norm": 0.5,
+    "noise_std_on_clipped_sum": 0.8270263671875,
+    "noise_std_on_normalized_gradient": 0.0016184469025195694
+  },
+  "actual_epsilon": 1.000020998153662,
+  "actual_delta": 1.0226099049995398e-06,
+  "completed_steps": 3820,
+  "summary_sha256": "48f42892d47506e126b1dac4a627acd2abbf47399238df597edc9c5013ca67bc"
+}

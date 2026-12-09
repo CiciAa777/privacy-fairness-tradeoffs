@@ -1,0 +1,9 @@
+{
+  "completed": true,
+  "models": 10,
+  "new_private_models": 5,
+  "fixed_final_epoch": 20,
+  "development_only_at_training": true,
+  "test_evaluated": false,
+  "protocol_sha256": "95d78f5173f08b3c8ab6b1c7fd067d5729729058f659badeb4b8f3d7f8674910"
+}
