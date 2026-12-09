@@ -1,5 +1,7 @@
 # Privacy-Fairness Tradeoffs
 
+**December 9 Income C=0.5 complete:** all ten matched models (five clipping-only/five DP ε≈1), development reconstruction, exact C=1 parity and fixed-test evaluation are audited. Test accuracy is 78.32% clipping-only / 78.32% DP. Income now has C=0.5/1/2/5, with complete all-group rates/paired test-person CIs; 6,544 earlier artifacts unchanged. New current ledger: 148 private models/attempts (143+5); old ledgers preserved. [Findings Section 29](findings.md#29-income-missing-c05-matched-clipping-extension-completed-december-9).
+
 **Public-reference gradient diagnostics complete (Dec 6):** all 15 saved final-epoch SGD models reused; no training/test scoring/private releases. Complete sex/race/true-label norm summaries, C=0.5/1/2/5 clipping fractions/scales and 2,000-person-bootstrap CIs reproduce Employment's 89.49%/45.87% sanity check. [Findings Section 28](findings.md#28-public-reference-per-group-sgd-gradient-diagnostics-completed-december-6), [validation](results/reference_gradient_groups/validation.json), [commands](#public-reference-gradient-diagnostics). LR-matched/80-epoch training was canceled before starting.
 
 **Census clipping tests and bootstrap CIs complete (Dec 6):** all 50 saved extension models evaluated after exact C=1 parity for 40 references. Every original sex/race/intersection group has accuracy/rates, accuracy by C and paired SGD−DP/SGD−clipped/DP−clipped contrasts with 10,000-replicate person-bootstrap CIs. Models/seeds are fixed for the bootstrap; seed SD is separate. No checkpoint missing, retraining, new private release or test-based C selection. [Findings Section 27](findings.md#27-census-clipping-sweep-held-out-tests-and-paired-person-bootstrap-cis-completed-december-6), [exact gate](results/census_clipping_test/C1_parity.json), [audit](results/census_clipping_test/delivery_validation.json), [commands](#census-clipping-test-extension-and-bootstrap).
@@ -535,3 +537,25 @@ The existing original-feature, nonprivate SGD final-epoch-20 checkpoints and pub
 ```
 
 Tracked outputs contain group aggregates/provenance only; per-person norms and bootstrap draws are ignored under `results/reference_gradient_groups/cache/`. Reproduction/verification requires the original local ignored reference inputs and model checkpoints; it never silently retrains. Two thousand pointwise percentile reference-person samples hold the five models/encoders fixed, without seed/household resampling or multiplicity correction. Report sample SD over seeds separately. Test-loss CIs are inherited from the separate 10,000-replicate test-person bootstrap; reference and test people are not paired. Income C=0.5 has gradient diagnostics but no corresponding evaluated test models. The exact privacy ledger and prior result files stay unchanged. The canceled LR-matched/80-epoch experiment has not trained any models.
+
+
+## Income missing C=0.5 extension
+
+The December9 additive extension fills the missing Income clipping point with five matched clipping-only and five DP epsilon approximately1 models. The original C=1/2/5 protocol/results are immutable. The new current privacy ledger is `results/income_clipping/extension_c0p5/aggregate/privacy_composition.json` (148 models/attempts); the historical143-model ledger remains unchanged. Same source training loop, encoded inputs/person roles, original target, architecture, optimizer,20 epochs,lr0.05,batch512,Poisson sampling,normalizer511 and five seeds; onlyC changes to0.5. Sigma remains calibrated to the same Income privacy schedule, and absolute noise scales withC. Never silently retry a reserved/failed private attempt.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/run_income_clipping_c0p5.py --stage freeze
+# Commit/push the frozen protocol before new training.
+.\.venv\Scripts\python.exe scripts/run_income_clipping_c0p5.py --stage train
+.\.venv\Scripts\python.exe scripts/evaluate_income_c0p5.py --stage verify-development
+.\.venv\Scripts\python.exe scripts/evaluate_income_c0p5.py --stage freeze-test
+# Commit/push the checkpoint/test freeze before new test scoring.
+.\.venv\Scripts\python.exe scripts/evaluate_income_c0p5.py --stage parity
+.\.venv\Scripts\python.exe scripts/evaluate_income_c0p5.py --stage evaluate
+.\.venv\Scripts\python.exe scripts/evaluate_income_c0p5.py --stage summarize
+.\.venv\Scripts\python.exe scripts/verify_income_c0p5_delivery.py
+$env:MPLCONFIGDIR = Join-Path (Get-Location) 'tmp\matplotlib'
+.\.venv\Scripts\python.exe scripts/build_income_c0p5_report.py
+```
+
+Full reconstruction needs the ignored original data/encoders/old and new checkpoints/predictions, plus the local preservation snapshot `tmp/income_c0p5_prior_artifacts.json`. Missing prerequisites stop rather than retrain/refit. Test inference resumes without rescoring completed models; bootstrap draws are cached with signatures. Ten-thousand percentile paired test-person replicates retain all five fixed model outcomes for a person. No seed/household resampling, refitting or multiplicity adjustment is implied. Undefined rates and low support remain visible. These tests extend previously evaluated test roles at a fixed requested C, without test-based selection. All-C tables reuse old C=1/2/5 numbers and add only C=0.5; no EO/LFR or LR/convergence runs were added. Prior sections describe their historical scope; the new directory and Section29 provide current complete Income clipping coverage.

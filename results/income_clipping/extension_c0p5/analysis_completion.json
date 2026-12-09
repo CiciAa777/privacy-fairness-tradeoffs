@@ -1,0 +1,25 @@
+{
+  "completed": true,
+  "new_test_models": 10,
+  "reused_test_models": 40,
+  "combined_test_models": 50,
+  "group_rows": 1450,
+  "new_bootstrap_jobs": 90,
+  "paired_bootstrap_replicates": 10000,
+  "source_test_protocol_sha256": "3059c79caf61fdb50cb90a2f735c234628cdb3f990ea2ef1095a09e27d6b5644",
+  "output_sha256": {
+    "aggregate/new_paired_group_losses_mean_CI.csv": "65417a81e5d53d7ca1f1e10b2d6eaed5c2bbc270cc916d6613de5875afdd4dce",
+    "aggregate/new_paired_group_losses_seed_CI.csv": "7215868459cb41c5c524c590385f4efa6ef64b4d0cd5b60760f8c4b029ec3cd3",
+    "aggregate/new_private_attempts.csv": "77f4db4c9157ab34564b1da83dbc9b19fcd7d2eeed3f3e7511d1bd8ac1951a57",
+    "aggregate/paired_group_losses_mean_CI.csv": "2b53f77af9b2aa4354867199dada4b6888da081f4196ba5303e46e069eb5c322",
+    "aggregate/paired_group_losses_seed_CI.csv": "3783687dcf39a385f1ff242bd0f93e5350f1a167ae8f85eb5804ece53240ffe3",
+    "aggregate/test_group_metrics_mean_std.csv": "5ae535e01d732c256eb829beb0d9eecba947423c5d11831fd4411c025ae3229f",
+    "aggregate/test_group_seed_metrics.csv": "4b0814080922b93f06892e3172d3cae1588c8559eee8bcbdacc5a080a77b70f3",
+    "aggregate/test_metrics_mean_std.csv": "02d616da839a6b5c80b2328ff20e84117df5685de3a8464fa95998487cd59db3",
+    "aggregate/test_seed_metrics.csv": "4981236040945df800cc2259c4b6ccada044602bbe292dc125509cf3364d8c7c",
+    "report_assets/complete_group_rates.csv": "089ddcac283ad2aa932a1ef58b85e4bf9c5e9d0edc8728578ace1b5edf15b949",
+    "report_assets/development_all_C_group_rates.csv": "9392664b5d8fbc9fc46aaa9f57ac3292a5aac20d1bbd891fb10c5630ced50b80",
+    "report_assets/development_C0p5_group_rates.csv": "c3c6ec60fc1c19865da8f0b75f43c065e378a72c0865c6edf2239778efb8b692",
+    "report_assets/group_accuracy_by_C.csv": "9b93c08290c9e76157f83d7f6bf2574a3d7870471c6dd19e6251f2efd221d72c"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "identity": {
+    "task": "income",
+    "method": "dp_epsilon_1",
+    "C": "0.5",
+    "model_seed": 2027,
+    "source_folder": "results/income_clipping/extension_c0p5/runs/include_sensitive/dp_epsilon_1/seed_2027"
+  },
+  "protocol_sha256": "3059c79caf61fdb50cb90a2f735c234628cdb3f990ea2ef1095a09e27d6b5644",
+  "source_checkpoint_sha256": "82ad064393a265f80b2be9dea92502fe0a2ddf2e006df0291b31bb0295e451bf",
+  "outputs": {
+    "metrics.csv": "6f0ef31e50fe9066e12909ba39dbd7b9e81e6c69d9f13931c73d059f7c73b682",
+    "group_metrics.csv": "e0336f58df16e62d02db1f79f8100f065dc3a5a5b91a5ca70c41bb050da0a7af",
+    "test_predictions.csv": "37bee546fea3e19f9b09632b82c78cc82cbb47fdd4359a1a2f49dce1d42e2345"
+  },
+  "no_fitting_or_tuning": true,
+  "new_private_training_releases": 0
+}

@@ -1,0 +1,22 @@
+{
+  "passed": true,
+  "checks": {
+    "checkpoints": 10,
+    "test_predictions": 391440,
+    "group_confusions": 290,
+    "rate_fields": 3480,
+    "bootstrap_jobs": 90,
+    "bootstrap_draw_values": 4500000,
+    "paired_fields": 1710,
+    "old_rate_rows_preserved": 232
+  },
+  "prior_artifacts_unchanged": 6544,
+  "old_143_model_ledger_unchanged": true,
+  "current_ledger_models": 148,
+  "new_private_training_models": 5,
+  "all_C_reported_without_selection": true,
+  "no_threshold_or_intervention_fitting": true,
+  "bootstrap_unit": "test_person;five_fixed_model_seed_outcomes_together",
+  "seconds": 13.373345600000903,
+  "auditor_sha256": "e8ea93b20d42bef663889a0cf715836ac1af02232b94ed59e1db7078d086c069"
+}

@@ -1,0 +1,10 @@
+{
+  "completed": true,
+  "models": 10,
+  "people_per_model": 39144,
+  "threshold": 0.5,
+  "no_C_selection": true,
+  "new_training_runs": 0,
+  "new_private_training_releases": 0,
+  "protocol_sha256": "3059c79caf61fdb50cb90a2f735c234628cdb3f990ea2ef1095a09e27d6b5644"
+}

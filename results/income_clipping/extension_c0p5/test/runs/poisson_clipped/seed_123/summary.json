@@ -1,0 +1,19 @@
+{
+  "completed": true,
+  "identity": {
+    "task": "income",
+    "method": "poisson_clipped",
+    "C": "0.5",
+    "model_seed": 123,
+    "source_folder": "results/income_clipping/extension_c0p5/runs/include_sensitive/poisson_clipped/seed_123"
+  },
+  "protocol_sha256": "3059c79caf61fdb50cb90a2f735c234628cdb3f990ea2ef1095a09e27d6b5644",
+  "source_checkpoint_sha256": "e8ea9a84a3279a3e4f6d4ff7be7a91c3ad23f8efad73f4f5b4ee245f33620352",
+  "outputs": {
+    "metrics.csv": "9a6ccb2342dc8ea9471d99513e6291427015e72948360aac617bfa683861e7da",
+    "group_metrics.csv": "cc7341a4a7867efda63e4492dc5d2217edab38ea934b9b1f42183434aaa99e13",
+    "test_predictions.csv": "f70c601a1a960dd5b42fee23fa5760b8ddf930b54718f697eaf725bd2b777a8e"
+  },
+  "no_fitting_or_tuning": true,
+  "new_private_training_releases": 0
+}

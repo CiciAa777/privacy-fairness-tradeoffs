@@ -1,0 +1,21 @@
+{
+  "completed": true,
+  "all_C_rate_rows": 290,
+  "all_C_summary_rows": 10,
+  "new_rate_rows": 58,
+  "new_bootstrap_mean_rows": 90,
+  "new_bootstrap_per_seed_rows": 450,
+  "section_sha256": "19aa76a4fb4c026fb63d3dba1a3efd47f022f4581a2cb2c5ad805a24a679895b",
+  "builder_sha256": "9a4d598692f1dce37938b6d288a235c8a3f4f005898084d7b53c5e387c63f3f4",
+  "report_assets_sha256": {
+    "all_C_summary.csv": "59fbf9e985647a817832995934f90c5c70835a5991715429674869d2ae9c1ed3",
+    "C0p5_vs_C1_paired_metrics.csv": "f82e0458fd9359e2cc0e8052074c50f4b3b0f01e65bdd4f741a84f1f53504a95",
+    "complete_group_rates.csv": "089ddcac283ad2aa932a1ef58b85e4bf9c5e9d0edc8728578ace1b5edf15b949",
+    "development_all_C_group_rates.csv": "9392664b5d8fbc9fc46aaa9f57ac3292a5aac20d1bbd891fb10c5630ced50b80",
+    "development_C0p5_group_rates.csv": "c3c6ec60fc1c19865da8f0b75f43c065e378a72c0865c6edf2239778efb8b692",
+    "gradient_test_loss_alignment_C0p5.csv": "56bffc1301f8ca15d7402c9c7baf9f84a022e335de7e731ddc6ef944eac830e4",
+    "group_accuracy_by_C.csv": "9b93c08290c9e76157f83d7f6bf2574a3d7870471c6dd19e6251f2efd221d72c",
+    "income_clipping_complete.png": "86456ba6725468aa54ba5d07d2c0ce68907f40993a193c5481156cac0d7bdf8e",
+    "training_timings.csv": "7ec9ec57b7dfdf1df56d0db341ea06148b6a4c218921c02b7aaa036b4beafb1a"
+  }
+}

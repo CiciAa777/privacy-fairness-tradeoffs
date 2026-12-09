@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "models": 10,
+  "scores_exact": 391440,
+  "decisions_exact": 391440,
+  "group_fields_exact": 4930,
+  "no_tolerance_used": true,
+  "source_sha256": "c21810652d399931c83301dde9574e82f6f6fd39f17cd7558e2965ca0ec6ffec"
+}
